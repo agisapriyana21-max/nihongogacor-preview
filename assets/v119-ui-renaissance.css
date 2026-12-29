@@ -1,0 +1,371 @@
+/* =====================================================================
+ * assets/v119-ui-renaissance.css — NIHONGOGACOR V11.9
+ * Global Japanese Cozy Adventure Tokens, Responsive Shell, Sticky Rails,
+ * Clean Mobile Header (Zero Overlap), 5-Tab Bottom Nav & Lainnya Sheet.
+ * ===================================================================== */
+
+:root, [data-theme="light"] {
+  --bg: #FFF9F2;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F0E6;
+  --glass: rgba(255, 249, 242, 0.94);
+  --ink: #1F2430;
+  --ink-soft: #474D5C;
+  --muted: #636A77;
+  --line: #EAE3D8;
+  --line-strong: #DCD3C5;
+  --lip: #DCD3C5;
+  --accent: #3A5BC7;
+  --accent-hover: #2E4AA6;
+  --accent-lip: #25408F;
+  --accent-soft: #EEF2FF;
+  --accent-border: #BCCBF7;
+  --accent-soft-lip: #C7D4FA;
+  --sage: #2EAF68;
+  --sage-soft: #E3F6EB;
+  --sage-lip: #1B7A4B;
+  --amber: #A66D12;
+  --amber-soft: #FFF4D6;
+  --amber-lip: #7F510B;
+  --hira-g1: #FFF2EF;
+  --hira-g2: #FBE0D9;
+  --hira-ink: #8C2D22;
+  --hira-bar: #D9533F;
+  --hira-lip: #E2B3A8;
+  --hira-bdr: #F0C8BE;
+  --kata-g1: #EDF5FA;
+  --kata-g2: #D8E8F4;
+  --kata-ink: #1D4567;
+  --kata-bar: #2F6FA3;
+  --kata-lip: #A7C2D9;
+  --kata-bdr: #C0D5E6;
+}
+
+[data-theme="warm"] {
+  --bg: #FAF3E8;
+  --surface: #FFFDF8;
+  --surface-alt: #F0E6D6;
+  --glass: rgba(250, 243, 232, 0.94);
+  --ink: #25221E;
+  --ink-soft: #474139;
+  --muted: #686055;
+  --line: #E4DAC9;
+  --line-strong: #D2C5B1;
+  --lip: #D4C8B4;
+  --accent: #3A5BC7;
+  --accent-hover: #2E4AA6;
+  --accent-lip: #25408F;
+  --accent-soft: #EDF1FC;
+  --accent-border: #B8C7F0;
+  --accent-soft-lip: #C5D1F0;
+}
+
+[data-theme="dark"] {
+  --bg: #0F1C24;
+  --surface: #152530;
+  --surface-alt: #1C303D;
+  --glass: rgba(15, 28, 36, 0.94);
+  --ink: #EDF4F7;
+  --ink-soft: #C6D6DE;
+  --muted: #93AAB8;
+  --line: #263E4B;
+  --line-strong: #33505F;
+  --lip: #0A1318;
+  --accent: #4A6BE0;
+  --accent-hover: #6080F0;
+  --accent-lip: #2C449E;
+  --accent-soft: #1B2C48;
+  --accent-border: #375385;
+  --accent-soft-lip: #101B2E;
+}
+
+/* Single document scrollbar on far right; no nested center scroll traps */
+html {
+  overflow-x: clip;
+  overflow-y: scroll;
+}
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Tactile press curve (emil-design-eng: 90ms press, ease-out release) */
+.v10-cta,
+.v10-quick-pill,
+.ng-tile,
+.sb-item,
+.mobile-nav-btn,
+.ng-more-tile {
+  transition: transform 95ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 95ms ease,
+              background-color 140ms ease,
+              border-color 140ms ease;
+}
+.v10-cta:active,
+.ng-tile:not(.is-soon):active {
+  transform: translateY(2px);
+}
+.ng-tile.is-soon {
+  opacity: 0.72;
+  filter: saturate(0.65);
+  box-shadow: none !important;
+  cursor: default;
+}
+
+/* ==================== RESPONSIVE STICKY RAILS ==================== */
+#appSidebar {
+  width: 220px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+#appSidebar.collapsed {
+  width: 72px;
+}
+
+@media (min-width: 768px) {
+  #appMainShell {
+    margin-left: 220px;
+    padding-bottom: 40px;
+  }
+  body.sb-collapsed #appMainShell {
+    margin-left: 72px;
+  }
+}
+
+/* Tablet compact landscape (900-1199): auto-compact sidebar rail, hide right rail so map has room */
+@media (min-width: 768px) and (max-width: 1199px) {
+  #homeMainGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.is-journey-mode #homeRightRail {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  #homeMainGrid,
+  body.is-journey-mode #homeMainGrid {
+    grid-template-columns: minmax(0, 1fr) 276px !important;
+    align-items: start;
+  }
+  #homeRightRail,
+  body.is-journey-mode #homeRightRail {
+    position: sticky !important;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+}
+
+/* ==================== CLEAN MOBILE HEADER (FIXES 390x844 COLLISION!) ==================== */
+@media (max-width: 767px) {
+  #appMainShell > header > div {
+    height: 54px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    gap: 8px !important;
+  }
+  /* Keep mobile header uncluttered: theme, voice & settings move cleanly into Lainnya sheet */
+  #mobileHeaderThemeBtn,
+  #voiceToggleBtn,
+  #mobileHeaderSettingsBtn,
+  #mobileHeaderAuthBtn {
+    display: none !important;
+  }
+  #mobilePageTag {
+    font-size: 14px;
+    max-width: 148px;
+  }
+  #appMainShell > main {
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 14px;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ==================== MOBILE 5-TAB BOTTOM NAV ==================== */
+#ngMobileBottomNav {
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgba(38, 61, 55, 0.07);
+}
+#ngMobileBottomNav .mobile-nav-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 2px;
+  border-radius: 12px;
+  gap: 2px;
+  color: var(--muted);
+  border: 0 !important;
+  background: transparent !important;
+}
+#ngMobileBottomNav .mobile-nav-btn.is-active {
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+#ngMobileBottomNav .mobile-nav-btn span {
+  font-size: 10.5px;
+  line-height: 1.1;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Hide bottom nav while full-screen study/workshop/koro-room overlay is active */
+body.is-session-focus #ngMobileBottomNav {
+  display: none !important;
+}
+
+/* ==================== ACCESSIBLE MODAL "LAINNYA" BOTTOM SHEET ==================== */
+#ngMoreSheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  background: rgba(20, 32, 28, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+#ngMoreSheetBackdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#ngMoreSheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: min(84dvh, 620px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 1.5px solid var(--line);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -14px 36px rgba(20, 32, 28, 0.22);
+  transform: translateY(28px);
+  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+#ngMoreSheetBackdrop.is-open #ngMoreSheet {
+  transform: translateY(0);
+}
+.ng-more-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  margin: 0 auto 12px;
+}
+.ng-more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ng-more-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.ng-more-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ng-more-sec-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 12px 0 8px;
+}
+.ng-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ng-more-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  border-bottom: 3px solid var(--lip);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.ng-more-tile:active {
+  transform: translateY(2px);
+  border-bottom-width: 1.5px;
+}
+.ng-more-tile .ng-ico {
+  color: var(--accent);
+}
+.ng-more-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ng-more-chip {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.ng-more-chip.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-lip);
+}
+
+/* Home Level Card Custom Vector Motifs (subtle Japanese cozy finish) */
+.ng-tile.ng-c-hira {
+  background: linear-gradient(145deg, var(--hira-g1) 0%, var(--hira-g2) 100%);
+  border-color: var(--hira-bdr);
+  border-bottom-color: var(--hira-lip);
+}
+.ng-tile.ng-c-kata {
+  background: linear-gradient(145deg, var(--kata-g1) 0%, var(--kata-g2) 100%);
+  border-color: var(--kata-bdr);
+  border-bottom-color: var(--kata-lip);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ngMoreSheetBackdrop,
+  #ngMoreSheet,
+  .v10-cta,
+  .ng-tile,
+  .ng-more-tile {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "B01-V001",
+    "jp": "私",
+    "reading": "わたし",
+    "meaning": "saya",
+    "introduced_in": 1
+  },
+  {
+    "id": "B01-V002",
+    "jp": "あなた",
+    "reading": "あなた",
+    "meaning": "Anda",
+    "introduced_in": 10
+  },
+  {
+    "id": "B01-V003",
+    "jp": "あの人",
+    "reading": "あのひと",
+    "meaning": "orang itu",
+    "introduced_in": 9
+  },
+  {
+    "id": "B01-V004",
+    "jp": "あの方",
+    "reading": "あのかた",
+    "meaning": "orang itu (sopan)",
+    "introduced_in": 9
+  },
+  {
+    "id": "B01-V005",
+    "jp": "さん",
+    "reading": "さん",
+    "meaning": "sapaan sopan",
+    "introduced_in": 2
+  },
+  {
+    "id": "B01-V006",
+    "jp": "ちゃん",
+    "reading": "ちゃん",
+    "meaning": "sapaan akrab",
+    "introduced_in": 13
+  },
+  {
+    "id": "B01-V007",
+    "jp": "先生",
+    "reading": "せんせい",
+    "meaning": "guru (sebutan)",
+    "introduced_in": 3
+  },
+  {
+    "id": "B01-V008",
+    "jp": "教師",
+    "reading": "きょうし",
+    "meaning": "guru (profesi)",
+    "introduced_in": 3
+  },
+  {
+    "id": "B01-V009",
+    "jp": "学生",
+    "reading": "がくせい",
+    "meaning": "pelajar atau mahasiswa",
+    "introduced_in": 3
+  },
+  {
+    "id": "B01-V010",
+    "jp": "会社員",
+    "reading": "かいしゃいん",
+    "meaning": "karyawan perusahaan",
+    "introduced_in": 4
+  },
+  {
+    "id": "B01-V011",
+    "jp": "社員",
+    "reading": "しゃいん",
+    "meaning": "anggota atau karyawan perusahaan",
+    "introduced_in": 5
+  },
+  {
+    "id": "B01-V012",
+    "jp": "銀行員",
+    "reading": "ぎんこういん",
+    "meaning": "pegawai bank",
+    "introduced_in": 4
+  },
+  {
+    "id": "B01-V013",
+    "jp": "医者",
+    "reading": "いしゃ",
+    "meaning": "dokter",
+    "introduced_in": 4
+  },
+  {
+    "id": "B01-V014",
+    "jp": "研究者",
+    "reading": "けんきゅうしゃ",
+    "meaning": "peneliti",
+    "introduced_in": 4
+  },
+  {
+    "id": "B01-V015",
+    "jp": "大学",
+    "reading": "だいがく",
+    "meaning": "universitas",
+    "introduced_in": 5
+  },
+  {
+    "id": "B01-V016",
+    "jp": "病院",
+    "reading": "びょういん",
+    "meaning": "rumah sakit",
+    "introduced_in": 5
+  },
+  {
+    "id": "B01-V017",
+    "jp": "日本",
+    "reading": "にほん",
+    "meaning": "Jepang",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V018",
+    "jp": "インドネシア",
+    "reading": "インドネシア",
+    "meaning": "Indonesia",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V019",
+    "jp": "アメリカ",
+    "reading": "アメリカ",
+    "meaning": "Amerika Serikat",
+    "introduced_in": 15
+  },
+  {
+    "id": "B01-V020",
+    "jp": "イギリス",
+    "reading": "イギリス",
+    "meaning": "Inggris",
+    "introduced_in": 15
+  },
+  {
+    "id": "B01-V021",
+    "jp": "インド",
+    "reading": "インド",
+    "meaning": "India",
+    "introduced_in": 15
+  },
+  {
+    "id": "B01-V022",
+    "jp": "韓国",
+    "reading": "かんこく",
+    "meaning": "Korea Selatan",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V023",
+    "jp": "タイ",
+    "reading": "タイ",
+    "meaning": "Thailand",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V024",
+    "jp": "中国",
+    "reading": "ちゅうごく",
+    "meaning": "Tiongkok",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V025",
+    "jp": "ドイツ",
+    "reading": "ドイツ",
+    "meaning": "Jerman",
+    "introduced_in": 15
+  },
+  {
+    "id": "B01-V026",
+    "jp": "ブラジル",
+    "reading": "ブラジル",
+    "meaning": "Brasil",
+    "introduced_in": 15
+  },
+  {
+    "id": "B01-V027",
+    "jp": "人",
+    "reading": "じん",
+    "meaning": "akhiran kebangsaan",
+    "introduced_in": 14
+  },
+  {
+    "id": "B01-V028",
+    "jp": "誰",
+    "reading": "だれ",
+    "meaning": "siapa",
+    "introduced_in": 9
+  },
+  {
+    "id": "B01-V029",
+    "jp": "どなた",
+    "reading": "どなた",
+    "meaning": "siapa (sopan)",
+    "introduced_in": 9
+  },
+  {
+    "id": "B01-V030",
+    "jp": "何歳",
+    "reading": "なんさい",
+    "meaning": "berapa umur",
+    "introduced_in": 16
+  },
+  {
+    "id": "B01-V031",
+    "jp": "おいくつ",
+    "reading": "おいくつ",
+    "meaning": "berapa umur (sopan)",
+    "introduced_in": 16
+  },
+  {
+    "id": "B01-V032",
+    "jp": "歳",
+    "reading": "さい",
+    "meaning": "akhiran usia",
+    "introduced_in": 16
+  },
+  {
+    "id": "B01-V033",
+    "jp": "はい",
+    "reading": "はい",
+    "meaning": "ya",
+    "introduced_in": 8
+  },
+  {
+    "id": "B01-V034",
+    "jp": "いいえ",
+    "reading": "いいえ",
+    "meaning": "tidak",
+    "introduced_in": 8
+  },
+  {
+    "id": "B01-V035",
+    "jp": "初めまして",
+    "reading": "はじめまして",
+    "meaning": "salam kenal",
+    "introduced_in": 1
+  },
+  {
+    "id": "B01-V036",
+    "jp": "失礼ですが",
+    "reading": "しつれいですが",
+    "meaning": "permisi",
+    "introduced_in": 2
+  },
+  {
+    "id": "B01-V037",
+    "jp": "お名前は",
+    "reading": "おなまえは",
+    "meaning": "siapa nama Anda",
+    "introduced_in": 2
+  },
+  {
+    "id": "B01-V038",
+    "jp": "こちらは",
+    "reading": "こちらは",
+    "meaning": "ini adalah (memperkenalkan orang)",
+    "introduced_in": 13
+  },
+  {
+    "id": "B01-V039",
+    "jp": "よろしくお願いします",
+    "reading": "よろしくおねがいします",
+    "meaning": "salam kenal, mohon kerja samanya",
+    "introduced_in": 1
+  },
+  {
+    "id": "B01-V040",
+    "jp": "から来ました",
+    "reading": "からきました",
+    "meaning": "berasal dari",
+    "introduced_in": 15
+  }
+]

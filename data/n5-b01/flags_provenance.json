@@ -1,0 +1,170 @@
+[
+  {
+    "id": "VIS-B01-V017",
+    "iso2": "JP",
+    "country_id": "Jepang",
+    "ratio": "2:3",
+    "source_spec": "Act on National Flag and Anthem (1999)",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V017.svg",
+      "png": "master/visual/VIS-B01-V017.png",
+      "webp": "web/visual/VIS-B01-V017.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V018",
+    "iso2": "ID",
+    "country_id": "Indonesia",
+    "ratio": "2:3",
+    "source_spec": "UUD 1945 Article 35",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V018.svg",
+      "png": "master/visual/VIS-B01-V018.png",
+      "webp": "web/visual/VIS-B01-V018.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V019",
+    "iso2": "US",
+    "country_id": "Amerika Serikat",
+    "ratio": "10:19",
+    "source_spec": "4 U.S.C. § 1 / Executive Order 10834",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V019.svg",
+      "png": "master/visual/VIS-B01-V019.png",
+      "webp": "web/visual/VIS-B01-V019.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V020",
+    "iso2": "GB",
+    "country_id": "Inggris",
+    "ratio": "1:2",
+    "source_spec": "Official Royal Navy Union Flag geometry",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V020.svg",
+      "png": "master/visual/VIS-B01-V020.png",
+      "webp": "web/visual/VIS-B01-V020.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V021",
+    "iso2": "IN",
+    "country_id": "India",
+    "ratio": "2:3",
+    "source_spec": "Flag Code of India (2002)",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V021.svg",
+      "png": "master/visual/VIS-B01-V021.png",
+      "webp": "web/visual/VIS-B01-V021.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V022",
+    "iso2": "KR",
+    "country_id": "Korea Selatan",
+    "ratio": "2:3",
+    "source_spec": "Act on the National Flag (2007)",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V022.svg",
+      "png": "master/visual/VIS-B01-V022.png",
+      "webp": "web/visual/VIS-B01-V022.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V023",
+    "iso2": "TH",
+    "country_id": "Thailand",
+    "ratio": "2:3",
+    "source_spec": "Thai Flag Act B.E. 2560 (2017)",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V023.svg",
+      "png": "master/visual/VIS-B01-V023.png",
+      "webp": "web/visual/VIS-B01-V023.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V024",
+    "iso2": "CN",
+    "country_id": "Tiongkok",
+    "ratio": "2:3",
+    "source_spec": "Law of the PRC on the National Flag",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V024.svg",
+      "png": "master/visual/VIS-B01-V024.png",
+      "webp": "web/visual/VIS-B01-V024.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V025",
+    "iso2": "DE",
+    "country_id": "Jerman",
+    "ratio": "3:5",
+    "source_spec": "Basic Law Article 22",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V025.svg",
+      "png": "master/visual/VIS-B01-V025.png",
+      "webp": "web/visual/VIS-B01-V025.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Exact official proportions and colors."
+  },
+  {
+    "id": "VIS-B01-V026",
+    "iso2": "BR",
+    "country_id": "Brasil",
+    "ratio": "7:10",
+    "source_spec": "Law No. 5,700/1971 (27 stars schematic)",
+    "license": "Public Domain (official national flag geometric construction, non-generative SVG)",
+    "method": "programmatic_exact_svg_plus_2x_supersampled_pillow_rgba",
+    "files": {
+      "svg": "svg/flags/VIS-B01-V026.svg",
+      "png": "master/visual/VIS-B01-V026.png",
+      "webp": "web/visual/VIS-B01-V026.webp"
+    },
+    "png_alpha_min": 0,
+    "note": "Official green/yellow/blue/white geometry with 27-star schematic celestial placement (not astronomical chart precision); colors & ratios match Law 5,700/1971.",
+    "source": "Wikimedia Commons — File:Flag_of_Brazil.svg (Public Domain, Law No. 5,700/1971 exact official geometry)",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg",
+    "stars_accuracy": "Exact 27 stars in official astronomical constellations under Law No. 5,700/1971",
+    "motto_banner": "Includes official curved white banner with green 'ORDEM E PROGRESSO' vector lettering",
+    "svg_sha256": "041479c6a955990d32c8e45b7283afcd62eacc3592eba9bbf0162299ad77ff01",
+    "master_sha256": "4b3506401026b3af9c8586733826a7c018f7a15cea1810a6e5615d934cb3c19f",
+    "web_sha256": "662ebd97d682d330277b0319cbd5ff7689981e85b335a567e072e198c3760c91",
+    "hotfix_note": "Replaced schematic 27-star flag (which lacked ORDEM E PROGRESSO motto) with official public-domain Wikimedia Commons SVG rendered via WeasyPrint + Pillow."
+  }
+]

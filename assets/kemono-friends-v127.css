@@ -1,0 +1,274 @@
+/* =====================================================================
+ * assets/kemono-friends-v127.css — NIHONGOGACOR BUILD 12.7
+ * KEMONO FRIENDS / LIVING INTELLIGENCE — 100% Scoped Styles (.km-*)
+ * Preserves Putih / Hangat / Gelap themes & Reduced Motion safety
+ * ===================================================================== */
+
+/* ==================== 1. STUDIO 3-SPECIES SELECTOR ==================== */
+.km-species-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px 6px;
+  border-bottom: 1.5px solid var(--kvc-line, #e2d9c8);
+  background: var(--kvc-card, #fffdf8);
+}
+.km-sp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 68px;
+  padding: 6px 6px 7px;
+  border-radius: 15px;
+  border: 1.5px solid var(--kvc-line, #e2d9c8);
+  background: var(--kvc-alt, #f2ece0);
+  color: var(--kvc-ink, #163c40);
+  cursor: pointer;
+  transition: transform 100ms ease, border-color 140ms ease, background 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.km-sp-btn:hover {
+  border-color: var(--kvc-green, #087a63);
+}
+.km-sp-btn:active {
+  transform: translateY(1px);
+}
+.km-sp-btn.is-on {
+  background: var(--kvc-green-soft, #d7f5e8);
+  border-color: var(--kvc-green, #087a63);
+  box-shadow: 0 3px 0 var(--kvc-green-lip, #065545);
+}
+.km-sp-btn:focus-visible {
+  outline: 3px solid var(--kvc-green, #087a63);
+  outline-offset: 2px;
+}
+.km-sp-thumb {
+  width: 44px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.km-sp-thumb > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.km-sp-label {
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.1;
+  color: var(--kvc-ink, #163c40);
+}
+.km-sp-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--kvc-muted, #4b686b);
+  line-height: 1.1;
+}
+
+/* ==================== 2. RUPA SWATCHES & ANATOMY CONTROLS ==================== */
+.km-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 8px;
+  padding: 2px 0 8px;
+}
+.km-pal-swatch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid var(--kvc-line, #e2d9c8);
+  cursor: pointer;
+  padding: 0;
+  background-clip: padding-box;
+  box-shadow: 0 2px 0 rgba(16, 40, 44, 0.12);
+  transition: transform 90ms ease, border-color 120ms ease;
+}
+.km-pal-swatch.is-on {
+  border-color: var(--kvc-green, #087a63);
+  box-shadow: 0 0 0 3px var(--kvc-green-soft, #d7f5e8);
+  transform: scale(1.06);
+}
+.km-pal-swatch:focus-visible {
+  outline: 3px solid var(--kvc-green, #087a63);
+  outline-offset: 2px;
+}
+.km-pal-label {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--kvc-muted, #4b686b);
+  margin-bottom: 2px;
+}
+
+.km-ambient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.km-ambient-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--kvc-line, #e2d9c8);
+  background: var(--kvc-alt, #f2ece0);
+  color: var(--kvc-ink, #163c40);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.km-ambient-toggle.is-on {
+  background: var(--kvc-green-soft, #d7f5e8);
+  border-color: var(--kvc-green, #087a63);
+  color: var(--kvc-green, #087a63);
+}
+
+.km-sig-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.km-sig-btn {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 13px;
+  border: 1.5px solid var(--kvc-green, #087a63);
+  background: var(--kvc-green-soft, #d7f5e8);
+  color: var(--kvc-ink, #163c40);
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.km-sig-btn:active { transform: translateY(1px); }
+
+/* ==================== 3. WELCOME LIVING TRIO (MOMO · KORO · YUKI) ==================== */
+.km-trio-mount {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 clamp(2%, 5vw, 7%) clamp(3%, 5vh, 7%);
+}
+.km-trio-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0px, 1vw, 14px);
+  width: min(56vw, 620px);
+  pointer-events: none;
+}
+.km-trio-actor {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  flex: 1 1 0;
+  max-width: 196px;
+  min-width: 82px;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 8px rgba(24, 44, 48, 0.22));
+  transition: filter 160ms ease;
+}
+.km-trio-actor.is-momo { max-width: 176px; transform: translateY(-4px); }
+.km-trio-actor.is-koro { max-width: 204px; z-index: 2; }
+.km-trio-actor.is-yuki { max-width: 172px; transform: translateY(-6px); }
+.km-trio-actor > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.km-trio-actor:focus-visible {
+  outline: 3px solid #ffc85b;
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
+/* Hide legacy solo actor cleanly when Trio is active on S0 Welcome */
+#obV101[data-step="0"] .aoz-actor-layer.has-km-trio {
+  opacity: 0;
+  pointer-events: none;
+}
+#obV101:not([data-step="0"]) .km-trio-mount {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Portrait / Phone Welcome: center Trio cleanly over meadow above CTA */
+@media (max-width: 799px) {
+  .km-trio-mount {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 10px 0;
+    top: 0;
+    bottom: auto;
+    height: min(44svh, 340px);
+  }
+  .km-trio-stage {
+    width: 100%;
+    max-width: 390px;
+    gap: 0;
+  }
+  .km-trio-actor.is-momo { max-width: 118px; }
+  .km-trio-actor.is-koro { max-width: 136px; }
+  .km-trio-actor.is-yuki { max-width: 114px; }
+}
+
+/* Short landscape (e.g. 844x390 / 1024x600) */
+@media (max-height: 460px) and (min-width: 740px) {
+  .km-trio-mount {
+    padding-right: 4.5%;
+    padding-bottom: 10px;
+  }
+  .km-trio-stage {
+    width: min(48vw, 390px);
+    gap: 0;
+  }
+  .km-trio-actor.is-momo { max-width: 112px; }
+  .km-trio-actor.is-koro { max-width: 128px; }
+  .km-trio-actor.is-yuki { max-width: 108px; }
+}
+
+/* ==================== 4. DARK THEME HARMONY ==================== */
+[data-theme="dark"] .km-sp-btn.is-on {
+  background: var(--kvc-green-soft, #1d4d44);
+  color: var(--kvc-ink, #f2faff);
+}
+[data-theme="dark"] .km-sig-btn {
+  background: var(--kvc-green-soft, #1d4d44);
+  color: var(--kvc-ink, #f2faff);
+}
+
+/* ==================== 5. REDUCED MOTION ==================== */
+html[data-motion="off"] .km-trio-actor *,
+html[data-motion="off"] .km-sp-btn,
+html[data-motion="off"] .km-pal-swatch {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-trio-actor *,
+  .km-sp-btn,
+  .km-pal-swatch {
+    transition: none !important;
+    animation: none !important;
+  }
+}

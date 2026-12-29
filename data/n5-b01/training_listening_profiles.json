@@ -1,0 +1,30 @@
+[
+  {
+    "id": "B01-R2-L01",
+    "name": "ナオ",
+    "job": "学生",
+    "age": 19,
+    "scope": "training"
+  },
+  {
+    "id": "B01-R2-L02",
+    "name": "ケン",
+    "job": "医者",
+    "age": 28,
+    "scope": "training"
+  },
+  {
+    "id": "B01-R2-L03",
+    "name": "ミオ",
+    "job": "教師",
+    "age": 26,
+    "scope": "training"
+  },
+  {
+    "id": "B01-R2-L04",
+    "name": "ソラ",
+    "job": "銀行員",
+    "age": 24,
+    "scope": "training"
+  }
+]

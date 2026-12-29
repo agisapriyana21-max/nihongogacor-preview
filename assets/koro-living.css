@@ -1,0 +1,277 @@
+/* =====================================================================
+ * assets/koro-living.css — NIHONGOGACOR V10.2 "Koro Living Experience"
+ * Little Japanese Study Room (Washitsu) + Safe Wardrobe Confirm Dialog
+ * ===================================================================== */
+
+#koroRoomOverlay {
+  --kr-bg: #FAF8F2;
+  --kr-surface: #FFFFFF;
+  --kr-alt: #F1ECE1;
+  --kr-ink: #1C201C;
+  --kr-muted: #5A625B;
+  --kr-line: #E0D8C8;
+  --kr-lip: #D1C7B5;
+  --kr-matcha: #416D54;
+  --kr-matcha-lip: #264433;
+  --kr-matcha-soft: #E8EFDF;
+  --kr-rust: #A74631;
+  --kr-koro: #E9A45B;
+  --kr-focus: #285EAB;
+
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  background: var(--kr-bg);
+  color: var(--kr-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+#koroRoomOverlay.hidden { display: none !important; }
+
+[data-theme="dark"] #koroRoomOverlay {
+  --kr-bg: #141614;
+  --kr-surface: #1D211D;
+  --kr-alt: #252A25;
+  --kr-ink: #F1F3EE;
+  --kr-muted: #98A196;
+  --kr-line: #303630;
+  --kr-lip: #0C0E0C;
+  --kr-matcha: #68A883;
+  --kr-matcha-lip: #2C593F;
+  --kr-matcha-soft: #1E2E24;
+  --kr-rust: #EE7A62;
+  --kr-focus: #7CB2F5;
+}
+
+.kr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--kr-line);
+}
+.kr-hbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--kr-line);
+  background: var(--kr-surface);
+  color: var(--kr-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kr-hbtn:hover { border-color: var(--kr-matcha); }
+.kr-hbtn.is-on {
+  background: var(--kr-matcha-soft);
+  border-color: var(--kr-matcha);
+  color: var(--kr-matcha);
+}
+
+.kr-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.kr-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .kr-layout {
+    grid-template-columns: 60% 1fr;
+    gap: 24px;
+  }
+}
+
+/* Washitsu Scene Stage */
+.kr-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 230px;
+  max-height: 460px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--kr-line);
+  box-shadow: 0 6px 0 var(--kr-lip), 0 18px 34px -22px rgba(20, 24, 31, 0.25);
+  background: #F5EFE2;
+  transition: background 0.3s ease;
+}
+.kr-stage.is-night {
+  background: #233036;
+  border-color: #36474F;
+}
+.kr-scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.kr-actor-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  width: clamp(148px, 34vw, 250px);
+  height: clamp(140px, 32vw, 236px);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  z-index: 3;
+}
+.kr-actor-btn svg { width: 100%; height: 100%; }
+
+.kr-bubble {
+  position: relative;
+  background: var(--kr-surface);
+  border: 1.5px solid var(--kr-line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--kr-ink);
+  box-shadow: 0 3px 0 var(--kr-lip);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kr-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 520px) and (max-width: 1023px) {
+  .kr-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.kr-act-btn {
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--kr-line);
+  background: var(--kr-surface);
+  color: var(--kr-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--kr-lip);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.kr-act-btn:hover { border-color: var(--kr-matcha); }
+.kr-act-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--kr-lip); }
+.kr-act-btn.is-active {
+  background: var(--kr-matcha-soft);
+  border-color: var(--kr-matcha);
+  color: var(--kr-matcha);
+}
+
+.kr-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--kr-matcha);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--kr-matcha-lip);
+  cursor: pointer;
+  width: 100%;
+}
+[data-theme="dark"] .kr-cta { color: #0F1711; }
+.kr-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--kr-matcha-lip); }
+
+.kr-decor-box {
+  border-radius: 18px;
+  border: 1.5px solid var(--kr-line);
+  background: var(--kr-surface);
+  padding: 14px;
+}
+.kr-decor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.kr-chip {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--kr-line);
+  background: var(--kr-alt);
+  color: var(--kr-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kr-chip.is-selected {
+  border-color: var(--kr-matcha);
+  background: var(--kr-matcha-soft);
+  color: var(--kr-matcha);
+}
+
+/* Safe Wardrobe Confirmation Modal */
+#koroBuyModal {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(16, 20, 16, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#koroBuyModal.hidden { display: none !important; }
+.kr-modal-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 22px;
+  border: 1.5px solid var(--kr-line, #E0D8C8);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #1C201C);
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#koroRoomOverlay button:focus-visible,
+#koroBuyModal button:focus-visible {
+  outline: 2.5px solid var(--kr-focus, #285EAB);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #koroRoomOverlay * { transition-duration: 0.01ms !important; }
+}

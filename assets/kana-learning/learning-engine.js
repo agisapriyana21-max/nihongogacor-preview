@@ -1,0 +1,2293 @@
+/* NIHONGOGACOR V11.0 — KANA ADVENTURE Modular Learning Engine
+ *  - Full 9-chapter / 29-lesson progression per script (104 core forms + specials + graduation)
+ *  - Account-scoped vs guest-scoped persistence (prevents cross-account progress bleed)
+ *  - Additive legacy parent-ID migration (yoon1/yoon2/yoon3 -> granular subrows)
+ *  - Fail-closed lesson resolution & lock checks (never silently falls back to Row A)
+ *  - Homophone twin guard (じ/ぢ, ず/づ, ジ/ヂ, ズ/ヅ, お/を) on audio-only distractors
+ *  - All 15 exercise types, bounded Mistake Recovery (max 3), SRS, Pause/Resume, Single-Award.
+ */
+(function (global) {
+  'use strict';
+
+  const SRS_KEY = 'ng_v103_srs_v1';
+  const SNAPSHOT_KEY = 'ng_v103_active_session';
+  const PREFS_KEY = 'ng_v103_prefs';
+  const AWARDED_KEY = 'ng_v103_awarded_sessions';
+  const PASSED_ROWS_KEY = 'ng_v105_passed_rows_v1';
+  const GUEST_MASTERED_KEY = 'ng_v105_guest_mastered_v1';
+  const PENDING_UNLOCK_KEY = 'ng_v105_pending_unlock_v1';
+  const SRS_INTERVALS_DAYS = [1, 3, 7, 14];
+  const MAX_RECOVERY_ITEMS = 3;
+
+  const HOMOPHONE_GROUPS = [
+    ['じ', 'ぢ'], ['ず', 'づ'], ['お', 'を'],
+    ['ジ', 'ヂ'], ['ズ', 'ヅ'], ['オ', 'ヲ']
+  ];
+
+  const EXERCISE_TYPES = [
+    'discovery',
+    'sound_recognition',
+    'kana_recognition',
+    'stroke_animation',
+    'guided_tracing',
+    'free_writing',
+    'match_pairs',
+    'memory_flip',
+    'vocab_intro',
+    'word_builder',
+    'similar_kana',
+    'missing_kana',
+    'visual_vocab',
+    'speed_challenge',
+    'mistake_recovery',
+    'mini_checkpoint'
+  ];
+
+  function getStorageScope() {
+    try {
+      const u = global.state && global.state.user;
+      if (u && (u.id || u.username || u.email)) {
+        const raw = String(u.id || u.username || u.email).replace(/[^a-zA-Z0-9_-]/g, '_');
+        return 'u_' + raw;
+      }
+    } catch (_) {}
+    return 'guest';
+  }
+
+  function scopedKey(base) {
+    const scope = getStorageScope();
+    return scope === 'guest' ? base + '__guest' : base + '__' + scope;
+  }
+
+  function lsGet(key, fallback) {
+    try {
+      if (typeof localStorage === 'undefined') return fallback;
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) { return fallback; }
+  }
+  function lsSet(key, val) {
+    try {
+      if (typeof localStorage === 'undefined') return false;
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (_) { return false; }
+  }
+  function lsDel(key) {
+    try { if (typeof localStorage !== 'undefined') localStorage.removeItem(key); } catch (_) {}
+  }
+
+  function createRng(seed) {
+    let s = (seed >>> 0) || (Date.now() >>> 0);
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    const a = arr.slice();
+    const r = rng || Math.random;
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function areHomophones(chA, chB) {
+    if (!chA || !chB || chA === chB) return false;
+    for (const grp of HOMOPHONE_GROUPS) {
+      if (grp.includes(chA) && grp.includes(chB)) return true;
+    }
+    return false;
+  }
+
+  // ==================== USER PREFERENCES ====================
+  function getPrefs() {
+    return Object.assign({
+      leftHanded: false,
+      hideKoro: false,
+      reducedMotion: false,
+      muteSfx: false,
+      speedTimed: true
+    }, lsGet(PREFS_KEY, {}));
+  }
+  function savePrefs(patch) {
+    const next = Object.assign(getPrefs(), patch || {});
+    lsSet(PREFS_KEY, next);
+    return next;
+  }
+
+  // ==================== ADAPTIVE SPACED REVIEW (SCOPED) ====================
+  function loadSrs() {
+    const k = scopedKey(SRS_KEY);
+    let data = lsGet(k, null);
+    if (!data && getStorageScope() === 'guest') {
+      data = lsGet(SRS_KEY, null);
+    }
+    if (data && typeof data === 'object' && data.items) return data;
+    return { version: 1, items: {} };
+  }
+  function saveSrs(data) {
+    lsSet(scopedKey(SRS_KEY), data);
+  }
+
+  function recordSrsAttempt(ch, script, isCorrect, isIndependent, nowMs) {
+    if (!ch) return null;
+    const now = typeof nowMs === 'number' ? nowMs : Date.now();
+    const db = loadSrs();
+    const prev = db.items[ch] || {
+      ch, script, stage: 0, correct: 0, wrong: 0,
+      independentPasses: 0, lastSeen: 0, nextDue: 0, status: 'new'
+    };
+    prev.script = script || prev.script || 'hiragana';
+    prev.lastSeen = now;
+    if (isCorrect) {
+      prev.correct += 1;
+      if (isIndependent) {
+        prev.independentPasses += 1;
+        prev.stage = Math.min(SRS_INTERVALS_DAYS.length - 1, prev.stage + 1);
+      }
+      const days = SRS_INTERVALS_DAYS[Math.max(0, prev.stage)];
+      prev.nextDue = now + days * 86400000;
+      prev.status = prev.independentPasses >= 2 ? 'mastered' : 'practiced';
+    } else {
+      prev.wrong += 1;
+      prev.stage = Math.max(0, prev.stage - 1);
+      prev.nextDue = now + 12 * 3600000;
+      prev.status = 'learning';
+    }
+    db.items[ch] = prev;
+    saveSrs(db);
+    return prev;
+  }
+
+  function getDueKana(script, nowMs) {
+    const now = typeof nowMs === 'number' ? nowMs : Date.now();
+    const db = loadSrs();
+    const list = Object.values(db.items).filter(it => (!script || it.script === script));
+    const due = list.filter(it => it.nextDue > 0 && it.nextDue <= now);
+    const weak = list.filter(it => it.wrong > 0 && it.wrong >= it.correct && !due.includes(it));
+    due.sort((a, b) => a.nextDue - b.nextDue);
+    weak.sort((a, b) => (b.wrong - b.correct) - (a.wrong - a.correct));
+    return { due, weak, combined: [...due, ...weak], totalTracked: list.length };
+  }
+
+  // ==================== TILE TOKENIZER & DISTRACTORS ====================
+  function splitKanaWord(word) {
+    const smalls = new Set(['ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ']);
+    const chars = Array.from(word || '');
+    const tokens = [];
+    for (let i = 0; i < chars.length; i++) {
+      if (i + 1 < chars.length && smalls.has(chars[i + 1])) {
+        tokens.push(chars[i] + chars[i + 1]);
+        i++;
+      } else {
+        tokens.push(chars[i]);
+      }
+    }
+    return tokens;
+  }
+
+  function buildWordTiles(wordKana, distractorChars, rng) {
+    const targetTokens = splitKanaWord(wordKana);
+    const dist = shuffle((distractorChars || []).filter(c => c && !targetTokens.includes(c)), rng)
+      .slice(0, Math.max(2, 5 - targetTokens.length));
+    const raw = [...targetTokens, ...dist];
+    const tokens = raw.map((ch, idx) => ({ id: 'tile_' + idx + '_' + ch, ch }));
+    return { targetTokens, tiles: shuffle(tokens, rng) };
+  }
+
+  function pickDistractors(target, pool, count, rng, opts) {
+    const audioOnly = !!(opts && opts.audioOnly);
+    const candidates = pool.filter(x => {
+      if (!x || x.ch === target.ch || x.rom === target.rom) return false;
+      if (audioOnly && areHomophones(target.ch, x.ch)) return false;
+      return true;
+    });
+    return shuffle(candidates, rng).slice(0, count);
+  }
+
+  // ==================== SESSION BUILDERS ====================
+  function makeSessionBase(meta) {
+    return {
+      sessionId: meta.sessionId || ('v110_' + meta.script + '_' + meta.mode + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000)),
+      script: meta.script,
+      mode: meta.mode,
+      rowIdx: typeof meta.rowIdx === 'number' ? meta.rowIdx : 0,
+      rowId: meta.rowId || 'a',
+      title: meta.title || 'Sesi HiraKata',
+      subtitle: meta.subtitle || '',
+      items: meta.items || [],
+      steps: meta.steps || [],
+      currentIndex: 0,
+      startedAt: Date.now(),
+      entrySeen: !!meta.entrySeen,
+      firstAttemptTotal: 0,
+      firstAttemptCorrect: 0,
+      skippedCount: 0,
+      assistedCount: 0,
+      scoredSteps: {},
+      perKanaEvidence: {},
+      missedQueue: [],
+      recoveryInserted: false,
+      streak: 0,
+      bestStreak: 0,
+      milestonesShown: {},
+      completed: false,
+      rewardResult: null
+    };
+  }
+
+  function buildRowSession(script, rowOrIdx, opts) {
+    const C = global.NGCurriculumV103;
+    if (!C) throw new Error('NGCurriculumV103 not loaded');
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const options = opts || {};
+    const rng = createRng(options.seed || Date.now());
+    const row = C.resolveLesson(rowOrIdx);
+    if (!row) {
+      throw new Error('Unknown or invalid lesson identifier: ' + String(rowOrIdx));
+    }
+
+    // Redirect graduation row to dedicated Graduation Exam builder if requested
+    if (row.id === 'graduation' && options.examMode) {
+      return buildGraduationExamSession(sc, options);
+    }
+
+    const allPool = C.getAllKanaList(sc);
+    const items = C.getRowItems(sc, row);
+    const focusItems = items.slice(); // V11.5 P0: NEVER drop target forms via slice(5)!
+
+    // Build taught-only distractor pool (current row + all earlier rows only)
+    const lessons = C.ADVENTURE_LESSONS || C.ALL_ROWS;
+    const rowPos = lessons.findIndex(r => r.id === row.id);
+    const taughtPool = [];
+    const seenTaught = new Set();
+    const maxRowPos = rowPos >= 0 ? rowPos : 0;
+    for (let rIdx = 0; rIdx <= maxRowPos; rIdx++) {
+      C.getRowItems(sc, lessons[rIdx]).forEach(it => {
+        if (!seenTaught.has(it.ch)) {
+          seenTaught.add(it.ch);
+          taughtPool.push(it);
+        }
+      });
+    }
+    const distractorPool = taughtPool.length >= 2 ? taughtPool : focusItems;
+
+    const words = C.getRowWords(sc, row) || [];
+    const lookalikes = C.getLookalikesForRow(sc, focusItems, row) || [];
+    const steps = [];
+
+    // Build 26.0: Step 0 — Bunpo-style Concept Explanation Card + Koro + Example Words
+    const BC = global.NGBridgeContent;
+    const concept = (BC && typeof BC.getRowConcept === 'function')
+      ? BC.getRowConcept(sc, row.id, row)
+      : {
+          tag: sc === 'katakana' ? 'Katakana' : 'Hiragana',
+          title: row.title,
+          paragraphs: ['Pelajari bentuk, bunyi, dan contoh kata dari ' + (sc === 'katakana' ? row.kLabel : row.label) + '.'],
+          tip: 'Ketuk contoh kata untuk mendengar bunyi aslinya!'
+        };
+
+    steps.push({
+      id: 'concept_0',
+      type: 'concept_intro',
+      scored: false,
+      subroundIndex: 0,
+      subroundTotal: 3,
+      subroundLabel: 'Pengantar Konsep',
+      concept,
+      row,
+      items: focusItems,
+      words: words.slice(0, 3),
+      badge: concept.tag || 'Pengantar'
+    });
+
+    // Varied non-monotonous pacing per row (3 patterns: Trace-First, Interleaved, Read-First Mix)
+    const pattern = Math.abs(maxRowPos) % 3;
+    const splitAt = focusItems.length >= 4 ? Math.ceil(focusItems.length / 2) : focusItems.length;
+    const group1 = focusItems.slice(0, splitAt);
+    const group2 = focusItems.slice(splitAt);
+    const totalSubrounds = 3;
+
+    function pushTrace(it, uid, srIdx, srLabel) {
+      if (it.hasStrokes) {
+        steps.push({
+          id: 'trace_' + uid,
+          type: 'guided_tracing',
+          scored: false,
+          independent: false,
+          modality: 'write_guided',
+          subroundIndex: srIdx,
+          subroundTotal: totalSubrounds,
+          subroundLabel: srLabel,
+          item: it,
+          badge: 'Ikuti Goresan'
+        });
+      } else {
+        steps.push({
+          id: 'disc_' + uid,
+          type: 'discovery',
+          scored: false,
+          subroundIndex: srIdx,
+          subroundTotal: totalSubrounds,
+          subroundLabel: srLabel,
+          item: it,
+          badge: 'Kenali Huruf'
+        });
+      }
+    }
+
+    function pushKanaQuiz(it, uid, srIdx, srLabel, direction) {
+      const distRead = pickDistractors(it, distractorPool, 3, rng);
+      steps.push({
+        id: 'rec_' + uid,
+        type: 'kana_recognition',
+        scored: true,
+        independent: true,
+        modality: 'read',
+        direction: direction || 'kana_to_romaji',
+        subroundIndex: srIdx,
+        subroundTotal: totalSubrounds,
+        subroundLabel: srLabel,
+        item: it,
+        options: shuffle([it, ...distRead], rng),
+        badge: direction === 'romaji_to_kana' ? 'Pilih Huruf' : 'Ketuk Jawaban Benar'
+      });
+    }
+
+    function pushSoundQuiz(it, uid, srIdx, srLabel) {
+      const distSound = pickDistractors(it, distractorPool, 3, rng, { audioOnly: true });
+      if (distSound.length >= 2) {
+        steps.push({
+          id: 'snd_' + uid,
+          type: 'sound_recognition',
+          scored: true,
+          independent: true,
+          modality: 'listen',
+          subroundIndex: srIdx,
+          subroundTotal: totalSubrounds,
+          subroundLabel: srLabel,
+          item: it,
+          options: shuffle([it, ...distSound], rng),
+          badge: 'Dengar & Pilih'
+        });
+      } else {
+        pushKanaQuiz(it, uid + '_f', srIdx, srLabel, 'kana_to_romaji');
+      }
+    }
+
+    if (pattern === 0) {
+      // Pattern A (e.g. Baris A あ〜お): Bunpo Classic Trace-First -> Quick 2x2 Quiz -> Word Builder -> Match Pairs
+      focusItems.forEach((it, idx) => pushTrace(it, 'p0_' + idx, 0, 'Ronde 1 · Tulis Huruf'));
+      shuffle(focusItems, rng).slice(0, 3).forEach((it, idx) => {
+        pushKanaQuiz(it, 'p0q_' + idx, 1, 'Ronde 2 · Tebak Cepat', idx % 2 === 0 ? 'kana_to_romaji' : 'romaji_to_kana');
+      });
+      if (focusItems[0]) pushSoundQuiz(focusItems[0], 'p0s_0', 1, 'Ronde 2 · Dengarkan');
+    } else if (pattern === 1) {
+      // Pattern B (e.g. Baris K か〜こ): Interleaved Half A Trace -> Quiz -> Half B Trace -> Listen
+      group1.forEach((it, idx) => pushTrace(it, 'p1a_' + idx, 0, 'Ronde 1 · Latih Bagian 1'));
+      group1.slice(0, 2).forEach((it, idx) => pushKanaQuiz(it, 'p1qa_' + idx, 0, 'Ronde 1 · Cek Cepat', idx % 2 === 0 ? 'kana_to_romaji' : 'romaji_to_kana'));
+      group2.forEach((it, idx) => pushTrace(it, 'p1b_' + idx, 1, 'Ronde 2 · Latih Bagian 2'));
+      if (group2[0]) pushSoundQuiz(group2[0], 'p1sb_0', 1, 'Ronde 2 · Dengarkan');
+      if (group2[1]) pushKanaQuiz(group2[1], 'p1qb_1', 1, 'Ronde 2 · Tebak Cepat', 'kana_to_romaji');
+    } else {
+      // Pattern C (e.g. Baris S, H, R): Read & Listen Mix -> Key Stroke Tracing -> Recall
+      focusItems.slice(0, 2).forEach((it, idx) => pushKanaQuiz(it, 'p2q_' + idx, 0, 'Ronde 1 · Kenali Bunyi', idx === 0 ? 'kana_to_romaji' : 'romaji_to_kana'));
+      focusItems.slice(0, 3).forEach((it, idx) => pushTrace(it, 'p2t_' + idx, 1, 'Ronde 2 · Tulis Goresan'));
+      if (focusItems[focusItems.length - 1]) pushSoundQuiz(focusItems[focusItems.length - 1], 'p2s_0', 1, 'Ronde 2 · Dengarkan');
+      if (focusItems[2]) pushKanaQuiz(focusItems[2], 'p2q2_0', 1, 'Ronde 2 · Tebak Cepat', 'romaji_to_kana');
+    }
+
+    // Final Subround: Real Word Builder (Susun Kata with Icon) + 5-Pair Match Pairs (Ketuk Pasangan)
+    const finalSr = 2;
+    const finalLabel = 'Ronde 3 · Kata & Pasangan';
+
+    if (words.length >= 1) {
+      const w0 = words[0];
+      const built = buildWordTiles(w0.kana, focusItems.map(x => x.ch), rng);
+      steps.push({
+        id: 'wb_0',
+        type: 'word_builder',
+        scored: true,
+        independent: true,
+        modality: 'vocab',
+        subroundIndex: finalSr,
+        subroundTotal: totalSubrounds,
+        subroundLabel: finalLabel,
+        word: w0,
+        targetTokens: built.targetTokens,
+        tiles: built.tiles,
+        badge: 'Susun Kata'
+      });
+    }
+
+    if (words.length >= 2 && pattern === 1) {
+      const w1 = words[1];
+      const toks = splitKanaWord(w1.kana);
+      const blankIdx = toks.length > 1 ? 1 : 0;
+      const answerCh = toks[blankIdx];
+      const answerItem = taughtPool.find(x => x.ch === answerCh) || C.buildKanaItem(sc, answerCh, answerCh, row);
+      const dist = pickDistractors(answerItem, distractorPool, 3, rng);
+      steps.push({
+        id: 'miss_0',
+        type: 'missing_kana',
+        scored: true,
+        independent: true,
+        modality: 'vocab',
+        subroundIndex: finalSr,
+        subroundTotal: totalSubrounds,
+        subroundLabel: finalLabel,
+        word: w1,
+        tokens: toks,
+        blankIdx,
+        item: answerItem,
+        options: shuffle([answerItem, ...dist], rng),
+        badge: 'Lengkapi Kata'
+      });
+    }
+
+    // Contrast Pair (only when both forms are already taught!)
+    if (lookalikes.length >= 1 && pattern === 2) {
+      const pair = lookalikes[0];
+      const validChars = pair.chars.filter(c => seenTaught.has(c));
+      if (validChars.length >= 2) {
+        const optsList = validChars.map(c => {
+          const origIdx = pair.chars.indexOf(c);
+          return C.buildKanaItem(sc, c, pair.roms[origIdx] || c, row);
+        });
+        const targetIdx = Math.floor(rng() * optsList.length);
+        steps.push({
+          id: 'sim_0',
+          type: 'similar_kana',
+          scored: true,
+          independent: true,
+          modality: 'read',
+          subroundIndex: finalSr,
+          subroundTotal: totalSubrounds,
+          subroundLabel: finalLabel,
+          item: optsList[targetIdx],
+          options: shuffle(optsList, rng),
+          tip: pair.tip,
+          badge: 'Huruf Mirip'
+        });
+      }
+    }
+
+    // Bunpo-style 5-pair Match Pairs (Ketuk pasangan yang sesuai) covering the row!
+    const matchItems = focusItems.length >= 3
+      ? focusItems.slice(0, 5)
+      : shuffle(taughtPool, rng).slice(0, Math.min(5, taughtPool.length));
+    if (matchItems.length >= 2) {
+      steps.push({
+        id: 'mp_final',
+        type: 'match_pairs',
+        scored: true,
+        independent: true,
+        modality: 'read',
+        subroundIndex: finalSr,
+        subroundTotal: totalSubrounds,
+        subroundLabel: finalLabel,
+        items: matchItems,
+        badge: 'Ketuk Pasangan'
+      });
+    }
+
+    // One crisp independent Free-Write recall check on a core character of this row
+    const writable = focusItems.filter(it => it.hasStrokes);
+    if (writable.length > 0 && pattern !== 2) {
+      const pickFw = writable[maxRowPos % writable.length];
+      steps.push({
+        id: 'fw_final',
+        type: 'free_writing',
+        scored: true,
+        independent: true,
+        modality: 'write',
+        subroundIndex: finalSr,
+        subroundTotal: totalSubrounds,
+        subroundLabel: finalLabel,
+        item: pickFw,
+        badge: 'Tulis Mandiri'
+      });
+    }
+
+    return makeSessionBase({
+      script: sc,
+      mode: options.mode || 'row',
+      rowIdx: row.idx,
+      rowId: row.id,
+      title: (sc === 'katakana' ? row.kLabel : row.label) + ' · ' + row.title,
+      subtitle: sc === 'katakana' ? 'Kana Adventure · Katakana' : 'Kana Adventure · Hiragana',
+      items: focusItems,
+      steps
+    });
+  }
+
+  function buildAdaptiveReviewSession(script, opts) {
+    const C = global.NGCurriculumV103;
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const rng = createRng((opts && opts.seed) || Date.now());
+    migrateSrsV1Once();
+
+    const allPool = C.getAllKanaList(sc);
+    const mastered = getEffectiveMastered();
+    const learnedPool = allPool.filter(x => mastered.has(x.ch));
+    const srsV2 = getDueSrsV2(sc);
+
+    // Strictly learned-only pool (never draw unintroduced future forms from allPool!)
+    let chosen = srsV2.combined
+      .map(rec => learnedPool.find(x => x.ch === rec.formId))
+      .filter(Boolean);
+    const dedup = [];
+    const seen = new Set();
+    for (const it of chosen) {
+      if (!seen.has(it.ch)) { seen.add(it.ch); dedup.push(it); }
+    }
+    if (dedup.length < Math.min(5, learnedPool.length)) {
+      const fill = shuffle(learnedPool.filter(x => !seen.has(x.ch)), rng).slice(0, Math.min(5, learnedPool.length) - dedup.length);
+      fill.forEach(x => { seen.add(x.ch); dedup.push(x); });
+    }
+    if (dedup.length === 0) {
+      // Empty learned state: return empty review cleanly so UI offers Baris A instead of unintroduced forms
+      return makeSessionBase({
+        script: sc, mode: 'review', rowIdx: 0, rowId: 'review',
+        title: 'Review Cerdas SRS v2', subtitle: 'Belum ada huruf yang dipelajari untuk diulas.',
+        items: [], steps: [], entrySeen: true
+      });
+    }
+
+    const dPool = learnedPool.length >= 2 ? learnedPool : dedup;
+    const steps = [];
+    dedup.slice(0, 2).forEach((it, i) => {
+      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng, { audioOnly: true });
+      if (dist.length >= 1) {
+        steps.push({
+          id: 'ar_snd_' + i, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
+          item: it, options: shuffle([it, ...dist], rng), badge: 'Review Suara'
+        });
+      }
+    });
+    dedup.slice(0, Math.min(4, dedup.length)).forEach((it, i) => {
+      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
+      if (dist.length >= 1) {
+        steps.push({
+          id: 'ar_rec_' + i, type: 'kana_recognition', direction: i % 2 === 0 ? 'kana_to_romaji' : 'romaji_to_kana',
+          scored: true, independent: true, modality: 'read', item: it, options: shuffle([it, ...dist], rng), badge: 'Review Baca'
+        });
+      }
+    });
+    const writable = dedup.filter(x => x.hasStrokes).slice(0, 2);
+    writable.forEach((w, i) => {
+      steps.push({ id: 'ar_fw_' + i, type: 'free_writing', scored: true, independent: true, modality: 'write', item: w, badge: 'Tulis Ulang Mandiri' });
+    });
+
+    return makeSessionBase({
+      script: sc,
+      mode: 'review',
+      rowIdx: 0,
+      rowId: 'review',
+      title: sc === 'katakana' ? 'Review Cerdas Katakana' : 'Review Cerdas Hiragana',
+      subtitle: 'SRS v2 · Hanya huruf yang sudah dipelajari',
+      items: dedup,
+      steps,
+      entrySeen: true
+    });
+  }
+
+  function buildLookalikeSession(script, opts) {
+    const C = global.NGCurriculumV103;
+    const rng = createRng((opts && opts.seed) || Date.now());
+    const sets = C.LOOKALIKE_SETS[script] || [];
+    const steps = [];
+    const items = [];
+    sets.forEach((pair, idx) => {
+      const optItems = pair.chars.map((c, i) => C.buildKanaItem(script, c, pair.roms[i], null));
+      optItems.forEach(it => { if (!items.some(x => x.ch === it.ch)) items.push(it); });
+      const target = optItems[Math.floor(rng() * optItems.length)];
+      steps.push({
+        id: 'lk_' + idx, type: 'similar_kana', scored: true, independent: true,
+        item: target, options: shuffle(optItems, rng), tip: pair.tip, badge: 'Bedakan Huruf Mirip'
+      });
+    });
+    const allPool = C.getAllKanaList(script);
+    steps.push({
+      id: 'cp_final', type: 'mini_checkpoint', scored: true, independent: true, noHintTransition: true,
+      rounds: shuffle(items, rng).slice(0, 3).map(it => ({ item: it, options: shuffle([it, ...pickDistractors(it, allPool, 3, rng)], rng) })),
+      badge: 'Checkpoint Kemiripan'
+    });
+    return makeSessionBase({
+      script,
+      mode: 'lookalikes',
+      rowIdx: 0,
+      rowId: 'lookalikes',
+      title: 'Klinik Huruf Mirip (' + (script === 'katakana' ? 'Katakana' : 'Hiragana') + ')',
+      subtitle: 'Latihan pembedaan huruf rawan tertukar',
+      items: items.slice(0, 6),
+      steps
+    });
+  }
+
+  function buildMistakeRetrySession(script, chars, opts) {
+    const C = global.NGCurriculumV103;
+    const rng = createRng((opts && opts.seed) || Date.now());
+    const allPool = C.getAllKanaList(script);
+    const chosen = (chars || []).map(ch => allPool.find(x => x.ch === ch)).filter(Boolean);
+    if (!chosen.length) return buildAdaptiveReviewSession(script, opts);
+    const steps = [];
+    chosen.forEach((it, idx) => {
+      steps.push({
+        id: 'mr_snd_' + idx, type: 'sound_recognition', scored: true, independent: true,
+        item: it, options: shuffle([it, ...pickDistractors(it, allPool, 3, rng, { audioOnly: true })], rng), badge: 'Ulangi Suara'
+      });
+      if (it.hasStrokes && idx < 2) {
+        steps.push({
+          id: 'mr_tr_' + idx, type: 'guided_tracing', scored: true, independent: false,
+          item: it, badge: 'Ulangi Goresan'
+        });
+      }
+    });
+    steps.push({
+      id: 'cp_final', type: 'mini_checkpoint', scored: true, independent: true, noHintTransition: true,
+      rounds: chosen.slice(0, 3).map(it => ({ item: it, options: shuffle([it, ...pickDistractors(it, allPool, 3, rng)], rng) })),
+      badge: 'Verifikasi Ulang'
+    });
+    return makeSessionBase({
+      script,
+      mode: 'mistake_retry',
+      rowIdx: 0,
+      rowId: 'retry',
+      title: 'Ulangi Kesalahan (' + chosen.map(c => c.ch).join(' · ') + ')',
+      subtitle: 'Latihan fokus pada huruf yang perlu diperkuat',
+      items: chosen,
+      steps,
+      entrySeen: true
+    });
+  }
+
+  // ==================== STEP RECORDING & BOUNDED MISTAKE RECOVERY ====================
+  function normalizeEvidenceObj(ev) {
+    const num = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0) ? Math.floor(Number(v)) : 0;
+    return {
+      independentCorrect: num(ev && ev.independentCorrect),
+      guidedOnly: num(ev && ev.guidedOnly),
+      wrong: num(ev && ev.wrong),
+      skipped: num(ev && ev.skipped),
+      writeIndependent: num(ev && ev.writeIndependent),
+      readCorrect: num(ev && ev.readCorrect),
+      listenCorrect: num(ev && ev.listenCorrect),
+      spellingCorrect: num(ev && ev.spellingCorrect),
+      vocabCorrect: num(ev && ev.vocabCorrect)
+    };
+  }
+
+  function ensureEvidence(session, ch) {
+    if (!session || !ch) return null;
+    if (!session.perKanaEvidence) session.perKanaEvidence = {};
+    session.perKanaEvidence[ch] = normalizeEvidenceObj(session.perKanaEvidence[ch]);
+    return session.perKanaEvidence[ch];
+  }
+
+  function resolveStepModality(step) {
+    if (!step) return 'read';
+    if (['read', 'listen', 'write', 'spelling', 'vocab'].includes(step.modality)) return step.modality;
+    if (step.type === 'free_writing') return 'write';
+    if (step.type === 'sound_recognition') return 'listen';
+    if (step.type === 'word_builder' || step.type === 'missing_kana' || step.type === 'visual_vocab') return 'vocab';
+    if (step.type === 'similar_kana') return 'spelling';
+    return 'read';
+  }
+
+  function recordStepResult(session, step, outcome) {
+    if (!session || !step) return;
+    const out = outcome || {};
+    const isCorrect = !!out.correct;
+    const isSkipped = !!out.skipped;
+    const isAssisted = !!out.assisted || step.type === 'guided_tracing' || step.modality === 'write_guided';
+    const isKeyboard = !!out.keyboard;
+    const isFirst = out.firstAttempt !== false;
+    const countsIndependent = !!step.independent && !isAssisted;
+    const modality = resolveStepModality(step);
+
+    if (!session.scoredSteps) session.scoredSteps = {};
+    if (!session.recordedEvents) session.recordedEvents = {};
+
+    const firstScoringForStep = !!(step.scored && !session.scoredSteps[step.id]);
+    if (firstScoringForStep) {
+      session.scoredSteps[step.id] = true;
+      session.firstAttemptTotal = (Number(session.firstAttemptTotal) || 0) + 1;
+      if (isSkipped) session.skippedCount = (Number(session.skippedCount) || 0) + 1;
+      if (isAssisted) session.assistedCount = (Number(session.assistedCount) || 0) + 1;
+      if (isCorrect && isFirst && !isSkipped && !isAssisted) {
+        session.firstAttemptCorrect = (Number(session.firstAttemptCorrect) || 0) + 1;
+      }
+      // Track completed subrounds cleanly
+      if (typeof step.subroundIndex === 'number') {
+        session.subroundTouched = session.subroundTouched || {};
+        session.subroundTouched[step.subroundIndex] = true;
+      }
+    }
+
+    if (isCorrect && !isSkipped) {
+      session.streak = (Number(session.streak) || 0) + 1;
+      if (session.streak > (Number(session.bestStreak) || 0)) session.bestStreak = session.streak;
+    } else {
+      session.streak = 0;
+    }
+
+    const chars = Array.isArray(out.kanaChars) && out.kanaChars.length
+      ? out.kanaChars
+      : (step.item && step.item.ch ? [step.item.ch] : []);
+
+    for (const ch of chars) {
+      const evKey = `${step.id}::${ch}::${isFirst ? '1' : 'r'}`;
+      if (session.recordedEvents[evKey]) continue;
+      session.recordedEvents[evKey] = true;
+
+      const ev = ensureEvidence(session, ch);
+      if (!ev) continue;
+
+      if (isSkipped) {
+        ev.skipped += 1;
+      } else if (isCorrect) {
+        if (countsIndependent) {
+          ev.independentCorrect += 1;
+          if ((step.type === 'free_writing' || modality === 'write') && !isAssisted && !isKeyboard) {
+            ev.writeIndependent += 1;
+          } else if (modality === 'listen') {
+            ev.listenCorrect += 1;
+          } else if (modality === 'spelling') {
+            ev.spellingCorrect += 1;
+          } else if (modality === 'vocab') {
+            ev.vocabCorrect += 1;
+          } else {
+            ev.readCorrect += 1;
+          }
+        } else {
+          ev.guidedOnly += 1;
+        }
+        recordSrsV2(session.script, ch, modality, { correct: true, assisted: !countsIndependent || isKeyboard, sessionId: session.sessionId });
+      } else {
+        ev.wrong += 1;
+        recordSrsV2(session.script, ch, modality, { correct: false, assisted: false, sessionId: session.sessionId });
+        if (session.missedQueue.length < MAX_RECOVERY_ITEMS && !session.missedQueue.some(m => m.ch === ch)) {
+          const itemObj = step.item && step.item.ch === ch
+            ? step.item
+            : (session.items || []).find(x => x.ch === ch);
+          if (itemObj) session.missedQueue.push(itemObj);
+        }
+      }
+    }
+
+    if (!session.recoveryInserted && session.missedQueue.length > 0) {
+      const cpIdx = session.steps.findIndex(s => s.type === 'mini_checkpoint');
+      if (cpIdx > session.currentIndex) {
+        const C = global.NGCurriculumV103;
+        const allPool = C ? C.getAllKanaList(session.script) : session.items;
+        const rng = createRng(Date.now());
+        const recoveryStep = {
+          id: 'recov_bounded',
+          type: 'mistake_recovery',
+          scored: false,
+          independent: true,
+          rounds: session.missedQueue.slice(0, MAX_RECOVERY_ITEMS).map(it => ({
+            item: it,
+            options: shuffle([it, ...pickDistractors(it, allPool, 3, rng)], rng)
+          })),
+          badge: 'Pulihkan Kesalahan'
+        };
+        session.steps.splice(cpIdx, 0, recoveryStep);
+        session.recoveryInserted = true;
+      }
+    }
+  }
+
+  function computeSessionSummary(session) {
+    const accExact = session.firstAttemptTotal > 0
+      ? Math.floor((session.firstAttemptCorrect / session.firstAttemptTotal) * 10000) / 100
+      : 0;
+    const acc = Math.floor(accExact); // Never round 79.9% into 80% or 89.9% into 90%!
+    const elapsedSec = Math.max(1, Math.round((Date.now() - (session.startedAt || Date.now())) / 1000));
+    const expEarned = 35 + session.firstAttemptCorrect * 8 + (acc >= 85 ? 15 : 0);
+
+    const masteredChars = [];
+    const needsPracticeChars = [];
+    for (const it of session.items) {
+      const ev = session.perKanaEvidence[it.ch];
+      if (ev && ev.independentCorrect >= 1 && ev.skipped === 0 && ev.independentCorrect >= ev.wrong) {
+        masteredChars.push(it.ch);
+      } else {
+        needsPracticeChars.push(it.ch);
+      }
+    }
+    const isMastery = !!session.isMasteryChallenge;
+    const passThreshold = isMastery ? (session.passThreshold || 90) : 80;
+    const skippedCount = session.skippedCount || 0;
+    const assistedCount = session.assistedCount || 0;
+    const isUnitReview = !!session.isUnitReview || session.mode === 'unit_review';
+    const isRowReview = !!session.isRowReview || session.mode === 'row_review';
+    const isRowMiniReview = !!session.isRowMiniReview || session.mode === 'row_mini_review';
+    const effThreshold = (isUnitReview || isRowReview) ? 85 : passThreshold;
+    const exactRatioPass = session.firstAttemptTotal > 0
+      ? (100 * session.firstAttemptCorrect >= effThreshold * session.firstAttemptTotal)
+      : false;
+    const writableTargets = (session.items || []).filter(it => it && it.hasStrokes);
+    const writtenIndependently = writableTargets.filter(it => {
+      const ev = session.perKanaEvidence && normalizeEvidenceObj(session.perKanaEvidence[it.ch]);
+      return ev && ev.writeIndependent >= 1 && ev.skipped === 0;
+    });
+    const fullRowCoverage = writableTargets.length === 0 || writtenIndependently.length >= writableTargets.length;
+    const passed = (isMastery || isUnitReview || isRowReview)
+      ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
+      : isRowMiniReview
+        ? (exactRatioPass && skippedCount === 0)
+        : (exactRatioPass && skippedCount === 0 && masteredChars.length >= Math.max(1, (session.items || []).length) && fullRowCoverage);
+    const badgeTier = !passed ? 'retry' : (acc === 100 ? 'perfect' : (acc >= 95 ? 'mahir' : 'passed'));
+    let unlockReason = '';
+    if (!passed) {
+      if (skippedCount > 0) unlockReason = 'Ada langkah yang dilewati. Selesaikan tanpa melewati soal untuk membuka tahap berikutnya.';
+      else if ((isRowReview || isUnitReview) && assistedCount > 0) unlockReason = 'Ulangan harus diselesaikan mandiri tanpa bantuan.';
+      else if (!exactRatioPass) unlockReason = isRowReview
+        ? `Ulangan Kelompok butuh minimal ${effThreshold}% tepat pertama tanpa bantuan (hasilmu ${session.firstAttemptCorrect}/${session.firstAttemptTotal} · ${acc}%).`
+        : isUnitReview
+          ? `Ulangan Gabungan butuh minimal ${effThreshold}% tepat pertama tanpa bantuan (hasilmu ${acc}%).`
+          : isMastery
+            ? `Tantangan Lompat butuh minimal ${passThreshold}% tanpa bantuan (hasilmu ${acc}%). Yuk lanjutkan dari pos aktif dulu!`
+            : `Akurasi percobaan pertama perlu minimal ${passThreshold}% untuk membuka pelajaran berikutnya.`;
+      else unlockReason = 'Perkuat huruf yang belum dikuasai mandiri untuk membuka pelajaran berikutnya.';
+    }
+    const finalExp = isMastery
+      ? (passed ? 45 : 15)
+      : (passed ? expEarned : Math.max(15, Math.round(expEarned * 0.5)));
+    return {
+      accuracy: acc,
+      firstAttemptCorrect: session.firstAttemptCorrect,
+      firstAttemptTotal: session.firstAttemptTotal,
+      skippedCount,
+      assistedCount,
+      bestStreak: session.bestStreak,
+      elapsedSec,
+      expEarned: finalExp,
+      masteredChars,
+      needsPracticeChars,
+      passed,
+      isMasteryChallenge: isMastery,
+      passThreshold,
+      badgeTier,
+      unlockReason
+    };
+  }
+
+  // ==================== PAUSE / RESUME SNAPSHOT (SCOPED) ====================
+  function saveSnapshot(session) {
+    if (!session || session.completed) { clearSnapshot(); return; }
+    lsSet(scopedKey(SNAPSHOT_KEY), { savedAt: Date.now(), session });
+  }
+  function loadSnapshot() {
+    const wrap = lsGet(scopedKey(SNAPSHOT_KEY), null);
+    if (!wrap || !wrap.session || !Array.isArray(wrap.session.steps) || wrap.session.completed) return null;
+    if (Date.now() - (wrap.savedAt || 0) > 86400000) { clearSnapshot(); return null; }
+    return wrap.session;
+  }
+  function clearSnapshot() {
+    lsDel(scopedKey(SNAPSHOT_KEY));
+  }
+
+  // ==================== SINGLE-AWARD COMPLETION ADAPTER ====================
+  function getAwardedMap() {
+    try {
+      if (typeof sessionStorage === 'undefined') return {};
+      return JSON.parse(sessionStorage.getItem(AWARDED_KEY) || '{}');
+    } catch (_) { return {}; }
+  }
+  function markAwarded(sessionId, payload) {
+    try {
+      if (typeof sessionStorage === 'undefined') return;
+      const m = getAwardedMap();
+      m[sessionId] = payload;
+      sessionStorage.setItem(AWARDED_KEY, JSON.stringify(m));
+    } catch (_) {}
+  }
+
+  function awardSessionOnce(session, summary, kobanAmount) {
+    const sid = session && session.sessionId ? session.sessionId : 'default';
+    const existing = getAwardedMap()[sid];
+    if (existing) {
+      return Object.assign({}, existing, { alreadyAwarded: true });
+    }
+    const amt = typeof kobanAmount === 'number' ? kobanAmount : 5;
+    let added = 0;
+    let capped = false;
+    let daily = 0;
+    let cap = 15;
+    try {
+      if (global.NGShiba && typeof global.NGShiba.awardKoban === 'function') {
+        const res = global.NGShiba.awardKoban(amt, 'Kana Adventure V11.0');
+        added = (res && typeof res.added === 'number') ? res.added : 0;
+        capped = !!(res && res.capped) || (amt > 0 && added < amt);
+        if (typeof global.NGShiba.getKoban === 'function') {
+          const k = global.NGShiba.getKoban();
+          daily = k.daily || 0;
+        }
+        if (typeof global.NGShiba.DAILY_KOBAN_CAP === 'number') {
+          cap = global.NGShiba.DAILY_KOBAN_CAP;
+        }
+      }
+    } catch (_) {}
+
+    const result = {
+      alreadyAwarded: false,
+      kobanRequested: amt,
+      kobanAdded: added,
+      capped,
+      daily,
+      cap,
+      expEarned: summary ? summary.expEarned : 35,
+      masteredChars: summary ? summary.masteredChars : []
+    };
+    markAwarded(sid, result);
+    clearSnapshot();
+    return result;
+  }
+
+  // ==================== PROGRESSIVE 9-CHAPTER / 29-LESSON PATH ====================
+  function isLoggedIn() {
+    return !!(global.state && global.state.user && (global.state.user.id || global.state.user.username || global.state.user.email));
+  }
+
+  function getEffectiveMastered() {
+    const set = new Set();
+    if (isLoggedIn()) {
+      try {
+        if (Array.isArray(global.state.user.mastered)) {
+          global.state.user.mastered.forEach(c => { if (c) set.add(c); });
+        }
+      } catch (_) {}
+      return set;
+    }
+    const guest = lsGet(GUEST_MASTERED_KEY, []);
+    if (Array.isArray(guest)) guest.forEach(c => { if (c) set.add(c); });
+    return set;
+  }
+
+  function addGuestMastered(chars) {
+    if (!Array.isArray(chars) || !chars.length) return;
+    const cur = new Set(lsGet(GUEST_MASTERED_KEY, []));
+    chars.forEach(c => { if (c) cur.add(c); });
+    lsSet(GUEST_MASTERED_KEY, Array.from(cur));
+  }
+
+  function getPassedRowsMap() {
+    const k = scopedKey(PASSED_ROWS_KEY);
+    let m = lsGet(k, null);
+    if (!m && getStorageScope() === 'guest') {
+      m = lsGet(PASSED_ROWS_KEY, null);
+    }
+    return (m && typeof m === 'object') ? m : {};
+  }
+
+  function recordPassedRow(script, rowId, masteredChars) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    if (Array.isArray(masteredChars) && masteredChars.length && !isLoggedIn()) {
+      addGuestMastered(masteredChars);
+    }
+    if (!rowId) return;
+    const m = getPassedRowsMap();
+    if (!m[sc]) m[sc] = {};
+    m[sc][rowId] = { passedAt: Date.now() };
+    lsSet(scopedKey(PASSED_ROWS_KEY), m);
+  }
+
+  function setPendingUnlock(script, rowIdx) {
+    lsSet(scopedKey(PENDING_UNLOCK_KEY), { script, rowIdx, ts: Date.now() });
+  }
+
+  function consumePendingUnlock(script) {
+    const k = scopedKey(PENDING_UNLOCK_KEY);
+    const data = lsGet(k, null);
+    if (!data || data.script !== script) return null;
+    if (Date.now() - (data.ts || 0) > 120000) { lsDel(k); return null; }
+    lsDel(k);
+    return data;
+  }
+
+  /**
+   * Derives progressive node states across all 29 ADVENTURE_LESSONS per script.
+   * Additive migration: preserves legacy parent passed IDs (yoon1/yoon2/yoon3) & mastered chars.
+   */
+  function getPathState(script) {
+    const C = global.NGCurriculumV103;
+    if (!C || !Array.isArray(C.ADVENTURE_LESSONS)) return [];
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const mastered = getEffectiveMastered();
+    const rawPassed = (getPassedRowsMap()[sc]) || {};
+    const snap = loadSnapshot();
+
+    // Expand legacy parent IDs (yoon1/yoon2/yoon3) into child lesson IDs additively
+    const passedMap = Object.assign({}, rawPassed);
+    if (C.LEGACY_YOON_CHILDREN) {
+      for (const [parentId, children] of Object.entries(C.LEGACY_YOON_CHILDREN)) {
+        if (passedMap[parentId]) {
+          children.forEach(cid => { if (!passedMap[cid]) passedMap[cid] = passedMap[parentId]; });
+        }
+      }
+    }
+
+    const lessons = C.ADVENTURE_LESSONS;
+    let highestEarnedIdx = -1;
+    const rawInfo = lessons.map((row, idx) => {
+      const chars = sc === 'katakana' ? row.kChars : row.hChars;
+      const done = chars.filter(c => mastered.has(c)).length;
+      const total = chars.length;
+      const isPassed = !!passedMap[row.id];
+      const isComplete = (row.category !== 'special' && row.category !== 'graduation' && total > 0 && done >= total) || isPassed;
+      const isMasteredAll = total > 0 && done >= total && isPassed;
+      if (row.category !== 'special' && row.category !== 'graduation' && (done > 0 || isComplete)) highestEarnedIdx = Math.max(highestEarnedIdx, idx);
+      return { row, idx, chars, done, total, isComplete, isMasteredAll };
+    });
+
+    // V11.8.2 Additive Grandfathering: snapshot pre-upgrade legacy-unlocked rows once per account+script
+    // so existing users never lose unlocked rows, while new progression gates on official row_review pass (>=85%).
+    const legacyMap = loadLegacyUnlockedMap();
+    if (!legacyMap[sc]) {
+      const grandfathered = {};
+      for (let gi = 0; gi < rawInfo.length; gi++) {
+        const gInfo = rawInfo[gi];
+        const gPrev = gi > 0 ? rawInfo[gi - 1] : null;
+        const wasLegacyUnlocked = gi === 0 || gInfo.isComplete || gInfo.done > 0 || gi <= highestEarnedIdx || (gPrev && gPrev.isComplete);
+        if (wasLegacyUnlocked) grandfathered[gInfo.row.id] = 1;
+      }
+      legacyMap[sc] = grandfathered;
+      lsSet(scopedKey(LEGACY_UNLOCK_KEY), legacyMap);
+    }
+    const legacySet = legacyMap[sc] || {};
+
+    const out = [];
+    for (let i = 0; i < rawInfo.length; i++) {
+      const info = rawInfo[i];
+      const prev = i > 0 ? rawInfo[i - 1] : null;
+      const isLegacyUnlocked = !!legacySet[info.row.id];
+      const prevReviewPassed = !prev || prev.row.category === 'graduation' || isRowReviewPassed(sc, prev.row.id);
+      const unlocked = i === 0
+        || info.isComplete
+        || info.done > 0
+        || i <= highestEarnedIdx
+        || isLegacyUnlocked
+        || (prev && prev.isComplete && prevReviewPassed);
+      const isInSnap = !!(snap && snap.script === sc && snap.rowId === info.row.id && !snap.completed && snap.mode !== 'row_review' && snap.mode !== 'row_mini_review');
+
+      let status = 'locked';
+      if (info.row.category === 'graduation') {
+        if (info.isComplete) status = 'completed';
+        else if (unlocked) status = 'graduation';
+        else status = 'locked';
+      } else if (info.isMasteredAll) {
+        status = 'mastery';
+      } else if (info.isComplete) {
+        status = 'completed';
+      } else if (unlocked && (isInSnap || info.done > 0)) {
+        status = 'in_progress';
+      } else if (unlocked) {
+        status = 'ready';
+      }
+
+      const progressPct = info.isComplete
+        ? 100
+        : (info.total > 0 ? Math.round((info.done / info.total) * 100) : 0);
+
+      const prereqLabel = prev
+        ? (sc === 'katakana' ? prev.row.kLabel : prev.row.label)
+        : '';
+
+      out.push({
+        row: info.row,
+        idx: info.idx,
+        status,
+        unlocked,
+        done: info.done,
+        total: info.total,
+        progressPct,
+        prereqLabel
+      });
+    }
+    return out;
+  }
+
+  function getChaptersState(script) {
+    const C = global.NGCurriculumV103;
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const path = getPathState(sc);
+    const byId = {};
+    path.forEach(n => { byId[n.row.id] = n; });
+
+    const mastered = getEffectiveMastered();
+    const coreAll = C.getAllKanaList(sc);
+    const coreMastered = coreAll.filter(it => mastered.has(it.ch)).length;
+    const completedLessons = path.filter(n => n.status === 'completed' || n.status === 'mastery').length;
+
+    const chapters = (C.CHAPTERS_V11 || []).map(ch => {
+      const nodes = ch.lessonIds.map(id => byId[id]).filter(Boolean);
+      const doneNodes = nodes.filter(n => n.status === 'completed' || n.status === 'mastery').length;
+      const unlocked = nodes.some(n => n.unlocked);
+      return {
+        id: ch.id,
+        num: ch.num,
+        title: ch.title,
+        subtitle: ch.subtitle,
+        nodes,
+        doneNodes,
+        totalNodes: nodes.length,
+        unlocked,
+        completed: nodes.length > 0 && doneNodes === nodes.length
+      };
+    });
+
+    return {
+      script: sc,
+      chapters,
+      path,
+      coreMastered,
+      coreTotal: C.CORE_FORM_COUNT || 104,
+      completedLessons,
+      totalLessons: path.length
+    };
+  }
+
+  /**
+   * Fail-closed unlock check: unknown IDs or out-of-range indices ALWAYS return false.
+   */
+  function isRowUnlocked(script, rowOrIdx) {
+    const C = global.NGCurriculumV103;
+    if (!C) return false;
+    const resolved = C.resolveLesson(rowOrIdx);
+    if (!resolved) return false;
+    const path = getPathState(script);
+    const node = path.find(n => n.row.id === resolved.id);
+    return node ? !!node.unlocked : false;
+  }
+
+  function getRowPrereqMessage(script, rowOrIdx) {
+    const C = global.NGCurriculumV103;
+    if (!C) return 'Pelajaran tidak ditemukan.';
+    const resolved = C.resolveLesson(rowOrIdx);
+    if (!resolved) return 'Pelajaran tidak valid atau belum tersedia.';
+    const path = getPathState(script);
+    const node = path.find(n => n.row.id === resolved.id);
+    if (!node) return 'Pelajaran tidak ditemukan.';
+    if (node.unlocked) return '';
+    return `Selesaikan ${node.prereqLabel} (minimal 80%) untuk membuka ${script === 'katakana' ? node.row.kLabel : node.row.label}.`;
+  }
+
+  // ==================== V11.1 JOURNEY MAP MODEL & REAL REWARD CHESTS ====================
+  const CHESTS_KEY = 'ng_v111_chests';
+
+  const JOURNEY_SPECIAL_ANCHORS = {
+    'a': { type: 'chest', id: 'chest_ch1', title: 'Peti Koban I', koban: 10, subtitle: 'Hadiah Bab 1' },
+    'n': { type: 'review', id: 'review_ch2', mode: 'adaptive', title: 'Ulang Adaptif I', subtitle: 'Perkuat baris あ〜な' },
+    'w': { type: 'chest', id: 'chest_ch3', title: 'Peti Koban II', koban: 15, subtitle: '46 Huruf Dasar Tuntas' },
+    'p': { type: 'review', id: 'review_ch4', mode: 'lookalike', title: 'Klinik Huruf Mirip', subtitle: 'Bedakan pasangan rawan tertukar' },
+    'yoon1-c': { type: 'chest', id: 'chest_ch5', title: 'Peti Koban III', koban: 20, subtitle: 'Hadiah Bunyi Gabungan I' },
+    'yoon3-p': { type: 'review', id: 'review_ch7', mode: 'adaptive', title: 'Ulang Gabungan', subtitle: 'Latihan Yōon & Dakuon' },
+    'special-long': { type: 'chest', id: 'chest_ch8', title: 'Peti Koban IV', koban: 25, subtitle: 'Bekal Ujian Wisuda' }
+  };
+
+  function getClaimedChestsMap() {
+    const raw = lsGet(scopedKey(CHESTS_KEY));
+    if (raw && typeof raw === 'object') return raw;
+    return { hiragana: {}, katakana: {} };
+  }
+
+  function getClaimedChests(script) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const map = getClaimedChestsMap();
+    return Object.assign({}, map[sc] || {});
+  }
+
+  function isChestClaimed(script, chestId) {
+    const claimed = getClaimedChests(script);
+    return !!claimed[chestId];
+  }
+
+  function claimChest(script, chestId) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    let spec = null;
+    let reqLessonId = null;
+    for (const [lessonId, cfg] of Object.entries(JOURNEY_SPECIAL_ANCHORS)) {
+      if (cfg.type === 'chest' && cfg.id === chestId) {
+        spec = cfg;
+        reqLessonId = lessonId;
+        break;
+      }
+    }
+    if (!spec) return { ok: false, error: 'not_found', added: 0 };
+
+    const path = getPathState(sc);
+    const reqNode = path.find(n => n.row.id === reqLessonId);
+    const reqDone = !!(reqNode && (reqNode.status === 'completed' || reqNode.status === 'mastery'));
+    if (!reqDone) return { ok: false, locked: true, added: 0, prereqLabel: reqNode ? (sc === 'katakana' ? reqNode.row.kLabel : reqNode.row.label) : '' };
+
+    const map = getClaimedChestsMap();
+    if (!map[sc]) map[sc] = {};
+    if (map[sc][chestId]) return { ok: false, alreadyClaimed: true, added: 0 };
+
+    map[sc][chestId] = Date.now();
+    lsSet(scopedKey(CHESTS_KEY), map);
+
+    let added = spec.koban;
+    try {
+      if (global.NGShiba && typeof global.NGShiba.awardKoban === 'function') {
+        const res = global.NGShiba.awardKoban(spec.koban, spec.title);
+        if (res && typeof res.added === 'number') added = res.added;
+      }
+      if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
+    } catch (_) {}
+
+    return { ok: true, added, koban: spec.koban, title: spec.title };
+  }
+
+  function getJourneyMapModel(script) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const chState = getChaptersState(sc);
+    const claimed = getClaimedChests(sc);
+    const path = chState.path || [];
+
+    // Determine single active checkpoint:
+    // If the user completed a row whose official row_review is ready and gates the next locked row,
+    // make that row_review the single active checkpoint (no competing "Mulai" badges).
+    let activeRowReviewId = null;
+    for (let pi = 0; pi < path.length; pi++) {
+      const cur = path[pi];
+      const nxt = pi + 1 < path.length ? path[pi + 1] : null;
+      if (cur.row.category !== 'graduation' && (cur.status === 'completed' || cur.status === 'mastery')) {
+        if (!isRowReviewPassed(sc, cur.row.id) && nxt && !nxt.unlocked) {
+          activeRowReviewId = cur.row.id;
+          break;
+        }
+      }
+    }
+
+    let activeNodeIdx = path.findIndex(n =>
+      n.status === 'in_progress' || n.status === 'ready' || n.status === 'graduation'
+    );
+    if (activeNodeIdx < 0) {
+      activeNodeIdx = Math.max(0, path.length - 1);
+    }
+
+    const activeLessonId = activeRowReviewId ? null : (path[activeNodeIdx] ? path[activeNodeIdx].row.id : null);
+    const items = [];
+
+    chState.chapters.forEach(ch => {
+      const hasCurrent = ch.nodes.some(n => n.row.id === activeLessonId || n.row.id === activeRowReviewId);
+      const regularNodes = ch.nodes.filter(n => n.row && n.row.category !== 'graduation');
+      const passedReviewsInCh = regularNodes.filter(n => isRowReviewPassed(sc, n.row.id)).length;
+      items.push({
+        type: 'signpost',
+        id: 'sp_' + ch.id,
+        chapterId: ch.id,
+        chapterNum: ch.num,
+        title: ch.title,
+        subtitle: ch.subtitle,
+        doneNodes: ch.doneNodes,
+        totalNodes: ch.totalNodes,
+        passedRowReviews: passedReviewsInCh,
+        totalRowReviews: regularNodes.length,
+        unlocked: ch.unlocked,
+        completed: ch.completed,
+        isCurrentChapter: hasCurrent
+      });
+
+      ch.nodes.forEach(node => {
+        const isCurrent = !activeRowReviewId && node.row.id === activeLessonId &&
+          (node.status === 'in_progress' || node.status === 'ready' || node.status === 'graduation');
+        const isGrad = node.row.category === 'graduation';
+        const subroundCount = isGrad ? 1 : Math.min(3, Math.max(2, Math.ceil((node.total || 3) / 2)));
+        const subroundDone = (node.status === 'completed' || node.status === 'mastery')
+          ? subroundCount
+          : Math.min(subroundCount, Math.floor(((node.progressPct || 0) / 100) * subroundCount));
+        items.push({
+          type: isGrad ? 'graduation' : 'lesson',
+          id: 'node_' + node.row.id,
+          row: node.row,
+          idx: node.idx,
+          status: node.status,
+          unlocked: node.unlocked,
+          isCurrent,
+          done: node.done,
+          total: node.total,
+          progressPct: node.progressPct,
+          subroundCount,
+          subroundDone,
+          prereqLabel: node.prereqLabel,
+          chapterNum: ch.num
+        });
+
+        // V11.8.2: Emit one official row_review directly after every non-graduation row
+        if (!isGrad) {
+          const rowDone = node.status === 'completed' || node.status === 'mastery';
+          const rrPassed = isRowReviewPassed(sc, node.row.id);
+          const jpLbl = sc === 'katakana' ? node.row.kLabel : node.row.label;
+          items.push({
+            type: 'row_review',
+            id: 'rr_' + node.row.id,
+            rowId: node.row.id,
+            row: node.row,
+            idx: node.idx,
+            chapterId: ch.id,
+            chapterNum: ch.num,
+            label: `Ulangan ${jpLbl}`,
+            title: `Ulangan ${jpLbl}`,
+            subtitle: rrPassed ? 'Lulus ≥85% ★' : (rowDone ? 'Siap · ≥85%' : 'Terkunci'),
+            unlocked: rowDone,
+            passed: rrPassed,
+            isCurrent: activeRowReviewId === node.row.id,
+            status: rrPassed ? 'passed' : (rowDone ? 'ready' : 'locked'),
+            prereqLabel: `${jpLbl} (${node.row.title})`
+          });
+        }
+
+        const special = JOURNEY_SPECIAL_ANCHORS[node.row.id];
+        if (special) {
+          const anchorDone = node.status === 'completed' || node.status === 'mastery';
+          if (special.type === 'chest') {
+            const isClaimed = !!claimed[special.id];
+            items.push({
+              type: 'chest',
+              id: special.id,
+              title: special.title,
+              subtitle: special.subtitle,
+              koban: special.koban,
+              unlocked: anchorDone,
+              claimed: isClaimed,
+              status: isClaimed ? 'claimed' : (anchorDone ? 'claimable' : 'locked'),
+              prereqLabel: sc === 'katakana' ? node.row.kLabel : node.row.label,
+              chapterNum: ch.num
+            });
+          } else if (special.type === 'review') {
+            items.push({
+              type: 'review',
+              id: special.id,
+              mode: special.mode,
+              title: special.title,
+              subtitle: special.subtitle,
+              unlocked: anchorDone,
+              status: anchorDone ? 'ready' : 'locked',
+              prereqLabel: sc === 'katakana' ? node.row.kLabel : node.row.label,
+              chapterNum: ch.num
+            });
+          }
+        }
+      });
+
+      const hasRegularRows = ch.nodes.some(n => n.row && n.row.category !== 'graduation');
+      if (hasRegularRows) {
+        const uPassed = typeof isUnitReviewPassed === 'function' ? isUnitReviewPassed(sc, ch.id) : false;
+        items.push({
+          type: 'unit_review',
+          id: 'urev_' + ch.id,
+          chapterId: ch.id,
+          chapterNum: ch.num,
+          title: `Ulangan Gabungan Bab ${String(ch.num).padStart(2, '0')}`,
+          subtitle: uPassed ? 'Lulus ≥85% ★' : (ch.completed ? 'Uji ≥85% · Tanpa Hint' : `Selesaikan Bab ${ch.num}`),
+          unlocked: !!ch.completed,
+          passed: uPassed,
+          status: uPassed ? 'passed' : (ch.completed ? 'ready' : 'locked'),
+          prereqLabel: `Bab ${ch.num} (${ch.title})`
+        });
+      }
+    });
+
+    return {
+      script: sc,
+      dueReviewCount: typeof getDueSrsV2 === 'function' ? (getDueSrsV2(sc).due || []).length : 0,
+      world: sc === 'katakana' ? 'harbor' : 'sakura',
+      worldName: sc === 'katakana' ? 'Kota Pelabuhan' : 'Desa Sakura',
+      chapters: chState.chapters,
+      path,
+      items,
+      activeNodeIdx,
+      activeLessonId,
+      coreMastered: chState.coreMastered,
+      coreTotal: chState.coreTotal,
+      completedLessons: chState.completedLessons,
+      totalLessons: chState.totalLessons
+    };
+  }
+
+
+  // ==================== V11.3 GUEST EXP SYNC & MASTERY CHALLENGE ====================
+  const GUEST_EXP_KEY = 'ng_v113_guest_exp';
+  const MASTERY_MAX_SKIP = 3;
+
+  function getGuestExp() {
+    const val = lsGet(scopedKey(GUEST_EXP_KEY), 0);
+    return Number.isFinite(Number(val)) ? Math.max(0, Number(val)) : 0;
+  }
+
+  function addGuestExp(delta) {
+    const amt = Math.max(0, Number(delta) || 0);
+    const next = getGuestExp() + amt;
+    lsSet(scopedKey(GUEST_EXP_KEY), next);
+    return next;
+  }
+
+  function canTakeMasteryChallenge(script, rowId) {
+    const C = global.NGCurriculumV103;
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const path = getPathState(sc);
+    const target = path.find(p => p.row && p.row.id === rowId);
+    if (!target || target.unlocked) {
+      return { eligible: false, reason: 'Pelajaran ini sudah terbuka.', skipCount: 0, maxSkip: MASTERY_MAX_SKIP, skippedRows: [], activeRow: null };
+    }
+    if (target.row.category === 'graduation') {
+      return { eligible: false, reason: 'Ujian Wisuda hanya terbuka setelah seluruh bab selesai.', skipCount: 0, maxSkip: MASTERY_MAX_SKIP, skippedRows: [], activeRow: null };
+    }
+    const activeNode = path.find(p => p.status === 'ready' || p.status === 'current' || p.status === 'in_progress') || path.find(p => p.unlocked && !p.isComplete) || path[0];
+    const activeIdx = activeNode ? activeNode.idx : 0;
+    const skipCount = Math.max(0, target.idx - activeIdx);
+    const skippedRows = path.slice(activeIdx, target.idx).map(p => p.row);
+    if (skipCount < 1) {
+      return { eligible: false, reason: 'Pelajaran ini sudah menjadi pos aktif.', skipCount: 0, maxSkip: MASTERY_MAX_SKIP, skippedRows: [], activeRow: activeNode ? activeNode.row : null };
+    }
+    if (skipCount > MASTERY_MAX_SKIP) {
+      return {
+        eligible: false,
+        reason: `Melompati ${skipCount} pos melebihi batas aman (maks. ${MASTERY_MAX_SKIP} pos). Selesaikan pos aktif atau lompat bertahap terlebih dahulu.`,
+        skipCount,
+        maxSkip: MASTERY_MAX_SKIP,
+        skippedRows,
+        activeRow: activeNode ? activeNode.row : null
+      };
+    }
+    return {
+      eligible: true,
+      reason: `Uji penguasaan langsung (≥90%, tanpa bantuan) untuk membuka ${sc === 'katakana' ? target.row.kLabel : target.row.label}. Pos yang dilewati ditandai Placement Mastery tanpa farming EXP/Koban retroaktif.`,
+      skipCount,
+      maxSkip: MASTERY_MAX_SKIP,
+      skippedRows,
+      activeRow: activeNode ? activeNode.row : null
+    };
+  }
+
+  function buildMasteryChallengeSession(script, rowOrIdx, opts) {
+    const C = global.NGCurriculumV103;
+    if (!C) throw new Error('NGCurriculumV103 not loaded');
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const options = opts || {};
+    const rng = createRng(options.seed || Date.now());
+    const row = C.resolveLesson(rowOrIdx);
+    if (!row) throw new Error('Unknown lesson for Mastery Challenge: ' + String(rowOrIdx));
+    const check = canTakeMasteryChallenge(sc, row.id);
+    const allPool = C.getAllKanaList(sc);
+    const targetItems = C.getRowItems(sc, row);
+    const skippedPool = [];
+    (check.skippedRows || []).forEach(sr => {
+      C.getRowItems(sc, sr).forEach(it => {
+        if (!skippedPool.some(x => x.ch === it.ch)) skippedPool.push(it);
+      });
+    });
+    const combinedItems = [...targetItems];
+    shuffle(skippedPool, rng).slice(0, 3).forEach(it => {
+      if (!combinedItems.some(x => x.ch === it.ch)) combinedItems.push(it);
+    });
+    const distractorPool = combinedItems.length >= 4 ? combinedItems : allPool;
+    const steps = [];
+
+    // Strict zero-hint Mastery Challenge: 3 Sound Recognition + 3 Kana Recognition + 1-2 Free Writing
+    shuffle(combinedItems, rng).slice(0, 3).forEach((it, idx) => {
+      const dist = pickDistractors(it, distractorPool, 3, rng, { audioOnly: true });
+      steps.push({
+        id: 'mc_snd_' + idx,
+        type: 'sound_recognition',
+        scored: true,
+        independent: true,
+        item: it,
+        options: shuffle([it, ...dist], rng),
+        badge: 'Tantangan Lompat · Dengar'
+      });
+    });
+    shuffle(combinedItems, rng).slice(0, 3).forEach((it, idx) => {
+      const dist = pickDistractors(it, distractorPool, 3, rng);
+      steps.push({
+        id: 'mc_rec_' + idx,
+        type: 'kana_recognition',
+        scored: true,
+        independent: true,
+        item: it,
+        options: shuffle([it, ...dist], rng),
+        badge: 'Tantangan Lompat · Baca'
+      });
+    });
+    const writable = targetItems.filter(it => it.hasStrokes);
+    shuffle(writable, rng).slice(0, 1).forEach((it, idx) => {
+      steps.push({
+        id: 'mc_wr_' + idx,
+        type: 'free_writing',
+        scored: true,
+        independent: true,
+        noGuide: true,
+        item: it,
+        badge: 'Tantangan Lompat · Tulis Mandiri'
+      });
+    });
+
+    const base = makeSessionBase({
+      script: sc,
+      mode: 'mastery_challenge',
+      rowIdx: row.idx,
+      rowId: row.id,
+      title: `Tantangan Lompat · ${sc === 'katakana' ? row.kLabel : row.label}`,
+      subtitle: `${row.title} (Ambang ≥90%, tanpa bantuan)`,
+      items: combinedItems,
+      steps,
+      entrySeen: true
+    });
+    base.isMasteryChallenge = true;
+    base.passThreshold = 90;
+    base.allowHints = false;
+    base.skippedRowIds = (check.skippedRows || []).map(r => r.id);
+    base.activeRowId = check.activeRow ? check.activeRow.id : null;
+    return base;
+  }
+
+  function recordMasteryPlacement(script, targetRowId, skippedRowIds, masteredChars) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const m = getPassedRowsMap();
+    if (!m[sc]) m[sc] = {};
+    const now = Date.now();
+    // Mark skipped intermediate rows as Placement Mastery (no retroactive EXP/Koban farming)
+    (Array.isArray(skippedRowIds) ? skippedRowIds : []).forEach(rid => {
+      if (rid && !m[sc][rid]) {
+        m[sc][rid] = { passedAt: now, placementSkipped: true };
+      }
+    });
+    if (targetRowId) {
+      m[sc][targetRowId] = { passedAt: now, masteryChallenge: true };
+    }
+    lsSet(scopedKey(PASSED_ROWS_KEY), m);
+    if (Array.isArray(masteredChars) && masteredChars.length && !isLoggedIn()) {
+      addGuestMastered(masteredChars);
+    }
+  }
+
+
+  // ==================== V11.5 SRS v2 MULTIMODAL (ACCOUNT-ISOLATED) ====================
+  const SRS_V2_KEY = 'ng_v115_srs_v2';
+  const SRS_V2_DAYS = [1, 3, 7, 14, 30, 60];
+
+  function loadSrsV2() {
+    return lsGet(scopedKey(SRS_V2_KEY), {});
+  }
+
+  function saveSrsV2(map) {
+    lsSet(scopedKey(SRS_V2_KEY), map || {});
+  }
+
+  function recordSrsV2(script, formId, modality, opts) {
+    if (!formId) return null;
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const mod = ['read', 'listen', 'write', 'spelling', 'vocab'].includes(modality) ? modality : 'read';
+    const o = opts || {};
+    const now = typeof o.nowMs === 'number' ? o.nowMs : Date.now();
+    const map = loadSrsV2();
+    const key = `${sc}::${formId}::${mod}`;
+    const cur = map[key] || { script: sc, formId, modality: mod, stage: 0, lapses: 0, dueAt: now, lastReviewedAt: 0, lastSessionId: '' };
+
+    if (o.assisted) {
+      // Assisted attempts NEVER advance SRS stage or push due date
+      cur.lastReviewedAt = now;
+      map[key] = cur;
+      saveSrsV2(map);
+      return cur;
+    }
+
+    if (o.correct) {
+      const sameSession = o.sessionId && cur.lastSessionId === o.sessionId;
+      const isEarly = cur.stage > 0 && now < cur.dueAt;
+      if (!sameSession && !isEarly) {
+        const nextStage = Math.min(SRS_V2_DAYS.length, (cur.stage || 0) + 1);
+        const days = SRS_V2_DAYS[nextStage - 1] || 1;
+        cur.stage = nextStage;
+        cur.dueAt = now + days * 86400000;
+        cur.lastSessionId = o.sessionId || cur.lastSessionId;
+      }
+    } else {
+      cur.stage = Math.max(0, (cur.stage || 0) - 1);
+      cur.lapses = (cur.lapses || 0) + 1;
+      cur.dueAt = now + 4 * 3600000; // due again later today
+    }
+    cur.lastReviewedAt = now;
+    map[key] = cur;
+    saveSrsV2(map);
+    return cur;
+  }
+
+  function getDueSrsV2(script, nowMs) {
+    const sc = script === 'katakana' ? 'katakana' : (script === 'all' ? 'all' : 'hiragana');
+    const now = typeof nowMs === 'number' ? nowMs : Date.now();
+    const mastered = getEffectiveMastered();
+    const map = loadSrsV2();
+    const due = [];
+    const weak = [];
+    Object.values(map).forEach(it => {
+      if (!it || (sc !== 'all' && it.script !== sc)) return;
+      if (!mastered.has(it.formId) && it.modality !== 'vocab') return; // learned-only guard
+      if (it.dueAt <= now) due.push(it);
+      else if (it.lapses >= 2 || it.stage <= 1) weak.push(it);
+    });
+    due.sort((a, b) => a.dueAt - b.dueAt);
+    weak.sort((a, b) => b.lapses - a.lapses);
+    return { due, weak, combined: [...due, ...weak].slice(0, 12) };
+  }
+
+  // ==================== V11.5 GRADUATION EXAM ENGINE (50 / 50 / 100) ====================
+  function buildSingleScriptExamSteps(sc, rng) {
+    const C = global.NGCurriculumV103;
+    const allItems = C.getAllKanaList(sc);
+    const writable = allItems.filter(it => it.hasStrokes);
+    const steps = [];
+    let qSeq = 0;
+
+    // 14 Read/Recognize
+    shuffle(allItems, rng).slice(0, 14).forEach(it => {
+      const dist = pickDistractors(it, allItems, 3, rng);
+      steps.push({
+        id: `ex_${sc}_read_${qSeq++}`,
+        type: 'kana_recognition',
+        scored: true, independent: true, modality: 'read', script: sc,
+        item: it, options: shuffle([it, ...dist], rng),
+        badge: `Ujian ${sc === 'katakana' ? 'Katakana' : 'Hiragana'} · Baca`
+      });
+    });
+
+    // 10 Listening (audioOnly homophone guard)
+    shuffle(allItems, rng).slice(0, 10).forEach(it => {
+      const dist = pickDistractors(it, allItems, 3, rng, { audioOnly: true });
+      steps.push({
+        id: `ex_${sc}_listen_${qSeq++}`,
+        type: 'sound_recognition',
+        scored: true, independent: true, modality: 'listen', script: sc,
+        item: it, options: shuffle([it, ...dist], rng),
+        badge: `Ujian ${sc === 'katakana' ? 'Katakana' : 'Hiragana'} · Dengar`
+      });
+    });
+
+    // 16 Independent Writing (strict noGuide, no hints, no skip)
+    shuffle(writable, rng).slice(0, 16).forEach(it => {
+      steps.push({
+        id: `ex_${sc}_write_${qSeq++}`,
+        type: 'free_writing',
+        scored: true, independent: true, modality: 'write', script: sc,
+        noGuide: true,
+        item: it,
+        badge: `Ujian ${sc === 'katakana' ? 'Katakana' : 'Hiragana'} · Tulis Mandiri`
+      });
+    });
+
+    // 6 Context Rules & Spelling (specials/yoon/marked)
+    const specials = allItems.filter(it => it.ch.length > 1 || 'んンをヲっッ'.includes(it.ch));
+    const spellPool = specials.length >= 6 ? specials : allItems;
+    shuffle(spellPool, rng).slice(0, 6).forEach(it => {
+      const dist = pickDistractors(it, allItems, 3, rng);
+      steps.push({
+        id: `ex_${sc}_spell_${qSeq++}`,
+        type: 'kana_recognition',
+        scored: true, independent: true, modality: 'spelling', script: sc,
+        item: it, options: shuffle([it, ...dist], rng),
+        badge: `Ujian ${sc === 'katakana' ? 'Katakana' : 'Hiragana'} · Aturan & Ejaan`
+      });
+    });
+
+    // 4 Previously Taught Vocabulary
+    const allWords = [];
+    (C.ADVENTURE_LESSONS || []).forEach(r => {
+      (C.getRowWords(sc, r) || []).forEach(w => { if (w && w.kana) allWords.push(w); });
+    });
+    shuffle(allWords, rng).slice(0, 4).forEach(w => {
+      const built = buildWordTiles(w.kana, allItems.slice(0, 8).map(x => x.ch), rng);
+      steps.push({
+        id: `ex_${sc}_vocab_${qSeq++}`,
+        type: 'word_builder',
+        scored: true, independent: true, modality: 'vocab', script: sc,
+        word: w, targetTokens: built.targetTokens, tiles: built.tiles,
+        badge: `Ujian ${sc === 'katakana' ? 'Katakana' : 'Hiragana'} · Kosakata`
+      });
+    });
+
+    return steps;
+  }
+
+  function buildGraduationExamSession(examType, opts) {
+    const et = ['hiragana', 'katakana', 'combined'].includes(examType) ? examType : 'hiragana';
+    const options = opts || {};
+    const rng = createRng(options.seed || Date.now());
+    let steps = [];
+    if (et === 'combined') {
+      const hSteps = buildSingleScriptExamSteps('hiragana', rng);
+      const kSteps = buildSingleScriptExamSteps('katakana', rng);
+      for (let i = 0; i < Math.max(hSteps.length, kSteps.length); i++) {
+        if (hSteps[i]) steps.push(hSteps[i]);
+        if (kSteps[i]) steps.push(kSteps[i]);
+      }
+    } else {
+      steps = buildSingleScriptExamSteps(et, rng);
+    }
+    const base = makeSessionBase({
+      script: et === 'katakana' ? 'katakana' : 'hiragana',
+      mode: 'graduation_exam',
+      rowIdx: 28,
+      rowId: 'graduation',
+      title: et === 'combined' ? 'Ujian Kelulusan HiraKata (100 Soal)' : (et === 'katakana' ? 'Ujian Kelulusan Katakana (50 Soal)' : 'Ujian Kelulusan Hiragana (50 Soal)'),
+      subtitle: 'Ambang lulus tepat ≥90% total & ≥80% tiap modalitas · Tanpa petunjuk',
+      items: [],
+      steps,
+      entrySeen: true
+    });
+    base.isGraduationExam = true;
+    base.examType = et;
+    base.allowHints = false;
+    base.allowSkip = false;
+    base.noFeedbackDuringExam = true;
+    base.passThreshold = 90;
+    base.minModalityPct = 80;
+    base.examResponses = [];
+    return base;
+  }
+
+  function computeExamSummary(session) {
+    const resps = Array.isArray(session.examResponses) ? session.examResponses : [];
+    const mods = { read: { c: 0, t: 0 }, listen: { c: 0, t: 0 }, write: { c: 0, t: 0 }, spelling: { c: 0, t: 0 }, vocab: { c: 0, t: 0 } };
+    const scripts = { hiragana: { c: 0, t: 0 }, katakana: { c: 0, t: 0 } };
+    let correct = 0;
+    const total = session.steps ? session.steps.length : resps.length;
+    resps.forEach(r => {
+      const m = mods[r.modality] ? r.modality : 'read';
+      const sc = scripts[r.script] ? r.script : 'hiragana';
+      mods[m].t++;
+      scripts[sc].t++;
+      if (r.correct && !r.assisted && !r.skipped) {
+        correct++;
+        mods[m].c++;
+        scripts[sc].c++;
+      }
+    });
+    const exactPct = total > 0 ? Math.floor((correct / total) * 10000) / 100 : 0;
+    let allModsPass = true;
+    const modBreakdown = {};
+    Object.keys(mods).forEach(k => {
+      const p = mods[k].t > 0 ? Math.floor((mods[k].c / mods[k].t) * 10000) / 100 : 100;
+      modBreakdown[k] = { correct: mods[k].c, total: mods[k].t, pct: p };
+      if (mods[k].t > 0 && p < 80) allModsPass = false;
+    });
+    let scriptPass = true;
+    if (session.examType === 'combined') {
+      ['hiragana', 'katakana'].forEach(scKey => {
+        const sp = scripts[scKey].t > 0 ? Math.floor((scripts[scKey].c / scripts[scKey].t) * 10000) / 100 : 0;
+        if (sp < 80) scriptPass = false;
+      });
+    }
+    const passed = total > 0 && exactPct >= 90 && allModsPass && scriptPass;
+    return { examType: session.examType, correct, total, exactPct, passed, modalities: modBreakdown, scripts };
+  }
+
+
+  // ==================== V11.6 ONE-TIME SRS V1 -> V2 MIGRATION & UNIT REVIEW ====================
+  const SRS_MIGRATED_KEY = 'ng_v116_srs_migrated';
+  const UNIT_REVIEW_KEY = 'ng_v116_unit_reviews';
+
+  function migrateSrsV1Once() {
+    if (lsGet(scopedKey(SRS_MIGRATED_KEY), false)) return;
+    const v1 = loadSrs();
+    const v2 = loadSrsV2();
+    let changed = false;
+    Object.values(v1 || {}).forEach(rec => {
+      if (!rec || !rec.ch) return;
+      const sc = rec.script === 'katakana' ? 'katakana' : 'hiragana';
+      const key = `${sc}::${rec.ch}::read`;
+      if (!v2[key]) {
+        // Explicit legacy mapping: map old exposure to 'read' only; NEVER invent writing history!
+        v2[key] = {
+          script: sc,
+          formId: rec.ch,
+          modality: 'read',
+          stage: Math.min(3, Math.max(0, Number(rec.stage) || 0)),
+          lapses: Number(rec.wrong) || 0,
+          dueAt: Number(rec.dueAt) || Date.now(),
+          lastReviewedAt: Number(rec.lastSeen) || Date.now(),
+          lastSessionId: 'legacy_v1_migrated'
+        };
+        changed = true;
+      }
+    });
+    if (changed) saveSrsV2(v2);
+    lsSet(scopedKey(SRS_MIGRATED_KEY), true);
+  }
+
+  function getUnitReviewsMap() {
+    return lsGet(scopedKey(UNIT_REVIEW_KEY), {});
+  }
+
+  function getUnitReviewKey(script, chapterId) {
+    return `${script === 'katakana' ? 'katakana' : 'hiragana'}::${chapterId}`;
+  }
+
+  function isUnitReviewPassed(script, chapterId) {
+    const m = getUnitReviewsMap();
+    return !!(m[getUnitReviewKey(script, chapterId)] && m[getUnitReviewKey(script, chapterId)].passed);
+  }
+
+  function recordUnitReviewPassed(script, chapterId, summary) {
+    if (!chapterId || !summary || !summary.passed) return;
+    const m = getUnitReviewsMap();
+    const k = getUnitReviewKey(script, chapterId);
+    m[k] = { passed: true, accuracy: summary.accuracy, passedAt: Date.now() };
+    lsSet(scopedKey(UNIT_REVIEW_KEY), m);
+  }
+
+  function buildUnitReviewSession(script, chapterId, opts) {
+    const C = global.NGCurriculumV103;
+    if (!C) throw new Error('NGCurriculumV103 not loaded');
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const rng = createRng((opts && opts.seed) || Date.now());
+    const unitRows = (C.ADVENTURE_LESSONS || []).filter(r => r.chapterId === chapterId && r.category !== 'graduation');
+    const unitItems = [];
+    const seen = new Set();
+    const unitWords = [];
+    unitRows.forEach(r => {
+      (C.getRowItems(sc, r) || []).forEach(it => {
+        if (!seen.has(it.ch)) { seen.add(it.ch); unitItems.push(it); }
+      });
+      (C.getRowWords(sc, r) || []).forEach(w => { if (w && w.kana) unitWords.push(w); });
+    });
+
+    if (unitItems.length === 0) return null;
+    const dPool = unitItems.length >= 2 ? unitItems : C.getRowItems(sc, unitRows[0]);
+    const writable = unitItems.filter(it => it.hasStrokes);
+    const steps = [];
+    let q = 0;
+
+    // 20 mixed questions (6 read, 5 listen, 5 write, 4 spelling/vocab) — learned unit items ONLY
+    for (let i = 0; i < 6; i++) {
+      const it = unitItems[i % unitItems.length];
+      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
+      steps.push({
+        id: `ur_r_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
+        item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Baca'
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      const it = unitItems[(i * 2 + 1) % unitItems.length];
+      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng, { audioOnly: true });
+      if (dist.length >= 1) {
+        steps.push({
+          id: `ur_l_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
+          item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Dengar'
+        });
+      }
+    }
+    for (let i = 0; i < Math.min(5, Math.max(writable.length, 0)); i++) {
+      const it = writable[i % writable.length];
+      steps.push({
+        id: `ur_w_${q++}`, type: 'free_writing', scored: true, independent: true, modality: 'write',
+        noGuide: true, item: it, badge: 'Ulangan Unit · Tulis Mandiri'
+      });
+    }
+    const vocabSlice = shuffle(unitWords, rng).slice(0, 4);
+    vocabSlice.forEach(w => {
+      const built = buildWordTiles(w.kana, unitItems.map(x => x.ch), rng);
+      steps.push({
+        id: `ur_v_${q++}`, type: 'word_builder', scored: true, independent: true, modality: 'vocab',
+        word: w, targetTokens: built.targetTokens, tiles: built.tiles, badge: 'Ulangan Unit · Kosakata'
+      });
+    });
+    // Ensure at least 16 questions if unit has fewer words
+    while (steps.length < 16) {
+      const it = unitItems[steps.length % unitItems.length];
+      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
+      steps.push({
+        id: `ur_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'spelling',
+        item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Ejaan'
+      });
+    }
+
+    const base = makeSessionBase({
+      script: sc,
+      mode: 'unit_review',
+      rowIdx: unitRows[unitRows.length - 1].idx,
+      rowId: `unit_${chapterId}`,
+      title: `Ulangan Unit · ${chapterId.toUpperCase()} (${steps.length} Soal)`,
+      subtitle: 'Ambang lulus tepat ≥85% tanpa bantuan · Hanya materi unit ini',
+      items: unitItems,
+      steps: shuffle(steps, rng).slice(0, 24),
+      entrySeen: true
+    });
+    base.isUnitReview = true;
+    base.chapterId = chapterId;
+    base.passThreshold = 85;
+    base.allowHints = false;
+    base.allowSkip = false;
+    return base;
+  }
+
+
+  function buildRowMiniReviewSession(script, rowId, opts) {
+    const C = global.NGCurriculumV103;
+    if (!C) throw new Error('NGCurriculumV103 not loaded');
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const row = (C.ADVENTURE_LESSONS || []).find(r => r.id === rowId);
+    if (!row || row.category === 'graduation') return null;
+    if (!isRowUnlocked(sc, row.id)) return null;
+
+    const rng = createRng((opts && opts.seed) || Date.now());
+    const rowItems = C.getRowItems(sc, row) || [];
+    if (rowItems.length === 0) return null;
+
+    // Distractor pool: strictly this row + previously unlocked/taught rows (never future untaught kana)
+    const poolMap = new Map();
+    rowItems.forEach(it => poolMap.set(it.ch, it));
+    (C.ADVENTURE_LESSONS || []).forEach(r => {
+      if (r.category === 'graduation') return;
+      if (r.idx <= row.idx || isRowUnlocked(sc, r.id)) {
+        (C.getRowItems(sc, r) || []).forEach(it => {
+          if (!poolMap.has(it.ch)) poolMap.set(it.ch, it);
+        });
+      }
+    });
+    const dPool = Array.from(poolMap.values());
+    const writable = rowItems.filter(it => it.hasStrokes);
+    const ordered = shuffle(rowItems.slice(), rng);
+    const steps = [];
+    let q = 0;
+
+    // 2 sound recognition steps (strictly from this row)
+    for (let i = 0; i < Math.min(2, ordered.length); i++) {
+      const it = ordered[i];
+      const dist = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
+      if (dist.length >= 1) {
+        steps.push({
+          id: `rmr_l_${q++}`,
+          type: 'sound_recognition',
+          scored: true,
+          independent: true,
+          modality: 'listen',
+          item: it,
+          options: shuffle([it, ...dist], rng),
+          badge: 'Latihan Huruf · Dengar'
+        });
+      }
+    }
+
+    // 2 kana recognition steps (strictly from this row)
+    for (let i = 0; i < Math.min(2, ordered.length); i++) {
+      const it = ordered[(i + 2) % ordered.length];
+      const dist = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
+      steps.push({
+        id: `rmr_r_${q++}`,
+        type: 'kana_recognition',
+        scored: true,
+        independent: true,
+        modality: 'read',
+        item: it,
+        options: shuffle([it, ...dist], rng),
+        badge: 'Latihan Huruf · Baca'
+      });
+    }
+
+    // 1-2 free writing steps when strokes exist
+    const writeSlice = shuffle(writable.slice(), rng).slice(0, writable.length >= 2 ? 2 : writable.length);
+    writeSlice.forEach(it => {
+      steps.push({
+        id: `rmr_w_${q++}`,
+        type: 'free_writing',
+        scored: true,
+        independent: true,
+        modality: 'write',
+        noGuide: true,
+        item: it,
+        badge: 'Latihan Huruf · Tulis'
+      });
+    });
+
+    // Guarantee 4..6 steps strictly scoped to this row
+    while (steps.length < 4) {
+      const it = ordered[steps.length % ordered.length];
+      const dist = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
+      steps.push({
+        id: `rmr_x_${q++}`,
+        type: 'kana_recognition',
+        scored: true,
+        independent: true,
+        modality: 'read',
+        item: it,
+        options: shuffle([it, ...dist], rng),
+        badge: 'Latihan Huruf · Uji Cepat'
+      });
+    }
+
+    const jpLbl = sc === 'katakana' ? row.kLabel : row.label;
+    const finalSteps = shuffle(steps, rng).slice(0, 6);
+    const base = makeSessionBase({
+      script: sc,
+      mode: 'row_mini_review',
+      rowIdx: row.idx,
+      rowId: row.id,
+      title: `Latihan Huruf · ${jpLbl}`,
+      subtitle: `Latihan cepat khusus ${row.title} (${finalSteps.length} soal)`,
+      items: rowItems,
+      steps: finalSteps,
+      entrySeen: true
+    });
+    base.isRowMiniReview = true;
+    return base;
+  }
+
+
+  // ==================== V11.8.2 OFFICIAL PER-ROW GROUP REVIEW & GRANDFATHERING ====================
+  const ROW_REVIEW_KEY = 'ng_v1182_row_reviews';
+  const LEGACY_UNLOCK_KEY = 'ng_v1182_legacy_unlocked';
+
+  function loadLegacyUnlockedMap() {
+    const raw = lsGet(scopedKey(LEGACY_UNLOCK_KEY), null);
+    return (raw && typeof raw === 'object') ? raw : {};
+  }
+
+  function loadRowReviews() {
+    const raw = lsGet(scopedKey(ROW_REVIEW_KEY), null);
+    return (raw && typeof raw === 'object') ? raw : {};
+  }
+
+  function isRowReviewPassed(script, rowId) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const map = loadRowReviews();
+    const rec = map[sc] && map[sc][rowId];
+    return !!(rec && rec.passed);
+  }
+
+  function recordRowReviewPassed(script, rowId, summary) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const map = loadRowReviews();
+    if (!map[sc]) map[sc] = {};
+    const prev = map[sc][rowId] || {};
+    const total = Number((summary && summary.firstAttemptTotal) || 0);
+    const correct = Number((summary && summary.firstAttemptCorrect) || 0);
+    const pct = total > 0 ? Math.floor((correct / total) * 10000) / 100 : 0;
+    const isPass = !!(summary && summary.passed && total > 0 && 100 * correct >= 85 * total);
+    map[sc][rowId] = {
+      passed: !!(prev.passed || isPass),
+      passedAt: prev.passedAt || (isPass ? Date.now() : null),
+      bestCorrect: pct >= (prev.bestPct || 0) ? correct : (prev.bestCorrect || 0),
+      bestTotal: pct >= (prev.bestPct || 0) ? total : (prev.bestTotal || 0),
+      bestPct: Math.max(prev.bestPct || 0, pct),
+      attempts: (prev.attempts || 0) + 1,
+      sessionId: (summary && summary.sessionId) || prev.sessionId || null
+    };
+    lsSet(scopedKey(ROW_REVIEW_KEY), map);
+    return map[sc][rowId];
+  }
+
+  function hydrateRowReviews(rows) {
+    if (!Array.isArray(rows) || !rows.length) return;
+    const map = loadRowReviews();
+    rows.forEach(r => {
+      const sc = r && r.script === 'katakana' ? 'katakana' : (r && r.script === 'hiragana' ? 'hiragana' : null);
+      const rid = r && r.row_id ? String(r.row_id) : '';
+      if (!sc || !rid) return;
+      if (!map[sc]) map[sc] = {};
+      const prev = map[sc][rid] || {};
+      const passed = !!(prev.passed || Number(r.passed) === 1);
+      const pct = Number(r.best_pct || 0);
+      map[sc][rid] = {
+        passed,
+        passedAt: prev.passedAt || (r.passed_at ? Date.parse(r.passed_at) || Date.now() : null),
+        bestCorrect: pct >= (prev.bestPct || 0) ? Number(r.best_correct || 0) : (prev.bestCorrect || 0),
+        bestTotal: pct >= (prev.bestPct || 0) ? Number(r.best_total || 0) : (prev.bestTotal || 0),
+        bestPct: Math.max(prev.bestPct || 0, pct),
+        attempts: Math.max(prev.attempts || 0, 1)
+      };
+    });
+    lsSet(scopedKey(ROW_REVIEW_KEY), map);
+  }
+
+  function buildRowReviewSession(script, rowId, opts) {
+    const C = global.NGCurriculumV103;
+    if (!C) throw new Error('NGCurriculumV103 not loaded');
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const row = (C.ADVENTURE_LESSONS || []).find(r => r.id === rowId);
+    if (!row || row.category === 'graduation') return null;
+
+    // Require lesson genuinely completed/mastered before starting official group review
+    const path = getPathState(sc);
+    const node = path.find(n => n.row && n.row.id === row.id);
+    if (!node || (node.status !== 'completed' && node.status !== 'mastery')) return null;
+
+    const rng = createRng((opts && opts.seed) || Date.now());
+    const rawItems = C.getRowItems(sc, row) || [];
+    const seenCh = new Set();
+    const rowItems = [];
+    rawItems.forEach(it => {
+      if (it && it.ch && !seenCh.has(it.ch)) { seenCh.add(it.ch); rowItems.push(it); }
+    });
+    if (rowItems.length === 0) return null;
+
+    // Distractor pool: strictly this row + previously unlocked/taught rows (zero future untaught kana)
+    const poolMap = new Map();
+    rowItems.forEach(it => poolMap.set(it.ch, it));
+    (C.ADVENTURE_LESSONS || []).forEach(r => {
+      if (r.category === 'graduation') return;
+      if (r.idx <= row.idx) {
+        (C.getRowItems(sc, r) || []).forEach(it => {
+          if (it && it.ch && !poolMap.has(it.ch)) poolMap.set(it.ch, it);
+        });
+      }
+    });
+    const dPool = Array.from(poolMap.values());
+    const writable = rowItems.filter(it => it.hasStrokes);
+    const steps = [];
+    let q = 0;
+
+    // Guarantee EVERY target kana in this row appears as a scored target at least once
+    const ordered = shuffle(rowItems.slice(), rng);
+    ordered.forEach((it, idx) => {
+      const distAudio = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
+      const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
+      if (idx % 2 === 0 && distAudio.length >= 1) {
+        steps.push({
+          id: `rr_l_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
+          item: it, options: shuffle([it, ...distAudio], rng), badge: 'Ulangan Kelompok · Dengar'
+        });
+      } else {
+        steps.push({
+          id: `rr_r_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
+          item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
+        });
+      }
+    });
+
+    // Add independent writing (no guide) for up to 3 writable items in this row
+    const writeSlice = shuffle(writable.slice(), rng).slice(0, Math.min(3, writable.length));
+    writeSlice.forEach(it => {
+      steps.push({
+        id: `rr_w_${q++}`, type: 'free_writing', scored: true, independent: true, modality: 'write',
+        noGuide: true, item: it, badge: 'Ulangan Kelompok · Tulis Mandiri'
+      });
+    });
+
+    // Fill to 8..12 balanced questions strictly targeting rowItems
+    const targetCount = Math.min(12, Math.max(8, rowItems.length * 2));
+    let cursor = 0;
+    while (steps.length < targetCount) {
+      const it = ordered[cursor % ordered.length];
+      cursor++;
+      if (cursor % 2 === 1) {
+        const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
+        steps.push({
+          id: `rr_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
+          item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
+        });
+      } else {
+        const distAudio = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
+        if (distAudio.length >= 1) {
+          steps.push({
+            id: `rr_a_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
+            item: it, options: shuffle([it, ...distAudio], rng), badge: 'Ulangan Kelompok · Dengar'
+          });
+        } else {
+          const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
+          steps.push({
+            id: `rr_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
+            item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
+          });
+        }
+      }
+    }
+
+    const finalSteps = shuffle(steps, rng).slice(0, 12);
+    const jpLbl = sc === 'katakana' ? row.kLabel : row.label;
+    const base = makeSessionBase({
+      script: sc,
+      mode: 'row_review',
+      rowIdx: row.idx,
+      rowId: row.id,
+      title: `Ulangan ${jpLbl} (${finalSteps.length} Soal)`,
+      subtitle: 'Uji penguasaan ≥85% tanpa bantuan · Khusus kelompok ini',
+      items: rowItems,
+      steps: finalSteps,
+      entrySeen: true
+    });
+    base.isRowReview = true;
+    base.passThreshold = 85;
+    base.allowHints = false;
+    base.allowSkip = false;
+    return base;
+  }
+
+  const api = {
+    EXERCISE_TYPES,
+    SRS_KEY,
+    SNAPSHOT_KEY,
+    PREFS_KEY,
+    MAX_RECOVERY_ITEMS,
+    SRS_INTERVALS_DAYS,
+    HOMOPHONE_GROUPS,
+    getStorageScope,
+    createRng,
+    shuffle,
+    areHomophones,
+    splitKanaWord,
+    buildWordTiles,
+    pickDistractors,
+    getPrefs,
+    savePrefs,
+    loadSrs,
+    recordSrsAttempt,
+    getDueKana,
+    buildRowSession,
+    buildAdaptiveReviewSession,
+    buildLookalikeSession,
+    buildMistakeRetrySession,
+    recordStepResult,
+    computeSessionSummary,
+    saveSnapshot,
+    loadSnapshot,
+    clearSnapshot,
+    awardSessionOnce,
+    getPathState,
+    getChaptersState,
+    isRowUnlocked,
+    getRowPrereqMessage,
+    recordPassedRow,
+    setPendingUnlock,
+    consumePendingUnlock,
+    getEffectiveMastered,
+    getClaimedChests,
+    isChestClaimed,
+    claimChest,
+    getJourneyMapModel,
+    getGuestExp,
+    addGuestExp,
+    canTakeMasteryChallenge,
+    buildMasteryChallengeSession,
+    recordMasteryPlacement,
+    MASTERY_MAX_SKIP,
+    loadSrsV2,
+    recordSrsV2,
+    getDueSrsV2,
+    buildGraduationExamSession,
+    computeExamSummary,
+    migrateSrsV1Once,
+    isUnitReviewPassed,
+    recordUnitReviewPassed,
+    buildUnitReviewSession,
+    buildRowMiniReviewSession,
+    loadRowReviews,
+    isRowReviewPassed,
+    recordRowReviewPassed,
+    hydrateRowReviews,
+    buildRowReviewSession
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.NGLearningEngineV103 = api;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,482 @@
+/* Build 19.0 · True Living Diorama V2 + Tactile Storybook Shell */
+:root {
+ --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[data-theme] body {
+ --accent:#3a5bc7;--accent-hover:#304eb4;--accent-lip:#253f95;--accent-border:#b7c7fb;--accent-soft:#edf2ff;
+ --bg:#fff9f2;--surface:#fff;--line:#eae3d8;--sage:#2eaf68;--ink:#232c42;
+ background:var(--bg);color:var(--ink)
+}
+html[data-theme=dark] body {
+ --bg:#0f1c24;--surface:#152530;--line:#263e4b;--ink:#edf4f7;--ink-soft:#d5e4f1;--muted:#adbfd2;--lip:#263e4b;
+ --accent:#98b5ff;--accent-soft:#203458;--accent-border:#465d89;--surface-alt:#203441;--glass:#152530;
+}
+html[data-theme] body :is(.btn-primary,.aoz-btn-primary,.v103-btn-primary,.n5-pop-cta),
+html[data-theme] body #homeRightRail button.btn-primary,
+html[data-theme] body #appSidebar button.nav-btn.is-active {
+ color:white!important;background:#3a5bc7!important;border-color:#2b49a6!important;box-shadow:0 3px 0 #233e99!important
+}
+html[data-theme] #appSidebar button.nav-btn.is-active *{color:white!important}
+#appSidebar {overflow-y:auto;scrollbar-width:thin;background:var(--surface)!important}
+#appSidebar.collapsed{width:76px!important}
+@media(min-width:768px){body.sb-collapsed #appMainShell{margin-left:76px!important}}
+#ngMobileBottomNav .mobile-nav-btn.is-active{color:var(--accent)!important;background:var(--accent-soft)!important;border-radius:15px}
+body.trail-open {overflow:hidden;--bottom:0px}
+.trail-open #appMainShell {height:100vh;height:100dvh;min-height:0;padding:0!important;background:var(--bg)}
+.trail-open #appMainShell>header{flex:none;background:var(--surface);border-color:var(--line)}
+.trail-open #appMainShell>header>div{max-width:none}
+.trail-open #appMainShell>main{max-width:1300px;padding:0 0 var(--bottom)!important;flex:1;min-height:0}
+.trail-open #view-home,.trail-open #homeMainGrid,.trail-open #homeCenterCol{height:100%;min-height:0;min-width:0}
+.trail-open #homeMainGrid{display:grid;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:100%}
+.trail-open #homeCenterCol{display:flex;flex-direction:column;position:relative;isolation:isolate}
+.trail-open #ngJourneyScroller{position:relative;flex:1;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#a6a19487 transparent;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch}
+#ngJourneyScroller:focus-visible {outline:3px solid var(--accent);outline-offset:-3px}
+.trail-open #homeRightRail{display:none}
+@media(min-width:1200px){
+ .trail-open #homeMainGrid{grid-template-columns:minmax(0,1fr) 292px!important}
+ .trail-open #homeRightRail{display:grid;position:static!important;grid-template-columns:1fr;gap:16px;padding:18px 14px;max-height:100%!important;overflow-y:auto;border-left:1px solid var(--line);scrollbar-width:thin}
+}
+.trail-open #topPageTag{font-size:17px;font-weight:800;color:var(--ink)}
+.trail-open #topPageSub{color:var(--muted);font-size:14px}
+.trail-open #mobilePageTag{max-width:none;font-size:14px}
+
+/* Sticky Zone Switcher Bar */
+#trailNav{background:var(--surface);display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,12px);padding:9px 8px 11px;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(35,44,66,0.07);z-index:3}
+#trailNav button,.dv-tools button,.dv-secondary{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--ink-soft);border-radius:999px;font-weight:800;font-size:clamp(12px,1.08vw,14.5px);padding:0 clamp(10px,1.2vw,16px);border:1.5px solid var(--line);background:var(--surface);box-shadow:0 2px 0 var(--lip);min-height:40px;white-space:nowrap;cursor:pointer;transition:background-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 140ms var(--ease-out),border-color 150ms var(--ease-out)}
+#trailNav b{font-size:1.12em}
+#trailNav button[aria-pressed=true]{background:#3a5bc7;color:#fff;box-shadow:0 3px 0 #213c91;border-color:#2b49a6}
+#trailNav #trailActive{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+@media (hover: hover) and (pointer: fine) {
+ #trailNav button:not([aria-pressed=true]):hover,.dv-tools button:hover,.dv-secondary:hover{transform:translateY(-1px);border-color:var(--accent-border)}
+ .dv-node:hover .dv-cap{transform:translateY(-2px)}
+}
+#trailNav button:active,.dv-tools button:active,.dv-secondary:active{transform:translateY(2px) scale(0.97)}
+@media(max-width:767px){
+ body.trail-open{--bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+ #trailNav{justify-content:space-evenly;padding:7px 6px 9px;gap:4px}
+ #trailNav button{font-size:clamp(10.5px,2.85vw,13px);padding:0 2.2vw;gap:3px;min-height:38px}
+ #trailNav svg{width:14px}
+ #ngMobileBottomNav .mobile-nav-btn{flex:1}
+}
+@media(max-width:360px){#trailNav svg{display:none}.trail-open #mobileBrandLogo{display:none}}
+
+/* Living Diorama Seasonal Palettes + Exact 800x440 Math */
+#homeSessionRows{
+ position:relative;
+ --tile-h:420px;
+ --node-dx:calc(var(--tile-h) * 42 / 440);
+ --leaf0:#4e7c44;--leaf1:#7eb159;--leaf2:#b5d979;
+ --bloom0:#d66e80;--bloom1:#ffa8b6;--bloom2:#ffe1e6;
+ --field:#cbe28c;--sand:#fae0a8;--road:#fae3b4;--snow:transparent;--flake:#ff9eb0
+}
+@media(max-width:767px){
+ #homeSessionRows{--tile-h:360px}
+}
+[data-season=summer] #homeSessionRows{--field:#b6de82;--bloom0:#2e7d53;--bloom1:#5eb352;--bloom2:#9ed96b;--flake:#fff39c}
+[data-season=autumn] #homeSessionRows{--field:#e8c77b;--leaf0:#a8552b;--leaf1:#e58d35;--leaf2:#ffd062;--bloom0:#a63d35;--bloom1:#e6603e;--bloom2:#ffa458;--flake:#c93d18}
+[data-season=winter] #homeSessionRows{--field:#cfe5ed;--sand:#f7e2be;--leaf0:#3f758c;--leaf1:#7fb2c4;--leaf2:#eefbff;--bloom0:#7e93b8;--bloom1:#bac9e6;--bloom2:#ffffff;--snow:#ffffff;--flake:#ffffff;--road:#ecd6b5}
+[data-theme=dark] #homeSessionRows{
+ --field:#243844;--sand:#4a4946;--road:#5b5f63;
+ --leaf0:#1c3c3e;--leaf1:#2e5b5c;--leaf2:#4a807e;
+ --bloom0:#6c3f56;--bloom1:#9c5d78;--bloom2:#cf90aa;
+ --flake:#ffdca8
+}
+#homeSessionRows section{background:var(--field)}
+#homeSessionRows section[data-region="1"]{background:linear-gradient(var(--field),var(--sand) 260px,var(--sand) calc(100% - 260px),var(--field))}
+
+/* Diorama Tile Container — 60fps Virtualized, Zero Seam at ANY Aspect Ratio */
+.dv-tile{height:var(--tile-h);position:relative;isolation:isolate;contain:layout style paint}
+.dv-art,.dv-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.dv-art{contain:strict}
+.dv-scene{overflow:hidden}
+.dv-tile:not(.is-visible) .dv-scene *,.dv-tile:not(.is-visible) .dv-call{animation-play-state:paused!important}
+[data-theme=dark] .dv-art{filter:brightness(.86) contrast(1.04)}
+
+/* Tactile 3D Stepping-Stone Checkpoints locked to S-Curve Centerline */
+.dv-node{position:absolute;top:25%;left:calc(50% + var(--node-dx));translate:-50% -50%;width:86px;height:78px;touch-action:manipulation;overflow:visible;font-weight:800;font-size:30px;cursor:pointer;z-index:2;--cap:#fffef9;--shade:#ebe3d5;--face:#82786c;--edge:#9e9180;--lip2:#c4b7a8;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+.dv-node+.dv-node{left:calc(50% - var(--node-dx));top:75%}
+.dv-node.dv-current{--cap:#7299ff;--shade:#355ad9;--face:#fff;--edge:#24408f;--lip2:#2b47ac}
+.dv-done{--cap:#58da91;--shade:#2eaf68;--edge:#166d46;--lip2:#26905d;--face:#fff}
+.dv-ready{--cap:#fff3a3;--shade:#ffbf3e;--edge:#a86b22;--lip2:#db8f28;--face:#63391d}
+.dv-cap,.dv-node:before{display:grid;place-items:center;position:absolute;inset:5% 1% 11%;background:linear-gradient(165deg,var(--cap),var(--shade));color:var(--face);border-radius:30% 29%;border:2px solid var(--edge);box-shadow:inset 0 3px 0 rgba(255,255,255,0.58),inset 0 -3px 0 rgba(0,0,0,0.08),0 6px 0 var(--lip2),0 8px 0 var(--edge);transition:transform 140ms var(--ease-out)}
+.dv-node:before{content:"";inset:14% -6% 2%;background:var(--lip2);box-shadow:0 4px 0 var(--edge),0 10px 0 rgba(78,55,41,0.20),0 14px 12px rgba(34,24,14,0.16)}
+.dv-current:before{box-shadow:0 4px 0 var(--edge),0 9px 0 rgba(255,255,255,0.72),0 14px 24px rgba(58,91,199,0.58)}
+.dv-node:active .dv-cap{transform:translateY(5px) scale(0.97)}
+.dv-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap;padding:4px 12px;line-height:1.3;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 2px 0 rgba(78,55,41,0.22),0 4px 10px rgba(35,44,66,0.10)}
+
+/* Koro Companion — Always Framed Toward Center */
+.dv-friend{position:absolute;bottom:-4px;width:96px;pointer-events:none;z-index:3}
+.dv-friend-left{right:calc(100% + 10px);left:auto}
+.dv-friend-right{left:calc(100% + 10px);right:auto}
+.dv-pet,.dv-pet svg{display:block;width:100%;height:auto}
+.dv-call{display:inline-block;color:#3d2e24;background:#ffffff;font-size:13.5px;font-weight:800;padding:5px 12px;border-radius:14px;border:1.5px solid rgba(78,55,41,0.14);box-shadow:0 3px 0 rgba(78,55,41,0.18),0 6px 12px rgba(35,44,66,0.10);position:relative;animation:dvBob 2.8s ease-in-out infinite}
+.dv-call:after{content:'';position:absolute;bottom:-5px;left:44%;border-top:6px solid #ffffff;border-inline:6px solid transparent}
+@media(max-width:767px){
+ .dv-node{width:76px;height:70px;font-size:27px}
+ .dv-friend{width:76px}
+ .dv-friend-left{right:calc(100% + 6px)}
+ .dv-friend-right{left:calc(100% + 6px)}
+ .dv-label,.dv-call{font-size:12px;padding:4px 10px}
+}
+
+/* Tactile Popover Dialog */
+#n5MapStage.n5-shell{position:absolute;inset:0;padding:0;pointer-events:none;background:none;z-index:6;max-width:none;width:100%;min-height:0}
+#n5MapStage .n5-node-popover{pointer-events:auto;max-height:calc(100% - 74px);overflow-y:auto;max-width:322px;scrollbar-width:thin;animation:dvPopIn 170ms var(--ease-out) both}
+@keyframes dvPopIn{from{opacity:0;transform:translateX(-50%) translateY(5px) scale(0.95)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+#n5MapStage .n5-pop-arrow{left:var(--pin);top:-8px}
+#n5MapStage .n5-pop-cta{margin-top:12px}
+.dv-chars,.dv-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dv-chars span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800}
+.dv-tools button,.dv-secondary{font-size:12px;min-height:36px;flex-grow:1}
+.dv-secondary{width:100%;margin-top:9px}
+html.is-n5-fullscreen #view-home{visibility:hidden;pointer-events:none}
+html.is-n5-fullscreen #view-n5{position:fixed!important;inset:0;z-index:50;overflow:auto;margin:0!important;max-height:100dvh}
+
+/* Compositor-Only Living Animations (transform + opacity) */
+.dv-sway,.dv-boat,.dv-light,.dv-glow,.dv-wave,.dv-swim,.dv-flake,.dv-steam{transform-box:fill-box;transform-origin:50% 100%}
+.dv-sway{animation:dvSway 5.2s ease-in-out infinite alternate}
+.dv-boat{animation:dvBoat 3.6s ease-in-out infinite alternate;transform-origin:center}
+.dv-light{transform-origin:right center;animation:dvLight 5.4s ease-in-out infinite alternate}
+.dv-flake{fill:var(--flake);animation:dvFall 8.5s linear infinite}
+.dv-glow{animation:dvShine 2.4s ease-in-out infinite alternate}
+.dv-wave{animation:dvWave 3.8s ease-in-out infinite alternate}
+.dv-swim{animation:dvFish 5s ease-in-out infinite alternate}
+.dv-steam{animation:dvSteam 3.2s ease-in-out infinite}
+@keyframes dvFish{from{transform:translateY(8px) rotate(-10deg)}to{transform:translateY(-9px) rotate(11deg)}}
+@keyframes dvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dvSway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+@keyframes dvShine{from{opacity:.66}to{opacity:1}}
+@keyframes dvBoat{from{transform:translateY(3px) rotate(2.2deg)}to{transform:translateY(-3.5px) rotate(-2.2deg)}}
+@keyframes dvLight{0%{opacity:.14;transform:rotate(14deg)}55%{opacity:.88}100%{transform:rotate(-24deg);opacity:.18}}
+@keyframes dvWave{from{transform:translateX(-8px);opacity:.48}to{transform:translateX(8px);opacity:.95}}
+@keyframes dvSteam{0%{opacity:0;transform:translateY(4px)}45%{opacity:.65}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes dvFall{0%{opacity:0;transform:translate(0,-22px)}20%,80%{opacity:.92}100%{opacity:0;transform:translate(26px,56px) rotate(160deg)}}
+.dv-still *,#view-home[inert] .dv-tile *{animation:none!important}
+@media(prefers-reduced-motion:reduce){#homeSessionRows *,#n5MapStage *{animation:none!important;transition:none!important}}
+
+#n5MapStage .dv-fits{overflow:visible}
+#n5MapStage .dv-above .n5-pop-arrow{top:auto;bottom:-9px;transform:translateX(-50%) rotate(225deg)}
+#n5MapStage .dv-centered .n5-pop-arrow{display:none}
+[data-season=winter] .dv-flake,[data-season=summer] .dv-flake{d:path("M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0")}
+[data-season=summer] .dv-flake{stroke:#ffee7b55;stroke-width:5px}
+[data-season=autumn] .dv-flake{d:path("M0 2L-7-1L-4-2L-6-7L-2-5L0-11L2-5L6-7L4-2L7-1Z")}
+
+/* Dark Mode Midnight Slate Shell Parity */
+html[data-theme=dark] body #appMainShell>header,
+html[data-theme=dark] body #appSidebar,
+html[data-theme=dark] body #ngMobileBottomNav,
+html[data-theme=dark] body #homeRightRail>div{background:#152530!important;border-color:#263e4b!important}
+html[data-theme=dark] body #appMainShell>header button{background:#203441!important;border-color:#324b5c!important;color:#edf4f7!important}
+html[data-theme=dark] body #ngJourneyScroller .dv-locked{--cap:#4b607a;--shade:#32455e;--face:#dbe6f9;--edge:#1f2e45;--lip2:#2b3d54}
+html[data-theme=dark] .dv-call{background:#1c303e;color:#edf4f7;border-color:#324b5c}
+html[data-theme=dark] .dv-call:after{border-top-color:#1c303e}
+#homeRightRail .btn-primary{margin-bottom:4px}
+
+html[data-theme] body :is(.n5-bubble-play,.n5-card-play,.n5-play-btn,.n5-audio-btn,.n5-vocab-audio,.n5-audio-clean,.n5-sound-btn){color:var(--accent)!important;background:var(--accent-soft)!important;border-color:var(--accent-border)!important}
+html[data-theme] body :is(.n5-btn-primary,.n5-btn-indigo-main):not(:disabled){background:#3a5bc7!important;border-color:#294598!important;box-shadow:0 4px 0 #233e99!important;color:white!important}
+#appMainShell #topPageSub:empty{display:none}
+#n5MapStage .n5-pop-close{width:36px;height:36px}
+#n5MapStage .n5-pop-title{padding-right:20px}
+.dv-tile:nth-child(2n) .dv-sway,.dv-tile:nth-child(3n) .dv-swim{animation-delay:-2.7s}
+.dv-tile:nth-child(2n) .dv-wave,.dv-tile:nth-child(3n) .dv-boat{animation-delay:-1.8s}
+#homeRightRail #homeRingArc{stroke:#2eaf68}
+#homeRightRail :is(#homeGoalText,#homeKobanToday){color:#238052!important}
+[data-theme=dark] #homeRightRail :is(#homeGoalText,#homeKobanToday){color:#80daa6!important}
+
+/* =====================================================================
+   Build 24.0 · Full-Bleed 100vw x 100dvh Cinematic 3D World + Glass HUD
+   & Smooth Upward-Expanding Navigation Dock (HP, Tablet & Desktop!)
+   ===================================================================== */
+body.trail-open #appSidebar,
+body.trail-open #appMainShell>header,
+body.trail-open #ngMobileBottomNav,
+body.trail-open #trailNav,
+body.trail-open #homeRightRail{display:none!important}
+body.trail-open #appMainShell{margin-left:0!important;padding:0!important;background:transparent!important}
+body.trail-open #appMainShell>main{max-width:none!important;padding:0!important;margin:0!important}
+body.trail-open #homeMainGrid{grid-template-columns:1fr!important;gap:0!important}
+.trail-open #ngJourneyScroller{overflow:hidden!important;background:transparent!important}
+#homeSessionRows.ng3d-stage-host{position:relative;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ng3d-canvas-box{position:absolute;inset:0;width:100%;height:100%}
+.ng3d-canvas-box canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.ng3d-canvas-box canvas:active{cursor:grabbing}
+
+/* Glass Surface Tokens for Light / Warm / Dark Midnight Slate */
+#homeSessionRows.ng3d-stage-host{
+  --g-bg:rgba(255,252,246,0.80);
+  --g-bg-strong:rgba(255,252,247,0.94);
+  --g-border:rgba(255,255,255,0.68);
+  --g-ring:rgba(36,46,68,0.12);
+  --g-shadow:0 12px 32px rgba(22,32,52,0.18),0 1px 0 rgba(255,255,255,0.75) inset;
+  --g-ink:#1f283c;
+  --g-muted:#556279;
+}
+html[data-theme=dark] #homeSessionRows.ng3d-stage-host{
+  --g-bg:rgba(15,28,38,0.78);
+  --g-bg-strong:rgba(18,33,44,0.94);
+  --g-border:rgba(152,181,255,0.22);
+  --g-ring:rgba(0,0,0,0.42);
+  --g-shadow:0 16px 38px rgba(0,0,0,0.48),0 1px 0 rgba(255,255,255,0.08) inset;
+  --g-ink:#eef4f8;
+  --g-muted:#a4bad0;
+}
+
+/* Floating Glass Top HUD */
+.ng3d-hud-top{
+  position:absolute;top:max(12px,env(safe-area-inset-top,12px));left:14px;right:14px;z-index:7;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  pointer-events:none;
+}
+.ng3d-hud-left,.ng3d-hud-right{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.ng3d-glass-pill,.ng3d-glass-icon{
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:var(--g-bg);color:var(--g-ink);
+  border:1.5px solid var(--g-border);
+  box-shadow:var(--g-shadow);
+  border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;font-weight:800;font-size:13.5px;
+  transition:transform 140ms var(--ease-out),background-color 160ms var(--ease-out),border-color 160ms var(--ease-out);
+}
+.ng3d-glass-pill{padding:5px 14px 5px 8px;cursor:pointer}
+.ng3d-glass-icon{width:44px;height:44px;padding:0;font-size:16px;cursor:pointer}
+.ng3d-glass-icon[aria-pressed=true]{border-color:rgba(58,91,199,0.55);background:var(--g-bg-strong)}
+.ng3d-glass-pill:active,.ng3d-glass-icon:active{transform:scale(0.95)}
+.ng3d-zone-wrap{position:relative}
+.ng3d-zone-badge{
+  width:32px;height:32px;border-radius:999px;display:grid;place-items:center;
+  background:#3a5bc7;color:#fff;font-size:15px;font-weight:900;
+  box-shadow:0 2px 6px rgba(58,91,199,0.38);
+}
+.ng3d-zone-meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.ng3d-zone-meta strong{font-size:13.5px;font-weight:900;color:var(--g-ink)}
+.ng3d-zone-meta small{font-size:11px;font-weight:700;color:var(--g-muted)}
+.ng3d-chev{width:16px;height:16px;color:var(--g-muted);transition:transform 200ms var(--ease-out)}
+.ng3d-zone-trigger[aria-expanded=true] .ng3d-chev{transform:rotate(180deg)}
+
+/* Zone Quick-Jump Dropdown */
+.ng3d-zone-menu{
+  position:absolute;top:calc(100% + 8px);left:0;min-width:230px;
+  padding:8px;border-radius:20px;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:var(--g-bg-strong);border:1.5px solid var(--g-border);box-shadow:var(--g-shadow);
+  display:flex;flex-direction:column;gap:4px;
+  opacity:0;pointer-events:none;transform:translateY(-8px) scale(0.96);transform-origin:top left;
+  transition:opacity 200ms var(--ease-out),transform 220ms cubic-bezier(0.22,1,0.36,1);
+}
+.ng3d-zone-menu.is-open{opacity:1;pointer-events:auto;transform:none}
+.ng3d-zone-menu button{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:14px;
+  border:0;background:transparent;color:var(--g-ink);text-align:left;cursor:pointer;font-weight:800;font-size:13.5px;
+  transition:background-color 140ms var(--ease-out);
+}
+.ng3d-zone-menu button:hover{background:rgba(58,91,199,0.12)}
+.ng3d-zone-menu b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(58,91,199,0.14);color:var(--accent);font-size:15px}
+.ng3d-zone-menu span{display:flex;flex-direction:column;line-height:1.2}
+.ng3d-zone-menu small{font-size:11px;font-weight:700;color:var(--g-muted)}
+
+.ng3d-active-pill{padding:0 14px;gap:6px;color:var(--accent)}
+.ng3d-active-pill svg{width:16px;height:16px}
+.ng3d-stats-pill{padding:0 14px;gap:10px;cursor:default;font-variant-numeric:tabular-nums}
+.ng3d-stat-sep{width:1px;height:16px;background:var(--g-ring)}
+.ng3d-stat-exp b{color:#d98b16}
+.ng3d-stat-koban b{color:#1f945c}
+html[data-theme=dark] .ng3d-stat-exp b{color:#ffd268}
+html[data-theme=dark] .ng3d-stat-koban b{color:#7ee6ac}
+
+.ng3d-stat-exp,.ng3d-stat-koban{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.ng3d-zone-meta strong,.ng3d-zone-meta small{white-space:nowrap}
+
+@media(max-width:640px){
+  .ng3d-hud-top{top:max(10px,env(safe-area-inset-top,10px));left:10px;right:10px;gap:6px;align-items:center}
+  .ng3d-hud-left,.ng3d-hud-right{gap:5px}
+  .ng3d-glass-pill{min-height:38px;padding:3px 9px 3px 5px;font-size:12px}
+  .ng3d-glass-icon{width:38px;height:38px;font-size:14px}
+  .ng3d-active-pill span{display:none}
+  .ng3d-active-pill{width:38px;padding:0}
+  .ng3d-stats-pill{padding:0 9px;gap:6px;font-size:11.5px}
+  .ng3d-zone-badge{width:26px;height:26px;font-size:13px}
+  .ng3d-zone-meta strong{font-size:12px}
+  .ng3d-zone-meta small{font-size:10px}
+}
+@media(max-width:440px){
+  #ng3dFxBtn{display:none}
+  .ng3d-zone-meta small{display:none}
+  .ng3d-glass-pill{padding:3px 8px 3px 5px;gap:5px}
+}
+
+/* =====================================================================
+   Bottom-Left Floating Expandable Dock (Smooth Upward Spring Animation!)
+   ===================================================================== */
+.ng3d-dock-wrap{
+  position:absolute;left:14px;bottom:max(16px,env(safe-area-inset-bottom,16px));z-index:8;
+  display:block;pointer-events:auto;
+}
+.ng3d-dock-fab{
+  display:inline-flex;align-items:center;gap:9px;
+  min-height:48px;padding:6px 16px 6px 8px;border-radius:999px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:var(--g-bg-strong);color:var(--g-ink);
+  border:1.5px solid var(--g-border);box-shadow:var(--g-shadow);
+  font-size:14px;font-weight:900;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 180ms var(--ease-out);
+}
+.ng3d-dock-fab:active{transform:scale(0.95)}
+.ng3d-fab-ico{
+  width:34px;height:34px;border-radius:999px;display:grid;place-items:center;
+  background:#3a5bc7;color:#fff;box-shadow:0 3px 10px rgba(58,91,199,0.42);
+}
+.ng3d-fab-ico svg{width:18px;height:18px}
+.ng3d-fab-up{width:16px;height:16px;color:var(--g-muted);transition:transform 260ms cubic-bezier(0.22,1,0.36,1)}
+.ng3d-dock-wrap.is-open .ng3d-fab-up{transform:rotate(180deg)}
+
+/* Smooth Upward-Expanding Floating Glass Menu Panel */
+.ng3d-dock-panel{
+  position:absolute;left:0;bottom:calc(100% + 12px);
+  width:min(330px,calc(100vw - 28px));
+  max-height:min(76dvh,540px);overflow-y:auto;scrollbar-width:thin;
+  padding:14px;border-radius:24px;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  background:var(--g-bg-strong);color:var(--g-ink);
+  border:1.5px solid var(--g-border);box-shadow:0 24px 64px rgba(14,22,38,0.28);
+  opacity:0;pointer-events:none;
+  transform:translateY(22px) scale(0.92);transform-origin:bottom left;
+  transition:opacity 220ms var(--ease-out),transform 300ms cubic-bezier(0.22,1,0.36,1);
+}
+.ng3d-dock-wrap.is-open .ng3d-dock-panel{
+  opacity:1;pointer-events:auto;transform:translateY(0) scale(1);
+}
+.ng3d-dock-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g-ring)}
+.ng3d-dock-brand{display:flex;align-items:center;gap:10px}
+.ng3d-dock-brand>span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#3a5bc7;color:#fff;font-weight:900;font-size:16px}
+.ng3d-dock-brand strong{display:block;font-size:14.5px;font-weight:900;line-height:1.15}
+.ng3d-dock-brand small{display:block;font-size:11px;font-weight:700;color:var(--g-muted)}
+.ng3d-dock-close{width:32px;height:32px;border-radius:999px;border:1px solid var(--g-ring);background:transparent;color:var(--g-ink);font-size:18px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+
+.ng3d-dock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.ng3d-dock-grid button{
+  display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:14px;
+  border:1.5px solid var(--g-ring);background:rgba(128,145,175,0.08);
+  color:var(--g-ink);font-size:13px;font-weight:800;cursor:pointer;text-align:left;
+  transition:transform 120ms var(--ease-out),background-color 150ms var(--ease-out),border-color 150ms var(--ease-out);
+}
+.ng3d-dock-grid button:hover{background:rgba(58,91,199,0.14);border-color:rgba(58,91,199,0.4)}
+.ng3d-dock-grid button.is-cur{background:#3a5bc7;color:#fff;border-color:#2b49a6;box-shadow:0 3px 0 #233e99}
+.ng3d-dock-grid button:active{transform:scale(0.96)}
+
+.ng3d-dock-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ng3d-dock-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--g-muted)}
+.ng3d-seg{display:flex;gap:5px;flex-wrap:wrap}
+#ng3dDockSeason{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#ng3dDockSeason button{padding:0 4px;font-size:11px;white-space:nowrap}
+.ng3d-seg button{
+  flex:1 1 auto;min-height:34px;padding:0 9px;border-radius:11px;
+  border:1px solid var(--g-ring);background:rgba(128,145,175,0.09);
+  color:var(--g-ink);font-size:12px;font-weight:800;cursor:pointer;
+}
+.ng3d-seg button.is-on{background:#3a5bc7;color:#fff;border-color:#2b49a6}
+
+.ng3d-dock-auth{
+  width:100%;margin-top:4px;padding:10px 12px;border-radius:15px;
+  border:1.5px solid var(--g-ring);background:rgba(58,91,199,0.10);
+  color:var(--g-ink);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.ng3d-auth-av{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#1f283c;color:#fff;font-size:12px;font-weight:900}
+
+/* Fullscreen 3D Welcome Mode */
+.ng3d-welcome{position:absolute;inset:0;z-index:9;pointer-events:none;display:flex;align-items:center;padding:clamp(20px,5vw,56px)}
+.ng3d-welcome.hidden{display:none!important}
+.ng3d-welcome-card{
+  pointer-events:auto;max-width:440px;width:min(100%,440px);
+  padding:clamp(22px,3vw,34px);border-radius:26px;
+  background:var(--g-bg-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1.5px solid var(--g-border);box-shadow:0 24px 60px rgba(24,33,56,0.22);
+  color:var(--g-ink);animation:ng3dSlideUp 380ms var(--ease-out) both;
+}
+@keyframes ng3dSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ng3d-w-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.ng3d-w-kicker span{width:8px;height:8px;border-radius:999px;background:#e8422b;box-shadow:0 0 0 4px rgba(232,66,43,0.18)}
+.ng3d-welcome-card h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:900;letter-spacing:-.025em;margin:0 0 12px;color:var(--g-ink)}
+.ng3d-welcome-card h1 em{font-style:normal;color:#e03e24}
+.ng3d-welcome-card p{font-size:clamp(14px,1.35vw,15.5px);line-height:1.6;margin:0 0 22px;color:var(--g-muted)}
+.ng3d-w-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ng3d-w-start{flex:1 1 200px;min-height:48px;padding:0 20px;border-radius:16px;font-size:15px;font-weight:800;border:2px solid #2b49a6;cursor:pointer}
+.ng3d-w-login{flex:0 1 auto;width:auto!important;margin-top:0!important;min-height:48px!important;padding:0 18px!important;border-radius:16px!important;font-size:14px!important}
+@media(max-width:767px){
+  .ng3d-welcome{align-items:flex-end;justify-content:center;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+  .ng3d-welcome-card{max-width:100%;padding:20px 18px;border-radius:22px}
+  .ng3d-welcome-card h1{font-size:27px}
+  .ng3d-welcome-card p{font-size:13.5px;margin-bottom:16px}
+  .ng3d-w-login{flex:1 1 130px}
+}
+
+/* Bottom-Right Floating 3D Controls (Orbit, Stasiun Kereta, Kamar Koro 360°) */
+.ng3d-tools{position:absolute;right:14px;bottom:max(16px,env(safe-area-inset-bottom,16px));z-index:6;display:flex;flex-direction:column;gap:9px;pointer-events:auto}
+.ng3d-tool-btn{
+  width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:var(--g-bg);color:var(--g-ink);
+  border:1.5px solid var(--g-border);box-shadow:var(--g-shadow);
+  cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms var(--ease-out),color 140ms var(--ease-out);
+}
+.ng3d-tool-btn svg{width:21px;height:21px}
+.ng3d-tool-btn[aria-pressed=true]{background:#3a5bc7;color:#fff;border-color:#26429c;box-shadow:0 4px 16px rgba(58,91,199,0.42)}
+.ng3d-tool-btn:active{transform:scale(0.94)}
+@media(max-width:640px){
+  .ng3d-dock-wrap{left:10px;bottom:max(12px,env(safe-area-inset-bottom,12px))}
+  .ng3d-tools{right:10px;bottom:max(12px,env(safe-area-inset-bottom,12px));gap:8px}
+  .ng3d-tool-btn{width:42px;height:42px;border-radius:14px}
+}
+
+/* Floating Hint Toast */
+.ng3d-toast{
+  position:absolute;left:50%;top:68px;z-index:7;
+  transform:translate(-50%,-10px);opacity:0;pointer-events:none;
+  max-width:min(90%,380px);text-align:center;
+  padding:8px 16px;border-radius:999px;
+  font-size:13px;font-weight:800;line-height:1.35;
+  background:rgba(20,29,44,0.90);color:#fff;
+  box-shadow:0 10px 26px rgba(15,24,38,0.28);
+  transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);
+}
+.ng3d-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Cutscene Bar */
+.ng3d-trip-bar{
+  position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom,20px));z-index:7;
+  transform:translateX(-50%);display:none;align-items:center;gap:12px;
+  padding:10px 14px 10px 18px;border-radius:999px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:var(--g-bg-strong);color:var(--g-ink);
+  border:1.5px solid var(--g-border);box-shadow:var(--g-shadow);
+  font-size:13.5px;font-weight:800;white-space:nowrap;
+}
+.ng3d-trip-bar.show{display:inline-flex}
+.ng3d-trip-bar button{padding:7px 14px;border-radius:999px;border:0;background:#3a5bc7;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
+
+/* Kamar Koro 360° Interactive Viewer Bar */
+.ng3d-room-bar{
+  position:absolute;inset:0;z-index:6;pointer-events:none;
+  display:none;flex-direction:column;justify-content:space-between;
+  padding:max(14px,env(safe-area-inset-top,14px)) 14px max(16px,env(safe-area-inset-bottom,16px));
+}
+.ng3d-room-bar.show{display:flex}
+.ng3d-room-top,.ng3d-room-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ng3d-room-bottom{flex-direction:column;align-items:center;gap:8px}
+.ng3d-room-hint{font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;backdrop-filter:blur(14px);background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-border)}
+.ng3d-pill-btn,.ng3d-pick button{
+  pointer-events:auto;min-height:40px;padding:0 15px;border-radius:999px;
+  font-size:12.5px;font-weight:800;cursor:pointer;
+  backdrop-filter:blur(16px);background:var(--g-bg);color:var(--g-ink);
+  border:1.5px solid var(--g-border);box-shadow:var(--g-shadow);
+  transition:background-color 140ms var(--ease-out),color 140ms var(--ease-out),transform 120ms var(--ease-out);
+}
+.ng3d-pick{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.ng3d-pick button.is-on{background:#3a5bc7;color:#fff;border-color:#26429c}
+@media(max-width:767px){
+  .ng3d-room-bar{padding:12px 10px 14px}
+  .ng3d-pill-btn,.ng3d-pick button{min-height:35px;padding:0 11px;font-size:11.5px}
+}
+
+

@@ -1,0 +1,450 @@
+/* =====================================================================
+ * assets/kana-learning/living-kingdom-v120.css — NIHONGOGACOR BUILD 12.0
+ * KORO LIVING KINGDOM — Checkpoints, Interactive Treasure Chest,
+ * Biome Unit Gates, Ambient VFX & Contextual Transitions.
+ * ===================================================================== */
+
+/* ==================== BIOME UNIT GATE LANDMARK ==================== */
+.ng-v120-gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ht-ink, #263D37);
+  border: 1.5px solid #D4DDD0;
+  border-bottom: 4px solid #BFC9B9;
+  box-shadow: 0 6px 18px rgba(34, 58, 44, 0.11);
+  max-width: min(360px, calc(100% - 20px));
+}
+[data-theme="warm"] .ng-v120-gate {
+  background: rgba(255, 253, 248, 0.96);
+  border-color: #DCD4C2;
+  border-bottom-color: #C4BAA4;
+}
+[data-theme="dark"] .ng-v120-gate {
+  background: rgba(27, 40, 35, 0.96);
+  color: #EEF5F0;
+  border-color: #364C43;
+  border-bottom-color: #16221D;
+}
+.ng-v120-gate-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #EDF5EE;
+  border: 1px solid #CFE0D2;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-v120-gate-ico {
+  background: #E8F4FA;
+  border-color: #C2DEEE;
+}
+[data-theme="dark"] .ng-v120-gate-ico {
+  background: rgba(66, 134, 108, 0.24);
+  border-color: rgba(102, 180, 148, 0.32);
+}
+.ng-v120-gate-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.ng-v120-gate-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.18;
+}
+.ng-v120-gate-meta small {
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ht-tile-active, #278B70);
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-v120-gate-meta small {
+  color: #267896;
+}
+[data-theme="dark"] .ng-v120-gate-meta small {
+  color: #7AD6B5;
+}
+.ng-v120-gate-meta strong {
+  font-size: 13.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ng-v120-gate-count {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 850;
+  background: #E8F3EB;
+  color: #1F5B42;
+  white-space: nowrap;
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-v120-gate-count {
+  background: #E2F1F7;
+  color: #1A5268;
+}
+[data-theme="dark"] .ng-v120-gate-count {
+  background: rgba(54, 156, 127, 0.25);
+  color: #DDF7E9;
+}
+
+/* ==================== INTERACTIVE 2.5D TREASURE CHEST ==================== */
+.ng-v120-chest-row {
+  min-height: 112px;
+}
+.ng-v120-chest-btn {
+  position: relative;
+  width: 78px;
+  height: 70px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  transition: transform 110ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ng-v120-chest-btn:focus-visible {
+  outline: 3px solid var(--ht-gold, #F6CA65);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+.ng-v120-chest-btn:active {
+  transform: translateY(2px) scale(0.96);
+}
+.ng-v120-chest-btn.is-available .ng-v120-chest-svg {
+  animation: ngChestReady 2.8s ease-in-out infinite;
+  transform-origin: 50% 82%;
+}
+.ng-v120-chest-btn .ng-v120-chest-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  transition: transform 320ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+.ng-v120-chest-btn .ng-v120-chest-coins {
+  opacity: 0;
+  transform: translateY(10px) scale(0.65);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(0.2, 1.25, 0.36, 1), opacity 220ms ease;
+}
+.ng-v120-chest-btn.is-opening .ng-v120-chest-svg {
+  animation: none !important;
+}
+.ng-v120-chest-btn.is-opening .ng-v120-chest-lid {
+  transform: translateY(-8px) rotate(-26deg);
+}
+.ng-v120-chest-btn.is-opening .ng-v120-chest-coins {
+  opacity: 1;
+  transform: translateY(-10px) scale(1.08);
+}
+.ng-v120-chest-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ngChestAura 2.4s ease-in-out infinite;
+}
+.ng-v120-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ngChestSpark 2.1s ease-in-out infinite;
+}
+.ng-v120-spark.s2 {
+  animation-delay: -1.05s;
+}
+.ng-v120-chest-tag {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 900;
+  background: #F6CA65;
+  color: #5C3A08;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(130, 88, 18, 0.28);
+  pointer-events: none;
+}
+.ng-v120-chest-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ht-ink, #263D37);
+  border: 1px solid #D4DBC9;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(38, 61, 55, 0.08);
+}
+.ng-v120-chest-cap.is-available {
+  background: #FFF2C9;
+  color: #6B460E;
+  border-color: #E7C266;
+}
+.ng-v120-chest-cap.is-claimed {
+  background: #E6F4EB;
+  color: #1F5B42;
+  border-color: #B9DEC4;
+}
+[data-theme="dark"] .ng-v120-chest-cap {
+  background: rgba(25, 36, 32, 0.94);
+  color: #EEF5F0;
+  border-color: #344A41;
+}
+
+/* Flying Koban Coins VFX */
+.ng-v120-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 190;
+}
+.ng-v120-flying-coin {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #FFE68A 0%, #E7AE34 100%);
+  color: #633F06;
+  border: 2px solid #FFF7D6;
+  box-shadow: 0 3px 10px rgba(120, 78, 12, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  opacity: 0;
+}
+
+/* ==================== CHALLENGE / MASTERY MONUMENT ==================== */
+.ng-ht-medallion.is-review {
+  background: linear-gradient(180deg, #FBFDFB 0%, #EAF4EE 100%);
+  border: 1.5px solid #B9D9C6;
+  border-bottom: 4px solid #8EBDA2;
+  color: #1E543D;
+  border-radius: 16px;
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-ht-medallion.is-review {
+  background: linear-gradient(180deg, #FAFDFF 0%, #E5F2F8 100%);
+  border-color: #B6D7E8;
+  border-bottom-color: #82B5CE;
+  color: #1B526B;
+}
+[data-theme="dark"] .ng-ht-medallion.is-review {
+  background: #233830;
+  border-color: #3C6353;
+  border-bottom-color: #15241E;
+  color: #DDF5E8;
+}
+
+/* ==================== BIOME UNLOCK BANNER ==================== */
+.ng-v120-unlock-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translate(-50%, -18px) scale(0.95);
+  opacity: 0;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 18px 10px 11px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #263D37;
+  border: 1.5px solid #C8D9CB;
+  border-bottom: 4px solid #9FC2A7;
+  box-shadow: 0 14px 32px rgba(20, 42, 30, 0.22);
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1.25, 0.36, 1), opacity 220ms ease;
+}
+[data-theme="dark"] .ng-v120-unlock-banner {
+  background: #1E2E28;
+  color: #EEF5F0;
+  border-color: #39574B;
+  border-bottom-color: #121D18;
+}
+.ng-v120-unlock-banner.is-in {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.ng-v120-ub-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #EAF5ED;
+  display: grid;
+  place-items: center;
+}
+.ng-v120-ub-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.ng-v120-ub-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.ng-v120-ub-txt small {
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #278B70;
+}
+.ng-v120-ub-txt strong {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* ==================== GRAND CEREMONIAL GRADUATION LANDMARK ==================== */
+.ng-ht-grad-card {
+  border-radius: 24px !important;
+  border-width: 1.5px !important;
+  border-bottom-width: 5px !important;
+  padding: 24px 20px !important;
+  background: linear-gradient(180deg, #FFFDF7 0%, #F7EFE0 100%) !important;
+  border-color: #DFD2B6 !important;
+  border-bottom-color: #C3B089 !important;
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-ht-grad-card {
+  background: linear-gradient(180deg, #FAFDFF 0%, #E6F2F8 100%) !important;
+  border-color: #C5DDEB !important;
+  border-bottom-color: #93BBD1 !important;
+}
+[data-theme="dark"] .ng-ht-grad-card {
+  background: linear-gradient(180deg, #21302A 0%, #192520 100%) !important;
+  border-color: #364D44 !important;
+  border-bottom-color: #101915 !important;
+  color: #EEF5F0 !important;
+}
+[data-theme="dark"] .ng-ht-grad-card p {
+  color: #B4C8BD !important;
+}
+.ng-v120-grad-crest {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  background: rgba(246, 202, 101, 0.22);
+  border: 1.5px solid rgba(193, 145, 52, 0.42);
+  display: grid;
+  place-items: center;
+}
+.ng-v120-grad-crest svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ==================== LIVING KINGDOM AMBIENT ANIMATIONS ==================== */
+.ng-v120-cloud {
+  animation: ngCloudDrift 26s ease-in-out infinite;
+}
+.ng-v120-cloud.is-slow {
+  animation-duration: 34s;
+  animation-delay: -11s;
+}
+.ng-v120-firefly {
+  animation: ngFirefly 4.2s ease-in-out infinite;
+}
+.ng-v120-firefly.is-alt {
+  animation-duration: 5.4s;
+  animation-delay: -2.1s;
+}
+.ng-v120-beam {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: ngBeamSweep 9s ease-in-out infinite;
+}
+.ng-lw-koi.is-koi-b {
+  animation-duration: 13.5s;
+  animation-delay: -4.2s;
+}
+
+@keyframes ngChestReady {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  12% { transform: translateY(-2px) rotate(-2deg); }
+  22% { transform: translateY(-3px) rotate(2.2deg); }
+  32% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes ngChestAura {
+  0%, 100% { opacity: 0.65; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes ngChestSpark {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes ngCloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+}
+@keyframes ngFirefly {
+  0%, 100% { opacity: 0.15; transform: translate(0, 0) scale(0.8); }
+  50% { opacity: 0.92; transform: translate(5px, -8px) scale(1.2); }
+}
+@keyframes ngBeamSweep {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.78; }
+}
+
+.ng-ht-stage.is-lw-paused .ng-v120-cloud,
+.ng-ht-stage.is-lw-paused .ng-v120-firefly,
+.ng-ht-stage.is-lw-paused .ng-v120-beam,
+.ng-ht-stage.is-lw-paused .ng-v120-chest-svg,
+.ng-ht-stage.is-lw-paused .ng-v120-chest-aura,
+.ng-ht-stage.is-lw-paused .ng-v120-spark {
+  animation-play-state: paused !important;
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  #appMainShell > header [id*="PageTag"],
+  #appMainShell > header [id*="crumb"],
+  #appMainShell > header nav,
+  #appMainShell > header .text-sm,
+  #appMainShell > header span {
+    white-space: nowrap;
+  }
+  #desktopPageTag,
+  #mobilePageTag {
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .ng-v120-chest-btn { width: 68px; height: 62px; }
+  .ng-v120-chest-svg { width: 60px; height: 54px; }
+  .ng-v120-gate { max-width: calc(100% - 12px); padding: 6px 12px 6px 7px; }
+  .ng-v120-gate-ico { width: 30px; height: 30px; }
+  .ng-v120-gate-meta strong { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-v120-cloud,
+  .ng-v120-firefly,
+  .ng-v120-beam,
+  .ng-v120-chest-svg,
+  .ng-v120-chest-aura,
+  .ng-v120-spark {
+    animation: none !important;
+  }
+  .ng-v120-unlock-banner,
+  .ng-v120-chest-btn .ng-v120-chest-lid,
+  .ng-v120-chest-btn .ng-v120-chest-coins {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,2651 @@
+[
+  {
+    "id": "VIS-B01-V007",
+    "refs": [
+      "B01-V007"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of guru (sebutan); clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V007.png",
+    "web": "VIS-B01-V007.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "PILOT_REUSE",
+    "master_path_in_pkg": "pilot_reuse/master/visual/VIS-B01-V007.png",
+    "web_path_in_pkg": "pilot_reuse/web/visual/VIS-B01-V007.webp",
+    "master_sha256": "41d387ada1fd4f2552b5bd322c64dbf0606d3915809dbc62eadcc0183a1446c8",
+    "web_sha256": "e237f0fe91c1d09d035f66e9b6b3439095faf4a23d9e1095c65fef0ba97ca7da",
+    "package": "NIHONGOGACOR_B01_PILOT_PRODUCTION.zip",
+    "runtime_path": "media/visual/VIS-B01-V007.webp"
+  },
+  {
+    "id": "VIS-B01-V008",
+    "refs": [
+      "B01-V008"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of guru (profesi); clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V008.png",
+    "web": "VIS-B01-V008.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "PILOT_REUSE",
+    "master_path_in_pkg": "pilot_reuse/master/visual/VIS-B01-V008.png",
+    "web_path_in_pkg": "pilot_reuse/web/visual/VIS-B01-V008.webp",
+    "master_sha256": "142c144f1895f367630a1b3a97c6592180b66b68e6b304d001d4c5fc1cbfc365",
+    "web_sha256": "94f3a3f64636db248e66aaf287d0bdb74817361f17a4e61596b7c9928ec00148",
+    "package": "NIHONGOGACOR_B01_PILOT_PRODUCTION.zip",
+    "runtime_path": "media/visual/VIS-B01-V008.webp"
+  },
+  {
+    "id": "VIS-B01-V009",
+    "refs": [
+      "B01-V009"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of pelajar atau mahasiswa; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V009.png",
+    "web": "VIS-B01-V009.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V009.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V009.webp",
+    "master_sha256": "cc0bc5e79a19c4ba7171bee34adaea10c855360636a6c00c6b8abf899145d293",
+    "web_sha256": "2140334c720d69ea6b92e2c341f7bfaa31ca8b051b60ace39d8187c212713438",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V009.webp"
+  },
+  {
+    "id": "VIS-B01-V010",
+    "refs": [
+      "B01-V010"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of karyawan perusahaan; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V010.png",
+    "web": "VIS-B01-V010.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V010.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V010.webp",
+    "master_sha256": "377ffe571caa290e861973cf9763b7dafaf683640e67317fc23fe22289718b63",
+    "web_sha256": "50798410c08737371ad94404cac0362c5b68cd37da993519fac7add2e4b5c80a",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V010.webp"
+  },
+  {
+    "id": "VIS-B01-V011",
+    "refs": [
+      "B01-V011"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of anggota atau karyawan perusahaan; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V011.png",
+    "web": "VIS-B01-V011.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V011.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V011.webp",
+    "master_sha256": "508aa4e3acbecc71158a7d6ecbc52a2a09674bb73a42a393d8e0fe1f4bf2f954",
+    "web_sha256": "11172512033dfdf3648c6e7f06650b989d0c94fb3757f31fa0543717399a3b7c",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V011.webp"
+  },
+  {
+    "id": "VIS-B01-V012",
+    "refs": [
+      "B01-V012"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of pegawai bank; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V012.png",
+    "web": "VIS-B01-V012.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V012.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V012.webp",
+    "master_sha256": "103fa51f1b631667448f5716824e54458e36c2ae865f16b2fa36dc994b9b4ad0",
+    "web_sha256": "f3e9e38b5f80770abd89407c2b032613611ed97586d6695c2bc04f93b03f1dec",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V012.webp"
+  },
+  {
+    "id": "VIS-B01-V013",
+    "refs": [
+      "B01-V013"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of dokter; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V013.png",
+    "web": "VIS-B01-V013.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V013.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V013.webp",
+    "master_sha256": "e1304a5f7f6424029a9b6364befabab2b149d84b029d60620a1c57f282c69cd4",
+    "web_sha256": "1777cd0d60fdd38b64cfa6b2c6ae0c61fafb732770aae32760b081bb59070bdf",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V013.webp"
+  },
+  {
+    "id": "VIS-B01-V014",
+    "refs": [
+      "B01-V014"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of peneliti; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V014.png",
+    "web": "VIS-B01-V014.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V014.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V014.webp",
+    "master_sha256": "075d3e7aade324960ef1db6293cf7a5069386c53b28773be20ddd4fe08d12727",
+    "web_sha256": "08d634b882396e0266e6961167c0667a99d712533091e6d37e07199b06451d43",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V014.webp"
+  },
+  {
+    "id": "VIS-B01-V015",
+    "refs": [
+      "B01-V015"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of universitas; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V015.png",
+    "web": "VIS-B01-V015.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V015.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V015.webp",
+    "master_sha256": "628c17a24a9c1af188760ad1861cbe42ee5f72fef7a6f181c4fe870d78224bc6",
+    "web_sha256": "84173ad133447b2f82f4e0a96a45fe02aa3069f52055388df9e5e60be2874903",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V015.webp"
+  },
+  {
+    "id": "VIS-B01-V016",
+    "refs": [
+      "B01-V016"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of rumah sakit; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V016.png",
+    "web": "VIS-B01-V016.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "cutout",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-V016.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V016.webp",
+    "master_sha256": "1b2f042526bca48f863de617083d3771ee0ec25203516c19e82ee45f9d7fd5e5",
+    "web_sha256": "e090bf8e28ec19e01c6e395e34ffda46bfb6dafcfc071b63e58953110fb93497",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V016.webp"
+  },
+  {
+    "id": "VIS-B01-V017",
+    "refs": [
+      "B01-V017"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Jepang; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V017.png",
+    "web": "VIS-B01-V017.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V017.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V017.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V017.svg",
+    "master_sha256": "542906c8b10ce9f0cffd444039713f72673ed0e99c3a1813a9c855529b32122a",
+    "web_sha256": "3c97e7fba7218abe51e5ed4a6785d7e8a1401dd3052c63c76b5485e57bb622ca",
+    "svg_sha256": "e7107f25e36875ba5fac236700e081f673c18eac78d1b9ec2838d8a9f392046b",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V017.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V017.svg"
+  },
+  {
+    "id": "VIS-B01-V018",
+    "refs": [
+      "B01-V018"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Indonesia; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V018.png",
+    "web": "VIS-B01-V018.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V018.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V018.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V018.svg",
+    "master_sha256": "03489bcfdf979f6cca82a2561d7c9aa81bf36a74dd866c95c09729a230512232",
+    "web_sha256": "d3f8d75725df3436ef4e89e551448cdf32a496b77fe2d94ac592507cbb85f9e9",
+    "svg_sha256": "427e614ced0024208fae7bd4f3c76d1aba03301318ff25bf064766b77df32efe",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V018.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V018.svg"
+  },
+  {
+    "id": "VIS-B01-V019",
+    "refs": [
+      "B01-V019"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Amerika Serikat; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V019.png",
+    "web": "VIS-B01-V019.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V019.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V019.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V019.svg",
+    "master_sha256": "8cd4318173b2d281a7e70e8175ee7c8e5d019561b12b15a3dc6470d641c1cd1e",
+    "web_sha256": "ac90d0a37c1520227c9a2ddac0498c4c4c4d383948e1fe66b1c03f8782d64caf",
+    "svg_sha256": "11f0a3a94b2c3a043bbaf4f70e7bd720217977cb5eb5cdf7aa3d3df747d8df2c",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V019.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V019.svg"
+  },
+  {
+    "id": "VIS-B01-V020",
+    "refs": [
+      "B01-V020"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Inggris; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V020.png",
+    "web": "VIS-B01-V020.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V020.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V020.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V020.svg",
+    "master_sha256": "40312b877f1e8a4df3d1513b2e8606b4a12795a882b2e9f7eac6922bce5007ec",
+    "web_sha256": "97cde1e8eea508e7df516a3ae159aa280c308f599b6bd1ab8d806adbd3ec21d8",
+    "svg_sha256": "78b9172fa984c4a099efe8eb9766d135c8cb791960a19380ee2a5a25ca290cc8",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V020.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V020.svg"
+  },
+  {
+    "id": "VIS-B01-V021",
+    "refs": [
+      "B01-V021"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of India; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V021.png",
+    "web": "VIS-B01-V021.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V021.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V021.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V021.svg",
+    "master_sha256": "6479bc2160b76136fb6158bfb3924a327a7ccb601a29dd53f2cbefb52b2ee331",
+    "web_sha256": "67dfea8dd6f6c9e4073907ff6282a1b47e75669e216c12c841ef604d1a002169",
+    "svg_sha256": "4bac7017c227068d5a6ff78946726bd207197625eb250c6633be02c3065cb8a9",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V021.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V021.svg"
+  },
+  {
+    "id": "VIS-B01-V022",
+    "refs": [
+      "B01-V022"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Korea Selatan; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V022.png",
+    "web": "VIS-B01-V022.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V022.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V022.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V022.svg",
+    "master_sha256": "a42b163ff50879cd74f21a2d24bae41a1a90bedc3f44f1b945d47e43d2152b5d",
+    "web_sha256": "614b5ba2e3febb86212bd1cb51951ebe6057acf50ed834ea5c32b8c491e7f07a",
+    "svg_sha256": "a180dac49d7f362b70ca58c1d509e4791636d97b1677a52409bb42b70fe8369e",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V022.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V022.svg"
+  },
+  {
+    "id": "VIS-B01-V023",
+    "refs": [
+      "B01-V023"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Thailand; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V023.png",
+    "web": "VIS-B01-V023.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V023.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V023.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V023.svg",
+    "master_sha256": "cea43196d664943d0711a3f5a2aa1b7ec58bfbeb7d3225a1624e43b70c10b578",
+    "web_sha256": "7bcb2cf0781e949acb43132000c1dacc7f837a82463e347153e98a1fda75a6dd",
+    "svg_sha256": "04223ef43c2f774a833af24914528d48dd672483c2d2a2abd14b16c8c7c737c9",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V023.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V023.svg"
+  },
+  {
+    "id": "VIS-B01-V024",
+    "refs": [
+      "B01-V024"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Tiongkok; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V024.png",
+    "web": "VIS-B01-V024.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V024.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V024.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V024.svg",
+    "master_sha256": "08fac1663b4814dd5aaefabe3fc3f09e287cf02ea9731dfa04beb4d7d4f49ca2",
+    "web_sha256": "a54fed3a4eb90b54d53d01be2f58a2d4eb14fda9cc860a88c3a53613020ecfaf",
+    "svg_sha256": "f87651a013cf35e68ea3b3b1d2752205e52230ede23b158e80524055237e3576",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V024.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V024.svg"
+  },
+  {
+    "id": "VIS-B01-V025",
+    "refs": [
+      "B01-V025"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Jerman; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V025.png",
+    "web": "VIS-B01-V025.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V025.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V025.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V025.svg",
+    "master_sha256": "2297ee2ce3ee3aeffc6fa368ff9889c63a2bbc742c06c8599a6a0d8c9c3cc052",
+    "web_sha256": "1e26cc09ac79e452b5c884c2f4aa82eca7163fdd6b2661ebc3be50e6efef53fd",
+    "svg_sha256": "c9af3c03d96b8c6a9be182ebb046e5fd9c52da852166e8295e3434365cac5ed1",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-V025.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V025.svg"
+  },
+  {
+    "id": "VIS-B01-V026",
+    "refs": [
+      "B01-V026"
+    ],
+    "prompt": "Original premium Japanese educational editorial illustration of Brasil; clear contextual cues, warm fresh palette, clean silhouette, transparent background, no text, no logo, no watermark, 10% safe margin. For country use accurate verified national flag geometry, not generative approximation. Reuse existing approved asset if available. Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-V026.png",
+    "web": "VIS-B01-V026.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "verified_flag",
+    "batch": "V2_FLAGS_SVG",
+    "master_path_in_pkg": "master/visual/VIS-B01-V026.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-V026.webp",
+    "svg_path_in_pkg": "svg/flags/VIS-B01-V026.svg",
+    "master_sha256": "4b3506401026b3af9c8586733826a7c018f7a15cea1810a6e5615d934cb3c19f",
+    "web_sha256": "662ebd97d682d330277b0319cbd5ff7689981e85b335a567e072e198c3760c91",
+    "svg_sha256": "041479c6a955990d32c8e45b7283afcd62eacc3592eba9bbf0162299ad77ff01",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_FINAL_QC_HOTFIX.zip",
+    "hotfix_note": "Official Law No. 5,700/1971 geometry + ORDEM E PROGRESSO banner + exact 27-star constellations.",
+    "runtime_path": "media/visual/VIS-B01-V026.webp",
+    "runtime_svg_path": "media/flags/VIS-B01-V026.svg"
+  },
+  {
+    "id": "VIS-B01-SC01",
+    "prompt": "Two adults exchanging name cards at Japanese language school reception; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC01.png",
+    "web": "VIS-B01-SC01.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "PILOT_REUSE",
+    "master_path_in_pkg": "pilot_reuse/master/visual/VIS-B01-SC01.png",
+    "web_path_in_pkg": "pilot_reuse/web/visual/VIS-B01-SC01.webp",
+    "master_sha256": "2e0f15db884c6ea48bcbe084a1ed105897bc0b1ba3fe66313a7c9a97d11e735d",
+    "web_sha256": "6e0df1bc787293a4c191550bb57c333e9e89f3abe76ec439cf5b033ac98e490f",
+    "package": "NIHONGOGACOR_B01_PILOT_PRODUCTION.zip",
+    "runtime_path": "media/visual/VIS-B01-SC01.webp"
+  },
+  {
+    "id": "VIS-B01-SC02",
+    "prompt": "Two students introducing themselves in classroom; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC02.png",
+    "web": "VIS-B01-SC02.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-SC02.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-SC02.webp",
+    "master_sha256": "2e01e4cdbcae991e620bf94763afd92e1dac49dda3c5d025a0a19d24148abcf5",
+    "web_sha256": "92590ecf130ef8f49918031354cff47591e9418bd12f423392bf4697ba397a2f",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-SC02.webp"
+  },
+  {
+    "id": "VIS-B01-SC03",
+    "prompt": "Teacher and student speaking politely; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC03.png",
+    "web": "VIS-B01-SC03.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-SC03.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-SC03.webp",
+    "master_sha256": "7dcde536c3933d3d7e75af46bbdfd4a8a8bd78d9ccc34e230435170491022595",
+    "web_sha256": "64917a620f29cab8a27fc6fa276979fa42b06016a5921eba91d9fb6f20422f04",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-SC03.webp"
+  },
+  {
+    "id": "VIS-B01-SC04",
+    "prompt": "Hospital doctor speaking with visitor; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC04.png",
+    "web": "VIS-B01-SC04.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-SC04.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-SC04.webp",
+    "master_sha256": "bc9dcd4a415f5728f69884094afbb1be680ca60d7a688cdaaa871896bb4b2d54",
+    "web_sha256": "bf8c57ce6c8615d02bfcb2930d2938bb7ba6b214c01dac26b1e0614934497d2c",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-SC04.webp"
+  },
+  {
+    "id": "VIS-B01-SC05",
+    "prompt": "Two international students at school orientation; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC05.png",
+    "web": "VIS-B01-SC05.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-SC05.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-SC05.webp",
+    "master_sha256": "19dee144e3c1ed9e52d4d7764455a655ef3f7b00200eeb0c7948b7e174033930",
+    "web_sha256": "f5e3dc3532e683c3cdbdef8410b0826821e20e3e9d65d3eeb001271730cea2a8",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-SC05.webp"
+  },
+  {
+    "id": "VIS-B01-SC06",
+    "prompt": "Receptionist asking adult visitor age politely; original editorial anime illustration, consistent adult cast, fresh colors, no lettering, 3:2 composition Anime-watercolor editorial consistent with pilot, no text, readable in light/warm/dark themes.",
+    "master": "VIS-B01-SC06.png",
+    "web": "VIS-B01-SC06.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "status": "technical_verified",
+    "kind": "scene",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-SC06.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-SC06.webp",
+    "master_sha256": "8dd9d2eabbc82f79bfb6483391a1af88ee8142ab57def1e01139cf00bcf1bd83",
+    "web_sha256": "ed2abbadc9237757627c2c671371baecac58699759d05a5c338280bb97e30359",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-SC06.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S01-1",
+    "session": 1,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Salam pertama. Show the situation of Salam kenal. Saya Rina. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S01-1.png",
+    "web": "VIS-B01-R2-S01-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S01-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S01-1.webp",
+    "master_sha256": "e550233806e9ce1b280ec2cce73c6d820dd156f7ce3b015c24dffe7ec26cb07e",
+    "web_sha256": "25e492aa1201b9544217eba7d74f643bd1946df1b3b93c5e109bf3cb765b351f",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S01-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S01-2",
+    "session": 1,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Salam pertama. Show the situation of Salam kenal. Saya Rina. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S01-2.png",
+    "web": "VIS-B01-R2-S01-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S01-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S01-2.webp",
+    "master_sha256": "4b37f76a6b40e9afadae36decae798f584a8d4e0fd5144e275f0c2f07ee25de8",
+    "web_sha256": "754a65fb9976e629260637bcbfc21541bd19cb08f540f31c741affc5d0a4d10b",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S01-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S02-1",
+    "session": 2,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Siapa namamu?. Show the situation of Permisi, siapa nama Anda? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S02-1.png",
+    "web": "VIS-B01-R2-S02-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S02-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S02-1.webp",
+    "master_sha256": "2d3284d8bb95a3f3d009d51b762cfa0c70360d4eac8204535ab46ed97aa7e837",
+    "web_sha256": "6ae1151087e1d39ca69da9d416a2b06e36a16965652234f3cdeef1dfcb2af2d6",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S02-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S02-2",
+    "session": 2,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Siapa namamu?. Show the situation of Permisi, siapa nama Anda? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S02-2.png",
+    "web": "VIS-B01-R2-S02-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S02-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S02-2.webp",
+    "master_sha256": "8d0d9d0d98f7a282a7b1c89a5a636f707bac0dd580e8138ce5579d67be121e92",
+    "web_sha256": "9739a8dc0bad0e174f5179cb82de9f1b3e98c91e71872f08967d4938e3549cb8",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S02-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S03-1",
+    "session": 3,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Aku seorang pelajar. Show the situation of Saya mahasiswa. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S03-1.png",
+    "web": "VIS-B01-R2-S03-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S03-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S03-1.webp",
+    "master_sha256": "49e0c76cb6837e90e2523dfabc64e94d5636acc3f830850812fe490601069391",
+    "web_sha256": "6c8fc8c17f1ee54cf73f38b873c23a3ea592cbcef3a49dbf792e4d1dcb307ddf",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S03-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S03-2",
+    "session": 3,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Aku seorang pelajar. Show the situation of Saya mahasiswa. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S03-2.png",
+    "web": "VIS-B01-R2-S03-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S03-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S03-2.webp",
+    "master_sha256": "a0388e8d0740ae8a1c298b2b574dbaf66b4992871500051c427be0a79b8284a8",
+    "web_sha256": "e36d30617e40c17424f21b68bc158d1cd7b495f97571bc068e0ad80c2bb47d83",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S03-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S04-1",
+    "session": 4,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Dunia pekerjaan. Show the situation of Saya pegawai bank. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S04-1.png",
+    "web": "VIS-B01-R2-S04-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S04-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S04-1.webp",
+    "master_sha256": "97285882c8fc83a5b50d900912366128cd9347b0902ff4948abc1da699967576",
+    "web_sha256": "c7aac8b825216e10a95a26a20de3de563900ece13207e2fcd91a67af90fbab7f",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S04-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S04-2",
+    "session": 4,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Dunia pekerjaan. Show the situation of Saya pegawai bank. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S04-2.png",
+    "web": "VIS-B01-R2-S04-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S04-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S04-2.webp",
+    "master_sha256": "240cb16ddeae7a4a38524cd529a85017e7b17829d7c919f16414dcbeb5bef23f",
+    "web_sha256": "d3c93d44958c8bdcf051b705edba8a4215f7d975b9ce8c66051e010497d86cf1",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S04-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S05-1",
+    "session": 5,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Institusi dan profesi. Show the situation of Saya dokter. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S05-1.png",
+    "web": "VIS-B01-R2-S05-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S05-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S05-1.webp",
+    "master_sha256": "4ef53d44abe42d0437072f0d72a21e6ee8d5d6eb4292aa95228f0f84a6133728",
+    "web_sha256": "99bf18bf7c5868b0de24b97f8857a8a3c8a216ad2ed243c4c47e4a8402b7ffcc",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S05-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S05-2",
+    "session": 5,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Institusi dan profesi. Show the situation of Saya dokter. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S05-2.png",
+    "web": "VIS-B01-R2-S05-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S05-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S05-2.webp",
+    "master_sha256": "d7f7c3e3a8e32722abc989571f4240ddbd42c196e929c606b47e455579b0a5df",
+    "web_sha256": "43061d3105547801742024ddb37bf62665a5c6bd64ab233d63c5fa517384a06b",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S05-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S06-1",
+    "session": 6,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Bukan dokter. Show the situation of Saya bukan dokter. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S06-1.png",
+    "web": "VIS-B01-R2-S06-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S06-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S06-1.webp",
+    "master_sha256": "14e434b69c30bdb7de248aef799232733f63afe61149b5faee66bd1ad0e9b665",
+    "web_sha256": "cb00daffff351bc3fc0bba3c5c883f76b3c89250b252283beeac34ae08ec66be",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S06-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S06-2",
+    "session": 6,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Bukan dokter. Show the situation of Saya bukan dokter. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S06-2.png",
+    "web": "VIS-B01-R2-S06-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S06-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S06-2.webp",
+    "master_sha256": "a82f622aaf6e94ed1eb0382d4929c3eeb7a5d19d50615595f19cf882323a92bd",
+    "web_sha256": "2b2a862fbfe44f377b179a8c14a2e89852f06381bdf509a4a408db782791315c",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S06-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S07-1",
+    "session": 7,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Ragam formal. Show the situation of Saya bukan guru. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S07-1.png",
+    "web": "VIS-B01-R2-S07-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S07-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S07-1.webp",
+    "master_sha256": "147ff4f5ea962cc94e6b49830d7ddd0f3c7555dc5fe1c2422317de3987d5859b",
+    "web_sha256": "d724616a50dcf7dfbf0da6eaa3c581b3958392c54753beac6bc0e7591f7a0263",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S07-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S07-2",
+    "session": 7,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Ragam formal. Show the situation of Saya bukan guru. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S07-2.png",
+    "web": "VIS-B01-R2-S07-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S07-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S07-2.webp",
+    "master_sha256": "659c5529148f78befaa63fbecfba9a5a371ab6efbb6277621192575b3eb003a7",
+    "web_sha256": "f9bb0a21f5d04cfd0b450e461e6eff42b548a56d0bbdb5d757de4b27bd4c7755",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S07-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S08-1",
+    "session": 8,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Apakah kamu pelajar?. Show the situation of Apakah Anda mahasiswa? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S08-1.png",
+    "web": "VIS-B01-R2-S08-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S08-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S08-1.webp",
+    "master_sha256": "0698569f49b74ff0d1ef01425c9a4d32eb7e2833bc0109f72bccdc3cc739b334",
+    "web_sha256": "82460248ea621308e48dec28ca386f759752edc19293b628e9fc8911df4fad39",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S08-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S08-2",
+    "session": 8,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Apakah kamu pelajar?. Show the situation of Apakah Anda mahasiswa? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S08-2.png",
+    "web": "VIS-B01-R2-S08-2.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S08-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S08-2.webp",
+    "master_sha256": "b54b9eea5e6dc01cc2f9c21ad31103fc818b744570605c90413e94b9276ff1e2",
+    "web_sha256": "5f6ef2de5fd080cff823a36d309cac937fb6b6463928b727371bc0c819ae91c3",
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S08-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S09-1",
+    "session": 9,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Siapa orang itu?. Show the situation of Siapakah beliau? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S09-1.png",
+    "web": "VIS-B01-R2-S09-1.webp",
+    "status": "technical_verified",
+    "batch": "V1_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S09-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S09-1.webp",
+    "master_sha256": "0b512730d0b253cf63d3ff738e75b9c6ef369117563384e7dba56f1544d7c114",
+    "web_sha256": "58ef8d6c78e47f262d851cc4c70089b339855f04e29b868d4359ddda813a678a",
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V1_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S09-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S09-2",
+    "session": 9,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Siapa orang itu?. Show the situation of Siapakah beliau? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S09-2.png",
+    "web": "VIS-B01-R2-S09-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S09-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S09-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "11c2ec977a56e983dd2e47f0eddd8af5ee7db065f8377b26a5646f012542982e",
+    "web_sha256": "56b8954121e4ec4ce207756d52a94b0b05326a31c808896b40ccc90a57338832",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S09-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S10-1",
+    "session": 10,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Bertanya dengan sopan. Show the situation of Apakah Rina dokter? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S10-1.png",
+    "web": "VIS-B01-R2-S10-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S10-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S10-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "c00c95ee08efb9d45ee9ece9d24896f4a387b8f374ecceab898a2eda2e4f4324",
+    "web_sha256": "7365f341543424b1e38bbb21d7188e5cf8a01515b0917a768df7678519e03b1d",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S10-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S10-2",
+    "session": 10,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Bertanya dengan sopan. Show the situation of Apakah Rina dokter? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S10-2.png",
+    "web": "VIS-B01-R2-S10-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S10-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S10-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "9d66168d217b249d87fd713ee3bb8cb7a8b257baea406668b5d2c5d2a52a65fb",
+    "web_sha256": "d4e689bef1a0a26a3664cc1b284a85bc8e48bed19058129b01a2beb89223aeb1",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S10-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S11-1",
+    "session": 11,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Aku juga. Show the situation of Saya juga mahasiswa. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S11-1.png",
+    "web": "VIS-B01-R2-S11-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S11-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S11-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "f5c73d7e638bb216085f9321470634fe33f5b912d5403694ad86dc3722b1710a",
+    "web_sha256": "1d45b5491890bbaa0e6ff5371bc1f2d8c3f53e4009f78ce37b3351fed64afa26",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S11-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S11-2",
+    "session": 11,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Aku juga. Show the situation of Saya juga mahasiswa. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S11-2.png",
+    "web": "VIS-B01-R2-S11-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S11-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S11-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "84fada320649ccac5d844c6e0c24ecee07b090d9decadb98f0bdaa70c2f890df",
+    "web_sha256": "c951ac7cabc5fb299d1699c758fb0d562541d0e141a3cab11cc372b823866776",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S11-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S12-1",
+    "session": 12,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Afiliasi. Show the situation of Saya mahasiswa Universitas Harukaze. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S12-1.png",
+    "web": "VIS-B01-R2-S12-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S12-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S12-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "f82641866850b098d1613a88e2d8928bf6706751b9d6fb3c25b027791162de3d",
+    "web_sha256": "10f6b302f722e09a8378112ebee2f78855a23f1f7f9241ef08868da1f305686b",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S12-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S12-2",
+    "session": 12,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Afiliasi. Show the situation of Saya mahasiswa Universitas Harukaze. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S12-2.png",
+    "web": "VIS-B01-R2-S12-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S12-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S12-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "583f1421d8a63520e63b8f7e8961c4e294113f928447e2083a691c3d232307a7",
+    "web_sha256": "0d040f6796399a65ce6b541481f789b0a8877950d5f441ca949a86f3cb24df00",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S12-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S13-1",
+    "session": 13,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Kenalkan teman. Show the situation of Ini Rina. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S13-1.png",
+    "web": "VIS-B01-R2-S13-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S13-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S13-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "23ddbf1822bf338beb34a99627c7f6345b5d4073f2a5071274df348cf4b99525",
+    "web_sha256": "c0100d2114176cd90c14999568ec07b4f795db3b4ba2c35c60920bc93c22a867",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S13-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S13-2",
+    "session": 13,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Kenalkan teman. Show the situation of Ini Rina. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S13-2.png",
+    "web": "VIS-B01-R2-S13-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S13-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S13-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "dac7c0ea044cfcc8716e1b296769bba9025d0e86241406151a550bd1d613f873",
+    "web_sha256": "c2bdec9f27b4173ccb6bff8df41785457465c6c4e3129b1161143d1e577a3196",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S13-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S14-1",
+    "session": 14,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Negara dan kebangsaan I. Show the situation of Saya orang Indonesia. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S14-1.png",
+    "web": "VIS-B01-R2-S14-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S14-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S14-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "0164313912c775dc3af4cfed7ddad630938a429a2a464d1372cc3a2ccee9f04d",
+    "web_sha256": "6537885e3abfe79c821b4be97e94c18cbebbd76fd6f0bc9973d50b3f59bbd1db",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S14-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S14-2",
+    "session": 14,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Negara dan kebangsaan I. Show the situation of Saya orang Indonesia. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S14-2.png",
+    "web": "VIS-B01-R2-S14-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S14-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S14-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "f70e205425dfb4e8a547046605ee92e16c9c4c74d9eef37036f38f502f27e8eb",
+    "web_sha256": "738f125d22504257c488d1fa43af9d16e741355026c6c41f258c3d026ba27fda",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S14-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S15-1",
+    "session": 15,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Negara dan kebangsaan II. Show the situation of Saya berasal dari India. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S15-1.png",
+    "web": "VIS-B01-R2-S15-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S15-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S15-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "e2c9b155305fff48201189b917a8219748291f5a09adf8de1bd9063ba40dbd91",
+    "web_sha256": "5eb875e75ae1ea7002ac63c3f614d0b9aa80cf17b30e266f99bb671523e88d06",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S15-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S15-2",
+    "session": 15,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Negara dan kebangsaan II. Show the situation of Saya berasal dari India. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S15-2.png",
+    "web": "VIS-B01-R2-S15-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S15-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S15-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "15a0fb90ad160be70bfd3ec57e7a9e59f7323c1cd2908bf9d0c9be7ae006179b",
+    "web_sha256": "46740e702f23c025a687271eb39b195a07674d9e70aecda1a34db7eace29775a",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S15-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S16-1",
+    "session": 16,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Umur. Show the situation of Berapa usia Anda? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S16-1.png",
+    "web": "VIS-B01-R2-S16-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S16-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S16-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "e51b6dc58a1c4c0cfeb1abdd2cab457eb566afa2c1489a80da2e515e7ebcee21",
+    "web_sha256": "ab1c2e4ffd5f4eb82e8b1b1d8c6c24afd92a5b507cd6eb0b8d837521a3c412f1",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S16-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S16-2",
+    "session": 16,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Umur. Show the situation of Berapa usia Anda? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S16-2.png",
+    "web": "VIS-B01-R2-S16-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S16-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S16-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "bf611166f49d8eb9d136a5c342d86b8b52d4478e5bb2476c72133a676a43285c",
+    "web_sha256": "7de3d79ed2a319966119442e5ed5fa7b5fe2c86e94c5468c043c51a5199b9dcd",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S16-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S17-1",
+    "session": 17,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Detektif identitas. Show the situation of Rina mahasiswa universitas. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S17-1.png",
+    "web": "VIS-B01-R2-S17-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S17-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S17-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "0064a21fe0beb9479c709e05062207cd55dab627ba85e42a11a686cff6e936c0",
+    "web_sha256": "a22e467df2cfb4d4cafd7fcf139fc9890eaecf59d0436982cf78f4530b553cf9",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S17-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S17-2",
+    "session": 17,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Detektif identitas. Show the situation of Rina mahasiswa universitas. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S17-2.png",
+    "web": "VIS-B01-R2-S17-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S17-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S17-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "1ff8a26c23776be8a030d664fb134ed448d2d73a8d38f6a6b95947446a9a081e",
+    "web_sha256": "f5db759cac2af03f426a72387981cd5f475bd1056cfa955bfe4f3e91e5b6c5d8",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S17-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S18-1",
+    "session": 18,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Dengarkan teman. Show the situation of Apakah beliau peneliti? through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S18-1.png",
+    "web": "VIS-B01-R2-S18-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S18-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S18-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "a36e07f887dd6c4fdc6840a6422f56544b82eb7c74b623c89e547d6b55b760ef",
+    "web_sha256": "12f5652d6a94d517f93ce11f8418db5b378660864b9d85490a09da260a28e4b4",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S18-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S18-2",
+    "session": 18,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Dengarkan teman. Show the situation of Apakah beliau peneliti? through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S18-2.png",
+    "web": "VIS-B01-R2-S18-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S18-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S18-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "c9d01abc841725b7c682b55525fd9914cad6d8b7e2671aafe82ea0037c9de05b",
+    "web_sha256": "2aaeb93da2425b5634278f929fbac4f0eb4793be86af31e19c0ddda96b0ac982",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S18-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S19-1",
+    "session": 19,
+    "kind": "scene",
+    "prompt": "Original anime-watercolor educational scene: Misi perkenalan. Show the situation of Salam kenal. Saya Ali. Saya berasal dari Indonesia. through contextual props and adult cast, no written text. Wide 3:2 scene, natural lighting.",
+    "master": "VIS-B01-R2-S19-1.png",
+    "web": "VIS-B01-R2-S19-1.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S19-1.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S19-1.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "7bccd274832e3051b12c389f1b530385a023cd0112dd08056901e200cc1b311e",
+    "web_sha256": "e60e91d9a4ea2202d94f2d059b0ecb3e0267f6d509893e36471f9da5e9987f15",
+    "svg_sha256": null,
+    "master_size": [
+      1248,
+      832
+    ],
+    "web_size": [
+      960,
+      640
+    ],
+    "transparent": false,
+    "alpha_min": 255,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S19-1.webp"
+  },
+  {
+    "id": "VIS-B01-R2-S19-2",
+    "session": 19,
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor educational cutout: Misi perkenalan. Show the situation of Salam kenal. Saya Ali. Saya berasal dari Indonesia. through contextual props and adult cast, no written text. Isolated expressive adult character, transparent alpha, 10% margin.",
+    "master": "VIS-B01-R2-S19-2.png",
+    "web": "VIS-B01-R2-S19-2.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-S19-2.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-S19-2.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "059e472996dd556fdffc667e197646bb3feb6687ff6728f2b2737694c3a7662f",
+    "web_sha256": "2e66c0fb9bba9e8c44a140811d6d514d4a401fdd5ccdd28798b046abe602fbd7",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-S19-2.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P01",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated blank name badge, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P01.png",
+    "web": "VIS-B01-R2-P01.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P01.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P01.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "a4c97e02c5ddbe559b0f2ee1674874f0348f8759d14c414635f7b19b8a1258ce",
+    "web_sha256": "67dd73329a94a2842e2b8c282bfc9acf9893021e8f3beceef62fe2dbbec8f936",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P01.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P02",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated blank business card, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P02.png",
+    "web": "VIS-B01-R2-P02.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P02.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P02.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "4a855986075276bace58c8e2521f6e03e37c786cb98714d3f5c95cdfd5d7b547",
+    "web_sha256": "0016146c93d1d7143579b57ddbfefed893b9a055a12ff6b4183b0f278726a2c5",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P02.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P03",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated student backpack, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P03.png",
+    "web": "VIS-B01-R2-P03.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P03.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P03.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "29d8b0bda0da733a02a7b42248fe9d90a6c2af83749c201087fb964f83025145",
+    "web_sha256": "ca479606eb5a1dbab13db75487858c25e34b8f7a0d5c66168b9aee1e5b318ba8",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P03.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P04",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated teacher notebook, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P04.png",
+    "web": "VIS-B01-R2-P04.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P04.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P04.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "4912ec7259c6090b8b593ba183543998ab6a9c68ffa228eec3decae235e3ceec",
+    "web_sha256": "bb0bf2af501b40e46f48d89e7e0a36d3d2707fb79af7d1d1db0b2428d102951f",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P04.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P05",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated office briefcase, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P05.png",
+    "web": "VIS-B01-R2-P05.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P05.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P05.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "d2ccf321213a8bef155a6520b1a36c6b12d44274dfcea6e0407f0f9a3b2ad772",
+    "web_sha256": "acca373f0dfff091f57fdb7b545dc97ae8f77b22e6a0a69b0ad8d7748be50934",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P05.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P06",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated bank counter, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P06.png",
+    "web": "VIS-B01-R2-P06.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P06.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P06.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "27ef636891407b06185bdea333d1a37e78cc22b3c952e4377e94c1f62bec2c9d",
+    "web_sha256": "8214b40de55c2d2606312e005bc09f3f19e7d5a001cabbe030b594daf96c5653",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P06.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P07",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated doctor stethoscope, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P07.png",
+    "web": "VIS-B01-R2-P07.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P07.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P07.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "430269a2638b77e695205bf68eec694880418260dfb4b342552e32f1b4bb8f08",
+    "web_sha256": "ef9a851fdc530c9a019900f9d81ed869de02194e624dbe01436c955dc183cf85",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P07.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P08",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated research microscope, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P08.png",
+    "web": "VIS-B01-R2-P08.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P08.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P08.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "469ad7f6c37b4e896af7aa52f87154ce0a9b9d1271b1ff49573aaa0c684e71c3",
+    "web_sha256": "ef66a912884599cfe14440164f30c14124cf8e2e3db4115b34837482068047e3",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P08.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P09",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated university gate, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P09.png",
+    "web": "VIS-B01-R2-P09.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P09.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P09.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "c8334a124e86ab6f85e83f6eb93fbdce78cfe3a42dd012f7702636bf486104b2",
+    "web_sha256": "4addf249139720d53917951c790932b824bff9a5a3cda572670b94a1ae642f7d",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P09.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P10",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated hospital entrance, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P10.png",
+    "web": "VIS-B01-R2-P10.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P10.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P10.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "2d0f3da41ebc754e78aa7917312d8c7e81937af2762090d2d8c4a584f1e6a0c0",
+    "web_sha256": "aff012306d9a2ea3e4370e19013dc1cf155ee88271efc7c0624efd3b8b0d7cc4",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P10.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P11",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated reception desk, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P11.png",
+    "web": "VIS-B01-R2-P11.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P11.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P11.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "5bdbafbc09cf1e3cd5dbcc8fa715c386a29333b17f37961f3641429a6af6c8ee",
+    "web_sha256": "c4e9c5622d3b6f0776508c711e81a571edfd6f0fbc636882290c1e4a264275d3",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P11.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P12",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated classroom desk, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P12.png",
+    "web": "VIS-B01-R2-P12.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P12.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P12.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "410cdab20caf80e0656e873a27dc3511d5e54b82d49810d08210552645199cc4",
+    "web_sha256": "7294e213158a475e5bdef341e92945ad5b80ec0941081221c983e2da73c72220",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P12.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P13",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated school garden bench, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P13.png",
+    "web": "VIS-B01-R2-P13.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P13.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P13.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "f64c0195cb224ca1e303f402518627b194c43fdf65ba4035adf639a8e542d63e",
+    "web_sha256": "acdb0039f01aea34f2a82f91fe9527bd986755516aeb61fcaef6b5bf888144c1",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P13.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P14",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated club noticeboard without text, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P14.png",
+    "web": "VIS-B01-R2-P14.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P14.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P14.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "b3926cb50cd9986d8a37398de8337e9bb199807cd0e90be8630732d922ea02a5",
+    "web_sha256": "e2c88ab4dcd0fa80a4878e75aeafcdfd0efcf3e37cc8db5c88e39716ba17b865",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P14.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P15",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated festival booth, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P15.png",
+    "web": "VIS-B01-R2-P15.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P15.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P15.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "a1ac7986ef931e754554917df0371efb1e0567d35607b55b118dba614acdd1f5",
+    "web_sha256": "77edee83a459f95f5081cca74e905c2311aa0d662315e047beaa3be512dc1c21",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P15.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P16",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated blank profile card, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P16.png",
+    "web": "VIS-B01-R2-P16.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P16.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P16.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "c39a50ceedd4fb99dd2f2b7ad4321d4ea1abe3be6316cf9f16bb270c07bb3f5c",
+    "web_sha256": "1f23cfb053a7831a3c21f8ce4b6a29b0fa20317a0ae67991f470f9028a8fbc56",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P16.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P17",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated microphone, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P17.png",
+    "web": "VIS-B01-R2-P17.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P17.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P17.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "697f032e7e60335b9a6f5db643919ceb7a6bc186072c723025e43b800410f62d",
+    "web_sha256": "ff8e3825074b9af0748296da01b6497119f52c7386ee25c26cbf078ba9f31821",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P17.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P18",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated headphones, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P18.png",
+    "web": "VIS-B01-R2-P18.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P18.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P18.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "485c30490a65f5f830d4d4fe991f8656ac9bebe7cb87accaa924434d881017db",
+    "web_sha256": "d81028dc257f2d681dc6ae06d57590a0396578cb8d8ec381d2d1e120eb09feb2",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P18.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P19",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated graduation stamp without text, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P19.png",
+    "web": "VIS-B01-R2-P19.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P19.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P19.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "7007e16c2da3853e0af38a742864fb373ab252fc6931c33d30c9abe192fd2d67",
+    "web_sha256": "13ae2e1f3833581261fb933fd56026438ee7b45edecacd6dab81d4415e6c9adf",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P19.webp"
+  },
+  {
+    "id": "VIS-B01-R2-P20",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor editorial isolated academy gate, transparent RGBA, clean silhouette, no text, 10% margin, light and dark readable.",
+    "master": "VIS-B01-R2-P20.png",
+    "web": "VIS-B01-R2-P20.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-P20.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-P20.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "508919478fe0681ab12ca306f07a6fd56584e20ef21ca6f04cb4cf216b572312",
+    "web_sha256": "4a65eeff9236d64c327b743281afe5610b7ff35421cd7d8f4d5db15f6cf60051",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-P20.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE01",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, friendly greeting bow, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE01.png",
+    "web": "VIS-B01-R2-POSE01.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE01.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE01.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "9c3b8f38b7a2cff40e7d48a57a11f87aedde4a58d1ce0985963e01ef6f92c58b",
+    "web_sha256": "85af219f47e777395fa403d5ba8f7c99993262d30d9baf2d6e0f525a18a6794b",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE01.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE02",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, polite questioning expression, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE02.png",
+    "web": "VIS-B01-R2-POSE02.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE02.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE02.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "faddd11d256c501e42169d2493410db11eb4e96031f09f7d8af039026c2597ae",
+    "web_sha256": "fc28a94501281ce320acc59c9ef0ddc3607d01bba16bd055c603bc4253629f24",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE02.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE03",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, thoughtful pause, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE03.png",
+    "web": "VIS-B01-R2-POSE03.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE03.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE03.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "600f91738ec99ed997cd4eae06ee3667a9174784a16667781dc836841dc059f2",
+    "web_sha256": "8dbb569c7ba4dd306f377709d5eee8902f9dfad476d0c5488ff03816afcf458b",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE03.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE04",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, gentle correction gesture, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE04.png",
+    "web": "VIS-B01-R2-POSE04.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE04.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE04.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "d7b7f2fa29d4b5fcd60e7b87ac69dfdea2a5f9d9cd7a2d9a8a22729a4c347ef7",
+    "web_sha256": "3fec45cb6e4627d26c0dce3e0e9253da03c317b0e735884bfef3d85e3984e301",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE04.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE05",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, confident introduction, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE05.png",
+    "web": "VIS-B01-R2-POSE05.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE05.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE05.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "81e29dc8de1954b54752db5c3b1ce841a950823ca8e842f07b81fdb2e220eae8",
+    "web_sha256": "77d8599f2f6329199112acfb203d061a207585fad4a14f759ae8201ef41d76b3",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE05.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE06",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, listening attentively, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE06.png",
+    "web": "VIS-B01-R2-POSE06.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE06.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE06.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "9a3a44fde7c64f95901bfb19cd4f09ae0b649514690f2dd278ea1db60e73713b",
+    "web_sha256": "00afa4d9ef3ca81bad0006d336495b0484c9807123da73d03de5794364f21281",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE06.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE07",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, surprised response, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE07.png",
+    "web": "VIS-B01-R2-POSE07.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE07.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE07.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "d22ead71f3b6beaa47b73398b6cdbe503b61d5572dcd33d8ff74b5643cc05e73",
+    "web_sha256": "3c9b0453f2224dcf215d6e176e2a4767dd43e70a029777f15dcfcb47b00c5cfb",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE07.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE08",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, celebration, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE08.png",
+    "web": "VIS-B01-R2-POSE08.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE08.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE08.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "f540ac36945695ca4edc6dc0e119881d628e5bb0fe41a77a1a4c620aecf6907b",
+    "web_sha256": "08a4c64969090131af1ab2ca8612e41a9912070ccd6973883abe74c422c0b025",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE08.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE09",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, neutral professional pose, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE09.png",
+    "web": "VIS-B01-R2-POSE09.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE09.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE09.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "fee6ad31f0cbfaed77d6ec6f95829e02fea3ef244f93e5f3e36ae42bdf774b61",
+    "web_sha256": "34180d6f1fc9b36ca90988d3e87ace557dd511dde83815470c7aacc120ec2e75",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE09.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE10",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, pointing to another adult, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE10.png",
+    "web": "VIS-B01-R2-POSE10.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE10.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE10.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "5d16fb3d2abfb57a7025293ff1cff244087be16fa5cb78d65ec0f19243a284f7",
+    "web_sha256": "ba51ea16180e476a41cfa8e226472a842edff54abd5a2ebd806b892b43705251",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE10.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE11",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, welcoming gesture, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE11.png",
+    "web": "VIS-B01-R2-POSE11.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE11.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE11.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "9c39856f4ee058755ff58d375055edfa97dd9d97a8539e422a853233d6098db4",
+    "web_sha256": "c517be888ad2acf6eb2f79f534264d5e0e4072539ffc4b6c6b88b0c1d0bd811e",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE11.webp"
+  },
+  {
+    "id": "VIS-B01-R2-POSE12",
+    "kind": "cutout",
+    "prompt": "Original anime-watercolor adult cast, speaking practice, transparent RGBA, consistent character sheet, no text, clean edge.",
+    "master": "VIS-B01-R2-POSE12.png",
+    "web": "VIS-B01-R2-POSE12.webp",
+    "status": "technical_verified",
+    "batch": "V2_VISUAL",
+    "master_path_in_pkg": "master/visual/VIS-B01-R2-POSE12.png",
+    "web_path_in_pkg": "web/visual/VIS-B01-R2-POSE12.webp",
+    "svg_path_in_pkg": null,
+    "master_sha256": "762af1b168c05490ce6da6b4eb1c1153030c9889fb5ee5a7d6935d3c0d2036d4",
+    "web_sha256": "2e5df565c2db29064edd5777781b2223eb02b8f913b063cd3d8ad9f391484859",
+    "svg_sha256": null,
+    "master_size": [
+      1024,
+      1024
+    ],
+    "web_size": [
+      512,
+      512
+    ],
+    "transparent": true,
+    "alpha_min": 0,
+    "package": "NIHONGOGACOR_B01_R2_BATCH_V2_VISUAL.zip",
+    "runtime_path": "media/visual/VIS-B01-R2-POSE12.webp"
+  }
+]

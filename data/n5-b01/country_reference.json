@@ -1,0 +1,218 @@
+[
+  {
+    "country": "イタリア",
+    "reading": "イタリア",
+    "meaning": "Italia",
+    "languages_examples": "イタリア語",
+    "nationality": "イタリア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "イラン",
+    "reading": "イラン",
+    "meaning": "Iran",
+    "languages_examples": "ペルシア語",
+    "nationality": "イラン人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "エジプト",
+    "reading": "エジプト",
+    "meaning": "Mesir",
+    "languages_examples": "アラビア語",
+    "nationality": "エジプト人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "オーストラリア",
+    "reading": "オーストラリア",
+    "meaning": "Australia",
+    "languages_examples": "英語",
+    "nationality": "オーストラリア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "カナダ",
+    "reading": "カナダ",
+    "meaning": "Kanada",
+    "languages_examples": "英語・フランス語",
+    "nationality": "カナダ人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "サウジアラビア",
+    "reading": "サウジアラビア",
+    "meaning": "Arab Saudi",
+    "languages_examples": "アラビア語",
+    "nationality": "サウジアラビア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "シンガポール",
+    "reading": "シンガポール",
+    "meaning": "Singapura",
+    "languages_examples": "英語・中国語・マレー語・タミル語",
+    "nationality": "シンガポール人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "スペイン",
+    "reading": "スペイン",
+    "meaning": "Spanyol",
+    "languages_examples": "スペイン語",
+    "nationality": "スペイン人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "フランス",
+    "reading": "フランス",
+    "meaning": "Prancis",
+    "languages_examples": "フランス語",
+    "nationality": "フランス人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "フィリピン",
+    "reading": "フィリピン",
+    "meaning": "Filipina",
+    "languages_examples": "フィリピノ語・英語",
+    "nationality": "フィリピン人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "ベトナム",
+    "reading": "ベトナム",
+    "meaning": "Vietnam",
+    "languages_examples": "ベトナム語",
+    "nationality": "ベトナム人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "マレーシア",
+    "reading": "マレーシア",
+    "meaning": "Malaysia",
+    "languages_examples": "マレー語",
+    "nationality": "マレーシア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "メキシコ",
+    "reading": "メキシコ",
+    "meaning": "Meksiko",
+    "languages_examples": "スペイン語",
+    "nationality": "メキシコ人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "ロシア",
+    "reading": "ロシア",
+    "meaning": "Rusia",
+    "languages_examples": "ロシア語",
+    "nationality": "ロシア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "日本",
+    "reading": "にほん",
+    "meaning": "Jepang",
+    "languages_examples": "日本語",
+    "nationality": "日本人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "インドネシア",
+    "reading": "インドネシア",
+    "meaning": "Indonesia",
+    "languages_examples": "インドネシア語",
+    "nationality": "インドネシア人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "アメリカ",
+    "reading": "アメリカ",
+    "meaning": "Amerika Serikat",
+    "languages_examples": "英語",
+    "nationality": "アメリカ人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "イギリス",
+    "reading": "イギリス",
+    "meaning": "Inggris",
+    "languages_examples": "英語",
+    "nationality": "イギリス人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "インド",
+    "reading": "インド",
+    "meaning": "India",
+    "languages_examples": "ヒンディー語",
+    "nationality": "インド人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "韓国",
+    "reading": "かんこく",
+    "meaning": "Korea Selatan",
+    "languages_examples": "韓国語",
+    "nationality": "韓国人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "タイ",
+    "reading": "タイ",
+    "meaning": "Thailand",
+    "languages_examples": "タイ語",
+    "nationality": "タイ人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "中国",
+    "reading": "ちゅうごく",
+    "meaning": "Tiongkok",
+    "languages_examples": "中国語",
+    "nationality": "中国人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "ドイツ",
+    "reading": "ドイツ",
+    "meaning": "Jerman",
+    "languages_examples": "ドイツ語",
+    "nationality": "ドイツ人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  },
+  {
+    "country": "ブラジル",
+    "reading": "ブラジル",
+    "meaning": "Brasil",
+    "languages_examples": "ポルトガル語",
+    "nationality": "ブラジル人",
+    "scope": "reference_optional",
+    "note": "Contoh bahasa, bukan daftar lengkap bahasa resmi atau bahasa yang digunakan semua warga."
+  }
+]

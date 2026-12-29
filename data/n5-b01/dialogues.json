@@ -1,0 +1,194 @@
+[
+  {
+    "id": "B01-D01",
+    "lines": [
+      {
+        "voice": "Leda",
+        "text": "田中さんは医者ですか。",
+        "reading": "たなかさんはいしゃですか。"
+      },
+      {
+        "voice": "Puck",
+        "text": "いいえ、教師です。",
+        "reading": "いいえ、きょうしです。"
+      }
+    ],
+    "web": "B01-D01.mp3",
+    "master": "B01-D01.wav"
+  },
+  {
+    "id": "B01-D02",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "お名前は？",
+        "reading": "おなまえは？"
+      },
+      {
+        "voice": "Leda",
+        "text": "山田です。",
+        "reading": "やまだです。"
+      }
+    ],
+    "web": "B01-D02.mp3",
+    "master": "B01-D02.wav"
+  },
+  {
+    "id": "B01-D03",
+    "lines": [
+      {
+        "voice": "Leda",
+        "text": "インドネシア人ですか。",
+        "reading": "インドネシアじんですか。"
+      },
+      {
+        "voice": "Puck",
+        "text": "はい、インドネシア人です。",
+        "reading": "はい、インドネシアじんです。"
+      }
+    ],
+    "web": "B01-D03.mp3",
+    "master": "B01-D03.wav"
+  },
+  {
+    "id": "B01-D04",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "おいくつですか。",
+        "reading": "おいくつですか。"
+      },
+      {
+        "voice": "Leda",
+        "text": "二十歳です。",
+        "reading": "はたちです。"
+      }
+    ],
+    "web": "B01-D04.mp3",
+    "master": "B01-D04.wav"
+  },
+  {
+    "id": "B01-D05",
+    "lines": [
+      {
+        "voice": "Leda",
+        "text": "私は学生です。",
+        "reading": "わたしはがくせいです。"
+      },
+      {
+        "voice": "Puck",
+        "text": "私も学生です。",
+        "reading": "わたしもがくせいです。"
+      }
+    ],
+    "web": "B01-D05.mp3",
+    "master": "B01-D05.wav"
+  },
+  {
+    "id": "B01-D06",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "初めまして。田中です。",
+        "reading": "はじめまして。たなかです。"
+      },
+      {
+        "voice": "Leda",
+        "text": "初めまして。山田です。よろしくお願いします。",
+        "reading": "はじめまして。やまだです。よろしくおねがいします。"
+      }
+    ],
+    "web": "B01-D06.mp3",
+    "master": "B01-D06.wav"
+  },
+  {
+    "id": "B01-R2-D02",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "失礼ですが、お名前は？",
+        "reading": "しつれいですが、おなまえは？"
+      },
+      {
+        "voice": "Leda",
+        "text": "アリです。",
+        "reading": "ありです。"
+      }
+    ],
+    "master": "B01-R2-D02.wav",
+    "web": "B01-R2-D02.mp3",
+    "session": 2
+  },
+  {
+    "id": "B01-R2-D08",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "学生ですか。",
+        "reading": "がくせいですか。"
+      },
+      {
+        "voice": "Leda",
+        "text": "はい、学生です。",
+        "reading": "はい、がくせいです。"
+      }
+    ],
+    "master": "B01-R2-D08.wav",
+    "web": "B01-R2-D08.mp3",
+    "session": 8
+  },
+  {
+    "id": "B01-R2-D10",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "リナさんは医者ですか。",
+        "reading": "りなさんはいしゃですか。"
+      },
+      {
+        "voice": "Leda",
+        "text": "いいえ、教師です。",
+        "reading": "いいえ、きょうしです。"
+      }
+    ],
+    "master": "B01-R2-D10.wav",
+    "web": "B01-R2-D10.mp3",
+    "session": 10
+  },
+  {
+    "id": "B01-R2-D16",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "おいくつですか。",
+        "reading": "おいくつですか。"
+      },
+      {
+        "voice": "Leda",
+        "text": "二十歳です。",
+        "reading": "はたちです。"
+      }
+    ],
+    "master": "B01-R2-D16.wav",
+    "web": "B01-R2-D16.mp3",
+    "session": 16
+  },
+  {
+    "id": "B01-R2-D18",
+    "lines": [
+      {
+        "voice": "Puck",
+        "text": "あの方は研究者ですか。",
+        "reading": "あのかたはけんきゅうしゃですか。"
+      },
+      {
+        "voice": "Leda",
+        "text": "いいえ、医者です。",
+        "reading": "いいえ、いしゃです。"
+      }
+    ],
+    "master": "B01-R2-D18.wav",
+    "web": "B01-R2-D18.mp3",
+    "session": 18
+  }
+]

@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.1-hotfix",
+  "policy": "Substantive SRS review bank: varies modality, speaker voice, scenario context, distractors, and sentence structure — never merely shuffling options.",
+  "total_items": 12,
+  "items": [
+    {
+      "id": "B01-REV-SUB-001",
+      "srs_group": "B01-G01-SELFINTRO",
+      "source_session": 3,
+      "target_session": 4,
+      "variation_axes": [
+        "modality:reading_to_listening",
+        "speaker:Puck->Leda",
+        "scenario:campus_gate"
+      ],
+      "type": "listening_cloze",
+      "audio_ref": "B01-R2-E005-leda",
+      "prompt": "Dengar kalimat perkenalan di gerbang kampus. Partikel apa yang menandai topik diri pembicara?",
+      "options": [
+        "は",
+        "も",
+        "の",
+        "か"
+      ],
+      "answer": "は",
+      "feedback": "Kalimat 「私は学生です。」 memakai partikel は (dibaca wa) sebagai penanda topik diri pembicara, bukan の (kepemilikan) atau も (juga).",
+      "status": "hotfix_applied_pending_chatgpt_qc"
+    },
+    {
+      "id": "B01-REV-SUB-002",
+      "srs_group": "B01-V013-DOCTOR",
+      "source_session": 5,
+      "target_session": 6,
+      "variation_axes": [
+        "modality:vocab_to_sentence_inference",
+        "speaker:Leda->Puck",
+        "distractor_set:medical_roles"
+      ],
+      "type": "listening_inference",
+      "audio_ref": "B01-V013-puck",
+      "prompt": "Berdasarkan audio profesi ini (Puck), di tempat kerja mana seseorang dengan profesi tersebut paling tepat bertugas?",
+      "options": [
+        "病院 (rumah sakit)",
+        "銀行 (bank)",
+        "図書館 (perpustakaan)",
+        "駅 (stasiun)"
+      ],
+      "answer": "病院 (rumah sakit)",
+      "feedback": "いしゃ (医者) berarti dokter, tempat kerjanya adalah 病院 (びょういん).",
+      "status": "hotfix_applied_pending_chatgpt_qc"
+    },
+    {
+      "id": "B01-REV-SUB-003",
+      "srs_group": "B01-G02-NEGATIVE",
+      "source_session": 6,
+      "target_session": 7,
+      "variation_axes": [
+        "modality:recognition_to_transformation",
+        "register:polite_negative",
+        "scenario:correction"
+      ],
+      "type": "transformation_rewrite",
+      "prompt": "Ubah pernyataan berikut menjadi bantahan sopan (negatif): 「田中さんは学生です。」",
+      "options": [
+        "田中さんは学生じゃありません。",
+        "田中さんも学生です。",
+        "田中さんは学生ですか。",
+        "田中さんの学生です。"
+      ],
+      "answer": "田中さんは学生じゃありません。",
+      "feedback": "Bentuk negatif sopan kata benda memakai ～じゃありません / ～ではありません.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-004",
+      "srs_group": "B01-G03-QUESTION",
+      "source_session": 8,
+      "target_session": 10,
+      "variation_axes": [
+        "modality:affirmative_to_reply",
+        "scenario:office_meeting"
+      ],
+      "type": "dialogue_reply",
+      "prompt": "Rekan kerja bertanya: 「サントスさんは会社員ですか。」 Jika jawabannya YA, respons sopan dan natural adalah:",
+      "options": [
+        "はい、会社員です。",
+        "いいえ、会社員じゃありません。",
+        "はい、わたしの会社員です。",
+        "そうですか、はじめまして。"
+      ],
+      "answer": "はい、会社員です。",
+      "feedback": "Pertanyaan や/tidak dijawab tegas dengan はい + predikat sopan.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-005",
+      "srs_group": "B01-G04-MO",
+      "source_session": 11,
+      "target_session": 13,
+      "variation_axes": [
+        "modality:fill_in_to_error_detection",
+        "distractor_set:particles"
+      ],
+      "type": "error_spotting",
+      "prompt": "Dua orang sama-sama pelajar. Pilih kalimat 'Budi juga pelajar'.",
+      "options": [
+        "ブディさんも学生です。",
+        "ブディさんは学生もです。",
+        "ブディさんの学生です。",
+        "ブディさんか学生です。"
+      ],
+      "answer": "ブディさんも学生です。",
+      "feedback": "も menggantikan は dalam konteks dua orang memiliki predikat sama.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-006",
+      "srs_group": "B01-G05-NO",
+      "source_session": 12,
+      "target_session": 17,
+      "variation_axes": [
+        "modality:translation_to_order",
+        "scenario:affiliation"
+      ],
+      "type": "affiliation_choice",
+      "prompt": "Pilih frasa 'mahasiswa Universitas Harukaze'.",
+      "options": [
+        "春風大学の学生",
+        "春風大学も学生",
+        "春風大学か学生",
+        "春風大学は学生"
+      ],
+      "answer": "春風大学の学生",
+      "feedback": "の menghubungkan institusi dengan status pelajar.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-007",
+      "srs_group": "B01-NAT-COUNTRY",
+      "source_session": 14,
+      "target_session": 15,
+      "variation_axes": [
+        "modality:flag_visual_to_nationality",
+        "visual_ref:VIS-B01-V018"
+      ],
+      "type": "visual_nationality",
+      "visual_ref": "VIS-B01-V018",
+      "prompt": "Berdasarkan bendera ini, bagaimana menyebut 'orang Indonesia' secara tepat dalam bahasa Jepang?",
+      "options": [
+        "インドネシア人",
+        "インド人",
+        "イタリア人",
+        "ドイツ人"
+      ],
+      "answer": "インドネシア人",
+      "feedback": "インドネシア + 人 (じん) = orang Indonesia. Hati-hati tertukar dengan インド (India).",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-008",
+      "srs_group": "B01-NAT-COUNTRY",
+      "source_session": 15,
+      "target_session": 17,
+      "variation_axes": [
+        "modality:listening_speaker_swap",
+        "speaker:Puck->Leda",
+        "visual_ref:VIS-B01-V026"
+      ],
+      "type": "audio_visual_match",
+      "audio_ref": "B01-V026-NAT-leda",
+      "visual_ref": "VIS-B01-V026",
+      "prompt": "Dengar kebangsaan yang diucapkan Leda. Negara mana yang sesuai dengan bendera dan audio tersebut?",
+      "options": [
+        "ブラジル (Brasil)",
+        "ドイツ (Jerman)",
+        "タイ (Thailand)",
+        "インド (India)"
+      ],
+      "answer": "ブラジル (Brasil)",
+      "feedback": "ブラジル人 (burajiru-jin) = warga negara Brasil.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-009",
+      "srs_group": "B01-AGE-NUMBERS",
+      "source_session": 16,
+      "target_session": 17,
+      "variation_axes": [
+        "modality:listening_special_counter",
+        "distractor_set:age_traps"
+      ],
+      "type": "age_trap_listening",
+      "audio_ref": "B01-AGE20",
+      "prompt": "Dengarkan penyebutan usia khusus berikut. Berapa umur yang disebutkan?",
+      "options": [
+        "20 tahun (はたち)",
+        "12 tahun (じゅうにさい)",
+        "2 tahun (にさい)",
+        "24 tahun (にじゅうよんさい)"
+      ],
+      "answer": "20 tahun (はたち)",
+      "feedback": "Usia 20 tahun adalah pengecualian wajib: dibaca はたち (bukan にじゅっさい dalam percakapan natural).",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-010",
+      "srs_group": "B01-AGE-NUMBERS",
+      "source_session": 16,
+      "target_session": 18,
+      "variation_axes": [
+        "modality:listening_special_counter",
+        "distractor_set:rendaku_sokuon"
+      ],
+      "type": "age_trap_listening",
+      "audio_ref": "B01-AGE08",
+      "prompt": "Dengarkan angka usia dengan sokuon (っ). Berapa usia yang disebutkan?",
+      "options": [
+        "8 tahun (はっさい)",
+        "7 tahun (ななさい)",
+        "6 tahun (ろくさい)",
+        "18 tahun (じゅうはっさい)"
+      ],
+      "answer": "8 tahun (はっさい)",
+      "feedback": "Usia 1, 8, dan 10 mengalami bunyi rangkap: いっさい, はっさい, じゅっさい.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-011",
+      "srs_group": "B01-ETIQUETTE-FIRSTMEET",
+      "source_session": 2,
+      "target_session": 17,
+      "variation_axes": [
+        "modality:situational_judgment",
+        "scenario:asking_name_politely"
+      ],
+      "type": "etiquette_scenario",
+      "prompt": "Anda baru pertama kali bertemu rekan kerja lebih senior dan ingin menanyakan namanya. Frasa paling sopan adalah:",
+      "options": [
+        "失礼ですが、お名前は？",
+        "あんたの名前は何？",
+        "名前を言ってください。",
+        "わたしは名前です。"
+      ],
+      "answer": "失礼ですが、お名前は？",
+      "feedback": "Gunakan pembuka 失礼ですが (maaf lancang/permisi) diikuti bentuk sopan お名前.",
+      "status": "ready_for_qc"
+    },
+    {
+      "id": "B01-REV-SUB-012",
+      "srs_group": "B01-KAIWA-FULL",
+      "source_session": 15,
+      "target_session": 19,
+      "variation_axes": [
+        "modality:multi_speaker_comprehension",
+        "scenario:integrated_intro"
+      ],
+      "type": "dialogue_comprehension",
+      "audio_ref": "B01-D06",
+      "prompt": "Simak percakapan perkenalan (jikoshoukai) berikut. Manakah urutan informasi sopan yang sesuai?",
+      "options": [
+        "Salam pembuka → Nama → Mohon kerja samanya",
+        "Usia → Status → Nama belakang → Salam perpisahan",
+        "Menanyakan gaji → Nama → Asal negara",
+        "Salam penutup → Nama → Profesi"
+      ],
+      "answer": "Salam pembuka → Nama → Mohon kerja samanya",
+      "feedback": "Sesuai dialog: はじめまして (salam pembuka) → 田中です/山田です (nama; asal/afiliasi boleh ditambahkan di antara nama & penutup) → よろしくお願いします (mohon kerja samanya).",
+      "status": "hotfix_applied_pending_chatgpt_qc"
+    }
+  ]
+}

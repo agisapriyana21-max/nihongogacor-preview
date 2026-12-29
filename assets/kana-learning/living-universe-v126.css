@@ -1,0 +1,927 @@
+/* =====================================================================
+ * assets/kana-learning/living-universe-v126.css — NIHONGOGACOR BUILD 12.6
+ * KORO LIVING UNIVERSE — Scoped Styles for:
+ *   - 6-World Procedural SVG Motion (GPU transform/opacity, reduced-motion safe)
+ *   - Full-Page #akun Stasiun Koro Auth (zero blur, single doc scrollbar)
+ *   - Real #profil Taman Pribadi View (zero overlap, 3-theme harmony)
+ *   - Enhanced Beranda Level Cards (Desa Sakura & Pelabuhan Aozora)
+ * ===================================================================== */
+
+:root,
+[data-theme="light"] {
+  --lu-paper: #FAFCFE;
+  --lu-surface: #FFFFFF;
+  --lu-alt: #EFF5F6;
+  --lu-ink: #16383D;
+  --lu-muted: #49656B;
+  --lu-line: #D6E4E5;
+  --lu-lip: #C3D4D6;
+  --lu-action: #087A63;
+  --lu-action-lip: #065746;
+  --lu-action-ink: #FFFFFF;
+  --lu-selected: #D8F8EB;
+  --lu-hira-foot: #FFF4F7;
+  --lu-kata-foot: #F1F9FD;
+  --lu-err-bg: #FEF1F0;
+  --lu-err-ink: #B42318;
+  --lu-err-line: #F5B8B2;
+}
+[data-theme="warm"] {
+  --lu-paper: #FFF9EE;
+  --lu-surface: #FFFEFA;
+  --lu-alt: #F2ECE0;
+  --lu-ink: #173C36;
+  --lu-muted: #51675D;
+  --lu-line: #E3DDCD;
+  --lu-lip: #D0C8B6;
+  --lu-action: #087A63;
+  --lu-action-lip: #065746;
+  --lu-action-ink: #FFFFFF;
+  --lu-selected: #D9F4E5;
+  --lu-hira-foot: #FDF2F5;
+  --lu-kata-foot: #EFF7FC;
+  --lu-err-bg: #FDF0EE;
+  --lu-err-ink: #A8281D;
+  --lu-err-line: #F1B9B1;
+}
+[data-theme="dark"] {
+  --lu-paper: #132C34;
+  --lu-surface: #203C43;
+  --lu-alt: #18323A;
+  --lu-ink: #EDF8F5;
+  --lu-muted: #B4D0CC;
+  --lu-line: #39555B;
+  --lu-lip: #0D1F25;
+  --lu-action: #55D5AD;
+  --lu-action-lip: #2D9C7A;
+  --lu-action-ink: #0E2B26;
+  --lu-selected: #285F55;
+  --lu-hira-foot: #282432;
+  --lu-kata-foot: #192F3B;
+  --lu-err-bg: #3D1F23;
+  --lu-err-ink: #FFB4AE;
+  --lu-err-line: #7A373E;
+}
+
+/* ==================== 1. SIX-WORLD PROCEDURAL SVG MOTION ==================== */
+.lu-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+[data-theme="dark"] .lu-scene-svg {
+  filter: brightness(0.74) saturate(0.94);
+}
+
+@keyframes luClouds {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-44px); }
+}
+@keyframes luBranchSway {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-1.6deg); }
+}
+@keyframes luBranchSoft {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(1.3deg); }
+}
+@keyframes luLanternSway {
+  from { transform: rotate(-1.8deg); }
+  to   { transform: rotate(1.8deg); }
+}
+@keyframes luKoiA {
+  0%, 100% { transform: translate(712px, 450px) rotate(-4deg); }
+  50%      { transform: translate(758px, 456px) rotate(5deg); }
+}
+@keyframes luKoiB {
+  0%, 100% { transform: translate(796px, 468px) rotate(4deg); }
+  50%      { transform: translate(750px, 462px) rotate(-4deg); }
+}
+@keyframes luRipple {
+  0%   { opacity: 0.56; transform: scale(0.92); }
+  50%  { opacity: 0.22; transform: scale(1.08); }
+  100% { opacity: 0.56; transform: scale(0.92); }
+}
+@keyframes luBoatBob {
+  0%, 100% { transform: translate(342px, 252px) rotate(-1.4deg); }
+  50%      { transform: translate(350px, 249px) rotate(1.5deg); }
+}
+@keyframes luGlintPulse {
+  from { opacity: 0.78; }
+  to   { opacity: 0.26; }
+}
+@keyframes luCardDrift {
+  0%   { transform: translate(0, 0); opacity: 0.85; }
+  50%  { transform: translate(-12px, 14px); opacity: 0.65; }
+  100% { transform: translate(0, 0); opacity: 0.85; }
+}
+@keyframes luStationTrain {
+  0%   { transform: translate(740px, 414px); }
+  100% { transform: translate(-340px, 414px); }
+}
+@keyframes luSteam {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%      { transform: translateY(-6px); opacity: 0.16; }
+}
+@keyframes luWinDrift {
+  0%   { transform: translate(8px, -18px); opacity: 0; }
+  14%  { opacity: 0.92; }
+  84%  { opacity: 0.84; }
+  100% { transform: translate(-22px, 56px); opacity: 0; }
+}
+
+.lu-clouds        { animation: luClouds 28s ease-in-out infinite alternate; }
+.lu-branch        { transform-origin: 96% 18%; transform-box: fill-box; animation: luBranchSway 5.2s ease-in-out infinite alternate; }
+.lu-branch-soft   { transform-origin: 18% 90%; transform-box: fill-box; animation: luBranchSoft 5.8s ease-in-out infinite alternate; }
+.lu-lantern-sway  { transform-origin: 50% 0%; transform-box: fill-box; animation: luLanternSway 4.2s ease-in-out infinite alternate; }
+.lu-koi-a         { animation: luKoiA 11s ease-in-out infinite; }
+.lu-koi-b         { animation: luKoiB 13.5s ease-in-out infinite; }
+.lu-ripple        { transform-origin: center; transform-box: fill-box; animation: luRipple 4.4s ease-in-out infinite; }
+.lu-ripple-2      { animation-delay: -2.1s; }
+.lu-boat          { animation: luBoatBob 5.6s ease-in-out infinite; }
+.lu-glints        { animation: luGlintPulse 2.6s ease-in-out infinite alternate; }
+.lu-card-drift    { animation: luCardDrift 7s ease-in-out infinite; }
+.lu-win-drift     { animation: luWinDrift 8.5s linear infinite; }
+.lu-win-drift-2   { animation: luWinDrift 10.5s linear -4.6s infinite; }
+.lu-station-train { animation: luStationTrain 24s linear -8s infinite; will-change: transform; }
+.lu-steam         { animation: luSteam 3.8s ease-in-out infinite; }
+
+.is-lu-paused *,
+html[data-motion="off"] .lu-scene-svg * {
+  animation-play-state: paused !important;
+}
+
+/* ==================== 2. BERANDA LEVEL CARD ENHANCEMENTS ==================== */
+.aoz-world-tile .aoz-world-banner {
+  height: clamp(128px, 16vw, 174px);
+  aspect-ratio: 16 / 10;
+}
+.aoz-world-tile.is-hira .aoz-world-foot {
+  background: var(--lu-hira-foot);
+}
+.aoz-world-tile.is-kata .aoz-world-foot {
+  background: var(--lu-kata-foot);
+}
+.aoz-world-tile:focus-visible {
+  outline: 3px solid var(--lu-action);
+  outline-offset: 3px;
+}
+
+/* ==================== 3. FULL-PAGE AUTH (#akun — STASIUN KORO) ==================== */
+body.is-auth-open #appSidebar,
+body.is-auth-open #appMainShell,
+body.is-auth-open #ngMobileBottomNav {
+  display: none !important;
+}
+body.is-auth-open {
+  background: var(--lu-paper);
+}
+
+#authModal.lu-auth-page {
+  position: relative;
+  inset: auto;
+  z-index: 160;
+  min-height: 100svh;
+  width: 100%;
+  background: var(--lu-paper);
+  color: var(--lu-ink);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0;
+  display: block;
+}
+#authModal.lu-auth-page.hidden {
+  display: none !important;
+}
+
+.lu-auth-shell {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 480px);
+  align-items: stretch;
+}
+
+/* Left / Top: Stasiun Koro Stage */
+.lu-auth-visual {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #324654;
+  -webkit-tap-highlight-color: transparent;
+}
+.lu-auth-land {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.lu-auth-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.lu-auth-visual-top {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lu-auth-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(22, 56, 61, 0.16);
+  background: rgba(255, 254, 250, 0.94);
+  color: #16383D;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(16, 40, 44, 0.14);
+}
+.lu-auth-back-pill:active { transform: translateY(2px); }
+.lu-auth-season-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: rgba(255, 254, 250, 0.9);
+  border: 1px solid rgba(22, 56, 61, 0.14);
+  color: #16383D;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lu-auth-koro-wrap {
+  position: absolute;
+  left: 66%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  width: clamp(140px, 24vw, 224px);
+  z-index: 4;
+}
+.lu-auth-koro-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 12px 10px rgba(24, 38, 44, 0.28));
+}
+.lu-auth-koro-btn > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.lu-auth-koro-btn:focus-visible { outline: 3px solid #FFC85B; outline-offset: 6px; border-radius: 18px; }
+
+/* Right / Bottom: Clean Blur-Free Auth Form Panel */
+.lu-auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--lu-surface);
+  border-left: 1.5px solid var(--lu-line);
+  padding: max(24px, env(safe-area-inset-top)) clamp(20px, 4vw, 40px) max(28px, env(safe-area-inset-bottom));
+}
+.lu-auth-inner {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lu-auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lu-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lu-action);
+  margin-bottom: 4px;
+}
+.lu-auth-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--lu-ink);
+}
+.lu-auth-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--lu-muted);
+}
+
+.lu-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--lu-alt);
+  border: 1px solid var(--lu-line);
+}
+.lu-auth-tab {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--lu-muted);
+  background: transparent;
+  transition: background 140ms ease, color 140ms ease;
+}
+.lu-auth-tab.is-active {
+  background: var(--lu-surface);
+  color: var(--lu-ink);
+  box-shadow: 0 2px 6px rgba(16, 40, 44, 0.08);
+}
+
+.lu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lu-field label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lu-ink);
+}
+.lu-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-alt);
+  color: var(--lu-ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.lu-input:focus {
+  outline: none;
+  border-color: var(--lu-action);
+  box-shadow: 0 0 0 3px rgba(8, 122, 99, 0.16);
+}
+.lu-input[aria-invalid="true"] {
+  border-color: var(--lu-err-ink);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+}
+.lu-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lu-pass-wrap .lu-input {
+  padding-right: 52px;
+}
+.lu-pass-toggle {
+  position: absolute;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--lu-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.lu-pass-toggle:hover { color: var(--lu-ink); }
+.lu-pass-toggle:focus-visible { outline: 2px solid var(--lu-action); outline-offset: 2px; }
+
+.lu-auth-error {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--lu-err-line);
+  background: var(--lu-err-bg);
+  color: var(--lu-err-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+.lu-auth-error.hidden { display: none !important; }
+
+.lu-auth-submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 15px;
+  border: 0;
+  background: var(--lu-action);
+  color: var(--lu-action-ink);
+  font-size: 15px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--lu-action-lip);
+  transition: transform 80ms ease, box-shadow 80ms ease, opacity 140ms ease;
+}
+.lu-auth-submit:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--lu-action-lip); }
+.lu-auth-submit:disabled { opacity: 0.68; cursor: wait; }
+
+.lu-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lu-muted);
+}
+.lu-auth-divider::before,
+.lu-auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--lu-line);
+}
+
+.lu-auth-foot {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--lu-muted);
+  text-align: center;
+}
+
+.lu-signed-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-alt);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lu-signed-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==================== 4. REAL PROFILE (#profil — TAMAN PRIBADI) ==================== */
+.lu-prof-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 20px;
+  align-items: start;
+}
+.lu-prof-main,
+.lu-prof-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lu-prof-hero-card,
+.lu-prof-card {
+  border-radius: 22px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-surface);
+  box-shadow: 0 4px 0 var(--lu-lip);
+  overflow: hidden;
+}
+.lu-prof-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lu-prof-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: 330px;
+  overflow: hidden;
+  background: #A7DCFA;
+  -webkit-tap-highlight-color: transparent;
+}
+.lu-prof-land {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.lu-prof-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.lu-prof-stage-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lu-prof-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: rgba(255, 254, 250, 0.92);
+  border: 1px solid rgba(22, 56, 61, 0.14);
+  color: #16383D;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lu-prof-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lu-prof-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(22, 56, 61, 0.16);
+  background: rgba(255, 254, 250, 0.94);
+  color: #16383D;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(16, 40, 44, 0.14);
+}
+.lu-prof-icon-btn:active { transform: translateY(2px); }
+
+.lu-prof-koro-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: clamp(134px, 24%, 184px);
+  z-index: 4;
+}
+.lu-prof-koro-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 8px rgba(18, 44, 48, 0.24));
+}
+.lu-prof-koro-btn > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.lu-prof-bubble {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  max-width: 240px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: rgba(255, 254, 250, 0.96);
+  border: 1.5px solid var(--lu-line);
+  color: #16383D;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(16, 40, 44, 0.14);
+  white-space: nowrap;
+}
+
+.lu-prof-identity {
+  padding: 18px 20px 20px;
+}
+.lu-prof-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.lu-prof-id-text { min-width: 0; flex: 1 1 220px; }
+.lu-prof-id-eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lu-muted);
+}
+.lu-prof-name {
+  margin: 2px 0 6px;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 850;
+  line-height: 1.2;
+  color: var(--lu-ink);
+  overflow-wrap: anywhere;
+}
+.lu-prof-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  color: var(--lu-muted);
+}
+.lu-prof-sync {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lu-prof-sync.is-synced { background: var(--lu-selected); color: var(--lu-action); }
+.lu-prof-sync.is-guest  { background: var(--lu-alt); color: var(--lu-muted); border: 1px solid var(--lu-line); }
+.lu-prof-pet-badge strong { color: var(--lu-ink); }
+
+.lu-prof-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.lu-stat-box {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-surface);
+  box-shadow: 0 3px 0 var(--lu-lip);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.lu-stat-lbl { font-size: 12px; font-weight: 700; color: var(--lu-muted); }
+.lu-stat-val { font-size: 22px; font-weight: 850; color: var(--lu-ink); line-height: 1.15; }
+.lu-stat-sub { font-size: 12px; font-weight: 700; color: var(--lu-muted); }
+
+.lu-prof-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lu-prof-card-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 850;
+  color: var(--lu-ink);
+}
+.lu-prof-card-head span {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--lu-muted);
+}
+
+.lu-prog-list { display: flex; flex-direction: column; gap: 10px; }
+.lu-prog-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-alt);
+  text-align: left;
+  cursor: pointer;
+  min-height: 60px;
+  transition: border-color 140ms ease, transform 90ms ease;
+}
+.lu-prog-row:hover { border-color: var(--lu-action); }
+.lu-prog-row:active { transform: translateY(1px); }
+.lu-prog-glyph {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.lu-prog-glyph.is-hira { background: #FDE5EC; color: #A63B5A; }
+.lu-prog-glyph.is-kata { background: #E2F2FB; color: #1E6B91; }
+.lu-prog-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.lu-prog-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--lu-ink);
+}
+.lu-prog-top span { font-size: 12.5px; font-weight: 800; color: var(--lu-muted); }
+.lu-prog-track {
+  height: 9px;
+  border-radius: 99px;
+  background: var(--lu-line);
+  overflow: hidden;
+}
+.lu-prog-fill { height: 100%; border-radius: 99px; transition: width 300ms ease; }
+.lu-prog-fill.is-hira { background: #E36B8B; }
+.lu-prog-fill.is-kata { background: #2D98C7; }
+
+.lu-prof-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lu-btn-primary,
+.lu-btn-sub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 0;
+}
+.lu-btn-primary {
+  background: var(--lu-action);
+  color: var(--lu-action-ink);
+  box-shadow: 0 4px 0 var(--lu-action-lip);
+}
+.lu-btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lu-action-lip); }
+.lu-btn-sub {
+  background: var(--lu-surface);
+  color: var(--lu-ink);
+  border: 1.5px solid var(--lu-line);
+  box-shadow: 0 4px 0 var(--lu-lip);
+}
+.lu-btn-sub:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lu-lip); }
+
+.lu-prof-activity-list { display: flex; flex-direction: column; gap: 8px; }
+.lu-prof-act-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--lu-alt);
+  font-size: 13px;
+  color: var(--lu-muted);
+}
+.lu-prof-act-item strong { color: var(--lu-ink); }
+.lu-prof-empty {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--lu-muted);
+}
+.lu-prof-rail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--lu-line);
+}
+.lu-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--lu-action);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 0 4px;
+}
+.lu-prof-rail-btns { display: flex; }
+.lu-prof-rail-btns > * { flex: 1; }
+
+.lu-ref-row { display: flex; gap: 8px; }
+.lu-ref-in {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--lu-line);
+  background: var(--lu-alt);
+  color: var(--lu-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==================== 5. RESPONSIVE (320px .. 1440px + 844x390 LANDSCAPE) ==================== */
+@media (max-width: 1023px) {
+  .lu-prof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 859px) {
+  .lu-auth-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .lu-auth-visual {
+    min-height: 0;
+    height: clamp(148px, 24svh, 212px);
+  }
+  .lu-auth-koro-wrap {
+    left: 50%;
+    bottom: 2px;
+    width: clamp(96px, 24vw, 134px);
+  }
+  .lu-auth-panel {
+    border-left: 0;
+    border-top: 1.5px solid var(--lu-line);
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+}
+
+/* Short landscape (e.g. 844x390): keep Auth two columns cleanly with doc scroll */
+@media (min-width: 740px) and (max-height: 460px) {
+  .lu-auth-shell {
+    grid-template-columns: minmax(0, 0.90fr) minmax(350px, 1.10fr);
+    grid-template-rows: auto;
+  }
+  .lu-auth-visual {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 320px;
+  }
+  .lu-auth-koro-wrap {
+    left: 62%;
+    bottom: 8px;
+    width: clamp(92px, 14vw, 120px);
+  }
+  .lu-auth-panel {
+    border-top: 0;
+    border-left: 1.5px solid var(--lu-line);
+    justify-content: flex-start;
+    padding: 14px 22px 24px;
+  }
+  .lu-auth-inner {
+    gap: 12px;
+  }
+  .lu-input {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lu-prof-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lu-prof-stats > :last-child {
+    grid-column: 1 / -1;
+  }
+  .lu-prof-stage {
+    aspect-ratio: 3 / 2;
+    min-height: 204px;
+  }
+  .lu-prof-identity { padding: 15px 16px 18px; }
+  .lu-prof-shortcuts { flex-direction: column; }
+  .lu-prof-shortcuts > * { width: 100%; }
+}
+
+@media (max-width: 359px) {
+  .lu-prof-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 6. REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .lu-scene-svg *,
+  .lu-prof-fx,
+  .lu-auth-fx {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lu-prof-fx,
+  .lu-auth-fx {
+    display: none !important;
+  }
+}

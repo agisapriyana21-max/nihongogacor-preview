@@ -1,0 +1,18 @@
+KanjiVG Stroke Order Data Attribution & License Notice
+======================================================
+
+The Japanese kana stroke-order centerline paths in strokes-all.js are
+derived from KanjiVG (http://kanjivg.tagaini.net / https://github.com/KanjiVG/kanjivg).
+
+Copyright (C) 2009/2010/2011 Ulrich Apel.
+
+License: Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Under the conditions of CC BY-SA 3.0:
+- Attribution: KanjiVG by Ulrich Apel (http://kanjivg.tagaini.net)
+- Adaptations: Paths were extracted from SVG viewBox 0 0 109 109 and uniformly
+  scaled to 0 0 1000 1000 with resampled validation points for interactive
+  stroke-order verification.
+- Share Alike: The adapted stroke dataset (strokes-all.js) is distributed
+  under the same CC BY-SA 3.0 license.

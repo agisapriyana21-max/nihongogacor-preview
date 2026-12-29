@@ -1,0 +1,7406 @@
+[
+  {
+    "id": "B01-R2-Q001",
+    "session": 1,
+    "type": "meaning",
+    "prompt": "初めまして",
+    "answer": "salam kenal",
+    "options": [
+      "salam kenal",
+      "saya",
+      "salam kenal, mohon kerja samanya"
+    ],
+    "feedback": "はじめまして = salam kenal",
+    "refs": [
+      "B01-V035"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q002",
+    "session": 1,
+    "type": "recall",
+    "prompt": "salam kenal",
+    "answer": "初めまして",
+    "options": [
+      "初めまして",
+      "よろしくお願いします",
+      "私"
+    ],
+    "feedback": "はじめまして",
+    "refs": [
+      "B01-V035"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q003",
+    "session": 1,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "初めまして",
+    "options": [
+      "初めまして",
+      "私",
+      "よろしくお願いします"
+    ],
+    "feedback": "salam kenal",
+    "refs": [
+      "B01-V035"
+    ],
+    "audio_id": "B01-V035-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q004",
+    "session": 1,
+    "type": "meaning",
+    "prompt": "私",
+    "answer": "saya",
+    "options": [
+      "salam kenal, mohon kerja samanya",
+      "salam kenal",
+      "saya"
+    ],
+    "feedback": "わたし = saya",
+    "refs": [
+      "B01-V001"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q005",
+    "session": 1,
+    "type": "recall",
+    "prompt": "saya",
+    "answer": "私",
+    "options": [
+      "よろしくお願いします",
+      "初めまして",
+      "私"
+    ],
+    "feedback": "わたし",
+    "refs": [
+      "B01-V001"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q006",
+    "session": 1,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "私",
+    "options": [
+      "よろしくお願いします",
+      "初めまして",
+      "私"
+    ],
+    "feedback": "saya",
+    "refs": [
+      "B01-V001"
+    ],
+    "audio_id": "B01-V001-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q007",
+    "session": 1,
+    "type": "meaning",
+    "prompt": "よろしくお願いします",
+    "answer": "salam kenal, mohon kerja samanya",
+    "options": [
+      "saya",
+      "salam kenal, mohon kerja samanya",
+      "salam kenal"
+    ],
+    "feedback": "よろしくおねがいします = salam kenal, mohon kerja samanya",
+    "refs": [
+      "B01-V039"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q008",
+    "session": 1,
+    "type": "recall",
+    "prompt": "salam kenal, mohon kerja samanya",
+    "answer": "よろしくお願いします",
+    "options": [
+      "私",
+      "よろしくお願いします",
+      "初めまして"
+    ],
+    "feedback": "よろしくおねがいします",
+    "refs": [
+      "B01-V039"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q009",
+    "session": 1,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "よろしくお願いします",
+    "options": [
+      "初めまして",
+      "よろしくお願いします",
+      "私"
+    ],
+    "feedback": "salam kenal, mohon kerja samanya",
+    "refs": [
+      "B01-V039"
+    ],
+    "audio_id": "B01-V039-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q010",
+    "session": 1,
+    "type": "context_meaning",
+    "prompt": "初めまして。リナです。",
+    "answer": "Salam kenal. Saya Rina.",
+    "options": [
+      "Salam kenal. Saya Rina.",
+      "Senang berkenalan dengan Anda."
+    ],
+    "feedback": "はじめまして。りなです。",
+    "refs": [
+      "B01-R2-E001"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q011",
+    "session": 1,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Salam kenal. Saya Rina.",
+    "options": [
+      "Senang berkenalan dengan Anda.",
+      "Salam kenal. Saya Rina."
+    ],
+    "feedback": "初めまして。リナです。",
+    "refs": [
+      "B01-R2-E001"
+    ],
+    "audio_id": "B01-R2-E001-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q012",
+    "session": 1,
+    "type": "sentence_order",
+    "prompt": "Salam kenal. Saya Rina.",
+    "answer": "初めまして。リナです。",
+    "options": [
+      "初めまして。リナです。",
+      "リナです。初めまして。"
+    ],
+    "feedback": "はじめまして。りなです。",
+    "refs": [
+      "B01-R2-E001"
+    ],
+    "tokens": [
+      "初めまして。",
+      "リナです。"
+    ],
+    "accepted": [
+      "初めまして。リナです。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q013",
+    "session": 1,
+    "type": "context_meaning",
+    "prompt": "よろしくお願いします。",
+    "answer": "Senang berkenalan dengan Anda.",
+    "options": [
+      "Salam kenal. Saya Rina.",
+      "Senang berkenalan dengan Anda."
+    ],
+    "feedback": "よろしくおねがいします。",
+    "refs": [
+      "B01-R2-E002"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q014",
+    "session": 1,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Senang berkenalan dengan Anda.",
+    "options": [
+      "Salam kenal. Saya Rina.",
+      "Senang berkenalan dengan Anda."
+    ],
+    "feedback": "よろしくお願いします。",
+    "refs": [
+      "B01-R2-E002"
+    ],
+    "audio_id": "B01-C04-prompt",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q015",
+    "session": 2,
+    "type": "meaning",
+    "prompt": "失礼ですが",
+    "answer": "permisi",
+    "options": [
+      "permisi",
+      "sapaan sopan",
+      "saya",
+      "salam kenal"
+    ],
+    "feedback": "しつれいですが = permisi",
+    "refs": [
+      "B01-V036"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q016",
+    "session": 2,
+    "type": "recall",
+    "prompt": "permisi",
+    "answer": "失礼ですが",
+    "options": [
+      "失礼ですが",
+      "私",
+      "さん",
+      "初めまして"
+    ],
+    "feedback": "しつれいですが",
+    "refs": [
+      "B01-V036"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q017",
+    "session": 2,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "失礼ですが",
+    "options": [
+      "私",
+      "さん",
+      "失礼ですが",
+      "初めまして"
+    ],
+    "feedback": "permisi",
+    "refs": [
+      "B01-V036"
+    ],
+    "audio_id": "B01-V036-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q018",
+    "session": 2,
+    "type": "meaning",
+    "prompt": "お名前は",
+    "answer": "siapa nama Anda",
+    "options": [
+      "salam kenal",
+      "siapa nama Anda",
+      "sapaan sopan",
+      "saya"
+    ],
+    "feedback": "おなまえは = siapa nama Anda",
+    "refs": [
+      "B01-V037"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q019",
+    "session": 2,
+    "type": "recall",
+    "prompt": "siapa nama Anda",
+    "answer": "お名前は",
+    "options": [
+      "私",
+      "初めまして",
+      "お名前は",
+      "さん"
+    ],
+    "feedback": "おなまえは",
+    "refs": [
+      "B01-V037"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q020",
+    "session": 2,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "お名前は",
+    "options": [
+      "さん",
+      "初めまして",
+      "お名前は",
+      "私"
+    ],
+    "feedback": "siapa nama Anda",
+    "refs": [
+      "B01-V037"
+    ],
+    "audio_id": "B01-V037-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q021",
+    "session": 2,
+    "type": "meaning",
+    "prompt": "さん",
+    "answer": "sapaan sopan",
+    "options": [
+      "salam kenal",
+      "saya",
+      "sapaan sopan",
+      "permisi"
+    ],
+    "feedback": "さん = sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q022",
+    "session": 2,
+    "type": "recall",
+    "prompt": "sapaan sopan",
+    "answer": "さん",
+    "options": [
+      "初めまして",
+      "さん",
+      "私",
+      "失礼ですが"
+    ],
+    "feedback": "さん",
+    "refs": [
+      "B01-V005"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q023",
+    "session": 2,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "さん",
+    "options": [
+      "私",
+      "さん",
+      "失礼ですが",
+      "初めまして"
+    ],
+    "feedback": "sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "audio_id": "B01-V005-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q024",
+    "session": 2,
+    "type": "context_meaning",
+    "prompt": "失礼ですが、お名前は？",
+    "answer": "Permisi, siapa nama Anda?",
+    "options": [
+      "Saya Ali.",
+      "Permisi, siapa nama Anda?"
+    ],
+    "feedback": "しつれいですが、おなまえは？",
+    "refs": [
+      "B01-R2-E003"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q025",
+    "session": 2,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Permisi, siapa nama Anda?",
+    "options": [
+      "Permisi, siapa nama Anda?",
+      "Saya Ali."
+    ],
+    "feedback": "失礼ですが、お名前は？",
+    "refs": [
+      "B01-R2-E003"
+    ],
+    "audio_id": "B01-R2-E003-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q026",
+    "session": 2,
+    "type": "sentence_order",
+    "prompt": "Permisi, siapa nama Anda?",
+    "answer": "失礼ですが、お名前は？",
+    "options": [
+      "？お名前は失礼ですが、",
+      "失礼ですが、お名前は？"
+    ],
+    "feedback": "しつれいですが、おなまえは？",
+    "refs": [
+      "B01-R2-E003"
+    ],
+    "tokens": [
+      "失礼ですが、",
+      "お名前は",
+      "？"
+    ],
+    "accepted": [
+      "失礼ですが、お名前は？"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q027",
+    "session": 2,
+    "type": "context_meaning",
+    "prompt": "アリです。",
+    "answer": "Saya Ali.",
+    "options": [
+      "Saya Ali.",
+      "Permisi, siapa nama Anda?"
+    ],
+    "feedback": "ありです。",
+    "refs": [
+      "B01-R2-E004"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q028",
+    "session": 2,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya Ali.",
+    "options": [
+      "Saya Ali.",
+      "Permisi, siapa nama Anda?"
+    ],
+    "feedback": "アリです。",
+    "refs": [
+      "B01-R2-E004"
+    ],
+    "audio_id": "B01-R2-E004-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q029",
+    "session": 3,
+    "type": "meaning",
+    "prompt": "先生",
+    "answer": "guru (sebutan)",
+    "options": [
+      "sapaan sopan",
+      "saya",
+      "guru (sebutan)",
+      "guru (profesi)"
+    ],
+    "feedback": "せんせい = guru (sebutan)",
+    "refs": [
+      "B01-V007"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q030",
+    "session": 3,
+    "type": "recall",
+    "prompt": "guru (sebutan)",
+    "answer": "先生",
+    "options": [
+      "教師",
+      "先生",
+      "私",
+      "さん"
+    ],
+    "feedback": "せんせい",
+    "refs": [
+      "B01-V007"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q031",
+    "session": 3,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "先生",
+    "options": [
+      "教師",
+      "さん",
+      "先生",
+      "私"
+    ],
+    "feedback": "guru (sebutan)",
+    "refs": [
+      "B01-V007"
+    ],
+    "audio_id": "B01-V007-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q032",
+    "session": 3,
+    "type": "meaning",
+    "prompt": "教師",
+    "answer": "guru (profesi)",
+    "options": [
+      "guru (profesi)",
+      "saya",
+      "guru (sebutan)",
+      "sapaan sopan"
+    ],
+    "feedback": "きょうし = guru (profesi)",
+    "refs": [
+      "B01-V008"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q033",
+    "session": 3,
+    "type": "recall",
+    "prompt": "guru (profesi)",
+    "answer": "教師",
+    "options": [
+      "先生",
+      "教師",
+      "さん",
+      "私"
+    ],
+    "feedback": "きょうし",
+    "refs": [
+      "B01-V008"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q034",
+    "session": 3,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "教師",
+    "options": [
+      "先生",
+      "私",
+      "教師",
+      "さん"
+    ],
+    "feedback": "guru (profesi)",
+    "refs": [
+      "B01-V008"
+    ],
+    "audio_id": "B01-V008-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q035",
+    "session": 3,
+    "type": "meaning",
+    "prompt": "学生",
+    "answer": "pelajar atau mahasiswa",
+    "options": [
+      "sapaan sopan",
+      "saya",
+      "guru (sebutan)",
+      "pelajar atau mahasiswa"
+    ],
+    "feedback": "がくせい = pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q036",
+    "session": 3,
+    "type": "recall",
+    "prompt": "pelajar atau mahasiswa",
+    "answer": "学生",
+    "options": [
+      "学生",
+      "先生",
+      "私",
+      "さん"
+    ],
+    "feedback": "がくせい",
+    "refs": [
+      "B01-V009"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q037",
+    "session": 3,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "学生",
+    "options": [
+      "私",
+      "先生",
+      "さん",
+      "学生"
+    ],
+    "feedback": "pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "audio_id": "B01-V009-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q038",
+    "session": 3,
+    "type": "context_meaning",
+    "prompt": "私は学生です。",
+    "answer": "Saya mahasiswa.",
+    "options": [
+      "Saya mahasiswa.",
+      "Saya guru."
+    ],
+    "feedback": "わたしはがくせいです。",
+    "refs": [
+      "B01-R2-E005"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q039",
+    "session": 3,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya mahasiswa.",
+    "options": [
+      "Saya guru.",
+      "Saya mahasiswa."
+    ],
+    "feedback": "私は学生です。",
+    "refs": [
+      "B01-R2-E005"
+    ],
+    "audio_id": "B01-G01-E01",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q040",
+    "session": 3,
+    "type": "sentence_order",
+    "prompt": "Saya mahasiswa.",
+    "answer": "私は学生です。",
+    "options": [
+      "私は学生です。",
+      "学生です。私は"
+    ],
+    "feedback": "わたしはがくせいです。",
+    "refs": [
+      "B01-R2-E005"
+    ],
+    "tokens": [
+      "私は",
+      "学生です。"
+    ],
+    "accepted": [
+      "私は学生です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q041",
+    "session": 3,
+    "type": "context_meaning",
+    "prompt": "私は教師です。",
+    "answer": "Saya guru.",
+    "options": [
+      "Saya guru.",
+      "Saya mahasiswa."
+    ],
+    "feedback": "わたしはきょうしです。",
+    "refs": [
+      "B01-R2-E006"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q042",
+    "session": 3,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya guru.",
+    "options": [
+      "Saya guru.",
+      "Saya mahasiswa."
+    ],
+    "feedback": "私は教師です。",
+    "refs": [
+      "B01-R2-E006"
+    ],
+    "audio_id": "B01-R2-E006-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q043",
+    "session": 3,
+    "type": "sentence_order",
+    "prompt": "Saya guru.",
+    "answer": "私は教師です。",
+    "options": [
+      "教師です。私は",
+      "私は教師です。"
+    ],
+    "feedback": "わたしはきょうしです。",
+    "refs": [
+      "B01-R2-E006"
+    ],
+    "tokens": [
+      "私は",
+      "教師です。"
+    ],
+    "accepted": [
+      "私は教師です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q044",
+    "session": 3,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q045",
+    "session": 4,
+    "type": "meaning",
+    "prompt": "会社員",
+    "answer": "karyawan perusahaan",
+    "options": [
+      "saya",
+      "sapaan sopan",
+      "karyawan perusahaan",
+      "guru (sebutan)"
+    ],
+    "feedback": "かいしゃいん = karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q046",
+    "session": 4,
+    "type": "recall",
+    "prompt": "karyawan perusahaan",
+    "answer": "会社員",
+    "options": [
+      "私",
+      "さん",
+      "会社員",
+      "先生"
+    ],
+    "feedback": "かいしゃいん",
+    "refs": [
+      "B01-V010"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q047",
+    "session": 4,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "会社員",
+    "options": [
+      "先生",
+      "私",
+      "会社員",
+      "さん"
+    ],
+    "feedback": "karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "audio_id": "B01-V010-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q048",
+    "session": 4,
+    "type": "meaning",
+    "prompt": "銀行員",
+    "answer": "pegawai bank",
+    "options": [
+      "guru (sebutan)",
+      "saya",
+      "sapaan sopan",
+      "pegawai bank"
+    ],
+    "feedback": "ぎんこういん = pegawai bank",
+    "refs": [
+      "B01-V012"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q049",
+    "session": 4,
+    "type": "recall",
+    "prompt": "pegawai bank",
+    "answer": "銀行員",
+    "options": [
+      "さん",
+      "先生",
+      "銀行員",
+      "私"
+    ],
+    "feedback": "ぎんこういん",
+    "refs": [
+      "B01-V012"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q050",
+    "session": 4,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "銀行員",
+    "options": [
+      "先生",
+      "銀行員",
+      "私",
+      "さん"
+    ],
+    "feedback": "pegawai bank",
+    "refs": [
+      "B01-V012"
+    ],
+    "audio_id": "B01-V012-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q051",
+    "session": 4,
+    "type": "meaning",
+    "prompt": "医者",
+    "answer": "dokter",
+    "options": [
+      "saya",
+      "sapaan sopan",
+      "guru (sebutan)",
+      "dokter"
+    ],
+    "feedback": "いしゃ = dokter",
+    "refs": [
+      "B01-V013"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q052",
+    "session": 4,
+    "type": "recall",
+    "prompt": "dokter",
+    "answer": "医者",
+    "options": [
+      "医者",
+      "さん",
+      "私",
+      "先生"
+    ],
+    "feedback": "いしゃ",
+    "refs": [
+      "B01-V013"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q053",
+    "session": 4,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "医者",
+    "options": [
+      "先生",
+      "さん",
+      "私",
+      "医者"
+    ],
+    "feedback": "dokter",
+    "refs": [
+      "B01-V013"
+    ],
+    "audio_id": "B01-V013-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q054",
+    "session": 4,
+    "type": "meaning",
+    "prompt": "研究者",
+    "answer": "peneliti",
+    "options": [
+      "saya",
+      "guru (sebutan)",
+      "peneliti",
+      "sapaan sopan"
+    ],
+    "feedback": "けんきゅうしゃ = peneliti",
+    "refs": [
+      "B01-V014"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q055",
+    "session": 4,
+    "type": "recall",
+    "prompt": "peneliti",
+    "answer": "研究者",
+    "options": [
+      "先生",
+      "研究者",
+      "さん",
+      "私"
+    ],
+    "feedback": "けんきゅうしゃ",
+    "refs": [
+      "B01-V014"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q056",
+    "session": 4,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "研究者",
+    "options": [
+      "さん",
+      "私",
+      "先生",
+      "研究者"
+    ],
+    "feedback": "peneliti",
+    "refs": [
+      "B01-V014"
+    ],
+    "audio_id": "B01-V014-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q057",
+    "session": 4,
+    "type": "context_meaning",
+    "prompt": "私は銀行員です。",
+    "answer": "Saya pegawai bank.",
+    "options": [
+      "Saya pegawai bank.",
+      "Saya peneliti."
+    ],
+    "feedback": "わたしはぎんこういんです。",
+    "refs": [
+      "B01-R2-E007"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q058",
+    "session": 4,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya pegawai bank.",
+    "options": [
+      "Saya pegawai bank.",
+      "Saya peneliti."
+    ],
+    "feedback": "私は銀行員です。",
+    "refs": [
+      "B01-R2-E007"
+    ],
+    "audio_id": "B01-R2-E007-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q059",
+    "session": 4,
+    "type": "sentence_order",
+    "prompt": "Saya pegawai bank.",
+    "answer": "私は銀行員です。",
+    "options": [
+      "私は銀行員です。",
+      "銀行員です。私は"
+    ],
+    "feedback": "わたしはぎんこういんです。",
+    "refs": [
+      "B01-R2-E007"
+    ],
+    "tokens": [
+      "私は",
+      "銀行員です。"
+    ],
+    "accepted": [
+      "私は銀行員です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q060",
+    "session": 4,
+    "type": "context_meaning",
+    "prompt": "私は研究者です。",
+    "answer": "Saya peneliti.",
+    "options": [
+      "Saya pegawai bank.",
+      "Saya peneliti."
+    ],
+    "feedback": "わたしはけんきゅうしゃです。",
+    "refs": [
+      "B01-R2-E008"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q061",
+    "session": 4,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya peneliti.",
+    "options": [
+      "Saya peneliti.",
+      "Saya pegawai bank."
+    ],
+    "feedback": "私は研究者です。",
+    "refs": [
+      "B01-R2-E008"
+    ],
+    "audio_id": "B01-R2-E008-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q062",
+    "session": 4,
+    "type": "sentence_order",
+    "prompt": "Saya peneliti.",
+    "answer": "私は研究者です。",
+    "options": [
+      "私は研究者です。",
+      "研究者です。私は"
+    ],
+    "feedback": "わたしはけんきゅうしゃです。",
+    "refs": [
+      "B01-R2-E008"
+    ],
+    "tokens": [
+      "私は",
+      "研究者です。"
+    ],
+    "accepted": [
+      "私は研究者です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q063",
+    "session": 4,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "です",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q064",
+    "session": 5,
+    "type": "meaning",
+    "prompt": "社員",
+    "answer": "anggota atau karyawan perusahaan",
+    "options": [
+      "guru (sebutan)",
+      "sapaan sopan",
+      "anggota atau karyawan perusahaan",
+      "saya"
+    ],
+    "feedback": "しゃいん = anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q065",
+    "session": 5,
+    "type": "recall",
+    "prompt": "anggota atau karyawan perusahaan",
+    "answer": "社員",
+    "options": [
+      "さん",
+      "社員",
+      "私",
+      "先生"
+    ],
+    "feedback": "しゃいん",
+    "refs": [
+      "B01-V011"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q066",
+    "session": 5,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "社員",
+    "options": [
+      "私",
+      "さん",
+      "先生",
+      "社員"
+    ],
+    "feedback": "anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "audio_id": "B01-V011-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q067",
+    "session": 5,
+    "type": "meaning",
+    "prompt": "大学",
+    "answer": "universitas",
+    "options": [
+      "sapaan sopan",
+      "saya",
+      "universitas",
+      "guru (sebutan)"
+    ],
+    "feedback": "だいがく = universitas",
+    "refs": [
+      "B01-V015"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q068",
+    "session": 5,
+    "type": "recall",
+    "prompt": "universitas",
+    "answer": "大学",
+    "options": [
+      "先生",
+      "大学",
+      "私",
+      "さん"
+    ],
+    "feedback": "だいがく",
+    "refs": [
+      "B01-V015"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q069",
+    "session": 5,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "大学",
+    "options": [
+      "大学",
+      "さん",
+      "私",
+      "先生"
+    ],
+    "feedback": "universitas",
+    "refs": [
+      "B01-V015"
+    ],
+    "audio_id": "B01-V015-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q070",
+    "session": 5,
+    "type": "meaning",
+    "prompt": "病院",
+    "answer": "rumah sakit",
+    "options": [
+      "rumah sakit",
+      "sapaan sopan",
+      "saya",
+      "guru (sebutan)"
+    ],
+    "feedback": "びょういん = rumah sakit",
+    "refs": [
+      "B01-V016"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q071",
+    "session": 5,
+    "type": "recall",
+    "prompt": "rumah sakit",
+    "answer": "病院",
+    "options": [
+      "病院",
+      "さん",
+      "先生",
+      "私"
+    ],
+    "feedback": "びょういん",
+    "refs": [
+      "B01-V016"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q072",
+    "session": 5,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "病院",
+    "options": [
+      "私",
+      "さん",
+      "先生",
+      "病院"
+    ],
+    "feedback": "rumah sakit",
+    "refs": [
+      "B01-V016"
+    ],
+    "audio_id": "B01-V016-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q073",
+    "session": 5,
+    "type": "context_meaning",
+    "prompt": "私は医者です。",
+    "answer": "Saya dokter.",
+    "options": [
+      "Saya dokter.",
+      "Saya karyawan perusahaan."
+    ],
+    "feedback": "わたしはいしゃです。",
+    "refs": [
+      "B01-R2-E009"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q074",
+    "session": 5,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya dokter.",
+    "options": [
+      "Saya dokter.",
+      "Saya karyawan perusahaan."
+    ],
+    "feedback": "私は医者です。",
+    "refs": [
+      "B01-R2-E009"
+    ],
+    "audio_id": "B01-R2-E009-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q075",
+    "session": 5,
+    "type": "sentence_order",
+    "prompt": "Saya dokter.",
+    "answer": "私は医者です。",
+    "options": [
+      "私は医者です。",
+      "医者です。私は"
+    ],
+    "feedback": "わたしはいしゃです。",
+    "refs": [
+      "B01-R2-E009"
+    ],
+    "tokens": [
+      "私は",
+      "医者です。"
+    ],
+    "accepted": [
+      "私は医者です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q076",
+    "session": 5,
+    "type": "context_meaning",
+    "prompt": "私は会社員です。",
+    "answer": "Saya karyawan perusahaan.",
+    "options": [
+      "Saya karyawan perusahaan.",
+      "Saya dokter."
+    ],
+    "feedback": "わたしはかいしゃいんです。",
+    "refs": [
+      "B01-R2-E010"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q077",
+    "session": 5,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya karyawan perusahaan.",
+    "options": [
+      "Saya dokter.",
+      "Saya karyawan perusahaan."
+    ],
+    "feedback": "私は会社員です。",
+    "refs": [
+      "B01-R2-E010"
+    ],
+    "audio_id": "B01-R2-E010-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q078",
+    "session": 5,
+    "type": "sentence_order",
+    "prompt": "Saya karyawan perusahaan.",
+    "answer": "私は会社員です。",
+    "options": [
+      "会社員です。私は",
+      "私は会社員です。"
+    ],
+    "feedback": "わたしはかいしゃいんです。",
+    "refs": [
+      "B01-R2-E010"
+    ],
+    "tokens": [
+      "私は",
+      "会社員です。"
+    ],
+    "accepted": [
+      "私は会社員です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q079",
+    "session": 5,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q080",
+    "session": 6,
+    "type": "meaning",
+    "prompt": "学生",
+    "answer": "pelajar atau mahasiswa",
+    "options": [
+      "saya",
+      "sapaan sopan",
+      "guru (sebutan)",
+      "pelajar atau mahasiswa"
+    ],
+    "feedback": "がくせい = pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "review_of": "B01-R2-Q035",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q081",
+    "session": 6,
+    "type": "recall",
+    "prompt": "pelajar atau mahasiswa",
+    "answer": "学生",
+    "options": [
+      "私",
+      "先生",
+      "さん",
+      "学生"
+    ],
+    "feedback": "がくせい",
+    "refs": [
+      "B01-V009"
+    ],
+    "review_of": "B01-R2-Q036",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q082",
+    "session": 6,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "学生",
+    "options": [
+      "先生",
+      "さん",
+      "学生",
+      "私"
+    ],
+    "feedback": "pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "audio_id": "B01-V009-puck",
+    "review_of": "B01-R2-Q037",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q083",
+    "session": 6,
+    "type": "meaning",
+    "prompt": "医者",
+    "answer": "dokter",
+    "options": [
+      "saya",
+      "dokter",
+      "guru (sebutan)",
+      "sapaan sopan"
+    ],
+    "feedback": "いしゃ = dokter",
+    "refs": [
+      "B01-V013"
+    ],
+    "review_of": "B01-R2-Q051",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q084",
+    "session": 6,
+    "type": "recall",
+    "prompt": "dokter",
+    "answer": "医者",
+    "options": [
+      "私",
+      "医者",
+      "さん",
+      "先生"
+    ],
+    "feedback": "いしゃ",
+    "refs": [
+      "B01-V013"
+    ],
+    "review_of": "B01-R2-Q052",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q085",
+    "session": 6,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "医者",
+    "options": [
+      "先生",
+      "私",
+      "医者",
+      "さん"
+    ],
+    "feedback": "dokter",
+    "refs": [
+      "B01-V013"
+    ],
+    "audio_id": "B01-V013-puck",
+    "review_of": "B01-R2-Q053",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q086",
+    "session": 6,
+    "type": "context_meaning",
+    "prompt": "私は医者じゃありません。",
+    "answer": "Saya bukan dokter.",
+    "options": [
+      "Saya bukan mahasiswa.",
+      "Saya bukan dokter."
+    ],
+    "feedback": "わたしはいしゃじゃありません。",
+    "refs": [
+      "B01-R2-E011"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q087",
+    "session": 6,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya bukan dokter.",
+    "options": [
+      "Saya bukan dokter.",
+      "Saya bukan mahasiswa."
+    ],
+    "feedback": "私は医者じゃありません。",
+    "refs": [
+      "B01-R2-E011"
+    ],
+    "audio_id": "B01-R2-E011-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q088",
+    "session": 6,
+    "type": "sentence_order",
+    "prompt": "Saya bukan dokter.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者じゃありません。",
+      "医者じゃありません。私は"
+    ],
+    "feedback": "わたしはいしゃじゃありません。",
+    "refs": [
+      "B01-R2-E011"
+    ],
+    "tokens": [
+      "私は",
+      "医者じゃありません。"
+    ],
+    "accepted": [
+      "私は医者じゃありません。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q089",
+    "session": 6,
+    "type": "context_meaning",
+    "prompt": "私は学生じゃありません。",
+    "answer": "Saya bukan mahasiswa.",
+    "options": [
+      "Saya bukan mahasiswa.",
+      "Saya bukan dokter."
+    ],
+    "feedback": "わたしはがくせいじゃありません。",
+    "refs": [
+      "B01-R2-E012"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q090",
+    "session": 6,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya bukan mahasiswa.",
+    "options": [
+      "Saya bukan mahasiswa.",
+      "Saya bukan dokter."
+    ],
+    "feedback": "私は学生じゃありません。",
+    "refs": [
+      "B01-R2-E012"
+    ],
+    "audio_id": "B01-R2-E012-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q091",
+    "session": 6,
+    "type": "sentence_order",
+    "prompt": "Saya bukan mahasiswa.",
+    "answer": "私は学生じゃありません。",
+    "options": [
+      "私は学生じゃありません。",
+      "学生じゃありません。私は"
+    ],
+    "feedback": "わたしはがくせいじゃありません。",
+    "refs": [
+      "B01-R2-E012"
+    ],
+    "tokens": [
+      "私は",
+      "学生じゃありません。"
+    ],
+    "accepted": [
+      "私は学生じゃありません。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q092",
+    "session": 6,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q093",
+    "session": 6,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者じゃありません。",
+      "私は医者です。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q094",
+    "session": 7,
+    "type": "meaning",
+    "prompt": "教師",
+    "answer": "guru (profesi)",
+    "options": [
+      "sapaan sopan",
+      "saya",
+      "guru (sebutan)",
+      "guru (profesi)"
+    ],
+    "feedback": "きょうし = guru (profesi)",
+    "refs": [
+      "B01-V008"
+    ],
+    "review_of": "B01-R2-Q032",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q095",
+    "session": 7,
+    "type": "recall",
+    "prompt": "guru (profesi)",
+    "answer": "教師",
+    "options": [
+      "先生",
+      "私",
+      "教師",
+      "さん"
+    ],
+    "feedback": "きょうし",
+    "refs": [
+      "B01-V008"
+    ],
+    "review_of": "B01-R2-Q033",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q096",
+    "session": 7,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "教師",
+    "options": [
+      "私",
+      "先生",
+      "さん",
+      "教師"
+    ],
+    "feedback": "guru (profesi)",
+    "refs": [
+      "B01-V008"
+    ],
+    "audio_id": "B01-V008-puck",
+    "review_of": "B01-R2-Q034",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q097",
+    "session": 7,
+    "type": "meaning",
+    "prompt": "会社員",
+    "answer": "karyawan perusahaan",
+    "options": [
+      "saya",
+      "karyawan perusahaan",
+      "guru (sebutan)",
+      "sapaan sopan"
+    ],
+    "feedback": "かいしゃいん = karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "review_of": "B01-R2-Q045",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q098",
+    "session": 7,
+    "type": "recall",
+    "prompt": "karyawan perusahaan",
+    "answer": "会社員",
+    "options": [
+      "先生",
+      "私",
+      "会社員",
+      "さん"
+    ],
+    "feedback": "かいしゃいん",
+    "refs": [
+      "B01-V010"
+    ],
+    "review_of": "B01-R2-Q046",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q099",
+    "session": 7,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "会社員",
+    "options": [
+      "さん",
+      "先生",
+      "私",
+      "会社員"
+    ],
+    "feedback": "karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "audio_id": "B01-V010-puck",
+    "review_of": "B01-R2-Q047",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q100",
+    "session": 7,
+    "type": "context_meaning",
+    "prompt": "私は教師ではありません。",
+    "answer": "Saya bukan guru.",
+    "options": [
+      "Saya bukan karyawan perusahaan.",
+      "Saya bukan guru."
+    ],
+    "feedback": "わたしはきょうしではありません。",
+    "refs": [
+      "B01-R2-E013"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q101",
+    "session": 7,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya bukan guru.",
+    "options": [
+      "Saya bukan guru.",
+      "Saya bukan karyawan perusahaan."
+    ],
+    "feedback": "私は教師ではありません。",
+    "refs": [
+      "B01-R2-E013"
+    ],
+    "audio_id": "B01-R2-E013-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q102",
+    "session": 7,
+    "type": "sentence_order",
+    "prompt": "Saya bukan guru.",
+    "answer": "私は教師ではありません。",
+    "options": [
+      "私は教師ではありません。",
+      "ありません。教師では私は"
+    ],
+    "feedback": "わたしはきょうしではありません。",
+    "refs": [
+      "B01-R2-E013"
+    ],
+    "tokens": [
+      "私は",
+      "教師では",
+      "ありません。"
+    ],
+    "accepted": [
+      "私は教師ではありません。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q103",
+    "session": 7,
+    "type": "context_meaning",
+    "prompt": "私は会社員ではありません。",
+    "answer": "Saya bukan karyawan perusahaan.",
+    "options": [
+      "Saya bukan guru.",
+      "Saya bukan karyawan perusahaan."
+    ],
+    "feedback": "わたしはかいしゃいんではありません。",
+    "refs": [
+      "B01-R2-E014"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q104",
+    "session": 7,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya bukan karyawan perusahaan.",
+    "options": [
+      "Saya bukan karyawan perusahaan.",
+      "Saya bukan guru."
+    ],
+    "feedback": "私は会社員ではありません。",
+    "refs": [
+      "B01-R2-E014"
+    ],
+    "audio_id": "B01-R2-E014-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q105",
+    "session": 7,
+    "type": "sentence_order",
+    "prompt": "Saya bukan karyawan perusahaan.",
+    "answer": "私は会社員ではありません。",
+    "options": [
+      "ありません。会社員では私は",
+      "私は会社員ではありません。"
+    ],
+    "feedback": "わたしはかいしゃいんではありません。",
+    "refs": [
+      "B01-R2-E014"
+    ],
+    "tokens": [
+      "私は",
+      "会社員では",
+      "ありません。"
+    ],
+    "accepted": [
+      "私は会社員ではありません。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q106",
+    "session": 7,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q107",
+    "session": 7,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q108",
+    "session": 8,
+    "type": "meaning",
+    "prompt": "はい",
+    "answer": "ya",
+    "options": [
+      "saya",
+      "ya",
+      "sapaan sopan",
+      "guru (sebutan)"
+    ],
+    "feedback": "はい = ya",
+    "refs": [
+      "B01-V033"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q109",
+    "session": 8,
+    "type": "recall",
+    "prompt": "ya",
+    "answer": "はい",
+    "options": [
+      "はい",
+      "私",
+      "先生",
+      "さん"
+    ],
+    "feedback": "はい",
+    "refs": [
+      "B01-V033"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q110",
+    "session": 8,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "はい",
+    "options": [
+      "さん",
+      "私",
+      "はい",
+      "先生"
+    ],
+    "feedback": "ya",
+    "refs": [
+      "B01-V033"
+    ],
+    "audio_id": "B01-V033-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q111",
+    "session": 8,
+    "type": "meaning",
+    "prompt": "いいえ",
+    "answer": "tidak",
+    "options": [
+      "sapaan sopan",
+      "saya",
+      "guru (sebutan)",
+      "tidak"
+    ],
+    "feedback": "いいえ = tidak",
+    "refs": [
+      "B01-V034"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q112",
+    "session": 8,
+    "type": "recall",
+    "prompt": "tidak",
+    "answer": "いいえ",
+    "options": [
+      "いいえ",
+      "さん",
+      "私",
+      "先生"
+    ],
+    "feedback": "いいえ",
+    "refs": [
+      "B01-V034"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q113",
+    "session": 8,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "いいえ",
+    "options": [
+      "私",
+      "いいえ",
+      "さん",
+      "先生"
+    ],
+    "feedback": "tidak",
+    "refs": [
+      "B01-V034"
+    ],
+    "audio_id": "B01-V034-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q114",
+    "session": 8,
+    "type": "context_meaning",
+    "prompt": "学生ですか。",
+    "answer": "Apakah Anda mahasiswa?",
+    "options": [
+      "Apakah Anda mahasiswa?",
+      "Ya, saya mahasiswa."
+    ],
+    "feedback": "がくせいですか。",
+    "refs": [
+      "B01-R2-E015"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q115",
+    "session": 8,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Apakah Anda mahasiswa?",
+    "options": [
+      "Ya, saya mahasiswa.",
+      "Apakah Anda mahasiswa?"
+    ],
+    "feedback": "学生ですか。",
+    "refs": [
+      "B01-R2-E015"
+    ],
+    "audio_id": "B01-R2-E015-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q116",
+    "session": 8,
+    "type": "context_meaning",
+    "prompt": "はい、学生です。",
+    "answer": "Ya, saya mahasiswa.",
+    "options": [
+      "Ya, saya mahasiswa.",
+      "Apakah Anda mahasiswa?"
+    ],
+    "feedback": "はい、がくせいです。",
+    "refs": [
+      "B01-R2-E016"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q117",
+    "session": 8,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Ya, saya mahasiswa.",
+    "options": [
+      "Apakah Anda mahasiswa?",
+      "Ya, saya mahasiswa."
+    ],
+    "feedback": "はい、学生です。",
+    "refs": [
+      "B01-R2-E016"
+    ],
+    "audio_id": "B01-R2-E016-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q118",
+    "session": 8,
+    "type": "sentence_order",
+    "prompt": "Ya, saya mahasiswa.",
+    "answer": "はい、学生です。",
+    "options": [
+      "学生です。い、は",
+      "はい、学生です。"
+    ],
+    "feedback": "はい、がくせいです。",
+    "refs": [
+      "B01-R2-E016"
+    ],
+    "tokens": [
+      "は",
+      "い、",
+      "学生です。"
+    ],
+    "accepted": [
+      "はい、学生です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q119",
+    "session": 8,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q120",
+    "session": 8,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q121",
+    "session": 8,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "です",
+      "じゃありません"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q122",
+    "session": 9,
+    "type": "meaning",
+    "prompt": "あの人",
+    "answer": "orang itu",
+    "options": [
+      "saya",
+      "sapaan sopan",
+      "orang itu",
+      "orang itu (sopan)"
+    ],
+    "feedback": "あのひと = orang itu",
+    "refs": [
+      "B01-V003"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q123",
+    "session": 9,
+    "type": "recall",
+    "prompt": "orang itu",
+    "answer": "あの人",
+    "options": [
+      "私",
+      "さん",
+      "あの方",
+      "あの人"
+    ],
+    "feedback": "あのひと",
+    "refs": [
+      "B01-V003"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q124",
+    "session": 9,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "あの人",
+    "options": [
+      "あの方",
+      "さん",
+      "あの人",
+      "私"
+    ],
+    "feedback": "orang itu",
+    "refs": [
+      "B01-V003"
+    ],
+    "audio_id": "B01-V003-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q125",
+    "session": 9,
+    "type": "meaning",
+    "prompt": "あの方",
+    "answer": "orang itu (sopan)",
+    "options": [
+      "orang itu",
+      "sapaan sopan",
+      "orang itu (sopan)",
+      "saya"
+    ],
+    "feedback": "あのかた = orang itu (sopan)",
+    "refs": [
+      "B01-V004"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q126",
+    "session": 9,
+    "type": "recall",
+    "prompt": "orang itu (sopan)",
+    "answer": "あの方",
+    "options": [
+      "さん",
+      "あの人",
+      "私",
+      "あの方"
+    ],
+    "feedback": "あのかた",
+    "refs": [
+      "B01-V004"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q127",
+    "session": 9,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "あの方",
+    "options": [
+      "さん",
+      "あの人",
+      "あの方",
+      "私"
+    ],
+    "feedback": "orang itu (sopan)",
+    "refs": [
+      "B01-V004"
+    ],
+    "audio_id": "B01-V004-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q128",
+    "session": 9,
+    "type": "meaning",
+    "prompt": "誰",
+    "answer": "siapa",
+    "options": [
+      "siapa",
+      "saya",
+      "orang itu",
+      "orang itu (sopan)"
+    ],
+    "feedback": "だれ = siapa",
+    "refs": [
+      "B01-V028"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q129",
+    "session": 9,
+    "type": "recall",
+    "prompt": "siapa",
+    "answer": "誰",
+    "options": [
+      "誰",
+      "あの方",
+      "私",
+      "あの人"
+    ],
+    "feedback": "だれ",
+    "refs": [
+      "B01-V028"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q130",
+    "session": 9,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "誰",
+    "options": [
+      "誰",
+      "あの人",
+      "あの方",
+      "私"
+    ],
+    "feedback": "siapa",
+    "refs": [
+      "B01-V028"
+    ],
+    "audio_id": "B01-V028-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q131",
+    "session": 9,
+    "type": "meaning",
+    "prompt": "どなた",
+    "answer": "siapa (sopan)",
+    "options": [
+      "saya",
+      "orang itu (sopan)",
+      "siapa (sopan)",
+      "orang itu"
+    ],
+    "feedback": "どなた = siapa (sopan)",
+    "refs": [
+      "B01-V029"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q132",
+    "session": 9,
+    "type": "recall",
+    "prompt": "siapa (sopan)",
+    "answer": "どなた",
+    "options": [
+      "どなた",
+      "あの人",
+      "あの方",
+      "私"
+    ],
+    "feedback": "どなた",
+    "refs": [
+      "B01-V029"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q133",
+    "session": 9,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "どなた",
+    "options": [
+      "あの人",
+      "あの方",
+      "私",
+      "どなた"
+    ],
+    "feedback": "siapa (sopan)",
+    "refs": [
+      "B01-V029"
+    ],
+    "audio_id": "B01-V029-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q134",
+    "session": 9,
+    "type": "context_meaning",
+    "prompt": "あの方はどなたですか。",
+    "answer": "Siapakah beliau?",
+    "options": [
+      "Siapakah beliau?",
+      "Siapa orang itu?"
+    ],
+    "feedback": "あのかたはどなたですか。",
+    "refs": [
+      "B01-R2-E017"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q135",
+    "session": 9,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Siapakah beliau?",
+    "options": [
+      "Siapa orang itu?",
+      "Siapakah beliau?"
+    ],
+    "feedback": "あの方はどなたですか。",
+    "refs": [
+      "B01-R2-E017"
+    ],
+    "audio_id": "B01-R2-E017-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q136",
+    "session": 9,
+    "type": "sentence_order",
+    "prompt": "Siapakah beliau?",
+    "answer": "あの方はどなたですか。",
+    "options": [
+      "どなたですか。方はあの",
+      "あの方はどなたですか。"
+    ],
+    "feedback": "あのかたはどなたですか。",
+    "refs": [
+      "B01-R2-E017"
+    ],
+    "tokens": [
+      "あの",
+      "方は",
+      "どなたですか。"
+    ],
+    "accepted": [
+      "あの方はどなたですか。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q137",
+    "session": 9,
+    "type": "context_meaning",
+    "prompt": "あの人はだれですか。",
+    "answer": "Siapa orang itu?",
+    "options": [
+      "Siapakah beliau?",
+      "Siapa orang itu?"
+    ],
+    "feedback": "あのひとはだれですか。",
+    "refs": [
+      "B01-R2-E018"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q138",
+    "session": 9,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Siapa orang itu?",
+    "options": [
+      "Siapakah beliau?",
+      "Siapa orang itu?"
+    ],
+    "feedback": "あの人はだれですか。",
+    "refs": [
+      "B01-R2-E018"
+    ],
+    "audio_id": "B01-R2-E018-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q139",
+    "session": 9,
+    "type": "sentence_order",
+    "prompt": "Siapa orang itu?",
+    "answer": "あの人はだれですか。",
+    "options": [
+      "だれですか。人はあの",
+      "あの人はだれですか。"
+    ],
+    "feedback": "あのひとはだれですか。",
+    "refs": [
+      "B01-R2-E018"
+    ],
+    "tokens": [
+      "あの",
+      "人は",
+      "だれですか。"
+    ],
+    "accepted": [
+      "あの人はだれですか。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q140",
+    "session": 9,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "です",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q141",
+    "session": 9,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q142",
+    "session": 9,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "です",
+      "じゃありません"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q143",
+    "session": 10,
+    "type": "meaning",
+    "prompt": "あなた",
+    "answer": "Anda",
+    "options": [
+      "Anda",
+      "saya",
+      "orang itu",
+      "orang itu (sopan)"
+    ],
+    "feedback": "あなた = Anda",
+    "refs": [
+      "B01-V002"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q144",
+    "session": 10,
+    "type": "recall",
+    "prompt": "Anda",
+    "answer": "あなた",
+    "options": [
+      "あの人",
+      "私",
+      "あの方",
+      "あなた"
+    ],
+    "feedback": "あなた",
+    "refs": [
+      "B01-V002"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q145",
+    "session": 10,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "あなた",
+    "options": [
+      "私",
+      "あの人",
+      "あなた",
+      "あの方"
+    ],
+    "feedback": "Anda",
+    "refs": [
+      "B01-V002"
+    ],
+    "audio_id": "B01-V002-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q146",
+    "session": 10,
+    "type": "meaning",
+    "prompt": "さん",
+    "answer": "sapaan sopan",
+    "options": [
+      "sapaan sopan",
+      "Anda",
+      "saya",
+      "orang itu"
+    ],
+    "feedback": "さん = sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "review_of": "B01-R2-Q021",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q147",
+    "session": 10,
+    "type": "recall",
+    "prompt": "sapaan sopan",
+    "answer": "さん",
+    "options": [
+      "私",
+      "あなた",
+      "さん",
+      "あの人"
+    ],
+    "feedback": "さん",
+    "refs": [
+      "B01-V005"
+    ],
+    "review_of": "B01-R2-Q022",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q148",
+    "session": 10,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "さん",
+    "options": [
+      "あの人",
+      "あなた",
+      "さん",
+      "私"
+    ],
+    "feedback": "sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "audio_id": "B01-V005-puck",
+    "review_of": "B01-R2-Q023",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q149",
+    "session": 10,
+    "type": "context_meaning",
+    "prompt": "リナさんは医者ですか。",
+    "answer": "Apakah Rina dokter?",
+    "options": [
+      "Apakah Rina dokter?",
+      "Tidak, saya guru."
+    ],
+    "feedback": "りなさんはいしゃですか。",
+    "refs": [
+      "B01-R2-E019"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q150",
+    "session": 10,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Apakah Rina dokter?",
+    "options": [
+      "Apakah Rina dokter?",
+      "Tidak, saya guru."
+    ],
+    "feedback": "リナさんは医者ですか。",
+    "refs": [
+      "B01-R2-E019"
+    ],
+    "audio_id": "B01-R2-E019-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q151",
+    "session": 10,
+    "type": "sentence_order",
+    "prompt": "Apakah Rina dokter?",
+    "answer": "リナさんは医者ですか。",
+    "options": [
+      "リナさんは医者ですか。",
+      "医者ですか。リナさんは"
+    ],
+    "feedback": "りなさんはいしゃですか。",
+    "refs": [
+      "B01-R2-E019"
+    ],
+    "tokens": [
+      "リナさんは",
+      "医者ですか。"
+    ],
+    "accepted": [
+      "リナさんは医者ですか。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q152",
+    "session": 10,
+    "type": "context_meaning",
+    "prompt": "いいえ、教師です。",
+    "answer": "Tidak, saya guru.",
+    "options": [
+      "Apakah Rina dokter?",
+      "Tidak, saya guru."
+    ],
+    "feedback": "いいえ、きょうしです。",
+    "refs": [
+      "B01-R2-E020"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q153",
+    "session": 10,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Tidak, saya guru.",
+    "options": [
+      "Tidak, saya guru.",
+      "Apakah Rina dokter?"
+    ],
+    "feedback": "いいえ、教師です。",
+    "refs": [
+      "B01-R2-E020"
+    ],
+    "audio_id": "B01-R2-E020-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q154",
+    "session": 10,
+    "type": "sentence_order",
+    "prompt": "Tidak, saya guru.",
+    "answer": "いいえ、教師です。",
+    "options": [
+      "いいえ、教師です。",
+      "教師です。いいえ、"
+    ],
+    "feedback": "いいえ、きょうしです。",
+    "refs": [
+      "B01-R2-E020"
+    ],
+    "tokens": [
+      "いいえ、",
+      "教師です。"
+    ],
+    "accepted": [
+      "いいえ、教師です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q155",
+    "session": 10,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "です"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q156",
+    "session": 10,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q157",
+    "session": 10,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "です",
+      "じゃありません"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q158",
+    "session": 11,
+    "type": "meaning",
+    "prompt": "学生",
+    "answer": "pelajar atau mahasiswa",
+    "options": [
+      "pelajar atau mahasiswa",
+      "Anda",
+      "orang itu",
+      "saya"
+    ],
+    "feedback": "がくせい = pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "review_of": "B01-R2-Q035",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q159",
+    "session": 11,
+    "type": "recall",
+    "prompt": "pelajar atau mahasiswa",
+    "answer": "学生",
+    "options": [
+      "学生",
+      "あの人",
+      "私",
+      "あなた"
+    ],
+    "feedback": "がくせい",
+    "refs": [
+      "B01-V009"
+    ],
+    "review_of": "B01-R2-Q036",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q160",
+    "session": 11,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "学生",
+    "options": [
+      "私",
+      "あの人",
+      "あなた",
+      "学生"
+    ],
+    "feedback": "pelajar atau mahasiswa",
+    "refs": [
+      "B01-V009"
+    ],
+    "audio_id": "B01-V009-puck",
+    "review_of": "B01-R2-Q037",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q161",
+    "session": 11,
+    "type": "meaning",
+    "prompt": "会社員",
+    "answer": "karyawan perusahaan",
+    "options": [
+      "orang itu",
+      "saya",
+      "karyawan perusahaan",
+      "Anda"
+    ],
+    "feedback": "かいしゃいん = karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "review_of": "B01-R2-Q045",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q162",
+    "session": 11,
+    "type": "recall",
+    "prompt": "karyawan perusahaan",
+    "answer": "会社員",
+    "options": [
+      "会社員",
+      "あの人",
+      "あなた",
+      "私"
+    ],
+    "feedback": "かいしゃいん",
+    "refs": [
+      "B01-V010"
+    ],
+    "review_of": "B01-R2-Q046",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q163",
+    "session": 11,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "会社員",
+    "options": [
+      "私",
+      "あなた",
+      "あの人",
+      "会社員"
+    ],
+    "feedback": "karyawan perusahaan",
+    "refs": [
+      "B01-V010"
+    ],
+    "audio_id": "B01-V010-puck",
+    "review_of": "B01-R2-Q047",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q164",
+    "session": 11,
+    "type": "context_meaning",
+    "prompt": "私も学生です。",
+    "answer": "Saya juga mahasiswa.",
+    "options": [
+      "Ali juga karyawan perusahaan.",
+      "Saya juga mahasiswa."
+    ],
+    "feedback": "わたしもがくせいです。",
+    "refs": [
+      "B01-R2-E021"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q165",
+    "session": 11,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya juga mahasiswa.",
+    "options": [
+      "Saya juga mahasiswa.",
+      "Ali juga karyawan perusahaan."
+    ],
+    "feedback": "私も学生です。",
+    "refs": [
+      "B01-R2-E021"
+    ],
+    "audio_id": "B01-G04-E01",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q166",
+    "session": 11,
+    "type": "sentence_order",
+    "prompt": "Saya juga mahasiswa.",
+    "answer": "私も学生です。",
+    "options": [
+      "学生です。私も",
+      "私も学生です。"
+    ],
+    "feedback": "わたしもがくせいです。",
+    "refs": [
+      "B01-R2-E021"
+    ],
+    "tokens": [
+      "私も",
+      "学生です。"
+    ],
+    "accepted": [
+      "私も学生です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q167",
+    "session": 11,
+    "type": "context_meaning",
+    "prompt": "アリさんも会社員です。",
+    "answer": "Ali juga karyawan perusahaan.",
+    "options": [
+      "Ali juga karyawan perusahaan.",
+      "Saya juga mahasiswa."
+    ],
+    "feedback": "ありさんもかいしゃいんです。",
+    "refs": [
+      "B01-R2-E022"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q168",
+    "session": 11,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Ali juga karyawan perusahaan.",
+    "options": [
+      "Ali juga karyawan perusahaan.",
+      "Saya juga mahasiswa."
+    ],
+    "feedback": "アリさんも会社員です。",
+    "refs": [
+      "B01-R2-E022"
+    ],
+    "audio_id": "B01-R2-E022-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q169",
+    "session": 11,
+    "type": "sentence_order",
+    "prompt": "Ali juga karyawan perusahaan.",
+    "answer": "アリさんも会社員です。",
+    "options": [
+      "会社員です。アリさんも",
+      "アリさんも会社員です。"
+    ],
+    "feedback": "ありさんもかいしゃいんです。",
+    "refs": [
+      "B01-R2-E022"
+    ],
+    "tokens": [
+      "アリさんも",
+      "会社員です。"
+    ],
+    "accepted": [
+      "アリさんも会社員です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q170",
+    "session": 11,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "です",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q171",
+    "session": 11,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者じゃありません。",
+      "私は医者です。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q172",
+    "session": 11,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "じゃありません",
+      "ですか",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q173",
+    "session": 11,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "も",
+      "か",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q174",
+    "session": 12,
+    "type": "meaning",
+    "prompt": "社員",
+    "answer": "anggota atau karyawan perusahaan",
+    "options": [
+      "saya",
+      "anggota atau karyawan perusahaan",
+      "Anda",
+      "orang itu"
+    ],
+    "feedback": "しゃいん = anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "review_of": "B01-R2-Q064",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q175",
+    "session": 12,
+    "type": "recall",
+    "prompt": "anggota atau karyawan perusahaan",
+    "answer": "社員",
+    "options": [
+      "私",
+      "社員",
+      "あなた",
+      "あの人"
+    ],
+    "feedback": "しゃいん",
+    "refs": [
+      "B01-V011"
+    ],
+    "review_of": "B01-R2-Q065",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q176",
+    "session": 12,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "社員",
+    "options": [
+      "あなた",
+      "あの人",
+      "私",
+      "社員"
+    ],
+    "feedback": "anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "audio_id": "B01-V011-puck",
+    "review_of": "B01-R2-Q066",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q177",
+    "session": 12,
+    "type": "meaning",
+    "prompt": "大学",
+    "answer": "universitas",
+    "options": [
+      "saya",
+      "Anda",
+      "universitas",
+      "orang itu"
+    ],
+    "feedback": "だいがく = universitas",
+    "refs": [
+      "B01-V015"
+    ],
+    "review_of": "B01-R2-Q067",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q178",
+    "session": 12,
+    "type": "recall",
+    "prompt": "universitas",
+    "answer": "大学",
+    "options": [
+      "大学",
+      "あなた",
+      "あの人",
+      "私"
+    ],
+    "feedback": "だいがく",
+    "refs": [
+      "B01-V015"
+    ],
+    "review_of": "B01-R2-Q068",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q179",
+    "session": 12,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "大学",
+    "options": [
+      "あなた",
+      "あの人",
+      "大学",
+      "私"
+    ],
+    "feedback": "universitas",
+    "refs": [
+      "B01-V015"
+    ],
+    "audio_id": "B01-V015-puck",
+    "review_of": "B01-R2-Q069",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q180",
+    "session": 12,
+    "type": "context_meaning",
+    "prompt": "春風大学の学生です。",
+    "answer": "Saya mahasiswa Universitas Harukaze.",
+    "options": [
+      "Saya dokter Rumah Sakit Aozora.",
+      "Saya mahasiswa Universitas Harukaze."
+    ],
+    "feedback": "はるかぜだいがくのがくせいです。",
+    "refs": [
+      "B01-R2-E023"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q181",
+    "session": 12,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya mahasiswa Universitas Harukaze.",
+    "options": [
+      "Saya dokter Rumah Sakit Aozora.",
+      "Saya mahasiswa Universitas Harukaze."
+    ],
+    "feedback": "春風大学の学生です。",
+    "refs": [
+      "B01-R2-E023"
+    ],
+    "audio_id": "B01-R2-E023-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q182",
+    "session": 12,
+    "type": "sentence_order",
+    "prompt": "Saya mahasiswa Universitas Harukaze.",
+    "answer": "春風大学の学生です。",
+    "options": [
+      "春風大学の学生です。",
+      "学生です。春風大学の"
+    ],
+    "feedback": "はるかぜだいがくのがくせいです。",
+    "refs": [
+      "B01-R2-E023"
+    ],
+    "tokens": [
+      "春風大学の",
+      "学生です。"
+    ],
+    "accepted": [
+      "春風大学の学生です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q183",
+    "session": 12,
+    "type": "context_meaning",
+    "prompt": "青空病院の医者です。",
+    "answer": "Saya dokter Rumah Sakit Aozora.",
+    "options": [
+      "Saya mahasiswa Universitas Harukaze.",
+      "Saya dokter Rumah Sakit Aozora."
+    ],
+    "feedback": "あおぞらびょういんのいしゃです。",
+    "refs": [
+      "B01-R2-E024"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q184",
+    "session": 12,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya dokter Rumah Sakit Aozora.",
+    "options": [
+      "Saya mahasiswa Universitas Harukaze.",
+      "Saya dokter Rumah Sakit Aozora."
+    ],
+    "feedback": "青空病院の医者です。",
+    "refs": [
+      "B01-R2-E024"
+    ],
+    "audio_id": "B01-R2-E024-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q185",
+    "session": 12,
+    "type": "sentence_order",
+    "prompt": "Saya dokter Rumah Sakit Aozora.",
+    "answer": "青空病院の医者です。",
+    "options": [
+      "医者です。青空病院の",
+      "青空病院の医者です。"
+    ],
+    "feedback": "あおぞらびょういんのいしゃです。",
+    "refs": [
+      "B01-R2-E024"
+    ],
+    "tokens": [
+      "青空病院の",
+      "医者です。"
+    ],
+    "accepted": [
+      "青空病院の医者です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q186",
+    "session": 12,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "の",
+      "か",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q187",
+    "session": 12,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q188",
+    "session": 12,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "じゃありません",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q189",
+    "session": 12,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "は",
+      "か",
+      "も"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q190",
+    "session": 12,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "は",
+      "の",
+      "も"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q191",
+    "session": 13,
+    "type": "meaning",
+    "prompt": "こちらは",
+    "answer": "ini adalah (memperkenalkan orang)",
+    "options": [
+      "saya",
+      "Anda",
+      "orang itu",
+      "ini adalah (memperkenalkan orang)"
+    ],
+    "feedback": "こちらは = ini adalah (memperkenalkan orang)",
+    "refs": [
+      "B01-V038"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q192",
+    "session": 13,
+    "type": "recall",
+    "prompt": "ini adalah (memperkenalkan orang)",
+    "answer": "こちらは",
+    "options": [
+      "あの人",
+      "あなた",
+      "こちらは",
+      "私"
+    ],
+    "feedback": "こちらは",
+    "refs": [
+      "B01-V038"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q193",
+    "session": 13,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "こちらは",
+    "options": [
+      "あなた",
+      "こちらは",
+      "あの人",
+      "私"
+    ],
+    "feedback": "ini adalah (memperkenalkan orang)",
+    "refs": [
+      "B01-V038"
+    ],
+    "audio_id": "B01-V038-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q194",
+    "session": 13,
+    "type": "meaning",
+    "prompt": "ちゃん",
+    "answer": "sapaan akrab",
+    "options": [
+      "sapaan akrab",
+      "Anda",
+      "orang itu",
+      "saya"
+    ],
+    "feedback": "ちゃん = sapaan akrab",
+    "refs": [
+      "B01-V006"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q195",
+    "session": 13,
+    "type": "recall",
+    "prompt": "sapaan akrab",
+    "answer": "ちゃん",
+    "options": [
+      "あの人",
+      "私",
+      "ちゃん",
+      "あなた"
+    ],
+    "feedback": "ちゃん",
+    "refs": [
+      "B01-V006"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q196",
+    "session": 13,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "ちゃん",
+    "options": [
+      "あの人",
+      "私",
+      "あなた",
+      "ちゃん"
+    ],
+    "feedback": "sapaan akrab",
+    "refs": [
+      "B01-V006"
+    ],
+    "audio_id": "B01-V006-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q197",
+    "session": 13,
+    "type": "context_meaning",
+    "prompt": "こちらはリナさんです。",
+    "answer": "Ini Rina.",
+    "options": [
+      "Ini Yui (anak yang akrab).",
+      "Ini Rina."
+    ],
+    "feedback": "こちらはりなさんです。",
+    "refs": [
+      "B01-R2-E025"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q198",
+    "session": 13,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Ini Rina.",
+    "options": [
+      "Ini Yui (anak yang akrab).",
+      "Ini Rina."
+    ],
+    "feedback": "こちらはリナさんです。",
+    "refs": [
+      "B01-R2-E025"
+    ],
+    "audio_id": "B01-R2-E025-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q199",
+    "session": 13,
+    "type": "sentence_order",
+    "prompt": "Ini Rina.",
+    "answer": "こちらはリナさんです。",
+    "options": [
+      "リナさんです。こちらは",
+      "こちらはリナさんです。"
+    ],
+    "feedback": "こちらはりなさんです。",
+    "refs": [
+      "B01-R2-E025"
+    ],
+    "tokens": [
+      "こちらは",
+      "リナさんです。"
+    ],
+    "accepted": [
+      "こちらはリナさんです。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q200",
+    "session": 13,
+    "type": "context_meaning",
+    "prompt": "こちらはユイちゃんです。",
+    "answer": "Ini Yui (anak yang akrab).",
+    "options": [
+      "Ini Rina.",
+      "Ini Yui (anak yang akrab)."
+    ],
+    "feedback": "こちらはゆいちゃんです。",
+    "refs": [
+      "B01-R2-E026"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q201",
+    "session": 13,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Ini Yui (anak yang akrab).",
+    "options": [
+      "Ini Rina.",
+      "Ini Yui (anak yang akrab)."
+    ],
+    "feedback": "こちらはユイちゃんです。",
+    "refs": [
+      "B01-R2-E026"
+    ],
+    "audio_id": "B01-R2-E026-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q202",
+    "session": 13,
+    "type": "sentence_order",
+    "prompt": "Ini Yui (anak yang akrab).",
+    "answer": "こちらはユイちゃんです。",
+    "options": [
+      "こちらはユイちゃんです。",
+      "ユイちゃんです。こちらは"
+    ],
+    "feedback": "こちらはゆいちゃんです。",
+    "refs": [
+      "B01-R2-E026"
+    ],
+    "tokens": [
+      "こちらは",
+      "ユイちゃんです。"
+    ],
+    "accepted": [
+      "こちらはユイちゃんです。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q203",
+    "session": 13,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "か",
+      "は",
+      "の"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q204",
+    "session": 13,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q205",
+    "session": 13,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "です",
+      "じゃありません",
+      "ですか"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q206",
+    "session": 13,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "か",
+      "も",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q207",
+    "session": 13,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "の",
+      "も",
+      "は"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q208",
+    "session": 13,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナです。",
+      "リナさんです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q209",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "日本",
+    "answer": "Jepang",
+    "options": [
+      "orang itu",
+      "Anda",
+      "saya",
+      "Jepang"
+    ],
+    "feedback": "にほん = Jepang",
+    "refs": [
+      "B01-V017"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q210",
+    "session": 14,
+    "type": "recall",
+    "prompt": "Jepang",
+    "answer": "日本",
+    "options": [
+      "日本",
+      "あなた",
+      "私",
+      "あの人"
+    ],
+    "feedback": "にほん",
+    "refs": [
+      "B01-V017"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q211",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "日本",
+    "options": [
+      "あなた",
+      "日本",
+      "あの人",
+      "私"
+    ],
+    "feedback": "Jepang",
+    "refs": [
+      "B01-V017"
+    ],
+    "audio_id": "B01-V017-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q212",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "インドネシア",
+    "answer": "Indonesia",
+    "options": [
+      "Indonesia",
+      "orang itu",
+      "saya",
+      "Anda"
+    ],
+    "feedback": "インドネシア = Indonesia",
+    "refs": [
+      "B01-V018"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q213",
+    "session": 14,
+    "type": "recall",
+    "prompt": "Indonesia",
+    "answer": "インドネシア",
+    "options": [
+      "私",
+      "インドネシア",
+      "あなた",
+      "あの人"
+    ],
+    "feedback": "インドネシア",
+    "refs": [
+      "B01-V018"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q214",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "インドネシア",
+    "options": [
+      "あなた",
+      "あの人",
+      "インドネシア",
+      "私"
+    ],
+    "feedback": "Indonesia",
+    "refs": [
+      "B01-V018"
+    ],
+    "audio_id": "B01-V018-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q215",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "韓国",
+    "answer": "Korea Selatan",
+    "options": [
+      "Anda",
+      "orang itu",
+      "Korea Selatan",
+      "saya"
+    ],
+    "feedback": "かんこく = Korea Selatan",
+    "refs": [
+      "B01-V022"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q216",
+    "session": 14,
+    "type": "recall",
+    "prompt": "Korea Selatan",
+    "answer": "韓国",
+    "options": [
+      "あなた",
+      "韓国",
+      "あの人",
+      "私"
+    ],
+    "feedback": "かんこく",
+    "refs": [
+      "B01-V022"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q217",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "韓国",
+    "options": [
+      "私",
+      "あの人",
+      "韓国",
+      "あなた"
+    ],
+    "feedback": "Korea Selatan",
+    "refs": [
+      "B01-V022"
+    ],
+    "audio_id": "B01-V022-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q218",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "タイ",
+    "answer": "Thailand",
+    "options": [
+      "Thailand",
+      "orang itu",
+      "saya",
+      "Anda"
+    ],
+    "feedback": "タイ = Thailand",
+    "refs": [
+      "B01-V023"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q219",
+    "session": 14,
+    "type": "recall",
+    "prompt": "Thailand",
+    "answer": "タイ",
+    "options": [
+      "タイ",
+      "私",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "タイ",
+    "refs": [
+      "B01-V023"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q220",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "タイ",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "タイ"
+    ],
+    "feedback": "Thailand",
+    "refs": [
+      "B01-V023"
+    ],
+    "audio_id": "B01-V023-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q221",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "中国",
+    "answer": "Tiongkok",
+    "options": [
+      "saya",
+      "Tiongkok",
+      "orang itu",
+      "Anda"
+    ],
+    "feedback": "ちゅうごく = Tiongkok",
+    "refs": [
+      "B01-V024"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q222",
+    "session": 14,
+    "type": "recall",
+    "prompt": "Tiongkok",
+    "answer": "中国",
+    "options": [
+      "あなた",
+      "私",
+      "あの人",
+      "中国"
+    ],
+    "feedback": "ちゅうごく",
+    "refs": [
+      "B01-V024"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q223",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "中国",
+    "options": [
+      "あなた",
+      "私",
+      "あの人",
+      "中国"
+    ],
+    "feedback": "Tiongkok",
+    "refs": [
+      "B01-V024"
+    ],
+    "audio_id": "B01-V024-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q224",
+    "session": 14,
+    "type": "meaning",
+    "prompt": "人",
+    "answer": "akhiran kebangsaan",
+    "options": [
+      "Anda",
+      "akhiran kebangsaan",
+      "orang itu",
+      "saya"
+    ],
+    "feedback": "じん = akhiran kebangsaan",
+    "refs": [
+      "B01-V027"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q225",
+    "session": 14,
+    "type": "recall",
+    "prompt": "akhiran kebangsaan",
+    "answer": "人",
+    "options": [
+      "あなた",
+      "人",
+      "私",
+      "あの人"
+    ],
+    "feedback": "じん",
+    "refs": [
+      "B01-V027"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q226",
+    "session": 14,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "人",
+    "options": [
+      "あなた",
+      "人",
+      "私",
+      "あの人"
+    ],
+    "feedback": "akhiran kebangsaan",
+    "refs": [
+      "B01-V027"
+    ],
+    "audio_id": "B01-V027-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q227",
+    "session": 14,
+    "type": "context_meaning",
+    "prompt": "私はインドネシア人です。",
+    "answer": "Saya orang Indonesia.",
+    "options": [
+      "Saya orang Indonesia.",
+      "Mina orang Korea Selatan."
+    ],
+    "feedback": "わたしはいんどねしあじんです。",
+    "refs": [
+      "B01-R2-E027"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q228",
+    "session": 14,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya orang Indonesia.",
+    "options": [
+      "Saya orang Indonesia.",
+      "Mina orang Korea Selatan."
+    ],
+    "feedback": "私はインドネシア人です。",
+    "refs": [
+      "B01-R2-E027"
+    ],
+    "audio_id": "B01-R2-E027-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q229",
+    "session": 14,
+    "type": "sentence_order",
+    "prompt": "Saya orang Indonesia.",
+    "answer": "私はインドネシア人です。",
+    "options": [
+      "インドネシア人です。私は",
+      "私はインドネシア人です。"
+    ],
+    "feedback": "わたしはいんどねしあじんです。",
+    "refs": [
+      "B01-R2-E027"
+    ],
+    "tokens": [
+      "私は",
+      "インドネシア人です。"
+    ],
+    "accepted": [
+      "私はインドネシア人です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q230",
+    "session": 14,
+    "type": "context_meaning",
+    "prompt": "ミナさんは韓国人です。",
+    "answer": "Mina orang Korea Selatan.",
+    "options": [
+      "Mina orang Korea Selatan.",
+      "Saya orang Indonesia."
+    ],
+    "feedback": "みなさんはかんこくじんです。",
+    "refs": [
+      "B01-R2-E028"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q231",
+    "session": 14,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Mina orang Korea Selatan.",
+    "options": [
+      "Mina orang Korea Selatan.",
+      "Saya orang Indonesia."
+    ],
+    "feedback": "ミナさんは韓国人です。",
+    "refs": [
+      "B01-R2-E028"
+    ],
+    "audio_id": "B01-R2-E028-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q232",
+    "session": 14,
+    "type": "sentence_order",
+    "prompt": "Mina orang Korea Selatan.",
+    "answer": "ミナさんは韓国人です。",
+    "options": [
+      "ミナさんは韓国人です。",
+      "韓国人です。ミナさんは"
+    ],
+    "feedback": "みなさんはかんこくじんです。",
+    "refs": [
+      "B01-R2-E028"
+    ],
+    "tokens": [
+      "ミナさんは",
+      "韓国人です。"
+    ],
+    "accepted": [
+      "ミナさんは韓国人です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q233",
+    "session": 14,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "か",
+      "は",
+      "の"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q234",
+    "session": 14,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者じゃありません。",
+      "私は医者です。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q235",
+    "session": 14,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "じゃありません",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q236",
+    "session": 14,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "か",
+      "も",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q237",
+    "session": 14,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "は",
+      "も",
+      "の"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q238",
+    "session": 14,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナさんです。",
+      "リナです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q239",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "アメリカ",
+    "answer": "Amerika Serikat",
+    "options": [
+      "Amerika Serikat",
+      "Anda",
+      "saya",
+      "orang itu"
+    ],
+    "feedback": "アメリカ = Amerika Serikat",
+    "refs": [
+      "B01-V019"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q240",
+    "session": 15,
+    "type": "recall",
+    "prompt": "Amerika Serikat",
+    "answer": "アメリカ",
+    "options": [
+      "私",
+      "あなた",
+      "アメリカ",
+      "あの人"
+    ],
+    "feedback": "アメリカ",
+    "refs": [
+      "B01-V019"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q241",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "アメリカ",
+    "options": [
+      "私",
+      "アメリカ",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "Amerika Serikat",
+    "refs": [
+      "B01-V019"
+    ],
+    "audio_id": "B01-V019-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q242",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "イギリス",
+    "answer": "Inggris",
+    "options": [
+      "Anda",
+      "saya",
+      "orang itu",
+      "Inggris"
+    ],
+    "feedback": "イギリス = Inggris",
+    "refs": [
+      "B01-V020"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q243",
+    "session": 15,
+    "type": "recall",
+    "prompt": "Inggris",
+    "answer": "イギリス",
+    "options": [
+      "イギリス",
+      "あなた",
+      "私",
+      "あの人"
+    ],
+    "feedback": "イギリス",
+    "refs": [
+      "B01-V020"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q244",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "イギリス",
+    "options": [
+      "あの人",
+      "私",
+      "あなた",
+      "イギリス"
+    ],
+    "feedback": "Inggris",
+    "refs": [
+      "B01-V020"
+    ],
+    "audio_id": "B01-V020-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q245",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "インド",
+    "answer": "India",
+    "options": [
+      "Anda",
+      "orang itu",
+      "India",
+      "saya"
+    ],
+    "feedback": "インド = India",
+    "refs": [
+      "B01-V021"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q246",
+    "session": 15,
+    "type": "recall",
+    "prompt": "India",
+    "answer": "インド",
+    "options": [
+      "私",
+      "あなた",
+      "あの人",
+      "インド"
+    ],
+    "feedback": "インド",
+    "refs": [
+      "B01-V021"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q247",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "インド",
+    "options": [
+      "私",
+      "あの人",
+      "あなた",
+      "インド"
+    ],
+    "feedback": "India",
+    "refs": [
+      "B01-V021"
+    ],
+    "audio_id": "B01-V021-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q248",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "ドイツ",
+    "answer": "Jerman",
+    "options": [
+      "saya",
+      "Anda",
+      "Jerman",
+      "orang itu"
+    ],
+    "feedback": "ドイツ = Jerman",
+    "refs": [
+      "B01-V025"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q249",
+    "session": 15,
+    "type": "recall",
+    "prompt": "Jerman",
+    "answer": "ドイツ",
+    "options": [
+      "私",
+      "ドイツ",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "ドイツ",
+    "refs": [
+      "B01-V025"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q250",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "ドイツ",
+    "options": [
+      "あなた",
+      "あの人",
+      "私",
+      "ドイツ"
+    ],
+    "feedback": "Jerman",
+    "refs": [
+      "B01-V025"
+    ],
+    "audio_id": "B01-V025-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q251",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "ブラジル",
+    "answer": "Brasil",
+    "options": [
+      "Anda",
+      "Brasil",
+      "saya",
+      "orang itu"
+    ],
+    "feedback": "ブラジル = Brasil",
+    "refs": [
+      "B01-V026"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q252",
+    "session": 15,
+    "type": "recall",
+    "prompt": "Brasil",
+    "answer": "ブラジル",
+    "options": [
+      "あなた",
+      "私",
+      "ブラジル",
+      "あの人"
+    ],
+    "feedback": "ブラジル",
+    "refs": [
+      "B01-V026"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q253",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "ブラジル",
+    "options": [
+      "あの人",
+      "ブラジル",
+      "私",
+      "あなた"
+    ],
+    "feedback": "Brasil",
+    "refs": [
+      "B01-V026"
+    ],
+    "audio_id": "B01-V026-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q254",
+    "session": 15,
+    "type": "meaning",
+    "prompt": "から来ました",
+    "answer": "berasal dari",
+    "options": [
+      "berasal dari",
+      "orang itu",
+      "Anda",
+      "saya"
+    ],
+    "feedback": "からきました = berasal dari",
+    "refs": [
+      "B01-V040"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q255",
+    "session": 15,
+    "type": "recall",
+    "prompt": "berasal dari",
+    "answer": "から来ました",
+    "options": [
+      "から来ました",
+      "私",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "からきました",
+    "refs": [
+      "B01-V040"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q256",
+    "session": 15,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "から来ました",
+    "options": [
+      "あなた",
+      "私",
+      "から来ました",
+      "あの人"
+    ],
+    "feedback": "berasal dari",
+    "refs": [
+      "B01-V040"
+    ],
+    "audio_id": "B01-V040-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q257",
+    "session": 15,
+    "type": "context_meaning",
+    "prompt": "インドから来ました。",
+    "answer": "Saya berasal dari India.",
+    "options": [
+      "Saya orang Brasil.",
+      "Saya berasal dari India."
+    ],
+    "feedback": "いんどからきました。",
+    "refs": [
+      "B01-R2-E029"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q258",
+    "session": 15,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya berasal dari India.",
+    "options": [
+      "Saya berasal dari India.",
+      "Saya orang Brasil."
+    ],
+    "feedback": "インドから来ました。",
+    "refs": [
+      "B01-R2-E029"
+    ],
+    "audio_id": "B01-R2-E029-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q259",
+    "session": 15,
+    "type": "context_meaning",
+    "prompt": "ブラジル人です。",
+    "answer": "Saya orang Brasil.",
+    "options": [
+      "Saya orang Brasil.",
+      "Saya berasal dari India."
+    ],
+    "feedback": "ぶらじるじんです。",
+    "refs": [
+      "B01-R2-E030"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q260",
+    "session": 15,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya orang Brasil.",
+    "options": [
+      "Saya berasal dari India.",
+      "Saya orang Brasil."
+    ],
+    "feedback": "ブラジル人です。",
+    "refs": [
+      "B01-R2-E030"
+    ],
+    "audio_id": "B01-R2-E030-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q261",
+    "session": 15,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "の",
+      "は",
+      "か"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q262",
+    "session": 15,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q263",
+    "session": 15,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "です",
+      "ですか",
+      "じゃありません"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q264",
+    "session": 15,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "か",
+      "も",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q265",
+    "session": 15,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "も",
+      "は",
+      "の"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q266",
+    "session": 15,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナです。",
+      "リナさんです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q267",
+    "session": 16,
+    "type": "meaning",
+    "prompt": "何歳",
+    "answer": "berapa umur",
+    "options": [
+      "orang itu",
+      "saya",
+      "Anda",
+      "berapa umur"
+    ],
+    "feedback": "なんさい = berapa umur",
+    "refs": [
+      "B01-V030"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q268",
+    "session": 16,
+    "type": "recall",
+    "prompt": "berapa umur",
+    "answer": "何歳",
+    "options": [
+      "私",
+      "あなた",
+      "あの人",
+      "何歳"
+    ],
+    "feedback": "なんさい",
+    "refs": [
+      "B01-V030"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q269",
+    "session": 16,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "何歳",
+    "options": [
+      "あの人",
+      "何歳",
+      "あなた",
+      "私"
+    ],
+    "feedback": "berapa umur",
+    "refs": [
+      "B01-V030"
+    ],
+    "audio_id": "B01-V030-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q270",
+    "session": 16,
+    "type": "meaning",
+    "prompt": "おいくつ",
+    "answer": "berapa umur (sopan)",
+    "options": [
+      "saya",
+      "orang itu",
+      "berapa umur (sopan)",
+      "Anda"
+    ],
+    "feedback": "おいくつ = berapa umur (sopan)",
+    "refs": [
+      "B01-V031"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q271",
+    "session": 16,
+    "type": "recall",
+    "prompt": "berapa umur (sopan)",
+    "answer": "おいくつ",
+    "options": [
+      "おいくつ",
+      "あなた",
+      "私",
+      "あの人"
+    ],
+    "feedback": "おいくつ",
+    "refs": [
+      "B01-V031"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q272",
+    "session": 16,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "おいくつ",
+    "options": [
+      "おいくつ",
+      "あなた",
+      "あの人",
+      "私"
+    ],
+    "feedback": "berapa umur (sopan)",
+    "refs": [
+      "B01-V031"
+    ],
+    "audio_id": "B01-V031-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q273",
+    "session": 16,
+    "type": "meaning",
+    "prompt": "歳",
+    "answer": "akhiran usia",
+    "options": [
+      "orang itu",
+      "Anda",
+      "saya",
+      "akhiran usia"
+    ],
+    "feedback": "さい = akhiran usia",
+    "refs": [
+      "B01-V032"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q274",
+    "session": 16,
+    "type": "recall",
+    "prompt": "akhiran usia",
+    "answer": "歳",
+    "options": [
+      "歳",
+      "あなた",
+      "あの人",
+      "私"
+    ],
+    "feedback": "さい",
+    "refs": [
+      "B01-V032"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q275",
+    "session": 16,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "歳",
+    "options": [
+      "あの人",
+      "私",
+      "あなた",
+      "歳"
+    ],
+    "feedback": "akhiran usia",
+    "refs": [
+      "B01-V032"
+    ],
+    "audio_id": "B01-V032-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q276",
+    "session": 16,
+    "type": "context_meaning",
+    "prompt": "おいくつですか。",
+    "answer": "Berapa usia Anda?",
+    "options": [
+      "Saya berusia 20 tahun.",
+      "Berapa usia Anda?"
+    ],
+    "feedback": "おいくつですか。",
+    "refs": [
+      "B01-R2-E031"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q277",
+    "session": 16,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Berapa usia Anda?",
+    "options": [
+      "Saya berusia 20 tahun.",
+      "Berapa usia Anda?"
+    ],
+    "feedback": "おいくつですか。",
+    "refs": [
+      "B01-R2-E031"
+    ],
+    "audio_id": "B01-R2-E031-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q278",
+    "session": 16,
+    "type": "context_meaning",
+    "prompt": "二十歳です。",
+    "answer": "Saya berusia 20 tahun.",
+    "options": [
+      "Saya berusia 20 tahun.",
+      "Berapa usia Anda?"
+    ],
+    "feedback": "はたちです。",
+    "refs": [
+      "B01-R2-E032"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q279",
+    "session": 16,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya berusia 20 tahun.",
+    "options": [
+      "Berapa usia Anda?",
+      "Saya berusia 20 tahun."
+    ],
+    "feedback": "二十歳です。",
+    "refs": [
+      "B01-R2-E032"
+    ],
+    "audio_id": "B01-R2-E032-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q280",
+    "session": 16,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "の",
+      "か"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q281",
+    "session": 16,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者じゃありません。",
+      "私は医者です。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q282",
+    "session": 16,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "じゃありません",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q283",
+    "session": 16,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "か",
+      "も",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q284",
+    "session": 16,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "は",
+      "の",
+      "も"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q285",
+    "session": 16,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナさんです。",
+      "リナです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q286",
+    "session": 17,
+    "type": "meaning",
+    "prompt": "私",
+    "answer": "saya",
+    "options": [
+      "Anda",
+      "orang itu",
+      "orang itu (sopan)",
+      "saya"
+    ],
+    "feedback": "わたし = saya",
+    "refs": [
+      "B01-V001"
+    ],
+    "review_of": "B01-R2-Q004",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q287",
+    "session": 17,
+    "type": "recall",
+    "prompt": "saya",
+    "answer": "私",
+    "options": [
+      "あの人",
+      "あの方",
+      "私",
+      "あなた"
+    ],
+    "feedback": "わたし",
+    "refs": [
+      "B01-V001"
+    ],
+    "review_of": "B01-R2-Q005",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q288",
+    "session": 17,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "私",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "あの方"
+    ],
+    "feedback": "saya",
+    "refs": [
+      "B01-V001"
+    ],
+    "audio_id": "B01-V001-puck",
+    "review_of": "B01-R2-Q006",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q289",
+    "session": 17,
+    "type": "meaning",
+    "prompt": "さん",
+    "answer": "sapaan sopan",
+    "options": [
+      "Anda",
+      "orang itu",
+      "saya",
+      "sapaan sopan"
+    ],
+    "feedback": "さん = sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "review_of": "B01-R2-Q021",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q290",
+    "session": 17,
+    "type": "recall",
+    "prompt": "sapaan sopan",
+    "answer": "さん",
+    "options": [
+      "私",
+      "さん",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "さん",
+    "refs": [
+      "B01-V005"
+    ],
+    "review_of": "B01-R2-Q022",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q291",
+    "session": 17,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "さん",
+    "options": [
+      "私",
+      "あなた",
+      "さん",
+      "あの人"
+    ],
+    "feedback": "sapaan sopan",
+    "refs": [
+      "B01-V005"
+    ],
+    "audio_id": "B01-V005-puck",
+    "review_of": "B01-R2-Q023",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q292",
+    "session": 17,
+    "type": "meaning",
+    "prompt": "社員",
+    "answer": "anggota atau karyawan perusahaan",
+    "options": [
+      "Anda",
+      "orang itu",
+      "saya",
+      "anggota atau karyawan perusahaan"
+    ],
+    "feedback": "しゃいん = anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "review_of": "B01-R2-Q064",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q293",
+    "session": 17,
+    "type": "recall",
+    "prompt": "anggota atau karyawan perusahaan",
+    "answer": "社員",
+    "options": [
+      "私",
+      "あの人",
+      "あなた",
+      "社員"
+    ],
+    "feedback": "しゃいん",
+    "refs": [
+      "B01-V011"
+    ],
+    "review_of": "B01-R2-Q065",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q294",
+    "session": 17,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "社員",
+    "options": [
+      "あの人",
+      "私",
+      "社員",
+      "あなた"
+    ],
+    "feedback": "anggota atau karyawan perusahaan",
+    "refs": [
+      "B01-V011"
+    ],
+    "audio_id": "B01-V011-puck",
+    "review_of": "B01-R2-Q066",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q295",
+    "session": 17,
+    "type": "context_meaning",
+    "prompt": "リナさんは大学の学生です。",
+    "answer": "Rina mahasiswa universitas.",
+    "options": [
+      "Rina mahasiswa universitas.",
+      "Ali pegawai bank."
+    ],
+    "feedback": "りなさんはだいがくのがくせいです。",
+    "refs": [
+      "B01-R2-E033"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q296",
+    "session": 17,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Rina mahasiswa universitas.",
+    "options": [
+      "Rina mahasiswa universitas.",
+      "Ali pegawai bank."
+    ],
+    "feedback": "リナさんは大学の学生です。",
+    "refs": [
+      "B01-R2-E033"
+    ],
+    "audio_id": "B01-R2-E033-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q297",
+    "session": 17,
+    "type": "sentence_order",
+    "prompt": "Rina mahasiswa universitas.",
+    "answer": "リナさんは大学の学生です。",
+    "options": [
+      "学生です。大学のリナさんは",
+      "リナさんは大学の学生です。"
+    ],
+    "feedback": "りなさんはだいがくのがくせいです。",
+    "refs": [
+      "B01-R2-E033"
+    ],
+    "tokens": [
+      "リナさんは",
+      "大学の",
+      "学生です。"
+    ],
+    "accepted": [
+      "リナさんは大学の学生です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q298",
+    "session": 17,
+    "type": "context_meaning",
+    "prompt": "アリさんは銀行員です。",
+    "answer": "Ali pegawai bank.",
+    "options": [
+      "Ali pegawai bank.",
+      "Rina mahasiswa universitas."
+    ],
+    "feedback": "ありさんはぎんこういんです。",
+    "refs": [
+      "B01-R2-E034"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q299",
+    "session": 17,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Ali pegawai bank.",
+    "options": [
+      "Rina mahasiswa universitas.",
+      "Ali pegawai bank."
+    ],
+    "feedback": "アリさんは銀行員です。",
+    "refs": [
+      "B01-R2-E034"
+    ],
+    "audio_id": "B01-R2-E034-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q300",
+    "session": 17,
+    "type": "sentence_order",
+    "prompt": "Ali pegawai bank.",
+    "answer": "アリさんは銀行員です。",
+    "options": [
+      "銀行員です。アリさんは",
+      "アリさんは銀行員です。"
+    ],
+    "feedback": "ありさんはぎんこういんです。",
+    "refs": [
+      "B01-R2-E034"
+    ],
+    "tokens": [
+      "アリさんは",
+      "銀行員です。"
+    ],
+    "accepted": [
+      "アリさんは銀行員です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q301",
+    "session": 17,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "か",
+      "の",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q302",
+    "session": 17,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q303",
+    "session": 17,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "じゃありません",
+      "ですか",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q304",
+    "session": 17,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "か",
+      "も",
+      "は"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q305",
+    "session": 17,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "は",
+      "も",
+      "の"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q306",
+    "session": 17,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナです。",
+      "リナさんです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q307",
+    "session": 18,
+    "type": "meaning",
+    "prompt": "誰",
+    "answer": "siapa",
+    "options": [
+      "Anda",
+      "saya",
+      "siapa",
+      "orang itu"
+    ],
+    "feedback": "だれ = siapa",
+    "refs": [
+      "B01-V028"
+    ],
+    "review_of": "B01-R2-Q128",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q308",
+    "session": 18,
+    "type": "recall",
+    "prompt": "siapa",
+    "answer": "誰",
+    "options": [
+      "あなた",
+      "あの人",
+      "私",
+      "誰"
+    ],
+    "feedback": "だれ",
+    "refs": [
+      "B01-V028"
+    ],
+    "review_of": "B01-R2-Q129",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q309",
+    "session": 18,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "誰",
+    "options": [
+      "あの人",
+      "私",
+      "誰",
+      "あなた"
+    ],
+    "feedback": "siapa",
+    "refs": [
+      "B01-V028"
+    ],
+    "audio_id": "B01-V028-puck",
+    "review_of": "B01-R2-Q130",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q310",
+    "session": 18,
+    "type": "meaning",
+    "prompt": "どなた",
+    "answer": "siapa (sopan)",
+    "options": [
+      "saya",
+      "siapa (sopan)",
+      "Anda",
+      "orang itu"
+    ],
+    "feedback": "どなた = siapa (sopan)",
+    "refs": [
+      "B01-V029"
+    ],
+    "review_of": "B01-R2-Q131",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q311",
+    "session": 18,
+    "type": "recall",
+    "prompt": "siapa (sopan)",
+    "answer": "どなた",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "どなた"
+    ],
+    "feedback": "どなた",
+    "refs": [
+      "B01-V029"
+    ],
+    "review_of": "B01-R2-Q132",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q312",
+    "session": 18,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "どなた",
+    "options": [
+      "あなた",
+      "どなた",
+      "あの人",
+      "私"
+    ],
+    "feedback": "siapa (sopan)",
+    "refs": [
+      "B01-V029"
+    ],
+    "audio_id": "B01-V029-puck",
+    "review_of": "B01-R2-Q133",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q313",
+    "session": 18,
+    "type": "meaning",
+    "prompt": "はい",
+    "answer": "ya",
+    "options": [
+      "orang itu",
+      "ya",
+      "Anda",
+      "saya"
+    ],
+    "feedback": "はい = ya",
+    "refs": [
+      "B01-V033"
+    ],
+    "review_of": "B01-R2-Q108",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q314",
+    "session": 18,
+    "type": "recall",
+    "prompt": "ya",
+    "answer": "はい",
+    "options": [
+      "私",
+      "あの人",
+      "あなた",
+      "はい"
+    ],
+    "feedback": "はい",
+    "refs": [
+      "B01-V033"
+    ],
+    "review_of": "B01-R2-Q109",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q315",
+    "session": 18,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "はい",
+    "options": [
+      "私",
+      "はい",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "ya",
+    "refs": [
+      "B01-V033"
+    ],
+    "audio_id": "B01-V033-puck",
+    "review_of": "B01-R2-Q110",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q316",
+    "session": 18,
+    "type": "meaning",
+    "prompt": "いいえ",
+    "answer": "tidak",
+    "options": [
+      "saya",
+      "tidak",
+      "orang itu",
+      "Anda"
+    ],
+    "feedback": "いいえ = tidak",
+    "refs": [
+      "B01-V034"
+    ],
+    "review_of": "B01-R2-Q111",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q317",
+    "session": 18,
+    "type": "recall",
+    "prompt": "tidak",
+    "answer": "いいえ",
+    "options": [
+      "私",
+      "いいえ",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "いいえ",
+    "refs": [
+      "B01-V034"
+    ],
+    "review_of": "B01-R2-Q112",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q318",
+    "session": 18,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "いいえ",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "いいえ"
+    ],
+    "feedback": "tidak",
+    "refs": [
+      "B01-V034"
+    ],
+    "audio_id": "B01-V034-puck",
+    "review_of": "B01-R2-Q113",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q319",
+    "session": 18,
+    "type": "context_meaning",
+    "prompt": "あの方は研究者ですか。",
+    "answer": "Apakah beliau peneliti?",
+    "options": [
+      "Tidak, beliau dokter.",
+      "Apakah beliau peneliti?"
+    ],
+    "feedback": "あのかたはけんきゅうしゃですか。",
+    "refs": [
+      "B01-R2-E035"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q320",
+    "session": 18,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Apakah beliau peneliti?",
+    "options": [
+      "Apakah beliau peneliti?",
+      "Tidak, beliau dokter."
+    ],
+    "feedback": "あの方は研究者ですか。",
+    "refs": [
+      "B01-R2-E035"
+    ],
+    "audio_id": "B01-R2-E035-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q321",
+    "session": 18,
+    "type": "sentence_order",
+    "prompt": "Apakah beliau peneliti?",
+    "answer": "あの方は研究者ですか。",
+    "options": [
+      "研究者ですか。方はあの",
+      "あの方は研究者ですか。"
+    ],
+    "feedback": "あのかたはけんきゅうしゃですか。",
+    "refs": [
+      "B01-R2-E035"
+    ],
+    "tokens": [
+      "あの",
+      "方は",
+      "研究者ですか。"
+    ],
+    "accepted": [
+      "あの方は研究者ですか。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q322",
+    "session": 18,
+    "type": "context_meaning",
+    "prompt": "いいえ、医者です。",
+    "answer": "Tidak, beliau dokter.",
+    "options": [
+      "Tidak, beliau dokter.",
+      "Apakah beliau peneliti?"
+    ],
+    "feedback": "いいえ、いしゃです。",
+    "refs": [
+      "B01-R2-E036"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q323",
+    "session": 18,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Tidak, beliau dokter.",
+    "options": [
+      "Tidak, beliau dokter.",
+      "Apakah beliau peneliti?"
+    ],
+    "feedback": "いいえ、医者です。",
+    "refs": [
+      "B01-R2-E036"
+    ],
+    "audio_id": "B01-R2-E036-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q324",
+    "session": 18,
+    "type": "sentence_order",
+    "prompt": "Tidak, beliau dokter.",
+    "answer": "いいえ、医者です。",
+    "options": [
+      "いいえ、医者です。",
+      "医者です。いいえ、"
+    ],
+    "feedback": "いいえ、いしゃです。",
+    "refs": [
+      "B01-R2-E036"
+    ],
+    "tokens": [
+      "いいえ、",
+      "医者です。"
+    ],
+    "accepted": [
+      "いいえ、医者です。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q325",
+    "session": 18,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "の",
+      "か",
+      "は"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q326",
+    "session": 18,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q327",
+    "session": 18,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "ですか",
+      "じゃありません",
+      "です"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q328",
+    "session": 18,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "は",
+      "か",
+      "も"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q329",
+    "session": 18,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "も",
+      "は",
+      "の"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q330",
+    "session": 18,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナさんです。",
+      "リナです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q331",
+    "session": 19,
+    "type": "meaning",
+    "prompt": "初めまして",
+    "answer": "salam kenal",
+    "options": [
+      "saya",
+      "orang itu",
+      "Anda",
+      "salam kenal"
+    ],
+    "feedback": "はじめまして = salam kenal",
+    "refs": [
+      "B01-V035"
+    ],
+    "review_of": "B01-R2-Q001",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q332",
+    "session": 19,
+    "type": "recall",
+    "prompt": "salam kenal",
+    "answer": "初めまして",
+    "options": [
+      "あの人",
+      "私",
+      "あなた",
+      "初めまして"
+    ],
+    "feedback": "はじめまして",
+    "refs": [
+      "B01-V035"
+    ],
+    "review_of": "B01-R2-Q002",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q333",
+    "session": 19,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "初めまして",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "初めまして"
+    ],
+    "feedback": "salam kenal",
+    "refs": [
+      "B01-V035"
+    ],
+    "audio_id": "B01-V035-puck",
+    "review_of": "B01-R2-Q003",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q334",
+    "session": 19,
+    "type": "meaning",
+    "prompt": "お名前は",
+    "answer": "siapa nama Anda",
+    "options": [
+      "saya",
+      "Anda",
+      "siapa nama Anda",
+      "orang itu"
+    ],
+    "feedback": "おなまえは = siapa nama Anda",
+    "refs": [
+      "B01-V037"
+    ],
+    "review_of": "B01-R2-Q018",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q335",
+    "session": 19,
+    "type": "recall",
+    "prompt": "siapa nama Anda",
+    "answer": "お名前は",
+    "options": [
+      "あなた",
+      "私",
+      "あの人",
+      "お名前は"
+    ],
+    "feedback": "おなまえは",
+    "refs": [
+      "B01-V037"
+    ],
+    "review_of": "B01-R2-Q019",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q336",
+    "session": 19,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "お名前は",
+    "options": [
+      "あなた",
+      "私",
+      "お名前は",
+      "あの人"
+    ],
+    "feedback": "siapa nama Anda",
+    "refs": [
+      "B01-V037"
+    ],
+    "audio_id": "B01-V037-puck",
+    "review_of": "B01-R2-Q020",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q337",
+    "session": 19,
+    "type": "meaning",
+    "prompt": "こちらは",
+    "answer": "ini adalah (memperkenalkan orang)",
+    "options": [
+      "ini adalah (memperkenalkan orang)",
+      "saya",
+      "Anda",
+      "orang itu"
+    ],
+    "feedback": "こちらは = ini adalah (memperkenalkan orang)",
+    "refs": [
+      "B01-V038"
+    ],
+    "review_of": "B01-R2-Q191",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q338",
+    "session": 19,
+    "type": "recall",
+    "prompt": "ini adalah (memperkenalkan orang)",
+    "answer": "こちらは",
+    "options": [
+      "私",
+      "あなた",
+      "こちらは",
+      "あの人"
+    ],
+    "feedback": "こちらは",
+    "refs": [
+      "B01-V038"
+    ],
+    "review_of": "B01-R2-Q192",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q339",
+    "session": 19,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "こちらは",
+    "options": [
+      "私",
+      "こちらは",
+      "あなた",
+      "あの人"
+    ],
+    "feedback": "ini adalah (memperkenalkan orang)",
+    "refs": [
+      "B01-V038"
+    ],
+    "audio_id": "B01-V038-puck",
+    "review_of": "B01-R2-Q193",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q340",
+    "session": 19,
+    "type": "meaning",
+    "prompt": "よろしくお願いします",
+    "answer": "salam kenal, mohon kerja samanya",
+    "options": [
+      "salam kenal, mohon kerja samanya",
+      "orang itu",
+      "Anda",
+      "saya"
+    ],
+    "feedback": "よろしくおねがいします = salam kenal, mohon kerja samanya",
+    "refs": [
+      "B01-V039"
+    ],
+    "review_of": "B01-R2-Q007",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q341",
+    "session": 19,
+    "type": "recall",
+    "prompt": "salam kenal, mohon kerja samanya",
+    "answer": "よろしくお願いします",
+    "options": [
+      "私",
+      "よろしくお願いします",
+      "あの人",
+      "あなた"
+    ],
+    "feedback": "よろしくおねがいします",
+    "refs": [
+      "B01-V039"
+    ],
+    "review_of": "B01-R2-Q008",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q342",
+    "session": 19,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "よろしくお願いします",
+    "options": [
+      "あなた",
+      "私",
+      "よろしくお願いします",
+      "あの人"
+    ],
+    "feedback": "salam kenal, mohon kerja samanya",
+    "refs": [
+      "B01-V039"
+    ],
+    "audio_id": "B01-V039-puck",
+    "review_of": "B01-R2-Q009",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q343",
+    "session": 19,
+    "type": "meaning",
+    "prompt": "から来ました",
+    "answer": "berasal dari",
+    "options": [
+      "saya",
+      "Anda",
+      "orang itu",
+      "berasal dari"
+    ],
+    "feedback": "からきました = berasal dari",
+    "refs": [
+      "B01-V040"
+    ],
+    "review_of": "B01-R2-Q254",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q344",
+    "session": 19,
+    "type": "recall",
+    "prompt": "berasal dari",
+    "answer": "から来ました",
+    "options": [
+      "あなた",
+      "あの人",
+      "私",
+      "から来ました"
+    ],
+    "feedback": "からきました",
+    "refs": [
+      "B01-V040"
+    ],
+    "review_of": "B01-R2-Q255",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q345",
+    "session": 19,
+    "type": "listening",
+    "prompt": "Dengarkan kata, pilih tulisan yang cocok.",
+    "answer": "から来ました",
+    "options": [
+      "あの人",
+      "あなた",
+      "私",
+      "から来ました"
+    ],
+    "feedback": "berasal dari",
+    "refs": [
+      "B01-V040"
+    ],
+    "audio_id": "B01-V040-puck",
+    "review_of": "B01-R2-Q256",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q346",
+    "session": 19,
+    "type": "context_meaning",
+    "prompt": "初めまして。アリです。インドネシアから来ました。",
+    "answer": "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+    "options": [
+      "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+      "Saya mahasiswa. Senang berkenalan dengan Anda."
+    ],
+    "feedback": "はじめまして。ありです。いんどねしあからきました。",
+    "refs": [
+      "B01-R2-E037"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q347",
+    "session": 19,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+    "options": [
+      "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+      "Saya mahasiswa. Senang berkenalan dengan Anda."
+    ],
+    "feedback": "初めまして。アリです。インドネシアから来ました。",
+    "refs": [
+      "B01-R2-E037"
+    ],
+    "audio_id": "B01-R2-E037-puck",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q348",
+    "session": 19,
+    "type": "sentence_order",
+    "prompt": "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+    "answer": "初めまして。アリです。インドネシアから来ました。",
+    "options": [
+      "初めまして。アリです。インドネシアから来ました。",
+      "インドネシアから来ました。アリです。初めまして。"
+    ],
+    "feedback": "はじめまして。ありです。いんどねしあからきました。",
+    "refs": [
+      "B01-R2-E037"
+    ],
+    "tokens": [
+      "初めまして。",
+      "アリです。",
+      "インドネシアから来ました。"
+    ],
+    "accepted": [
+      "初めまして。アリです。インドネシアから来ました。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q349",
+    "session": 19,
+    "type": "context_meaning",
+    "prompt": "私は学生です。よろしくお願いします。",
+    "answer": "Saya mahasiswa. Senang berkenalan dengan Anda.",
+    "options": [
+      "Saya mahasiswa. Senang berkenalan dengan Anda.",
+      "Salam kenal. Saya Ali. Saya berasal dari Indonesia."
+    ],
+    "feedback": "わたしはがくせいです。よろしくおねがいします。",
+    "refs": [
+      "B01-R2-E038"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q350",
+    "session": 19,
+    "type": "listening_sentence",
+    "prompt": "Dengarkan kalimat, pilih maknanya.",
+    "answer": "Saya mahasiswa. Senang berkenalan dengan Anda.",
+    "options": [
+      "Saya mahasiswa. Senang berkenalan dengan Anda.",
+      "Salam kenal. Saya Ali. Saya berasal dari Indonesia."
+    ],
+    "feedback": "私は学生です。よろしくお願いします。",
+    "refs": [
+      "B01-R2-E038"
+    ],
+    "audio_id": "B01-R2-E038-leda",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q351",
+    "session": 19,
+    "type": "sentence_order",
+    "prompt": "Saya mahasiswa. Senang berkenalan dengan Anda.",
+    "answer": "私は学生です。よろしくお願いします。",
+    "options": [
+      "よろしくお願いします。学生です。私は",
+      "私は学生です。よろしくお願いします。"
+    ],
+    "feedback": "わたしはがくせいです。よろしくおねがいします。",
+    "refs": [
+      "B01-R2-E038"
+    ],
+    "tokens": [
+      "私は",
+      "学生です。",
+      "よろしくお願いします。"
+    ],
+    "accepted": [
+      "私は学生です。よろしくお願いします。"
+    ],
+    "presentation": "token_order",
+    "options_are_fallback_only": true,
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q352",
+    "session": 19,
+    "type": "particle",
+    "prompt": "私＿学生です。 (Saya mahasiswa.)",
+    "answer": "は",
+    "options": [
+      "は",
+      "か",
+      "の"
+    ],
+    "feedback": "は menandai topik, dibaca wa.",
+    "refs": [
+      "B01-G01"
+    ],
+    "review_of": "B01-R2-Q044",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q353",
+    "session": 19,
+    "type": "transformation",
+    "prompt": "Ubah 私は医者です。 menjadi negatif percakapan.",
+    "answer": "私は医者じゃありません。",
+    "options": [
+      "私は医者です。",
+      "私は医者じゃありません。"
+    ],
+    "feedback": "じゃありません menyangkal predikat nominal.",
+    "refs": [
+      "B01-G02"
+    ],
+    "review_of": "B01-R2-Q093",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q354",
+    "session": 19,
+    "type": "question",
+    "prompt": "Akhiran untuk menanyakan apakah seseorang mahasiswa?",
+    "answer": "ですか",
+    "options": [
+      "です",
+      "じゃありません",
+      "ですか"
+    ],
+    "feedback": "か menandai pertanyaan.",
+    "refs": [
+      "B01-G03"
+    ],
+    "review_of": "B01-R2-Q121",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q355",
+    "session": 19,
+    "type": "particle",
+    "prompt": "A: 私は学生です。 B: 私＿学生です。 (Saya juga.)",
+    "answer": "も",
+    "options": [
+      "も",
+      "は",
+      "か"
+    ],
+    "feedback": "も menyatakan kesamaan.",
+    "refs": [
+      "B01-G04"
+    ],
+    "review_of": "B01-R2-Q173",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q356",
+    "session": 19,
+    "type": "particle",
+    "prompt": "大学＿学生です。 (Mahasiswa universitas.)",
+    "answer": "の",
+    "options": [
+      "は",
+      "の",
+      "も"
+    ],
+    "feedback": "の menghubungkan afiliasi.",
+    "refs": [
+      "B01-G05"
+    ],
+    "review_of": "B01-R2-Q190",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q357",
+    "session": 19,
+    "type": "etiquette",
+    "prompt": "Saat memperkenalkan diri sendiri, pilih bentuk netral sopan.",
+    "answer": "リナです。",
+    "options": [
+      "リナです。",
+      "リナさんです。"
+    ],
+    "feedback": "さん tidak digunakan untuk nama sendiri.",
+    "refs": [
+      "B01-G06"
+    ],
+    "review_of": "B01-R2-Q208",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q358",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "1",
+    "options": [
+      "10",
+      "1",
+      "2"
+    ],
+    "feedback": "いっさい",
+    "refs": [],
+    "audio_id": "B01-AGE01",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q359",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "2",
+    "options": [
+      "3",
+      "2",
+      "11"
+    ],
+    "feedback": "にさい",
+    "refs": [],
+    "audio_id": "B01-AGE02",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q360",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "3",
+    "options": [
+      "3",
+      "12",
+      "4"
+    ],
+    "feedback": "さんさい",
+    "refs": [],
+    "audio_id": "B01-AGE03",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q361",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "4",
+    "options": [
+      "13",
+      "5",
+      "4"
+    ],
+    "feedback": "よんさい",
+    "refs": [],
+    "audio_id": "B01-AGE04",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q362",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "5",
+    "options": [
+      "6",
+      "14",
+      "5"
+    ],
+    "feedback": "ごさい",
+    "refs": [],
+    "audio_id": "B01-AGE05",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q363",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "6",
+    "options": [
+      "15",
+      "7",
+      "6"
+    ],
+    "feedback": "ろくさい",
+    "refs": [],
+    "audio_id": "B01-AGE06",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q364",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "7",
+    "options": [
+      "8",
+      "7",
+      "16"
+    ],
+    "feedback": "ななさい",
+    "refs": [],
+    "audio_id": "B01-AGE07",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q365",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "8",
+    "options": [
+      "17",
+      "9",
+      "8"
+    ],
+    "feedback": "はっさい",
+    "refs": [],
+    "audio_id": "B01-AGE08",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q366",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "9",
+    "options": [
+      "9",
+      "10",
+      "18"
+    ],
+    "feedback": "きゅうさい",
+    "refs": [],
+    "audio_id": "B01-AGE09",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q367",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "10",
+    "options": [
+      "19",
+      "11",
+      "10"
+    ],
+    "feedback": "じゅっさい",
+    "refs": [],
+    "audio_id": "B01-AGE10",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q368",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "11",
+    "options": [
+      "20",
+      "12",
+      "11"
+    ],
+    "feedback": "じゅういっさい",
+    "refs": [],
+    "audio_id": "B01-AGE11",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q369",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "12",
+    "options": [
+      "12",
+      "13",
+      "21"
+    ],
+    "feedback": "じゅうにさい",
+    "refs": [],
+    "audio_id": "B01-AGE12",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q370",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "13",
+    "options": [
+      "22",
+      "14",
+      "13"
+    ],
+    "feedback": "じゅうさんさい",
+    "refs": [],
+    "audio_id": "B01-AGE13",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q371",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "14",
+    "options": [
+      "15",
+      "23",
+      "14"
+    ],
+    "feedback": "じゅうよんさい",
+    "refs": [],
+    "audio_id": "B01-AGE14",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q372",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "15",
+    "options": [
+      "16",
+      "15",
+      "24"
+    ],
+    "feedback": "じゅうごさい",
+    "refs": [],
+    "audio_id": "B01-AGE15",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q373",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "16",
+    "options": [
+      "25",
+      "16",
+      "17"
+    ],
+    "feedback": "じゅうろくさい",
+    "refs": [],
+    "audio_id": "B01-AGE16",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q374",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "17",
+    "options": [
+      "18",
+      "26",
+      "17"
+    ],
+    "feedback": "じゅうななさい",
+    "refs": [],
+    "audio_id": "B01-AGE17",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q375",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "18",
+    "options": [
+      "27",
+      "18",
+      "19"
+    ],
+    "feedback": "じゅうはっさい",
+    "refs": [],
+    "audio_id": "B01-AGE18",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q376",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "19",
+    "options": [
+      "19",
+      "28",
+      "20"
+    ],
+    "feedback": "じゅうきゅうさい",
+    "refs": [],
+    "audio_id": "B01-AGE19",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q377",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "20",
+    "options": [
+      "20",
+      "21",
+      "29"
+    ],
+    "feedback": "はたち",
+    "refs": [],
+    "audio_id": "B01-AGE20",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q378",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "21",
+    "options": [
+      "21",
+      "22",
+      "30"
+    ],
+    "feedback": "にじゅういっさい",
+    "refs": [],
+    "audio_id": "B01-AGE21",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q379",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "22",
+    "options": [
+      "22",
+      "1",
+      "23"
+    ],
+    "feedback": "にじゅうにさい",
+    "refs": [],
+    "audio_id": "B01-AGE22",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q380",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "23",
+    "options": [
+      "24",
+      "23",
+      "2"
+    ],
+    "feedback": "にじゅうさんさい",
+    "refs": [],
+    "audio_id": "B01-AGE23",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q381",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "24",
+    "options": [
+      "24",
+      "3",
+      "25"
+    ],
+    "feedback": "にじゅうよんさい",
+    "refs": [],
+    "audio_id": "B01-AGE24",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q382",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "25",
+    "options": [
+      "4",
+      "26",
+      "25"
+    ],
+    "feedback": "にじゅうごさい",
+    "refs": [],
+    "audio_id": "B01-AGE25",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q383",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "26",
+    "options": [
+      "5",
+      "27",
+      "26"
+    ],
+    "feedback": "にじゅうろくさい",
+    "refs": [],
+    "audio_id": "B01-AGE26",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q384",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "27",
+    "options": [
+      "27",
+      "6",
+      "28"
+    ],
+    "feedback": "にじゅうななさい",
+    "refs": [],
+    "audio_id": "B01-AGE27",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q385",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "28",
+    "options": [
+      "28",
+      "7",
+      "29"
+    ],
+    "feedback": "にじゅうはっさい",
+    "refs": [],
+    "audio_id": "B01-AGE28",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q386",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "29",
+    "options": [
+      "8",
+      "30",
+      "29"
+    ],
+    "feedback": "にじゅうきゅうさい",
+    "refs": [],
+    "audio_id": "B01-AGE29",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q387",
+    "session": 16,
+    "type": "age_listening",
+    "prompt": "Dengarkan usia.",
+    "answer": "30",
+    "options": [
+      "9",
+      "30",
+      "1"
+    ],
+    "feedback": "さんじゅっさい",
+    "refs": [],
+    "audio_id": "B01-AGE30",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q388",
+    "session": 14,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Jepang",
+    "answer": "日本人",
+    "options": [
+      "日本人",
+      "日本",
+      "日本です"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V017"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q389",
+    "session": 14,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Indonesia",
+    "answer": "インドネシア人",
+    "options": [
+      "インドネシア人",
+      "インドネシア",
+      "インドネシアです"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V018"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q390",
+    "session": 15,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Amerika Serikat",
+    "answer": "アメリカ人",
+    "options": [
+      "アメリカ",
+      "アメリカ人",
+      "アメリカです"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V019"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q391",
+    "session": 15,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Inggris",
+    "answer": "イギリス人",
+    "options": [
+      "イギリス人",
+      "イギリス",
+      "イギリスです"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V020"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q392",
+    "session": 15,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: India",
+    "answer": "インド人",
+    "options": [
+      "インド",
+      "インドです",
+      "インド人"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V021"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q393",
+    "session": 14,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Korea Selatan",
+    "answer": "韓国人",
+    "options": [
+      "韓国",
+      "韓国人",
+      "韓国です"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V022"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q394",
+    "session": 14,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Thailand",
+    "answer": "タイ人",
+    "options": [
+      "タイ人",
+      "タイ",
+      "タイです"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V023"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q395",
+    "session": 14,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Tiongkok",
+    "answer": "中国人",
+    "options": [
+      "中国",
+      "中国です",
+      "中国人"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V024"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q396",
+    "session": 15,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Jerman",
+    "answer": "ドイツ人",
+    "options": [
+      "ドイツ人",
+      "ドイツです",
+      "ドイツ"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V025"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q397",
+    "session": 15,
+    "type": "nationality",
+    "prompt": "Pilih kebangsaan: Brasil",
+    "answer": "ブラジル人",
+    "options": [
+      "ブラジル",
+      "ブラジルです",
+      "ブラジル人"
+    ],
+    "feedback": "人 dibaca じん untuk kebangsaan.",
+    "refs": [
+      "B01-V026"
+    ],
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q398",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Apa profesinya?",
+    "answer": "学生",
+    "options": [
+      "銀行員",
+      "医者",
+      "学生",
+      "教師"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L01",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q399",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Berapa usianya?",
+    "answer": "19",
+    "options": [
+      "24",
+      "26",
+      "19",
+      "28"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L01",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q400",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Apa profesinya?",
+    "answer": "医者",
+    "options": [
+      "銀行員",
+      "学生",
+      "医者",
+      "教師"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L02",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q401",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Berapa usianya?",
+    "answer": "28",
+    "options": [
+      "26",
+      "19",
+      "28",
+      "24"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L02",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q402",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Apa profesinya?",
+    "answer": "教師",
+    "options": [
+      "銀行員",
+      "医者",
+      "教師",
+      "学生"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L03",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q403",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Berapa usianya?",
+    "answer": "26",
+    "options": [
+      "28",
+      "24",
+      "19",
+      "26"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L03",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q404",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Apa profesinya?",
+    "answer": "銀行員",
+    "options": [
+      "教師",
+      "学生",
+      "銀行員",
+      "医者"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L04",
+    "qc_status": "editor_review_required"
+  },
+  {
+    "id": "B01-R2-Q405",
+    "session": 18,
+    "type": "listening_profile",
+    "prompt": "Dengarkan profil. Berapa usianya?",
+    "answer": "24",
+    "options": [
+      "24",
+      "28",
+      "19",
+      "26"
+    ],
+    "feedback": "Dengarkan kembali profil untuk memastikan.",
+    "refs": [],
+    "audio_id": "B01-R2-L04",
+    "qc_status": "editor_review_required"
+  }
+]

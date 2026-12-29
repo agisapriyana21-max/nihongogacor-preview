@@ -1,0 +1,348 @@
+/* NIHONGOGACOR V11.0 — Warm Organic Web Audio Layered SFX Engine
+ * Palette: wood, felt, ceramic, soft bell.
+ * Single reliable audio engine with mobile gesture unlock, master limiter,
+ * Japanese voice ducking, and persisted mute state.
+ */
+(function (global) {
+  'use strict';
+
+  const MUTE_KEY = 'ng_v11_sfx_muted';
+  let ctx = null;
+  let masterGain = null;
+  let compNode = null;
+  let noiseBuf = null;
+  let muted = false;
+  let duckTimer = null;
+  let lastCueAt = Object.create(null);
+
+  try {
+    muted = localStorage.getItem(MUTE_KEY) === '1';
+  } catch (_) {}
+
+  function ensureContext() {
+    if (ctx) {
+      if (ctx.state === 'suspended') {
+        try { ctx.resume(); } catch (_) {}
+      }
+      return ctx;
+    }
+    const AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      compNode = ctx.createDynamicsCompressor();
+      compNode.threshold.value = -12;
+      compNode.knee.value = 18;
+      compNode.ratio.value = 6;
+      compNode.attack.value = 0.004;
+      compNode.release.value = 0.12;
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = muted ? 0 : 0.72;
+      masterGain.connect(compNode);
+      compNode.connect(ctx.destination);
+
+      // Shared 0.35s pink-ish noise buffer for felt/wood transients
+      const len = Math.floor(ctx.sampleRate * 0.35);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        data[i] = (b0 + b1 + b2 + w * 0.14) * 0.65;
+      }
+    } catch (_) {
+      ctx = null;
+    }
+    return ctx;
+  }
+
+  // Unlock AudioContext on first user gesture (iOS/Android Chrome policy)
+  function bindGestureUnlock() {
+    if (typeof document === 'undefined') return;
+    const unlock = () => {
+      const c = ensureContext();
+      if (c && c.state === 'suspended') {
+        try { c.resume(); } catch (_) {}
+      }
+      document.removeEventListener('pointerdown', unlock, true);
+      document.removeEventListener('keydown', unlock, true);
+    };
+    document.addEventListener('pointerdown', unlock, true);
+    document.addEventListener('keydown', unlock, true);
+  }
+  bindGestureUnlock();
+
+  function isMuted() {
+    if (muted) return true;
+    try {
+      const p = global.NGLearningEngineV103 && global.NGLearningEngineV103.getPrefs
+        ? global.NGLearningEngineV103.getPrefs()
+        : null;
+      if (p && p.muteSfx) return true;
+    } catch (_) {}
+    if (global.state && global.state.soundOn === false) return true;
+    return false;
+  }
+
+  function setMuted(val) {
+    muted = !!val;
+    try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (_) {}
+    if (masterGain && ctx) {
+      masterGain.gain.setTargetAtTime(muted ? 0 : 0.72, ctx.currentTime, 0.015);
+    }
+  }
+
+  // Duck SFX while native Japanese pronunciation plays
+  function duck(durationMs) {
+    if (!masterGain || !ctx || isMuted()) return;
+    const now = ctx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setTargetAtTime(0.18, now, 0.02);
+    if (duckTimer) clearTimeout(duckTimer);
+    duckTimer = setTimeout(() => {
+      if (masterGain && ctx && !isMuted()) {
+        masterGain.gain.setTargetAtTime(0.72, ctx.currentTime, 0.06);
+      }
+      duckTimer = null;
+    }, Math.max(250, Math.min(2600, durationMs || 700)));
+  }
+
+  function tone(c, opts) {
+    const start = c.currentTime + (opts.delay || 0);
+    const dur = opts.dur || 0.12;
+    const osc = c.createOscillator();
+    const flt = c.createBiquadFilter();
+    const g = c.createGain();
+
+    osc.type = opts.type || 'sine';
+    osc.frequency.setValueAtTime(opts.f0, start);
+    if (opts.f1 && opts.f1 !== opts.f0) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.f1), start + dur);
+    }
+
+    flt.type = opts.filterType || 'lowpass';
+    flt.frequency.setValueAtTime(opts.cutoff || 2400, start);
+    flt.Q.value = opts.q || 0.9;
+
+    const peak = opts.gain || 0.16;
+    const atk = Math.min(opts.attack || 0.006, dur * 0.35);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(peak, start + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    osc.connect(flt);
+    flt.connect(g);
+    g.connect(masterGain);
+
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+  }
+
+  function burst(c, opts) {
+    if (!noiseBuf) return;
+    const start = c.currentTime + (opts.delay || 0);
+    const dur = opts.dur || 0.04;
+    const src = c.createBufferSource();
+    src.buffer = noiseBuf;
+
+    const flt = c.createBiquadFilter();
+    flt.type = opts.filterType || 'bandpass';
+    flt.frequency.setValueAtTime(opts.freq || 1400, start);
+    flt.Q.value = opts.q || 1.6;
+
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(opts.gain || 0.1, start + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    src.connect(flt);
+    flt.connect(g);
+    g.connect(masterGain);
+
+    src.start(start);
+    src.stop(start + dur + 0.015);
+  }
+
+  function play(cue, opts) {
+    if (isMuted()) return false;
+    const nowMs = Date.now();
+    const minGap = cue === 'tap' ? 35 : 55;
+    if (lastCueAt[cue] && nowMs - lastCueAt[cue] < minGap) return false;
+    lastCueAt[cue] = nowMs;
+
+    const c = ensureContext();
+    if (!c) return false;
+    const o = opts || {};
+
+    switch (cue) {
+      case 'tap':
+      case 'click':
+        // Crisp 40ms tactile bubble-wood pop
+        burst(c, { freq: 1850, q: 2.2, dur: 0.022, gain: 0.095 });
+        tone(c, { f0: 420, f1: 210, dur: 0.042, gain: 0.13, type: 'triangle', cutoff: 2600 });
+        break;
+
+      case 'card':
+        // Gentle crisp card-flip whoosh
+        burst(c, { freq: 2400, q: 1.4, dur: 0.055, gain: 0.055 });
+        tone(c, { f0: 360, f1: 520, dur: 0.065, gain: 0.06, type: 'sine', cutoff: 3400 });
+        break;
+
+      case 'select':
+        // Snappy ceramic click + bright rising pluck
+        burst(c, { freq: 3100, q: 2.6, dur: 0.02, gain: 0.08 });
+        tone(c, { f0: 587.33, f1: 659.25, dur: 0.075, gain: 0.14, type: 'triangle', cutoff: 4200 });
+        tone(c, { f0: 1174.66, f1: 1318.5, dur: 0.055, gain: 0.055, type: 'sine', cutoff: 5200 });
+        break;
+
+      case 'snap': {
+        // Crisp ink snap with subtle pitch climb per stroke index
+        const step = Math.min(8, Number(o.strokeIndex || 0));
+        const semitone = Math.pow(2, step / 12);
+        const base = 480 * semitone;
+        burst(c, { freq: 2400, q: 2.4, dur: 0.024, gain: 0.075 });
+        tone(c, { f0: base, f1: base * 1.15, dur: 0.09, gain: 0.15, type: 'triangle', cutoff: 3600 });
+        tone(c, { f0: base * 2, f1: base * 2, dur: 0.055, gain: 0.05, type: 'sine', cutoff: 4800 });
+        break;
+      }
+
+      case 'stroke_reject':
+        // Gentle low muted wooden thud (not punitive)
+        burst(c, { freq: 480, q: 1.2, dur: 0.05, gain: 0.09 });
+        tone(c, { f0: 175, f1: 96, dur: 0.14, gain: 0.15, type: 'triangle', cutoff: 760 });
+        break;
+
+      case 'ok':
+      case 'correct': {
+        // Build 26.0: Crisp crystalline Bunpo-style "Tring!" bell chime
+        const st = Math.min(6, Math.max(0, Number(o.streak || o.combo || 0) - 1));
+        const shift = Math.pow(2, st / 12);
+        const f1 = 1046.5 * shift; // C6 crystalline fundamental
+        const f2 = 1318.5 * shift; // E6 bright major third shimmer
+        burst(c, { freq: 4400, q: 3.2, dur: 0.012, gain: 0.045 });
+        tone(c, { f0: f1, dur: 0.22, gain: 0.17, attack: 0.002, type: 'sine', cutoff: 7600 });
+        tone(c, { f0: f1 * 2, dur: 0.15, gain: 0.075, attack: 0.002, type: 'sine', cutoff: 9000 });
+        tone(c, { f0: f1 * 3, dur: 0.09, gain: 0.032, attack: 0.001, type: 'sine', cutoff: 10000 });
+        burst(c, { delay: 0.062, freq: 5200, q: 3.4, dur: 0.014, gain: 0.045 });
+        tone(c, { delay: 0.062, f0: f2, dur: 0.34, gain: 0.19, attack: 0.002, type: 'sine', cutoff: 8200 });
+        tone(c, { delay: 0.062, f0: f2 * 2, dur: 0.22, gain: 0.085, attack: 0.002, type: 'sine', cutoff: 10500 });
+        tone(c, { delay: 0.062, f0: f2 * 2.99, dur: 0.13, gain: 0.034, attack: 0.001, type: 'sine', cutoff: 11000 });
+        break;
+      }
+
+      case 'bad':
+      case 'wrong':
+      case 'retry':
+        // Soft warm playful double-boop (friendly, zero harshness)
+        burst(c, { freq: 720, q: 1.5, dur: 0.028, gain: 0.065 });
+        tone(c, { f0: 329.63, f1: 293.66, dur: 0.09, gain: 0.14, type: 'triangle', cutoff: 1400 });
+        tone(c, { delay: 0.08, f0: 261.63, f1: 220.0, dur: 0.14, gain: 0.14, type: 'triangle', cutoff: 1150 });
+        break;
+
+      case 'match':
+        // Build 26.0: Crisp single-note glass bell "ting!" on pair match
+        burst(c, { freq: 4800, q: 3.2, dur: 0.012, gain: 0.04 });
+        tone(c, { f0: 987.77, dur: 0.14, gain: 0.15, attack: 0.002, type: 'sine', cutoff: 7800 });
+        tone(c, { delay: 0.048, f0: 1479.98, dur: 0.24, gain: 0.17, attack: 0.002, type: 'sine', cutoff: 9600 });
+        tone(c, { delay: 0.048, f0: 2959.96, dur: 0.13, gain: 0.055, attack: 0.002, type: 'sine', cutoff: 11000 });
+        break;
+
+      case 'combo':
+      case 'streak': {
+        // Energetic ascending sparkle bell arpeggio (C6 -> E6 -> G6 -> C7)
+        [783.99, 987.77, 1174.66, 1567.98].forEach((freq, i) => {
+          const d = i * 0.055;
+          burst(c, { delay: d, freq: 3800 + i * 350, q: 3.0, dur: 0.014, gain: 0.045 });
+          tone(c, { delay: d, f0: freq, dur: 0.2 + i * 0.045, gain: 0.16, attack: 0.002, type: 'sine', cutoff: 8200 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.12, gain: 0.06, attack: 0.002, type: 'sine', cutoff: 10500 });
+        });
+        break;
+      }
+
+      case 'pet_happy':
+        // Cute upward chirp for Koro/Momo/Yuki reactions
+        tone(c, { f0: 620, f1: 980, dur: 0.09, gain: 0.11, type: 'sine', cutoff: 4200 });
+        tone(c, { delay: 0.075, f0: 780, f1: 1240, dur: 0.11, gain: 0.12, type: 'sine', cutoff: 4800 });
+        break;
+
+      case 'koro_land':
+        // Soft paw pad thump
+        burst(c, { freq: 420, q: 1.1, dur: 0.036, gain: 0.07 });
+        tone(c, { f0: 145, f1: 72, dur: 0.075, gain: 0.12, type: 'sine', cutoff: 560 });
+        break;
+
+      case 'unlock':
+      case 'reward':
+      case 'complete':
+        // Crisp earned motif with sparkling bell tail
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const d = i * 0.08;
+          burst(c, { delay: d, freq: 2600 + i * 240, q: 2.4, dur: 0.02, gain: 0.05 });
+          tone(c, { delay: d, f0: freq, dur: i === 3 ? 0.36 : 0.18, gain: i === 3 ? 0.18 : 0.14, type: 'triangle', cutoff: 4600 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.14, gain: 0.055, type: 'sine', cutoff: 5800 });
+        });
+        break;
+
+      case 'ink_settle':
+        // Silky ink settle glide
+        burst(c, { freq: 3000, q: 3.0, dur: 0.026, gain: 0.05 });
+        tone(c, { f0: 587.33, f1: 880.0, dur: 0.12, gain: 0.11, type: 'sine', cutoff: 4200 });
+        break;
+
+      case 'coin':
+        // Crisp metallic Japanese Koban double-clink
+        tone(c, { f0: 1174.66, dur: 0.08, gain: 0.15, type: 'sine', cutoff: 5200 });
+        tone(c, { f0: 2349.32, dur: 0.05, gain: 0.06, type: 'sine', cutoff: 6400 });
+        tone(c, { delay: 0.055, f0: 1567.98, dur: 0.22, gain: 0.16, type: 'sine', cutoff: 5600 });
+        tone(c, { delay: 0.055, f0: 3135.96, dur: 0.12, gain: 0.055, type: 'sine', cutoff: 6800 });
+        burst(c, { delay: 0.055, freq: 4200, q: 3.4, dur: 0.018, gain: 0.045 });
+        break;
+
+      case 'milestone':
+        // Bright pentatonic milestone fanfare
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+          const d = i * 0.068;
+          burst(c, { delay: d, freq: 2400 + i * 260, q: 2.4, dur: 0.02, gain: 0.05 });
+          tone(c, { delay: d, f0: freq, dur: i === 4 ? 0.34 : 0.15, gain: 0.16, type: 'triangle', cutoff: 4800 });
+        });
+        break;
+
+      case 'celebrate':
+      case 'victory':
+      case 'finish':
+        // Joyful celebratory fanfare chord arpeggio
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((freq, i) => {
+          const d = i * 0.065;
+          burst(c, { delay: d, freq: 2800 + i * 220, q: 2.5, dur: 0.02, gain: 0.045 });
+          tone(c, { delay: d, f0: freq, dur: i >= 4 ? 0.42 : 0.18, gain: i === 5 ? 0.17 : 0.14, type: 'triangle', cutoff: 5200 });
+          tone(c, { delay: d, f0: freq * 0.5, dur: 0.2, gain: 0.055, type: 'sine', cutoff: 1800 });
+        });
+        break;
+
+      case 'graduate':
+        // Tasteful script-graduation harmonic cadence
+        [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5].forEach((freq, i) => {
+          const d = i * 0.095;
+          tone(c, { delay: d, f0: freq, dur: i === 5 ? 0.5 : 0.24, gain: 0.15, type: 'triangle', cutoff: 4600 });
+          tone(c, { delay: d, f0: freq * 0.5, dur: 0.28, gain: 0.06, type: 'sine', cutoff: 1500 });
+        });
+        break;
+
+      default:
+        tone(c, { f0: 520, dur: 0.055, gain: 0.1, type: 'triangle', cutoff: 3200 });
+    }
+    return true;
+  }
+
+  global.NGSfxEngineV11 = {
+    play,
+    duck,
+    isMuted,
+    setMuted,
+    unlock: ensureContext
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

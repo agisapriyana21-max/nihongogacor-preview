@@ -1,0 +1,632 @@
+/* NIHONGOGACOR Build 12.2 — Koro Memory Magic & Kana Detective Styles
+ * Warm ivory, muted jade, soft peach/coral & gold editorial palette.
+ * Scoped cleanly under .ng-v103-overlay and chart modal classes; full light/warm/dark themes.
+ */
+
+.ng-v103-overlay .ng-mm-wrap,
+.ng-mm-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto 6px;
+}
+
+.ng-mm-stage {
+  position: relative;
+  width: min(100%, 248px);
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  background: #fffdf6;
+  border: 1.5px solid #d9e2d3;
+  box-shadow: 0 4px 0 #d7e0d0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #1f6b53;
+}
+
+.ng-mm-stage.is-composite {
+  width: min(100%, 300px);
+  aspect-ratio: 1.8 / 1;
+}
+
+.ng-mm-grid-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #e1e8da;
+  stroke-width: 6;
+}
+
+.ng-mm-highlight {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 3px dashed rgba(224, 122, 95, 0.55);
+  background: radial-gradient(circle, rgba(240, 184, 79, 0.14) 0%, rgba(240, 184, 79, 0) 70%);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 220ms ease, transform 280ms ease;
+  pointer-events: none;
+}
+
+.ng-mm-art-layer {
+  position: absolute;
+  inset: 6%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 360ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ng-mm-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ng-mm-glyph-layer {
+  position: relative;
+  z-index: 3;
+  width: 82%;
+  height: 82%;
+  display: grid;
+  place-items: center;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.ng-mm-stage.is-composite .ng-mm-glyph-layer {
+  width: 92%;
+  height: 84%;
+}
+
+.ng-mm-glyph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ng-mm-glyph-fallback {
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ng-mm-num-dot circle {
+  fill: #f0b84f;
+  stroke: #fffdf6;
+  stroke-width: 14;
+}
+
+.ng-mm-num-dot.is-accent circle {
+  fill: #e07a5f;
+}
+
+.ng-mm-num-dot text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  fill: #1b382d;
+}
+
+.ng-mm-arrow {
+  fill: #248565;
+  stroke: #fffdf6;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.ng-mm-arrow.is-accent {
+  fill: #c9583c;
+}
+
+.ng-mm-stroke.is-focus-stroke {
+  stroke: #c9583c;
+}
+
+.ng-mm-mode-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(251, 250, 242, 0.9);
+  color: #365c4b;
+  border: 1px solid #d5e0cf;
+  pointer-events: none;
+}
+
+/* 4-phase spatial transform state machine (GPU opacity & transform only) */
+.ng-mm-stage[data-phase="enter"] .ng-mm-art-layer {
+  opacity: 1;
+  transform: scale(1);
+}
+.ng-mm-stage[data-phase="enter"] .ng-mm-glyph-layer {
+  opacity: 0.22;
+  transform: scale(0.98);
+}
+
+.ng-mm-stage[data-phase="highlight"] .ng-mm-art-layer {
+  opacity: 0.92;
+  transform: scale(1.01);
+}
+.ng-mm-stage[data-phase="highlight"] .ng-mm-highlight {
+  opacity: 1;
+  transform: scale(1);
+}
+.ng-mm-stage[data-phase="highlight"] .ng-mm-glyph-layer {
+  opacity: 0.62;
+  transform: scale(1);
+}
+
+.ng-mm-stage[data-phase="transform"] .ng-mm-art-layer {
+  opacity: 0.24;
+  transform: scale(0.94);
+}
+.ng-mm-stage[data-phase="transform"] .ng-mm-highlight {
+  opacity: 0.3;
+  transform: scale(1.03);
+}
+.ng-mm-stage[data-phase="transform"] .ng-mm-glyph-layer {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ng-mm-stage[data-phase="clean"] .ng-mm-art-layer,
+.ng-mm-stage[data-phase="settled"] .ng-mm-art-layer {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.ng-mm-stage[data-phase="clean"] .ng-mm-highlight,
+.ng-mm-stage[data-phase="settled"] .ng-mm-highlight {
+  opacity: 0;
+}
+.ng-mm-stage[data-phase="clean"] .ng-mm-glyph-layer,
+.ng-mm-stage[data-phase="settled"] .ng-mm-glyph-layer {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ng-mm-stage.is-clue-hidden .ng-mm-art-layer,
+.ng-mm-stage.is-clue-hidden .ng-mm-highlight {
+  opacity: 0 !important;
+}
+.ng-mm-stage.is-clue-hidden .ng-mm-markers {
+  opacity: 0.15;
+}
+
+.ng-mm-comp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f6ec;
+  border: 1px solid #cddcc6;
+  color: #1f5440;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ng-mm-comp-badge i {
+  font-style: normal;
+  color: #6b8779;
+  font-size: 12px;
+}
+.ng-mm-comp-badge strong {
+  color: #c9583c;
+  font-size: 17px;
+}
+
+.ng-mm-caption-box {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.ng-mm-cue {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--v103-ink, #233d32);
+}
+
+.ng-mm-anchor {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--v103-muted, #536c60);
+}
+
+.ng-mm-chip-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ng-mm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #ccd8c7;
+  background: #f7faf2;
+  color: #215743;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 150ms ease;
+}
+.ng-mm-chip:active {
+  transform: translateY(1px);
+}
+.ng-mm-chip.is-sm {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 11.5px;
+  margin-top: 6px;
+}
+
+/* Discovery layout compactness so stage + reading + audio + dock fit nicely on phone */
+.ng-v103-overlay .ngr-learn-card.has-mm {
+  padding: 14px 14px 12px;
+  gap: 6px;
+  width: min(100%, 360px);
+}
+
+.ng-v103-overlay .ngr-learn-card.has-mm .ngr-reading {
+  margin-top: 2px;
+  font-size: 24px;
+}
+
+/* Practice Recall optional clue slot */
+.ng-mm-practice-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ng-mm-practice-body {
+  max-width: 310px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f3f7ee;
+  border: 1px solid #cfdec8;
+  color: #24483a;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Kana Detective comparator cards */
+.ng-det-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 10px auto 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fbfaf2;
+  border: 1.5px solid #d4dfd0;
+  box-shadow: 0 3px 0 #d4dfd0;
+}
+
+.ng-det-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ng-det-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #207c5d;
+}
+
+.ng-det-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ng-det-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ng-det-cell {
+  background: #fffdf6;
+  border: 1.5px solid #dce5d7;
+  border-radius: 12px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #1f6b53;
+}
+.ng-det-cell.is-target {
+  border-color: #248565;
+  box-shadow: inset 0 0 0 1px rgba(36, 133, 101, 0.25);
+}
+
+.ng-det-art {
+  width: 100%;
+  max-width: 108px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.ng-det-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #233d32;
+}
+.ng-det-meta strong {
+  font-size: 15px;
+}
+.ng-det-meta span {
+  font-weight: 700;
+  color: #207c5d;
+}
+.ng-det-meta em {
+  font-style: normal;
+  font-weight: 800;
+  color: #c9583c;
+}
+
+.ng-det-focus {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #466053;
+  text-align: center;
+}
+
+/* Inspector Memory Magic mini-card in Peta Huruf */
+.ng-mm-insp-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-alt, #f6f3ea);
+  border: 1px solid var(--line, #ded8c8);
+}
+
+.ng-mm-insp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ng-mm-insp-thumb {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  background: #fffdf6;
+  border: 1px solid #d9e2d3;
+  display: grid;
+  place-items: center;
+  shrink: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 6px;
+  color: #1f6b53;
+}
+
+.ng-mm-insp-thumb img {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
+  opacity: 0.92;
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+.ng-mm-insp-thumb.has-art .ng-mm-glyph-svg {
+  opacity: 0.25;
+  position: relative;
+  z-index: 2;
+  transition: opacity 420ms ease;
+}
+.ng-mm-insp-thumb.is-playing img {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.ng-mm-insp-thumb.is-playing .ng-mm-glyph-svg {
+  opacity: 1;
+}
+
+.ng-mm-insp-copy {
+  min-width: 0;
+  flex: 1;
+}
+.ng-mm-insp-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #207c5d;
+}
+.ng-mm-insp-cue {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink, #233d32);
+}
+.ng-mm-insp-anchor {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted, #5d6e65);
+}
+
+/* Tablet landscape balanced discovery (cue stays visible, fits cleanly above 600px fold) */
+@media (min-width: 900px) and (max-height: 700px) {
+  .ng-v103-overlay .ngr-learn-card.has-mm {
+    width: min(100%, 620px);
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 18px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm #ngMmMount {
+    width: 100%;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-wrap {
+    gap: 5px;
+    margin: 0;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-stage {
+    width: 164px;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-stage.is-composite {
+    width: 210px;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-caption-box {
+    max-width: 220px;
+    padding: 0;
+    text-align: center;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-cue {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-anchor {
+    display: none;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-chip-row {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-chip {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-discovery-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ng-mm-discovery-meta .ngr-reading {
+    font-size: 32px;
+    margin: 0;
+  }
+  .ng-v103-overlay .ngr-learn-card.has-mm .ngr-audio-row {
+    justify-content: flex-start;
+  }
+  .ng-v103-overlay .ngr-actions {
+    margin-top: 8px;
+  }
+}
+
+/* Dark theme */
+[data-theme="dark"] .ng-mm-stage {
+  background: #1d2622;
+  border-color: #35473e;
+  box-shadow: 0 4px 0 #141c18;
+  color: #8ee0be;
+}
+[data-theme="dark"] .ng-mm-grid-bg {
+  stroke: #2c3a33;
+}
+[data-theme="dark"] .ng-mm-mode-tag {
+  background: rgba(24, 33, 29, 0.9);
+  border-color: #384c42;
+  color: #b7e2ce;
+}
+[data-theme="dark"] .ng-mm-cue,
+[data-theme="dark"] .ng-det-meta {
+  color: #ecf3ee;
+}
+[data-theme="dark"] .ng-mm-anchor,
+[data-theme="dark"] .ng-det-focus {
+  color: #a9bdb2;
+}
+[data-theme="dark"] .ng-mm-chip {
+  background: #24312b;
+  border-color: #3a4f45;
+  color: #b8e8d2;
+}
+[data-theme="dark"] .ng-mm-comp-badge,
+[data-theme="dark"] .ng-mm-practice-body {
+  background: #212e28;
+  border-color: #374b41;
+  color: #d6ebe0;
+}
+[data-theme="dark"] .ng-det-card {
+  background: #1b2420;
+  border-color: #32443b;
+  box-shadow: 0 3px 0 #121815;
+}
+[data-theme="dark"] .ng-det-cell {
+  background: #232e29;
+  border-color: #35483f;
+  color: #8ee0be;
+}
+[data-theme="dark"] .ng-det-cell.is-target {
+  border-color: #4dc599;
+}
+[data-theme="dark"] .ng-det-eyebrow,
+[data-theme="dark"] .ng-mm-insp-title {
+  color: #70d7af;
+}
+[data-theme="dark"] .ng-mm-insp-thumb {
+  background: #1e2823;
+  border-color: #374a40;
+  color: #8ee0be;
+}
+[data-theme="dark"] .ng-mm-stroke.is-focus-stroke {
+  stroke: #f09579;
+}
+[data-theme="dark"] .ng-mm-num-dot text {
+  fill: #12241d;
+}
+
+/* Warm theme polish */
+[data-theme="warm"] .ng-mm-stage {
+  background: #fffcf4;
+  border-color: #dfd8c8;
+  box-shadow: 0 4px 0 #ded6c4;
+}
+
+/* Reduced motion: instant calm swap */
+@media (prefers-reduced-motion: reduce) {
+  .ng-mm-art-layer,
+  .ng-mm-glyph-layer,
+  .ng-mm-highlight,
+  .ng-mm-insp-thumb img,
+  .ng-mm-insp-thumb .ng-mm-glyph-svg {
+    transition: none !important;
+  }
+}

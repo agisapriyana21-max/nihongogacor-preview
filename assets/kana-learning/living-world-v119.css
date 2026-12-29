@@ -1,0 +1,426 @@
+/* =====================================================================
+ * assets/kana-learning/living-world-v119.css — NIHONGOGACOR V11.9
+ * Procedural SVG Living World Styles, Compact Stamp Hierarchy & Motion
+ * Zero raster background tiles; calibrated Putih / Hangat / Gelap themes.
+ * ===================================================================== */
+
+.ng-ht-world {
+  --ht-paper: #FAF9F5;
+  --ht-card: #FFFFFF;
+  --ht-ink: #263D37;
+  --ht-muted: #52645C;
+  --ht-line: #DFE3DA;
+  --ht-ground: #D5EBC2;
+  --ht-tile-active: #278B70;
+  --ht-tile-active-lip: #176F55;
+  --ht-tile-done: #BCE4C4;
+  --ht-tile-done-ink: #194F39;
+  --ht-tile-done-lip: #7CB28A;
+  --ht-tile-locked: #EEEBE2;
+  --ht-tile-locked-ink: #5D6A62;
+  --ht-tile-locked-lip: #C7C5B8;
+  --ht-gold: #F6CA65;
+  --ht-gold-ink: #6A4410;
+  --ht-gold-lip: #C19134;
+  --ht-tile-bg-img: none !important;
+  border-color: var(--ht-line);
+  border-radius: 22px;
+  box-shadow: 0 3px 0 rgba(38, 61, 55, 0.06), 0 10px 24px rgba(38, 61, 55, 0.05);
+}
+
+.ng-ht-world[data-ht-script="katakana"] {
+  --ht-ground: #CFE5C6;
+  --ht-tile-active: #2B7E9B;
+  --ht-tile-active-lip: #1B5A71;
+  --ht-tile-done: #C3E7F0;
+  --ht-tile-done-ink: #194D63;
+  --ht-tile-done-lip: #7CB2C2;
+  --ht-tile-bg-img: none !important;
+}
+
+[data-theme="warm"] .ng-ht-world {
+  --ht-paper: #F6F1E6;
+  --ht-card: #FFFDF8;
+  --ht-ground: #CEE4BA;
+}
+
+[data-theme="dark"] .ng-ht-world {
+  --ht-paper: #192420;
+  --ht-card: #1F2D28;
+  --ht-ink: #EEF5F0;
+  --ht-muted: #AFC2B8;
+  --ht-line: #32443D;
+  --ht-ground: #1F3124;
+  --ht-tile-done: #274D3C;
+  --ht-tile-done-ink: #D8F5E5;
+  --ht-tile-done-lip: #163024;
+  --ht-tile-locked: #2B3833;
+  --ht-tile-locked-ink: #AEBEB6;
+  --ht-tile-locked-lip: #19221E;
+  --ht-gold: #D9AB49;
+  --ht-gold-ink: #2A1B05;
+  --ht-gold-lip: #966F20;
+}
+[data-theme="dark"] .ng-ht-world[data-ht-script="katakana"] {
+  --ht-ground: #1F3331;
+  --ht-tile-done: #234754;
+  --ht-tile-done-ink: #D6F0F8;
+  --ht-tile-done-lip: #142D37;
+}
+
+/* Remove raster tile wallpaper & dark overlay tint (SVG handles palette natively) */
+.ng-ht-topbar {
+  position: relative;
+  z-index: 6;
+}
+.ng-ht-stage {
+  background-image: none !important;
+  background-color: var(--ht-ground);
+  padding-bottom: 64px;
+  overflow: hidden;
+}
+[data-theme="dark"] .ng-ht-stage::before {
+  display: none !important;
+}
+
+/* Compact seamless vector entrance header (no oversized raster hero box) */
+.ng-ht-vista {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  aspect-ratio: auto !important;
+  max-height: 170px;
+  overflow: visible;
+  z-index: 4;
+  pointer-events: none;
+}
+.ng-ht-place-stack {
+  top: 16px;
+  left: 18px;
+}
+.ng-ht-place-pill {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ht-ink);
+  border: 1.5px solid rgba(206, 214, 198, 0.9);
+  box-shadow: 0 3px 0 rgba(38, 61, 55, 0.12);
+  font-size: 18px;
+  padding: 5px 16px;
+}
+.ng-ht-place-sub {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ht-muted);
+  border: 1px solid rgba(206, 214, 198, 0.85);
+  font-size: 12px;
+  padding: 3px 12px;
+}
+[data-theme="dark"] .ng-ht-place-pill,
+[data-theme="dark"] .ng-ht-place-sub {
+  background: rgba(25, 36, 32, 0.9);
+  color: var(--ht-ink);
+  border-color: var(--ht-line);
+}
+
+.ng-ht-trail {
+  margin-top: -52px;
+  position: relative;
+  z-index: 4;
+}
+
+/* SVG world layer spans entire stage cleanly beneath HTML controls */
+.ng-ht-path-svg {
+  z-index: 1;
+  overflow: hidden !important;
+}
+
+/* Unit Signpost: subtle grounded pill */
+.ng-ht-signpost {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ht-ink);
+  border: 1.5px solid #D5DBD0;
+  border-bottom: 3px solid #C0C8BA;
+  box-shadow: 0 4px 12px rgba(38, 61, 55, 0.08);
+}
+[data-theme="dark"] .ng-ht-signpost {
+  background: rgba(29, 43, 37, 0.94);
+  color: var(--ht-ink);
+  border-color: #364B42;
+  border-bottom-color: #18231E;
+}
+.ng-ht-signpost small {
+  color: var(--ht-tile-active-lip);
+  background: #DEF0E4;
+}
+.ng-ht-world[data-ht-script="katakana"] .ng-ht-signpost small {
+  color: #1B5A71;
+  background: #D9EEF5;
+}
+[data-theme="dark"] .ng-ht-signpost small {
+  color: #DDF7E9;
+  background: rgba(39, 139, 112, 0.32);
+}
+
+/* ==================== COMPACT MATTE AMBER ROW REVIEW STAMP (S07) ==================== */
+/* Replaces oversized wide yellow pills that competed with lesson nodes */
+.ng-ht-row.is-row-review-row {
+  min-height: 108px;
+}
+.ng-ht-row-review {
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 17px;
+  justify-content: center;
+  gap: 0;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  background: var(--ht-tile-locked);
+  color: var(--ht-tile-locked-ink);
+  box-shadow:
+    0 5px 0 var(--ht-tile-locked-lip),
+    0 8px 14px rgba(38, 61, 55, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 95ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 95ms ease;
+}
+.ng-ht-row-review:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ht-tile-locked-lip);
+}
+.ng-ht-row-review.is-ready {
+  background: var(--ht-gold);
+  color: var(--ht-gold-ink);
+  border-color: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 5px 0 var(--ht-gold-lip),
+    0 9px 16px rgba(132, 92, 22, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+.ng-ht-row-review.is-ready:active {
+  box-shadow: 0 2px 0 var(--ht-gold-lip);
+}
+.ng-ht-row-review.is-ready.is-current::after {
+  inset: -6px;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+.ng-ht-row-review.is-passed {
+  background: var(--ht-tile-done);
+  color: var(--ht-tile-done-ink);
+  box-shadow:
+    0 5px 0 var(--ht-tile-done-lip),
+    0 8px 14px rgba(38, 61, 55, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+.ng-ht-row-review svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Compact readable caption pill under Row Review Stamp */
+.ng-ht-stamp-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ht-ink);
+  border: 1px solid rgba(204, 212, 198, 0.85);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(38, 61, 55, 0.08);
+}
+.ng-ht-stamp-cap.is-passed {
+  color: var(--ht-tile-done-ink);
+  background: rgba(232, 247, 236, 0.95);
+}
+[data-theme="dark"] .ng-ht-stamp-cap {
+  background: rgba(25, 36, 32, 0.92);
+  color: var(--ht-ink);
+  border-color: var(--ht-line);
+}
+
+/* ==================== CUMULATIVE UNIT REVIEW ARCHED SEAL (S07) ==================== */
+.ng-ht-unit-review {
+  min-width: 152px;
+  min-height: 52px;
+  padding: 9px 16px;
+  border-radius: 22px 22px 14px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+.ng-ht-unit-review.is-ready {
+  background: linear-gradient(180deg, #FAE09B 0%, var(--ht-gold) 100%);
+  color: var(--ht-gold-ink);
+}
+
+/* ==================== LESSON CHECKPOINT KEYCAP ==================== */
+.ng-ht-tile {
+  width: 74px;
+  height: 74px;
+  border-radius: 21px;
+  transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 90ms ease;
+}
+.ng-ht-tile strong {
+  font-size: 31px;
+}
+.ng-ht-tile:active {
+  transform: translateY(3px);
+}
+.ng-ht-cap {
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--ht-ink);
+  border: 1px solid rgba(204, 212, 198, 0.8);
+}
+[data-theme="dark"] .ng-ht-cap {
+  background: rgba(25, 36, 32, 0.92);
+  color: var(--ht-ink);
+  border-color: var(--ht-line);
+}
+
+/* ==================== COMPACT ANCHORED POPOVER (OPAQUE, NO SCROLL FREEZE, NO BLUR) ==================== */
+.ng-ht-popover-scrim {
+  pointer-events: none;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+.ng-ht-popover {
+  --pop-bg: #FFFFFF;
+  --pop-ink: #263D37;
+  --pop-muted: #52645C;
+  --pop-line: #D5DDD2;
+  --pop-lip: #BFC9BC;
+  --pop-cta: #278B70;
+  --pop-cta-lip: #176F55;
+  width: clamp(224px, 256px, calc(100vw - 24px));
+  z-index: 96;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ng-ht-popover[data-kp-script="katakana"] {
+  --pop-cta: #2B7E9B;
+  --pop-cta-lip: #1B5A71;
+}
+[data-theme="warm"] .ng-ht-popover {
+  --pop-bg: #FFFDF8;
+  --pop-line: #DCD4C4;
+  --pop-lip: #C7BEA9;
+}
+[data-theme="dark"] .ng-ht-popover {
+  --pop-bg: #1E2C27;
+  --pop-ink: #EEF5F0;
+  --pop-muted: #AFC2B8;
+  --pop-line: #344840;
+  --pop-lip: #111A16;
+  --pop-cta: #369C7F;
+  --pop-cta-lip: #1E634E;
+}
+.ng-ht-popover-inner {
+  background: var(--pop-bg) !important;
+  color: var(--pop-ink) !important;
+  border: 1.5px solid var(--pop-line) !important;
+  border-bottom: 4px solid var(--pop-lip) !important;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(20, 38, 30, 0.22), 0 4px 10px rgba(20, 38, 30, 0.1);
+}
+.ng-ht-popover-arrow {
+  background: var(--pop-bg) !important;
+  border-color: var(--pop-line) !important;
+}
+.ng-ht-popover .ng-jm-pop-title {
+  color: var(--pop-ink) !important;
+}
+.ng-ht-popover .ng-jm-pop-sub {
+  color: var(--pop-muted) !important;
+}
+.ng-ht-popover .ng-jm-pop-cta {
+  background: var(--pop-cta) !important;
+  color: #FFFFFF !important;
+  border-color: var(--pop-cta-lip) !important;
+  box-shadow: 0 3px 0 var(--pop-cta-lip) !important;
+  transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 90ms ease;
+}
+.ng-ht-popover .ng-jm-pop-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--pop-cta-lip) !important;
+}
+
+/* ==================== SUBTLE COMPOSITOR-ONLY SVG AMBIENT MOTION ==================== */
+.ng-lw-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 94%;
+  animation: ngLwSway 6.8s ease-in-out infinite;
+}
+.ng-lw-sway.is-slow {
+  animation-duration: 8.6s;
+  animation-delay: -2.4s;
+}
+.ng-lw-sway.is-alt {
+  animation-duration: 7.5s;
+  animation-delay: -4.1s;
+}
+.ng-lw-ripple {
+  animation: ngLwRipple 5.4s ease-in-out infinite;
+}
+.ng-lw-koi {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ngLwKoi 11s ease-in-out infinite;
+}
+.ng-lw-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ngLwBob 4.8s ease-in-out infinite;
+}
+.ng-lw-glow {
+  animation: ngLwGlow 3.8s ease-in-out infinite;
+}
+
+@keyframes ngLwSway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+@keyframes ngLwRipple {
+  0%, 100% { opacity: 0.52; transform: translateX(0); }
+  50%      { opacity: 0.88; transform: translateX(3px); }
+}
+@keyframes ngLwKoi {
+  0%, 100% { transform: translate(-6px, 4px) rotate(0deg); }
+  45%      { transform: translate(12px, -6px) rotate(8deg); }
+  55%      { transform: translate(10px, -4px) rotate(172deg); }
+  95%      { transform: translate(-8px, 6px) rotate(180deg); }
+}
+@keyframes ngLwBob {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50%      { transform: translateY(-2px) rotate(1.4deg); }
+}
+@keyframes ngLwGlow {
+  0%, 100% { opacity: 0.86; }
+  50%      { opacity: 1; }
+}
+
+/* Pause all ambient animations when off-screen or tab is hidden */
+.ng-ht-stage.is-lw-paused .ng-lw-sway,
+.ng-ht-stage.is-lw-paused .ng-lw-ripple,
+.ng-ht-stage.is-lw-paused .ng-lw-koi,
+.ng-ht-stage.is-lw-paused .ng-lw-bob,
+.ng-ht-stage.is-lw-paused .ng-lw-glow,
+.ng-ht-stage.is-lw-paused .ng-ht-petal {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 600px) {
+  .ng-ht-vista { height: 122px; }
+  .ng-ht-trail { margin-top: -36px; padding: 0 10px; }
+  .ng-ht-tile { width: 66px; height: 66px; border-radius: 19px; }
+  .ng-ht-tile strong { font-size: 27px; }
+  .ng-ht-row-review { width: 50px; height: 50px; min-height: 50px; border-radius: 15px; }
+  .ng-ht-row { min-height: 102px; }
+  .ng-ht-row.is-row-review-row { min-height: 92px; }
+  .ng-ht-koro-actor { width: 62px; height: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-lw-sway, .ng-lw-ripple, .ng-lw-koi, .ng-lw-bob, .ng-lw-glow {
+    animation: none !important;
+  }
+}

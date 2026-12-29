@@ -1,0 +1,9 @@
+{
+  "name": "NihongoGacor Belajar",
+  "short_name": "NihongoGacor",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6EFE2",
+  "theme_color": "#C25A3C",
+  "description": "Belajar Bahasa Jepang dari nol (HiraKata) sampai N5, N4, N3 dengan maskot Shiba 2.5D, Toko Koban, duel multiplayer, dan leaderboard Top 100."
+}

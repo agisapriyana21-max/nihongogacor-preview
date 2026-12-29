@@ -1,0 +1,209 @@
+{
+  "version": "11.8.2",
+  "props": [
+    {
+      "id": "prop-bamboo-grove",
+      "world": "sakura",
+      "file": "sakura/prop-bamboo-grove.webp",
+      "width": 485,
+      "height": 500,
+      "ratio": 0.97,
+      "alpha": true,
+      "kind": "cluster",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-torii-shrine",
+      "world": "sakura",
+      "file": "sakura/prop-torii-shrine.webp",
+      "width": 460,
+      "height": 459,
+      "ratio": 1.002,
+      "alpha": true,
+      "kind": "house",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-koi-pond",
+      "world": "sakura",
+      "file": "sakura/prop-koi-pond.webp",
+      "width": 520,
+      "height": 315,
+      "ratio": 1.651,
+      "alpha": true,
+      "kind": "pond",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-sakura-tree",
+      "world": "sakura",
+      "file": "sakura/prop-sakura-tree.webp",
+      "width": 460,
+      "height": 451,
+      "ratio": 1.02,
+      "alpha": true,
+      "kind": "tree",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-flower-patch",
+      "world": "sakura",
+      "file": "sakura/prop-flower-patch.webp",
+      "width": 360,
+      "height": 231,
+      "ratio": 1.558,
+      "alpha": true,
+      "kind": "flora",
+      "priority": 2,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "hide"
+    },
+    {
+      "id": "prop-bench-fence",
+      "world": "sakura",
+      "file": "sakura/prop-bench-fence.webp",
+      "width": 420,
+      "height": 296,
+      "ratio": 1.419,
+      "alpha": true,
+      "kind": "accent",
+      "priority": 2,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "hide"
+    },
+    {
+      "id": "prop-pine-tree",
+      "world": "harbor",
+      "file": "harbor/prop-pine-tree.webp",
+      "width": 460,
+      "height": 456,
+      "ratio": 1.009,
+      "alpha": true,
+      "kind": "tree",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-lighthouse",
+      "world": "harbor",
+      "file": "harbor/prop-lighthouse.webp",
+      "width": 452,
+      "height": 460,
+      "ratio": 0.983,
+      "alpha": true,
+      "kind": "house",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-hydrangea-bush",
+      "world": "harbor",
+      "file": "harbor/prop-hydrangea-bush.webp",
+      "width": 380,
+      "height": 298,
+      "ratio": 1.275,
+      "alpha": true,
+      "kind": "flora",
+      "priority": 2,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "hide"
+    },
+    {
+      "id": "prop-fishing-hut",
+      "world": "harbor",
+      "file": "harbor/prop-fishing-hut.webp",
+      "width": 480,
+      "height": 369,
+      "ratio": 1.301,
+      "alpha": true,
+      "kind": "house",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-harbor-pond",
+      "world": "harbor",
+      "file": "harbor/prop-harbor-pond.webp",
+      "width": 520,
+      "height": 338,
+      "ratio": 1.538,
+      "alpha": true,
+      "kind": "pond",
+      "priority": 1,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "scale"
+    },
+    {
+      "id": "prop-harbor-lantern",
+      "world": "harbor",
+      "file": "harbor/prop-harbor-lantern.webp",
+      "width": 253,
+      "height": 360,
+      "ratio": 0.703,
+      "alpha": true,
+      "kind": "lantern",
+      "priority": 2,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "prop",
+      "mobile": "hide"
+    }
+  ]
+}

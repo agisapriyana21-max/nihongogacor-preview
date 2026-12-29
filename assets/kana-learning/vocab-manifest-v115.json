@@ -1,0 +1,1557 @@
+{
+  "version": "11.5.0",
+  "artDirection": "Koro Japanese Picture Dictionary (gouache/watercolor editorial, 512x512 WebP)",
+  "totalEntries": 172,
+  "generatedEntries": 8,
+  "pendingEntries": 164,
+  "entries": [
+    {
+      "id": "h-001",
+      "script": "hiragana",
+      "kana": "あい",
+      "romaji": "ai",
+      "meaning": "cinta",
+      "illustration": "./assets/kana-learning/illustrations/h-001.webp",
+      "status": "generated"
+    },
+    {
+      "id": "h-002",
+      "script": "hiragana",
+      "kana": "いえ",
+      "romaji": "ie",
+      "meaning": "rumah",
+      "illustration": "./assets/kana-learning/illustrations/h-002.webp",
+      "status": "generated"
+    },
+    {
+      "id": "h-003",
+      "script": "hiragana",
+      "kana": "うえ",
+      "romaji": "ue",
+      "meaning": "atas",
+      "illustration": "./assets/kana-learning/illustrations/h-003.webp",
+      "status": "generated"
+    },
+    {
+      "id": "h-004",
+      "script": "hiragana",
+      "kana": "あおい",
+      "romaji": "aoi",
+      "meaning": "biru",
+      "illustration": "./assets/kana-learning/illustrations/h-004.webp",
+      "status": "generated"
+    },
+    {
+      "id": "h-005",
+      "script": "hiragana",
+      "kana": "いけ",
+      "romaji": "ike",
+      "meaning": "kolam",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-006",
+      "script": "hiragana",
+      "kana": "あき",
+      "romaji": "aki",
+      "meaning": "musim gugur",
+      "illustration": "./assets/kana-learning/illustrations/h-006.webp",
+      "status": "generated"
+    },
+    {
+      "id": "h-007",
+      "script": "hiragana",
+      "kana": "かお",
+      "romaji": "kao",
+      "meaning": "wajah",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-008",
+      "script": "hiragana",
+      "kana": "こえ",
+      "romaji": "koe",
+      "meaning": "suara",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-009",
+      "script": "hiragana",
+      "kana": "すし",
+      "romaji": "sushi",
+      "meaning": "sushi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-010",
+      "script": "hiragana",
+      "kana": "かさ",
+      "romaji": "kasa",
+      "meaning": "payung",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-011",
+      "script": "hiragana",
+      "kana": "あさ",
+      "romaji": "asa",
+      "meaning": "pagi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-012",
+      "script": "hiragana",
+      "kana": "いす",
+      "romaji": "isu",
+      "meaning": "kursi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-013",
+      "script": "hiragana",
+      "kana": "つき",
+      "romaji": "tsuki",
+      "meaning": "bulan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-014",
+      "script": "hiragana",
+      "kana": "とけい",
+      "romaji": "tokei",
+      "meaning": "jam",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-015",
+      "script": "hiragana",
+      "kana": "て",
+      "romaji": "te",
+      "meaning": "tangan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-016",
+      "script": "hiragana",
+      "kana": "くつ",
+      "romaji": "kutsu",
+      "meaning": "sepatu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-017",
+      "script": "hiragana",
+      "kana": "ねこ",
+      "romaji": "neko",
+      "meaning": "kucing",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-018",
+      "script": "hiragana",
+      "kana": "いぬ",
+      "romaji": "inu",
+      "meaning": "anjing",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-019",
+      "script": "hiragana",
+      "kana": "なつ",
+      "romaji": "natsu",
+      "meaning": "musim panas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-020",
+      "script": "hiragana",
+      "kana": "くに",
+      "romaji": "kuni",
+      "meaning": "negara",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-021",
+      "script": "hiragana",
+      "kana": "はな",
+      "romaji": "hana",
+      "meaning": "bunga",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-022",
+      "script": "hiragana",
+      "kana": "ふね",
+      "romaji": "fune",
+      "meaning": "kapal",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-023",
+      "script": "hiragana",
+      "kana": "ほし",
+      "romaji": "hoshi",
+      "meaning": "bintang",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-024",
+      "script": "hiragana",
+      "kana": "ひと",
+      "romaji": "hito",
+      "meaning": "orang",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-025",
+      "script": "hiragana",
+      "kana": "みみ",
+      "romaji": "mimi",
+      "meaning": "telinga",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-026",
+      "script": "hiragana",
+      "kana": "め",
+      "romaji": "me",
+      "meaning": "mata",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-027",
+      "script": "hiragana",
+      "kana": "まち",
+      "romaji": "machi",
+      "meaning": "kota",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-028",
+      "script": "hiragana",
+      "kana": "くも",
+      "romaji": "kumo",
+      "meaning": "awan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-029",
+      "script": "hiragana",
+      "kana": "やま",
+      "romaji": "yama",
+      "meaning": "gunung",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-030",
+      "script": "hiragana",
+      "kana": "ゆき",
+      "romaji": "yuki",
+      "meaning": "salju",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-031",
+      "script": "hiragana",
+      "kana": "ゆめ",
+      "romaji": "yume",
+      "meaning": "mimpi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-032",
+      "script": "hiragana",
+      "kana": "そら",
+      "romaji": "sora",
+      "meaning": "langit",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-033",
+      "script": "hiragana",
+      "kana": "とり",
+      "romaji": "tori",
+      "meaning": "burung",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-034",
+      "script": "hiragana",
+      "kana": "くるま",
+      "romaji": "kuruma",
+      "meaning": "mobil",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-035",
+      "script": "hiragana",
+      "kana": "よる",
+      "romaji": "yoru",
+      "meaning": "malam",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-036",
+      "script": "hiragana",
+      "kana": "かわ",
+      "romaji": "kawa",
+      "meaning": "sungai",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-037",
+      "script": "hiragana",
+      "kana": "ほん",
+      "romaji": "hon",
+      "meaning": "buku",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-038",
+      "script": "hiragana",
+      "kana": "にわ",
+      "romaji": "niwa",
+      "meaning": "halaman",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-039",
+      "script": "hiragana",
+      "kana": "かぎ",
+      "romaji": "kagi",
+      "meaning": "kunci",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-040",
+      "script": "hiragana",
+      "kana": "めがね",
+      "romaji": "megane",
+      "meaning": "kacamata",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-041",
+      "script": "hiragana",
+      "kana": "たまご",
+      "romaji": "tamago",
+      "meaning": "telur",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-042",
+      "script": "hiragana",
+      "kana": "みず",
+      "romaji": "mizu",
+      "meaning": "air",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-043",
+      "script": "hiragana",
+      "kana": "かぜ",
+      "romaji": "kaze",
+      "meaning": "angin",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-044",
+      "script": "hiragana",
+      "kana": "ちず",
+      "romaji": "chizu",
+      "meaning": "peta",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-045",
+      "script": "hiragana",
+      "kana": "まど",
+      "romaji": "mado",
+      "meaning": "jendela",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-046",
+      "script": "hiragana",
+      "kana": "でんわ",
+      "romaji": "denwa",
+      "meaning": "telepon",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-047",
+      "script": "hiragana",
+      "kana": "からだ",
+      "romaji": "karada",
+      "meaning": "tubuh",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-048",
+      "script": "hiragana",
+      "kana": "かばん",
+      "romaji": "kaban",
+      "meaning": "tas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-049",
+      "script": "hiragana",
+      "kana": "たべもの",
+      "romaji": "tabemono",
+      "meaning": "makanan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-050",
+      "script": "hiragana",
+      "kana": "ぼうし",
+      "romaji": "boushi",
+      "meaning": "topi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-051",
+      "script": "hiragana",
+      "kana": "えんぴつ",
+      "romaji": "enpitsu",
+      "meaning": "pensil",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-052",
+      "script": "hiragana",
+      "kana": "さんぽ",
+      "romaji": "sanpo",
+      "meaning": "jalan santai",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-053",
+      "script": "hiragana",
+      "kana": "たんぽぽ",
+      "romaji": "tanpopo",
+      "meaning": "bunga dandelion",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-054",
+      "script": "hiragana",
+      "kana": "きょう",
+      "romaji": "kyou",
+      "meaning": "hari ini",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-055",
+      "script": "hiragana",
+      "kana": "きょねん",
+      "romaji": "kyonen",
+      "meaning": "tahun lalu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-056",
+      "script": "hiragana",
+      "kana": "きゃく",
+      "romaji": "kyaku",
+      "meaning": "tamu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-057",
+      "script": "hiragana",
+      "kana": "しゃしん",
+      "romaji": "shashin",
+      "meaning": "foto",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-058",
+      "script": "hiragana",
+      "kana": "しゅみ",
+      "romaji": "shumi",
+      "meaning": "hobi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-059",
+      "script": "hiragana",
+      "kana": "しょうゆ",
+      "romaji": "shouyu",
+      "meaning": "kecap asin",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-060",
+      "script": "hiragana",
+      "kana": "おちゃ",
+      "romaji": "ocha",
+      "meaning": "teh hijau",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-061",
+      "script": "hiragana",
+      "kana": "ちゅうい",
+      "romaji": "chuui",
+      "meaning": "perhatian",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-062",
+      "script": "hiragana",
+      "kana": "ちょっと",
+      "romaji": "chotto",
+      "meaning": "sebentar / sedikit",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-063",
+      "script": "hiragana",
+      "kana": "にゃん",
+      "romaji": "nyan",
+      "meaning": "meong (kucing)",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-064",
+      "script": "hiragana",
+      "kana": "にゅうがく",
+      "romaji": "nyuugaku",
+      "meaning": "masuk sekolah",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-065",
+      "script": "hiragana",
+      "kana": "こんにゃく",
+      "romaji": "konnyaku",
+      "meaning": "konnyaku",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-066",
+      "script": "hiragana",
+      "kana": "ひゃく",
+      "romaji": "hyaku",
+      "meaning": "seratus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-067",
+      "script": "hiragana",
+      "kana": "ひょう",
+      "romaji": "hyou",
+      "meaning": "tabel / macan tutul",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-068",
+      "script": "hiragana",
+      "kana": "ひゃっかてん",
+      "romaji": "hyakkaten",
+      "meaning": "toserba",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-069",
+      "script": "hiragana",
+      "kana": "みゃく",
+      "romaji": "myaku",
+      "meaning": "denyut nadi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-070",
+      "script": "hiragana",
+      "kana": "みょうじ",
+      "romaji": "myouji",
+      "meaning": "nama keluarga",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-071",
+      "script": "hiragana",
+      "kana": "さんみゃく",
+      "romaji": "sanmyaku",
+      "meaning": "pegunungan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-072",
+      "script": "hiragana",
+      "kana": "りょこう",
+      "romaji": "ryokou",
+      "meaning": "perjalanan wisata",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-073",
+      "script": "hiragana",
+      "kana": "りょうり",
+      "romaji": "ryouri",
+      "meaning": "masakan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-074",
+      "script": "hiragana",
+      "kana": "りゅう",
+      "romaji": "ryuu",
+      "meaning": "naga",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-075",
+      "script": "hiragana",
+      "kana": "ぎゅうにゅう",
+      "romaji": "gyuunyuu",
+      "meaning": "susu sapi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-076",
+      "script": "hiragana",
+      "kana": "ぎゃく",
+      "romaji": "gyaku",
+      "meaning": "kebalikan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-077",
+      "script": "hiragana",
+      "kana": "きんぎょ",
+      "romaji": "kingyo",
+      "meaning": "ikan mas koki",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-078",
+      "script": "hiragana",
+      "kana": "じゅぎょう",
+      "romaji": "jugyou",
+      "meaning": "pelajaran kelas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-079",
+      "script": "hiragana",
+      "kana": "じょうず",
+      "romaji": "jouzu",
+      "meaning": "pandai / mahir",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-080",
+      "script": "hiragana",
+      "kana": "じんじゃ",
+      "romaji": "jinja",
+      "meaning": "kuil Shinto",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-081",
+      "script": "hiragana",
+      "kana": "びょういん",
+      "romaji": "byouin",
+      "meaning": "rumah sakit",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-082",
+      "script": "hiragana",
+      "kana": "さんびゃく",
+      "romaji": "sanbyaku",
+      "meaning": "tiga ratus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-083",
+      "script": "hiragana",
+      "kana": "びょうき",
+      "romaji": "byouki",
+      "meaning": "sakit",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-084",
+      "script": "hiragana",
+      "kana": "ろっぴゃく",
+      "romaji": "roppyaku",
+      "meaning": "enam ratus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-085",
+      "script": "hiragana",
+      "kana": "はっぴょう",
+      "romaji": "happyou",
+      "meaning": "presentasi / pengumuman",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-086",
+      "script": "hiragana",
+      "kana": "ぴょん",
+      "romaji": "pyon",
+      "meaning": "melompat",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-087",
+      "script": "hiragana",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "meaning": "sekolah",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-088",
+      "script": "hiragana",
+      "kana": "きって",
+      "romaji": "kitte",
+      "meaning": "perangko",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-089",
+      "script": "hiragana",
+      "kana": "ざっし",
+      "romaji": "zasshi",
+      "meaning": "majalah",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-090",
+      "script": "hiragana",
+      "kana": "おばあさん",
+      "romaji": "obaasan",
+      "meaning": "nenek",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "h-091",
+      "script": "hiragana",
+      "kana": "せんせい",
+      "romaji": "sensei",
+      "meaning": "guru",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-092",
+      "script": "katakana",
+      "kana": "アオ",
+      "romaji": "ao",
+      "meaning": "biru",
+      "illustration": "./assets/kana-learning/illustrations/h-004.webp",
+      "status": "generated_shared_equivalent"
+    },
+    {
+      "id": "k-093",
+      "script": "katakana",
+      "kana": "エア",
+      "romaji": "ea",
+      "meaning": "udara",
+      "illustration": "./assets/kana-learning/illustrations/k-002.webp",
+      "status": "generated"
+    },
+    {
+      "id": "k-094",
+      "script": "katakana",
+      "kana": "アオイ",
+      "romaji": "aoi",
+      "meaning": "biru (label)",
+      "illustration": "./assets/kana-learning/illustrations/h-004.webp",
+      "status": "generated_shared_equivalent"
+    },
+    {
+      "id": "k-095",
+      "script": "katakana",
+      "kana": "ケーキ",
+      "romaji": "keeki",
+      "meaning": "kue",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-096",
+      "script": "katakana",
+      "kana": "ココア",
+      "romaji": "kokoa",
+      "meaning": "kakao",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-097",
+      "script": "katakana",
+      "kana": "キー",
+      "romaji": "kii",
+      "meaning": "kunci",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-098",
+      "script": "katakana",
+      "kana": "アイス",
+      "romaji": "aisu",
+      "meaning": "es krim",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-099",
+      "script": "katakana",
+      "kana": "ソース",
+      "romaji": "soosu",
+      "meaning": "saus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-100",
+      "script": "katakana",
+      "kana": "スキー",
+      "romaji": "sukii",
+      "meaning": "ski",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-101",
+      "script": "katakana",
+      "kana": "テスト",
+      "romaji": "tesuto",
+      "meaning": "tes / ujian",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-102",
+      "script": "katakana",
+      "kana": "カット",
+      "romaji": "katto",
+      "meaning": "potong",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-103",
+      "script": "katakana",
+      "kana": "コート",
+      "romaji": "kooto",
+      "meaning": "mantel",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-104",
+      "script": "katakana",
+      "kana": "ノート",
+      "romaji": "nooto",
+      "meaning": "buku catatan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-105",
+      "script": "katakana",
+      "kana": "テニス",
+      "romaji": "tenisu",
+      "meaning": "tenis",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-106",
+      "script": "katakana",
+      "kana": "コーヒー",
+      "romaji": "koohii",
+      "meaning": "kopi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-107",
+      "script": "katakana",
+      "kana": "ハット",
+      "romaji": "hatto",
+      "meaning": "topi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-108",
+      "script": "katakana",
+      "kana": "メモ",
+      "romaji": "memo",
+      "meaning": "catatan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-109",
+      "script": "katakana",
+      "kana": "トマト",
+      "romaji": "tomato",
+      "meaning": "tomat",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-110",
+      "script": "katakana",
+      "kana": "マスク",
+      "romaji": "masuku",
+      "meaning": "masker",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-111",
+      "script": "katakana",
+      "kana": "タイヤ",
+      "romaji": "taiya",
+      "meaning": "ban",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-112",
+      "script": "katakana",
+      "kana": "ヨット",
+      "romaji": "yotto",
+      "meaning": "kapal layar",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-113",
+      "script": "katakana",
+      "kana": "ユニ",
+      "romaji": "yuni",
+      "meaning": "seragam / uni",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-114",
+      "script": "katakana",
+      "kana": "カメラ",
+      "romaji": "kamera",
+      "meaning": "kamera",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-115",
+      "script": "katakana",
+      "kana": "ホテル",
+      "romaji": "hoteru",
+      "meaning": "hotel",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-116",
+      "script": "katakana",
+      "kana": "ミルク",
+      "romaji": "miruku",
+      "meaning": "susu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-117",
+      "script": "katakana",
+      "kana": "クラス",
+      "romaji": "kurasu",
+      "meaning": "kelas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-118",
+      "script": "katakana",
+      "kana": "ワイン",
+      "romaji": "wain",
+      "meaning": "anggur / wine",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-119",
+      "script": "katakana",
+      "kana": "レモン",
+      "romaji": "remon",
+      "meaning": "lemon",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-120",
+      "script": "katakana",
+      "kana": "ラーメン",
+      "romaji": "raamen",
+      "meaning": "ramen",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-121",
+      "script": "katakana",
+      "kana": "ゲーム",
+      "romaji": "geemu",
+      "meaning": "gim",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-122",
+      "script": "katakana",
+      "kana": "ギター",
+      "romaji": "gitaa",
+      "meaning": "gitar",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-123",
+      "script": "katakana",
+      "kana": "グラス",
+      "romaji": "gurasu",
+      "meaning": "gelas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-124",
+      "script": "katakana",
+      "kana": "ラジオ",
+      "romaji": "rajio",
+      "meaning": "radio",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-125",
+      "script": "katakana",
+      "kana": "チーズ",
+      "romaji": "chiizu",
+      "meaning": "keju",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-126",
+      "script": "katakana",
+      "kana": "サイズ",
+      "romaji": "saizu",
+      "meaning": "ukuran",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-127",
+      "script": "katakana",
+      "kana": "ドア",
+      "romaji": "doa",
+      "meaning": "pintu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-128",
+      "script": "katakana",
+      "kana": "カード",
+      "romaji": "kaado",
+      "meaning": "kartu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-129",
+      "script": "katakana",
+      "kana": "サラダ",
+      "romaji": "sarada",
+      "meaning": "salad",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-130",
+      "script": "katakana",
+      "kana": "バス",
+      "romaji": "basu",
+      "meaning": "bus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-131",
+      "script": "katakana",
+      "kana": "テレビ",
+      "romaji": "terebi",
+      "meaning": "televisi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-132",
+      "script": "katakana",
+      "kana": "バナナ",
+      "romaji": "banana",
+      "meaning": "pisang",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-133",
+      "script": "katakana",
+      "kana": "パン",
+      "romaji": "pan",
+      "meaning": "roti",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-134",
+      "script": "katakana",
+      "kana": "ペン",
+      "romaji": "pen",
+      "meaning": "pena",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-135",
+      "script": "katakana",
+      "kana": "ピアノ",
+      "romaji": "piano",
+      "meaning": "piano",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-136",
+      "script": "katakana",
+      "kana": "コップ",
+      "romaji": "koppu",
+      "meaning": "gelas",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-137",
+      "script": "katakana",
+      "kana": "キャンプ",
+      "romaji": "kyanpu",
+      "meaning": "berkemah",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-138",
+      "script": "katakana",
+      "kana": "キャップ",
+      "romaji": "kyappu",
+      "meaning": "topi cap",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-139",
+      "script": "katakana",
+      "kana": "キュー",
+      "romaji": "kyuu",
+      "meaning": "antrean / cue",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-140",
+      "script": "katakana",
+      "kana": "シャツ",
+      "romaji": "shatsu",
+      "meaning": "kemeja",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-141",
+      "script": "katakana",
+      "kana": "シャワー",
+      "romaji": "shawaa",
+      "meaning": "pancuran mandi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-142",
+      "script": "katakana",
+      "kana": "ショップ",
+      "romaji": "shoppu",
+      "meaning": "toko",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-143",
+      "script": "katakana",
+      "kana": "チョコ",
+      "romaji": "choko",
+      "meaning": "cokelat",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-144",
+      "script": "katakana",
+      "kana": "チャンス",
+      "romaji": "chansu",
+      "meaning": "kesempatan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-145",
+      "script": "katakana",
+      "kana": "チューリップ",
+      "romaji": "chuurippu",
+      "meaning": "bunga tulip",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-146",
+      "script": "katakana",
+      "kana": "ニュース",
+      "romaji": "nyuusu",
+      "meaning": "berita",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-147",
+      "script": "katakana",
+      "kana": "メニュー",
+      "romaji": "menyuu",
+      "meaning": "menu",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-148",
+      "script": "katakana",
+      "kana": "ニューヨーク",
+      "romaji": "nyuuyooku",
+      "meaning": "New York",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-149",
+      "script": "katakana",
+      "kana": "ヒューズ",
+      "romaji": "hyuuzu",
+      "meaning": "sekering",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-150",
+      "script": "katakana",
+      "kana": "ヒュッテ",
+      "romaji": "hyutte",
+      "meaning": "pondok gunung",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-151",
+      "script": "katakana",
+      "kana": "ヒョー",
+      "romaji": "hyoo",
+      "meaning": "seruan kagum",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-152",
+      "script": "katakana",
+      "kana": "ミュージック",
+      "romaji": "myuujikku",
+      "meaning": "musik",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-153",
+      "script": "katakana",
+      "kana": "ミュート",
+      "romaji": "myuuto",
+      "meaning": "bisukan suara",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-154",
+      "script": "katakana",
+      "kana": "ミャンマー",
+      "romaji": "myanmaa",
+      "meaning": "Myanmar",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-155",
+      "script": "katakana",
+      "kana": "リュック",
+      "romaji": "ryukku",
+      "meaning": "ransel",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-156",
+      "script": "katakana",
+      "kana": "リュート",
+      "romaji": "ryuuto",
+      "meaning": "kecapi",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-157",
+      "script": "katakana",
+      "kana": "ギャグ",
+      "romaji": "gyagu",
+      "meaning": "lelucon",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-158",
+      "script": "katakana",
+      "kana": "ギャラリー",
+      "romaji": "gyararii",
+      "meaning": "galeri",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-159",
+      "script": "katakana",
+      "kana": "ギョーザ",
+      "romaji": "gyooza",
+      "meaning": "gyoza",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-160",
+      "script": "katakana",
+      "kana": "ジュース",
+      "romaji": "juusu",
+      "meaning": "jus",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-161",
+      "script": "katakana",
+      "kana": "ジャケット",
+      "romaji": "jaketto",
+      "meaning": "jaket",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-162",
+      "script": "katakana",
+      "kana": "ジャム",
+      "romaji": "jamu",
+      "meaning": "selai",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-163",
+      "script": "katakana",
+      "kana": "ビュー",
+      "romaji": "byuu",
+      "meaning": "pemandangan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-164",
+      "script": "katakana",
+      "kana": "ビュー",
+      "romaji": "byuu",
+      "meaning": "pemandangan (view)",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-165",
+      "script": "katakana",
+      "kana": "レビュー",
+      "romaji": "rebyuu",
+      "meaning": "ulasan",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-166",
+      "script": "katakana",
+      "kana": "ピュア",
+      "romaji": "pyua",
+      "meaning": "murni",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-167",
+      "script": "katakana",
+      "kana": "コンピューター",
+      "romaji": "konpyuutaa",
+      "meaning": "komputer",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-168",
+      "script": "katakana",
+      "kana": "ピョートル",
+      "romaji": "pyootoru",
+      "meaning": "Pyotr",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-169",
+      "script": "katakana",
+      "kana": "カップ",
+      "romaji": "kappu",
+      "meaning": "cangkir",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-170",
+      "script": "katakana",
+      "kana": "チケット",
+      "romaji": "chiketto",
+      "meaning": "tiket",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-171",
+      "script": "katakana",
+      "kana": "パーティー",
+      "romaji": "paatii",
+      "meaning": "pesta",
+      "illustration": null,
+      "status": "pending_asset"
+    },
+    {
+      "id": "k-172",
+      "script": "katakana",
+      "kana": "ファイル",
+      "romaji": "fairu",
+      "meaning": "berkas / file",
+      "illustration": null,
+      "status": "pending_asset"
+    }
+  ]
+}

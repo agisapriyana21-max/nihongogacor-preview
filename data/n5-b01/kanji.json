@@ -1,0 +1,74 @@
+[
+  {
+    "id": "B01-K01",
+    "kanji": "私",
+    "hint": "saya",
+    "context": "私"
+  },
+  {
+    "id": "B01-K02",
+    "kanji": "人",
+    "hint": "orang",
+    "context": "日本人"
+  },
+  {
+    "id": "B01-K03",
+    "kanji": "日",
+    "hint": "hari",
+    "context": "日本"
+  },
+  {
+    "id": "B01-K04",
+    "kanji": "本",
+    "hint": "buku atau asal",
+    "context": "日本"
+  },
+  {
+    "id": "B01-K05",
+    "kanji": "学",
+    "hint": "belajar",
+    "context": "学生"
+  },
+  {
+    "id": "B01-K06",
+    "kanji": "生",
+    "hint": "hidup",
+    "context": "学生"
+  },
+  {
+    "id": "B01-K07",
+    "kanji": "先",
+    "hint": "lebih dahulu",
+    "context": "先生"
+  },
+  {
+    "id": "B01-K08",
+    "kanji": "大",
+    "hint": "besar",
+    "context": "大学"
+  },
+  {
+    "id": "B01-K09",
+    "kanji": "会",
+    "hint": "pertemuan",
+    "context": "会社員"
+  },
+  {
+    "id": "B01-K10",
+    "kanji": "社",
+    "hint": "perusahaan",
+    "context": "会社員"
+  },
+  {
+    "id": "B01-K11",
+    "kanji": "員",
+    "hint": "anggota",
+    "context": "会社員"
+  },
+  {
+    "id": "B01-K12",
+    "kanji": "歳",
+    "hint": "usia",
+    "context": "二十歳"
+  }
+]

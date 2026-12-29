@@ -1,0 +1,172 @@
+/* =====================================================================
+ * assets/v1021-polish.css — NIHONGOGACOR V10.2.1
+ * Editorial + Tactile Final Polish (Putih / Hangat / Gelap safe)
+ * Virtual Pet Customization Studio for Toko Shiba + Tactile Primitives
+ * ===================================================================== */
+
+.ng-ico, .ng-ico-illus { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+/* Subtle Editorial + Tactile elevation & press feedback */
+.ed-card {
+  border-radius: 20px;
+  box-shadow: 0 3px 0 rgba(35, 28, 24, 0.06), 0 10px 24px rgba(35, 28, 24, 0.05);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+html[data-theme="dark"] .ed-card {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32), 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.btn-primary {
+  box-shadow: 0 3px 0 rgba(120, 40, 12, 0.35);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(120, 40, 12, 0.35);
+}
+
+.btn-ghost {
+  border-radius: 14px;
+  transition: transform 90ms ease, background 140ms ease, border-color 140ms ease;
+}
+.btn-ghost:active { transform: translateY(1px); }
+
+/* Toko Shiba — Virtual Pet Customization Studio */
+.tk-stage-backdrop {
+  position: relative;
+  border-radius: 18px;
+  padding: 18px 14px 12px;
+  background: radial-gradient(circle at 50% 24%, rgba(255, 244, 224, 0.92), rgba(242, 226, 202, 0.54) 56%, rgba(226, 207, 181, 0.42) 100%);
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+}
+html[data-theme="white"] .tk-stage-backdrop,
+html[data-theme="light"] .tk-stage-backdrop {
+  background: radial-gradient(circle at 50% 24%, #FFFBF5, #F4EFE6 68%, #ECE5DA 100%);
+}
+html[data-theme="dark"] .tk-stage-backdrop {
+  background: radial-gradient(circle at 50% 22%, rgba(92, 69, 52, 0.52), rgba(43, 35, 30, 0.85) 62%, rgba(27, 22, 19, 0.95) 100%);
+}
+.tk-stage-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  background: linear-gradient(180deg, rgba(196, 174, 136, 0.25), rgba(168, 144, 106, 0.4));
+  border-top: 1px solid rgba(120, 96, 64, 0.16);
+  pointer-events: none;
+}
+#tokoShibaMount {
+  position: relative;
+  z-index: 2;
+  touch-action: pan-y;
+}
+
+.tk-act-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.tk-act-btn {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(35, 28, 24, 0.08);
+  transition: transform 90ms ease, border-color 120ms ease, background 120ms ease;
+}
+.tk-act-btn:hover { border-color: var(--accent); background: var(--surface-alt); }
+.tk-act-btn:active { transform: translateY(1px); box-shadow: none; }
+
+/* Visual Thumbnail Grid */
+.tk-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+.tk-thumb-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 10px 8px 11px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(35, 28, 24, 0.06);
+  transition: transform 110ms ease, border-color 120ms ease, background 120ms ease;
+}
+.tk-thumb-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tk-thumb-card:active { transform: translateY(0); }
+.tk-thumb-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(217, 95, 40, 0.1));
+  box-shadow: 0 0 0 1px var(--accent), 0 2px 0 rgba(217, 95, 40, 0.2);
+}
+.tk-thumb-preview {
+  width: 74px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tk-thumb-preview svg { width: 100%; height: 100%; display: block; }
+.tk-thumb-swatch {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
+}
+.tk-thumb-label {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.tk-thumb-meta {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.25;
+}
+.tk-thumb-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.tk-thumb-card.is-selected .tk-thumb-price {
+  background: var(--accent);
+  color: #fff;
+}
+
+.toko-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+}
+
+@media (max-width: 480px) {
+  .tk-thumb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tk-thumb-preview { width: 66px; height: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-card, .btn-primary, .btn-ghost, .tk-act-btn, .tk-thumb-card { transition: none !important; }
+  .tk-thumb-card:hover { transform: none; }
+}

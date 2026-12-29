@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "B01-R2-S01",
+    "checkpoint": 1,
+    "title": "Salam pertama",
+    "vocab_ids": [
+      "B01-V035",
+      "B01-V001",
+      "B01-V039"
+    ],
+    "example_ids": [
+      "B01-R2-E001",
+      "B01-R2-E002"
+    ],
+    "question_ids": [
+      "B01-R2-Q001",
+      "B01-R2-Q002",
+      "B01-R2-Q003",
+      "B01-R2-Q004",
+      "B01-R2-Q005",
+      "B01-R2-Q006",
+      "B01-R2-Q007",
+      "B01-R2-Q008",
+      "B01-R2-Q009",
+      "B01-R2-Q010",
+      "B01-R2-Q011",
+      "B01-R2-Q012",
+      "B01-R2-Q013",
+      "B01-R2-Q014"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E001-puck",
+      "target": "初めまして。リナです。",
+      "reading": "はじめまして。りなです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S01-1",
+      "VIS-B01-R2-S01-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S02",
+    "checkpoint": 1,
+    "title": "Siapa namamu?",
+    "vocab_ids": [
+      "B01-V036",
+      "B01-V037",
+      "B01-V005"
+    ],
+    "example_ids": [
+      "B01-R2-E003",
+      "B01-R2-E004"
+    ],
+    "question_ids": [
+      "B01-R2-Q015",
+      "B01-R2-Q016",
+      "B01-R2-Q017",
+      "B01-R2-Q018",
+      "B01-R2-Q019",
+      "B01-R2-Q020",
+      "B01-R2-Q021",
+      "B01-R2-Q022",
+      "B01-R2-Q023",
+      "B01-R2-Q024",
+      "B01-R2-Q025",
+      "B01-R2-Q026",
+      "B01-R2-Q027",
+      "B01-R2-Q028"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E003-puck",
+      "target": "失礼ですが、お名前は？",
+      "reading": "しつれいですが、おなまえは？",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S02-1",
+      "VIS-B01-R2-S02-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S03",
+    "checkpoint": 2,
+    "title": "Aku seorang pelajar",
+    "vocab_ids": [
+      "B01-V007",
+      "B01-V008",
+      "B01-V009"
+    ],
+    "example_ids": [
+      "B01-R2-E005",
+      "B01-R2-E006"
+    ],
+    "question_ids": [
+      "B01-R2-Q029",
+      "B01-R2-Q030",
+      "B01-R2-Q031",
+      "B01-R2-Q032",
+      "B01-R2-Q033",
+      "B01-R2-Q034",
+      "B01-R2-Q035",
+      "B01-R2-Q036",
+      "B01-R2-Q037",
+      "B01-R2-Q038",
+      "B01-R2-Q039",
+      "B01-R2-Q040",
+      "B01-R2-Q041",
+      "B01-R2-Q042",
+      "B01-R2-Q043",
+      "B01-R2-Q044"
+    ],
+    "speaking": {
+      "model_audio": "B01-G01-E01",
+      "target": "私は学生です。",
+      "reading": "わたしはがくせいです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V007",
+      "VIS-B01-V008",
+      "VIS-B01-V009",
+      "VIS-B01-R2-S03-1",
+      "VIS-B01-R2-S03-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S04",
+    "checkpoint": 2,
+    "title": "Dunia pekerjaan",
+    "vocab_ids": [
+      "B01-V010",
+      "B01-V012",
+      "B01-V013",
+      "B01-V014"
+    ],
+    "example_ids": [
+      "B01-R2-E007",
+      "B01-R2-E008"
+    ],
+    "question_ids": [
+      "B01-R2-Q045",
+      "B01-R2-Q046",
+      "B01-R2-Q047",
+      "B01-R2-Q048",
+      "B01-R2-Q049",
+      "B01-R2-Q050",
+      "B01-R2-Q051",
+      "B01-R2-Q052",
+      "B01-R2-Q053",
+      "B01-R2-Q054",
+      "B01-R2-Q055",
+      "B01-R2-Q056",
+      "B01-R2-Q057",
+      "B01-R2-Q058",
+      "B01-R2-Q059",
+      "B01-R2-Q060",
+      "B01-R2-Q061",
+      "B01-R2-Q062",
+      "B01-R2-Q063"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E007-puck",
+      "target": "私は銀行員です。",
+      "reading": "わたしはぎんこういんです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V010",
+      "VIS-B01-V012",
+      "VIS-B01-V013",
+      "VIS-B01-V014",
+      "VIS-B01-R2-S04-1",
+      "VIS-B01-R2-S04-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S05",
+    "checkpoint": 2,
+    "title": "Institusi dan profesi",
+    "vocab_ids": [
+      "B01-V011",
+      "B01-V015",
+      "B01-V016"
+    ],
+    "example_ids": [
+      "B01-R2-E009",
+      "B01-R2-E010"
+    ],
+    "question_ids": [
+      "B01-R2-Q064",
+      "B01-R2-Q065",
+      "B01-R2-Q066",
+      "B01-R2-Q067",
+      "B01-R2-Q068",
+      "B01-R2-Q069",
+      "B01-R2-Q070",
+      "B01-R2-Q071",
+      "B01-R2-Q072",
+      "B01-R2-Q073",
+      "B01-R2-Q074",
+      "B01-R2-Q075",
+      "B01-R2-Q076",
+      "B01-R2-Q077",
+      "B01-R2-Q078",
+      "B01-R2-Q079"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E009-puck",
+      "target": "私は医者です。",
+      "reading": "わたしはいしゃです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V011",
+      "VIS-B01-V015",
+      "VIS-B01-V016",
+      "VIS-B01-R2-S05-1",
+      "VIS-B01-R2-S05-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction. Teach 大学・病院 via visual discovery; defer productive の until S12."
+  },
+  {
+    "id": "B01-R2-S06",
+    "checkpoint": 3,
+    "title": "Bukan dokter",
+    "vocab_ids": [
+      "B01-V009",
+      "B01-V013"
+    ],
+    "example_ids": [
+      "B01-R2-E011",
+      "B01-R2-E012"
+    ],
+    "question_ids": [
+      "B01-R2-Q080",
+      "B01-R2-Q081",
+      "B01-R2-Q082",
+      "B01-R2-Q083",
+      "B01-R2-Q084",
+      "B01-R2-Q085",
+      "B01-R2-Q086",
+      "B01-R2-Q087",
+      "B01-R2-Q088",
+      "B01-R2-Q089",
+      "B01-R2-Q090",
+      "B01-R2-Q091",
+      "B01-R2-Q092",
+      "B01-R2-Q093"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E011-puck",
+      "target": "私は医者じゃありません。",
+      "reading": "わたしはいしゃじゃありません。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V009",
+      "VIS-B01-V013",
+      "VIS-B01-R2-S06-1",
+      "VIS-B01-R2-S06-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S07",
+    "checkpoint": 3,
+    "title": "Ragam formal",
+    "vocab_ids": [
+      "B01-V008",
+      "B01-V010"
+    ],
+    "example_ids": [
+      "B01-R2-E013",
+      "B01-R2-E014"
+    ],
+    "question_ids": [
+      "B01-R2-Q094",
+      "B01-R2-Q095",
+      "B01-R2-Q096",
+      "B01-R2-Q097",
+      "B01-R2-Q098",
+      "B01-R2-Q099",
+      "B01-R2-Q100",
+      "B01-R2-Q101",
+      "B01-R2-Q102",
+      "B01-R2-Q103",
+      "B01-R2-Q104",
+      "B01-R2-Q105",
+      "B01-R2-Q106",
+      "B01-R2-Q107"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E013-puck",
+      "target": "私は教師ではありません。",
+      "reading": "わたしはきょうしではありません。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V008",
+      "VIS-B01-V010",
+      "VIS-B01-R2-S07-1",
+      "VIS-B01-R2-S07-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S08",
+    "checkpoint": 4,
+    "title": "Apakah kamu pelajar?",
+    "vocab_ids": [
+      "B01-V033",
+      "B01-V034"
+    ],
+    "example_ids": [
+      "B01-R2-E015",
+      "B01-R2-E016"
+    ],
+    "question_ids": [
+      "B01-R2-Q108",
+      "B01-R2-Q109",
+      "B01-R2-Q110",
+      "B01-R2-Q111",
+      "B01-R2-Q112",
+      "B01-R2-Q113",
+      "B01-R2-Q114",
+      "B01-R2-Q115",
+      "B01-R2-Q116",
+      "B01-R2-Q117",
+      "B01-R2-Q118",
+      "B01-R2-Q119",
+      "B01-R2-Q120",
+      "B01-R2-Q121"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E015-puck",
+      "target": "学生ですか。",
+      "reading": "がくせいですか。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S08-1",
+      "VIS-B01-R2-S08-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S09",
+    "checkpoint": 4,
+    "title": "Siapa orang itu?",
+    "vocab_ids": [
+      "B01-V003",
+      "B01-V004",
+      "B01-V028",
+      "B01-V029"
+    ],
+    "example_ids": [
+      "B01-R2-E017",
+      "B01-R2-E018"
+    ],
+    "question_ids": [
+      "B01-R2-Q122",
+      "B01-R2-Q123",
+      "B01-R2-Q124",
+      "B01-R2-Q125",
+      "B01-R2-Q126",
+      "B01-R2-Q127",
+      "B01-R2-Q128",
+      "B01-R2-Q129",
+      "B01-R2-Q130",
+      "B01-R2-Q131",
+      "B01-R2-Q132",
+      "B01-R2-Q133",
+      "B01-R2-Q134",
+      "B01-R2-Q135",
+      "B01-R2-Q136",
+      "B01-R2-Q137",
+      "B01-R2-Q138",
+      "B01-R2-Q139",
+      "B01-R2-Q140",
+      "B01-R2-Q141",
+      "B01-R2-Q142"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E017-puck",
+      "target": "あの方はどなたですか。",
+      "reading": "あのかたはどなたですか。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S09-1",
+      "VIS-B01-R2-S09-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction. Introduce あの人・あの方 before question practice."
+  },
+  {
+    "id": "B01-R2-S10",
+    "checkpoint": 4,
+    "title": "Bertanya dengan sopan",
+    "vocab_ids": [
+      "B01-V002",
+      "B01-V005"
+    ],
+    "example_ids": [
+      "B01-R2-E019",
+      "B01-R2-E020"
+    ],
+    "question_ids": [
+      "B01-R2-Q143",
+      "B01-R2-Q144",
+      "B01-R2-Q145",
+      "B01-R2-Q146",
+      "B01-R2-Q147",
+      "B01-R2-Q148",
+      "B01-R2-Q149",
+      "B01-R2-Q150",
+      "B01-R2-Q151",
+      "B01-R2-Q152",
+      "B01-R2-Q153",
+      "B01-R2-Q154",
+      "B01-R2-Q155",
+      "B01-R2-Q156",
+      "B01-R2-Q157"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E019-puck",
+      "target": "リナさんは医者ですか。",
+      "reading": "りなさんはいしゃですか。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S10-1",
+      "VIS-B01-R2-S10-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S11",
+    "checkpoint": 5,
+    "title": "Aku juga",
+    "vocab_ids": [
+      "B01-V009",
+      "B01-V010"
+    ],
+    "example_ids": [
+      "B01-R2-E021",
+      "B01-R2-E022"
+    ],
+    "question_ids": [
+      "B01-R2-Q158",
+      "B01-R2-Q159",
+      "B01-R2-Q160",
+      "B01-R2-Q161",
+      "B01-R2-Q162",
+      "B01-R2-Q163",
+      "B01-R2-Q164",
+      "B01-R2-Q165",
+      "B01-R2-Q166",
+      "B01-R2-Q167",
+      "B01-R2-Q168",
+      "B01-R2-Q169",
+      "B01-R2-Q170",
+      "B01-R2-Q171",
+      "B01-R2-Q172",
+      "B01-R2-Q173"
+    ],
+    "speaking": {
+      "model_audio": "B01-G04-E01",
+      "target": "私も学生です。",
+      "reading": "わたしもがくせいです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V009",
+      "VIS-B01-V010",
+      "VIS-B01-R2-S11-1",
+      "VIS-B01-R2-S11-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S12",
+    "checkpoint": 5,
+    "title": "Afiliasi",
+    "vocab_ids": [
+      "B01-V011",
+      "B01-V015"
+    ],
+    "example_ids": [
+      "B01-R2-E023",
+      "B01-R2-E024"
+    ],
+    "question_ids": [
+      "B01-R2-Q174",
+      "B01-R2-Q175",
+      "B01-R2-Q176",
+      "B01-R2-Q177",
+      "B01-R2-Q178",
+      "B01-R2-Q179",
+      "B01-R2-Q180",
+      "B01-R2-Q181",
+      "B01-R2-Q182",
+      "B01-R2-Q183",
+      "B01-R2-Q184",
+      "B01-R2-Q185",
+      "B01-R2-Q186",
+      "B01-R2-Q187",
+      "B01-R2-Q188",
+      "B01-R2-Q189",
+      "B01-R2-Q190"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E023-puck",
+      "target": "春風大学の学生です。",
+      "reading": "はるかぜだいがくのがくせいです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V011",
+      "VIS-B01-V015",
+      "VIS-B01-R2-S12-1",
+      "VIS-B01-R2-S12-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S13",
+    "checkpoint": 5,
+    "title": "Kenalkan teman",
+    "vocab_ids": [
+      "B01-V038",
+      "B01-V006"
+    ],
+    "example_ids": [
+      "B01-R2-E025",
+      "B01-R2-E026"
+    ],
+    "question_ids": [
+      "B01-R2-Q191",
+      "B01-R2-Q192",
+      "B01-R2-Q193",
+      "B01-R2-Q194",
+      "B01-R2-Q195",
+      "B01-R2-Q196",
+      "B01-R2-Q197",
+      "B01-R2-Q198",
+      "B01-R2-Q199",
+      "B01-R2-Q200",
+      "B01-R2-Q201",
+      "B01-R2-Q202",
+      "B01-R2-Q203",
+      "B01-R2-Q204",
+      "B01-R2-Q205",
+      "B01-R2-Q206",
+      "B01-R2-Q207",
+      "B01-R2-Q208"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E025-puck",
+      "target": "こちらはリナさんです。",
+      "reading": "こちらはりなさんです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S13-1",
+      "VIS-B01-R2-S13-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S14",
+    "checkpoint": 6,
+    "title": "Negara dan kebangsaan I",
+    "vocab_ids": [
+      "B01-V017",
+      "B01-V018",
+      "B01-V022",
+      "B01-V023",
+      "B01-V024",
+      "B01-V027"
+    ],
+    "example_ids": [
+      "B01-R2-E027",
+      "B01-R2-E028"
+    ],
+    "question_ids": [
+      "B01-R2-Q209",
+      "B01-R2-Q210",
+      "B01-R2-Q211",
+      "B01-R2-Q212",
+      "B01-R2-Q213",
+      "B01-R2-Q214",
+      "B01-R2-Q215",
+      "B01-R2-Q216",
+      "B01-R2-Q217",
+      "B01-R2-Q218",
+      "B01-R2-Q219",
+      "B01-R2-Q220",
+      "B01-R2-Q221",
+      "B01-R2-Q222",
+      "B01-R2-Q223",
+      "B01-R2-Q224",
+      "B01-R2-Q225",
+      "B01-R2-Q226",
+      "B01-R2-Q227",
+      "B01-R2-Q228",
+      "B01-R2-Q229",
+      "B01-R2-Q230",
+      "B01-R2-Q231",
+      "B01-R2-Q232",
+      "B01-R2-Q233",
+      "B01-R2-Q234",
+      "B01-R2-Q235",
+      "B01-R2-Q236",
+      "B01-R2-Q237",
+      "B01-R2-Q238",
+      "B01-R2-Q388",
+      "B01-R2-Q389",
+      "B01-R2-Q393",
+      "B01-R2-Q394",
+      "B01-R2-Q395"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E027-puck",
+      "target": "私はインドネシア人です。",
+      "reading": "わたしはいんどねしあじんです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V017",
+      "VIS-B01-V018",
+      "VIS-B01-V022",
+      "VIS-B01-V023",
+      "VIS-B01-V024",
+      "VIS-B01-R2-S14-1",
+      "VIS-B01-R2-S14-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S15",
+    "checkpoint": 6,
+    "title": "Negara dan kebangsaan II",
+    "vocab_ids": [
+      "B01-V019",
+      "B01-V020",
+      "B01-V021",
+      "B01-V025",
+      "B01-V026",
+      "B01-V040"
+    ],
+    "example_ids": [
+      "B01-R2-E029",
+      "B01-R2-E030"
+    ],
+    "question_ids": [
+      "B01-R2-Q239",
+      "B01-R2-Q240",
+      "B01-R2-Q241",
+      "B01-R2-Q242",
+      "B01-R2-Q243",
+      "B01-R2-Q244",
+      "B01-R2-Q245",
+      "B01-R2-Q246",
+      "B01-R2-Q247",
+      "B01-R2-Q248",
+      "B01-R2-Q249",
+      "B01-R2-Q250",
+      "B01-R2-Q251",
+      "B01-R2-Q252",
+      "B01-R2-Q253",
+      "B01-R2-Q254",
+      "B01-R2-Q255",
+      "B01-R2-Q256",
+      "B01-R2-Q257",
+      "B01-R2-Q258",
+      "B01-R2-Q259",
+      "B01-R2-Q260",
+      "B01-R2-Q261",
+      "B01-R2-Q262",
+      "B01-R2-Q263",
+      "B01-R2-Q264",
+      "B01-R2-Q265",
+      "B01-R2-Q266",
+      "B01-R2-Q390",
+      "B01-R2-Q391",
+      "B01-R2-Q392",
+      "B01-R2-Q396",
+      "B01-R2-Q397"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E029-puck",
+      "target": "インドから来ました。",
+      "reading": "いんどからきました。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V019",
+      "VIS-B01-V020",
+      "VIS-B01-V021",
+      "VIS-B01-V025",
+      "VIS-B01-V026",
+      "VIS-B01-R2-S15-1",
+      "VIS-B01-R2-S15-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S16",
+    "checkpoint": 6,
+    "title": "Umur",
+    "vocab_ids": [
+      "B01-V030",
+      "B01-V031",
+      "B01-V032"
+    ],
+    "example_ids": [
+      "B01-R2-E031",
+      "B01-R2-E032"
+    ],
+    "question_ids": [
+      "B01-R2-Q267",
+      "B01-R2-Q268",
+      "B01-R2-Q269",
+      "B01-R2-Q270",
+      "B01-R2-Q271",
+      "B01-R2-Q272",
+      "B01-R2-Q273",
+      "B01-R2-Q274",
+      "B01-R2-Q275",
+      "B01-R2-Q276",
+      "B01-R2-Q277",
+      "B01-R2-Q278",
+      "B01-R2-Q279",
+      "B01-R2-Q280",
+      "B01-R2-Q281",
+      "B01-R2-Q282",
+      "B01-R2-Q283",
+      "B01-R2-Q284",
+      "B01-R2-Q285",
+      "B01-R2-Q358",
+      "B01-R2-Q359",
+      "B01-R2-Q360",
+      "B01-R2-Q361",
+      "B01-R2-Q362",
+      "B01-R2-Q363",
+      "B01-R2-Q364",
+      "B01-R2-Q365",
+      "B01-R2-Q366",
+      "B01-R2-Q367",
+      "B01-R2-Q368",
+      "B01-R2-Q369",
+      "B01-R2-Q370",
+      "B01-R2-Q371",
+      "B01-R2-Q372",
+      "B01-R2-Q373",
+      "B01-R2-Q374",
+      "B01-R2-Q375",
+      "B01-R2-Q376",
+      "B01-R2-Q377",
+      "B01-R2-Q378",
+      "B01-R2-Q379",
+      "B01-R2-Q380",
+      "B01-R2-Q381",
+      "B01-R2-Q382",
+      "B01-R2-Q383",
+      "B01-R2-Q384",
+      "B01-R2-Q385",
+      "B01-R2-Q386",
+      "B01-R2-Q387"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E031-puck",
+      "target": "おいくつですか。",
+      "reading": "おいくつですか。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S16-1",
+      "VIS-B01-R2-S16-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction. Age 1–30 pool, teach in small groups; do not require all 30 in one sitting."
+  },
+  {
+    "id": "B01-R2-S17",
+    "checkpoint": 7,
+    "title": "Detektif identitas",
+    "vocab_ids": [
+      "B01-V001",
+      "B01-V005",
+      "B01-V011"
+    ],
+    "example_ids": [
+      "B01-R2-E033",
+      "B01-R2-E034"
+    ],
+    "question_ids": [
+      "B01-R2-Q286",
+      "B01-R2-Q287",
+      "B01-R2-Q288",
+      "B01-R2-Q289",
+      "B01-R2-Q290",
+      "B01-R2-Q291",
+      "B01-R2-Q292",
+      "B01-R2-Q293",
+      "B01-R2-Q294",
+      "B01-R2-Q295",
+      "B01-R2-Q296",
+      "B01-R2-Q297",
+      "B01-R2-Q298",
+      "B01-R2-Q299",
+      "B01-R2-Q300",
+      "B01-R2-Q301",
+      "B01-R2-Q302",
+      "B01-R2-Q303",
+      "B01-R2-Q304",
+      "B01-R2-Q305",
+      "B01-R2-Q306"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E033-puck",
+      "target": "リナさんは大学の学生です。",
+      "reading": "りなさんはだいがくのがくせいです。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-V011",
+      "VIS-B01-R2-S17-1",
+      "VIS-B01-R2-S17-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S18",
+    "checkpoint": 7,
+    "title": "Dengarkan teman",
+    "vocab_ids": [
+      "B01-V028",
+      "B01-V029",
+      "B01-V033",
+      "B01-V034"
+    ],
+    "example_ids": [
+      "B01-R2-E035",
+      "B01-R2-E036"
+    ],
+    "question_ids": [
+      "B01-R2-Q307",
+      "B01-R2-Q308",
+      "B01-R2-Q309",
+      "B01-R2-Q310",
+      "B01-R2-Q311",
+      "B01-R2-Q312",
+      "B01-R2-Q313",
+      "B01-R2-Q314",
+      "B01-R2-Q315",
+      "B01-R2-Q316",
+      "B01-R2-Q317",
+      "B01-R2-Q318",
+      "B01-R2-Q319",
+      "B01-R2-Q320",
+      "B01-R2-Q321",
+      "B01-R2-Q322",
+      "B01-R2-Q323",
+      "B01-R2-Q324",
+      "B01-R2-Q325",
+      "B01-R2-Q326",
+      "B01-R2-Q327",
+      "B01-R2-Q328",
+      "B01-R2-Q329",
+      "B01-R2-Q330",
+      "B01-R2-Q398",
+      "B01-R2-Q399",
+      "B01-R2-Q400",
+      "B01-R2-Q401",
+      "B01-R2-Q402",
+      "B01-R2-Q403",
+      "B01-R2-Q404",
+      "B01-R2-Q405"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E035-puck",
+      "target": "あの方は研究者ですか。",
+      "reading": "あのかたはけんきゅうしゃですか。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S18-1",
+      "VIS-B01-R2-S18-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  },
+  {
+    "id": "B01-R2-S19",
+    "checkpoint": 7,
+    "title": "Misi perkenalan",
+    "vocab_ids": [
+      "B01-V035",
+      "B01-V037",
+      "B01-V038",
+      "B01-V039",
+      "B01-V040"
+    ],
+    "example_ids": [
+      "B01-R2-E037",
+      "B01-R2-E038"
+    ],
+    "question_ids": [
+      "B01-R2-Q331",
+      "B01-R2-Q332",
+      "B01-R2-Q333",
+      "B01-R2-Q334",
+      "B01-R2-Q335",
+      "B01-R2-Q336",
+      "B01-R2-Q337",
+      "B01-R2-Q338",
+      "B01-R2-Q339",
+      "B01-R2-Q340",
+      "B01-R2-Q341",
+      "B01-R2-Q342",
+      "B01-R2-Q343",
+      "B01-R2-Q344",
+      "B01-R2-Q345",
+      "B01-R2-Q346",
+      "B01-R2-Q347",
+      "B01-R2-Q348",
+      "B01-R2-Q349",
+      "B01-R2-Q350",
+      "B01-R2-Q351",
+      "B01-R2-Q352",
+      "B01-R2-Q353",
+      "B01-R2-Q354",
+      "B01-R2-Q355",
+      "B01-R2-Q356",
+      "B01-R2-Q357"
+    ],
+    "speaking": {
+      "model_audio": "B01-R2-E037-puck",
+      "target": "初めまして。アリです。インドネシアから来ました。",
+      "reading": "はじめまして。ありです。いんどねしあからきました。",
+      "mode": "record_replay",
+      "assessment": "not_scored_until_validated"
+    },
+    "flow": [
+      "discovery",
+      "guided",
+      "recall",
+      "context",
+      "listen",
+      "speak",
+      "recovery",
+      "result"
+    ],
+    "target_minutes": [
+      5,
+      8
+    ],
+    "visual_ids": [
+      "VIS-B01-R2-S19-1",
+      "VIS-B01-R2-S19-2"
+    ],
+    "prerequisite_notes": "Teach all new words and patterns used in prompts before testing; unfamiliar distractors must be replaced with taught alternatives. Grammar particles as chunks until explicit introduction."
+  }
+]

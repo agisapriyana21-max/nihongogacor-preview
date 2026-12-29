@@ -1,0 +1,116 @@
+[
+  {
+    "id": "B01-G01",
+    "title": "KB1 は KB2 です",
+    "explanation": "Topik は dibaca wa; です membentuk predikat nominal sopan.",
+    "examples": [
+      {
+        "id": "B01-G01-E01",
+        "jp": "私は学生です。",
+        "reading": "わたしはがくせいです。",
+        "translation": "Saya pelajar."
+      },
+      {
+        "id": "B01-G01-E02",
+        "jp": "私は医者です。",
+        "reading": "わたしはいしゃです。",
+        "translation": "Saya dokter."
+      }
+    ]
+  },
+  {
+    "id": "B01-G02",
+    "title": "Negatif nominal",
+    "explanation": "じゃありません lazim dalam percakapan sopan; ではありません lebih formal.",
+    "examples": [
+      {
+        "id": "B01-G02-E01",
+        "jp": "私は学生じゃありません。",
+        "reading": "わたしはがくせいじゃありません。",
+        "translation": "Saya bukan pelajar."
+      },
+      {
+        "id": "B01-G02-E02",
+        "jp": "私は医者ではありません。",
+        "reading": "わたしはいしゃではありません。",
+        "translation": "Saya bukan dokter."
+      }
+    ]
+  },
+  {
+    "id": "B01-G03",
+    "title": "Kalimat tanya",
+    "explanation": "か menandai pertanyaan; kata tanya mengganti informasi yang belum diketahui.",
+    "examples": [
+      {
+        "id": "B01-G03-E01",
+        "jp": "田中さんは学生ですか。",
+        "reading": "たなかさんはがくせいですか。",
+        "translation": "Apakah Tanaka pelajar?"
+      },
+      {
+        "id": "B01-G03-E02",
+        "jp": "あの方はどなたですか。",
+        "reading": "あのかたはどなたですか。",
+        "translation": "Siapakah orang itu?"
+      }
+    ]
+  },
+  {
+    "id": "B01-G04",
+    "title": "Partikel も",
+    "explanation": "も menggantikan は untuk menyatakan kesamaan dalam konteks ini.",
+    "examples": [
+      {
+        "id": "B01-G04-E01",
+        "jp": "私も学生です。",
+        "reading": "わたしもがくせいです。",
+        "translation": "Saya juga pelajar."
+      },
+      {
+        "id": "B01-G04-E02",
+        "jp": "山田さんも医者です。",
+        "reading": "やまださんもいしゃです。",
+        "translation": "Yamada juga dokter."
+      }
+    ]
+  },
+  {
+    "id": "B01-G05",
+    "title": "Partikel の",
+    "explanation": "KB1 の KB2: KB1 menerangkan KB2, khususnya afiliasi.",
+    "examples": [
+      {
+        "id": "B01-G05-E01",
+        "jp": "大学の学生です。",
+        "reading": "だいがくのがくせいです。",
+        "translation": "Saya mahasiswa universitas."
+      },
+      {
+        "id": "B01-G05-E02",
+        "jp": "病院の医者です。",
+        "reading": "びょういんのいしゃです。",
+        "translation": "Saya dokter di rumah sakit."
+      }
+    ]
+  },
+  {
+    "id": "B01-G06",
+    "title": "Sapaan さん",
+    "explanation": "Gunakan さん untuk orang lain, bukan nama sendiri; ちゃん untuk hubungan akrab.",
+    "examples": [
+      {
+        "id": "B01-G06-E01",
+        "jp": "私はアギスです。",
+        "reading": "わたしはアギスです。",
+        "translation": "Saya Agis."
+      },
+      {
+        "id": "B01-G06-E02",
+        "jp": "田中さんは先生です。",
+        "reading": "たなかさんはせんせいです。",
+        "translation": "Tanaka adalah guru."
+      }
+    ]
+  }
+]

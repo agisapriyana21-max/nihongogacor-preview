@@ -1,0 +1,382 @@
+[
+  {
+    "text": "初めまして。リナです。",
+    "reading": "はじめまして。りなです。",
+    "translation": "Salam kenal. Saya Rina.",
+    "id": "B01-R2-E001",
+    "audio_ids": [
+      "B01-R2-E001-puck",
+      "B01-R2-E001-leda"
+    ]
+  },
+  {
+    "text": "よろしくお願いします。",
+    "reading": "よろしくおねがいします。",
+    "translation": "Senang berkenalan dengan Anda.",
+    "id": "B01-R2-E002",
+    "audio_ids": [
+      "B01-R2-E002-puck",
+      "B01-C04-prompt"
+    ]
+  },
+  {
+    "text": "失礼ですが、お名前は？",
+    "reading": "しつれいですが、おなまえは？",
+    "translation": "Permisi, siapa nama Anda?",
+    "id": "B01-R2-E003",
+    "audio_ids": [
+      "B01-R2-E003-puck",
+      "B01-R2-E003-leda"
+    ]
+  },
+  {
+    "text": "アリです。",
+    "reading": "ありです。",
+    "translation": "Saya Ali.",
+    "id": "B01-R2-E004",
+    "audio_ids": [
+      "B01-R2-E004-puck",
+      "B01-R2-E004-leda"
+    ]
+  },
+  {
+    "text": "私は学生です。",
+    "reading": "わたしはがくせいです。",
+    "translation": "Saya mahasiswa.",
+    "id": "B01-R2-E005",
+    "audio_ids": [
+      "B01-G01-E01",
+      "B01-R2-E005-leda"
+    ]
+  },
+  {
+    "text": "私は教師です。",
+    "reading": "わたしはきょうしです。",
+    "translation": "Saya guru.",
+    "id": "B01-R2-E006",
+    "audio_ids": [
+      "B01-R2-E006-puck",
+      "B01-R2-E006-leda"
+    ]
+  },
+  {
+    "text": "私は銀行員です。",
+    "reading": "わたしはぎんこういんです。",
+    "translation": "Saya pegawai bank.",
+    "id": "B01-R2-E007",
+    "audio_ids": [
+      "B01-R2-E007-puck",
+      "B01-R2-E007-leda"
+    ]
+  },
+  {
+    "text": "私は研究者です。",
+    "reading": "わたしはけんきゅうしゃです。",
+    "translation": "Saya peneliti.",
+    "id": "B01-R2-E008",
+    "audio_ids": [
+      "B01-R2-E008-puck",
+      "B01-R2-E008-leda"
+    ]
+  },
+  {
+    "text": "私は医者です。",
+    "reading": "わたしはいしゃです。",
+    "translation": "Saya dokter.",
+    "id": "B01-R2-E009",
+    "audio_ids": [
+      "B01-R2-E009-puck",
+      "B01-G01-E02"
+    ]
+  },
+  {
+    "text": "私は会社員です。",
+    "reading": "わたしはかいしゃいんです。",
+    "translation": "Saya karyawan perusahaan.",
+    "id": "B01-R2-E010",
+    "audio_ids": [
+      "B01-R2-E010-puck",
+      "B01-R2-E010-leda"
+    ]
+  },
+  {
+    "text": "私は医者じゃありません。",
+    "reading": "わたしはいしゃじゃありません。",
+    "translation": "Saya bukan dokter.",
+    "id": "B01-R2-E011",
+    "audio_ids": [
+      "B01-R2-E011-puck",
+      "B01-R2-E011-leda"
+    ]
+  },
+  {
+    "text": "私は学生じゃありません。",
+    "reading": "わたしはがくせいじゃありません。",
+    "translation": "Saya bukan mahasiswa.",
+    "id": "B01-R2-E012",
+    "audio_ids": [
+      "B01-G02-E01",
+      "B01-R2-E012-leda"
+    ]
+  },
+  {
+    "text": "私は教師ではありません。",
+    "reading": "わたしはきょうしではありません。",
+    "translation": "Saya bukan guru.",
+    "id": "B01-R2-E013",
+    "audio_ids": [
+      "B01-R2-E013-puck",
+      "B01-R2-E013-leda"
+    ]
+  },
+  {
+    "text": "私は会社員ではありません。",
+    "reading": "わたしはかいしゃいんではありません。",
+    "translation": "Saya bukan karyawan perusahaan.",
+    "id": "B01-R2-E014",
+    "audio_ids": [
+      "B01-R2-E014-puck",
+      "B01-R2-E014-leda"
+    ]
+  },
+  {
+    "text": "学生ですか。",
+    "reading": "がくせいですか。",
+    "translation": "Apakah Anda mahasiswa?",
+    "id": "B01-R2-E015",
+    "audio_ids": [
+      "B01-R2-E015-puck",
+      "B01-C03-prompt"
+    ]
+  },
+  {
+    "text": "はい、学生です。",
+    "reading": "はい、がくせいです。",
+    "translation": "Ya, saya mahasiswa.",
+    "id": "B01-R2-E016",
+    "audio_ids": [
+      "B01-C03-reply",
+      "B01-R2-E016-leda"
+    ]
+  },
+  {
+    "text": "あの方はどなたですか。",
+    "reading": "あのかたはどなたですか。",
+    "translation": "Siapakah beliau?",
+    "id": "B01-R2-E017",
+    "audio_ids": [
+      "B01-R2-E017-puck",
+      "B01-G03-E02"
+    ]
+  },
+  {
+    "text": "あの人はだれですか。",
+    "reading": "あのひとはだれですか。",
+    "translation": "Siapa orang itu?",
+    "id": "B01-R2-E018",
+    "audio_ids": [
+      "B01-R2-E018-puck",
+      "B01-R2-E018-leda"
+    ]
+  },
+  {
+    "text": "リナさんは医者ですか。",
+    "reading": "りなさんはいしゃですか。",
+    "translation": "Apakah Rina dokter?",
+    "id": "B01-R2-E019",
+    "audio_ids": [
+      "B01-R2-E019-puck",
+      "B01-R2-E019-leda"
+    ]
+  },
+  {
+    "text": "いいえ、教師です。",
+    "reading": "いいえ、きょうしです。",
+    "translation": "Tidak, saya guru.",
+    "id": "B01-R2-E020",
+    "audio_ids": [
+      "B01-R2-E020-puck",
+      "B01-R2-E020-leda"
+    ]
+  },
+  {
+    "text": "私も学生です。",
+    "reading": "わたしもがくせいです。",
+    "translation": "Saya juga mahasiswa.",
+    "id": "B01-R2-E021",
+    "audio_ids": [
+      "B01-G04-E01",
+      "B01-R2-E021-leda"
+    ]
+  },
+  {
+    "text": "アリさんも会社員です。",
+    "reading": "ありさんもかいしゃいんです。",
+    "translation": "Ali juga karyawan perusahaan.",
+    "id": "B01-R2-E022",
+    "audio_ids": [
+      "B01-R2-E022-puck",
+      "B01-R2-E022-leda"
+    ]
+  },
+  {
+    "text": "春風大学の学生です。",
+    "reading": "はるかぜだいがくのがくせいです。",
+    "translation": "Saya mahasiswa Universitas Harukaze.",
+    "id": "B01-R2-E023",
+    "audio_ids": [
+      "B01-R2-E023-puck",
+      "B01-R2-E023-leda"
+    ]
+  },
+  {
+    "text": "青空病院の医者です。",
+    "reading": "あおぞらびょういんのいしゃです。",
+    "translation": "Saya dokter Rumah Sakit Aozora.",
+    "id": "B01-R2-E024",
+    "audio_ids": [
+      "B01-R2-E024-puck",
+      "B01-R2-E024-leda"
+    ]
+  },
+  {
+    "text": "こちらはリナさんです。",
+    "reading": "こちらはりなさんです。",
+    "translation": "Ini Rina.",
+    "id": "B01-R2-E025",
+    "audio_ids": [
+      "B01-R2-E025-puck",
+      "B01-R2-E025-leda"
+    ]
+  },
+  {
+    "text": "こちらはユイちゃんです。",
+    "reading": "こちらはゆいちゃんです。",
+    "translation": "Ini Yui (anak yang akrab).",
+    "id": "B01-R2-E026",
+    "audio_ids": [
+      "B01-R2-E026-puck",
+      "B01-R2-E026-leda"
+    ]
+  },
+  {
+    "text": "私はインドネシア人です。",
+    "reading": "わたしはいんどねしあじんです。",
+    "translation": "Saya orang Indonesia.",
+    "id": "B01-R2-E027",
+    "audio_ids": [
+      "B01-R2-E027-puck",
+      "B01-R2-E027-leda"
+    ]
+  },
+  {
+    "text": "ミナさんは韓国人です。",
+    "reading": "みなさんはかんこくじんです。",
+    "translation": "Mina orang Korea Selatan.",
+    "id": "B01-R2-E028",
+    "audio_ids": [
+      "B01-R2-E028-puck",
+      "B01-R2-E028-leda"
+    ]
+  },
+  {
+    "text": "インドから来ました。",
+    "reading": "いんどからきました。",
+    "translation": "Saya berasal dari India.",
+    "id": "B01-R2-E029",
+    "audio_ids": [
+      "B01-R2-E029-puck",
+      "B01-R2-E029-leda"
+    ]
+  },
+  {
+    "text": "ブラジル人です。",
+    "reading": "ぶらじるじんです。",
+    "translation": "Saya orang Brasil.",
+    "id": "B01-R2-E030",
+    "audio_ids": [
+      "B01-R2-E030-puck",
+      "B01-R2-E030-leda"
+    ]
+  },
+  {
+    "text": "おいくつですか。",
+    "reading": "おいくつですか。",
+    "translation": "Berapa usia Anda?",
+    "id": "B01-R2-E031",
+    "audio_ids": [
+      "B01-R2-E031-puck",
+      "B01-R2-E031-leda"
+    ]
+  },
+  {
+    "text": "二十歳です。",
+    "reading": "はたちです。",
+    "translation": "Saya berusia 20 tahun.",
+    "id": "B01-R2-E032",
+    "audio_ids": [
+      "B01-R2-E032-puck",
+      "B01-R2-E032-leda"
+    ]
+  },
+  {
+    "text": "リナさんは大学の学生です。",
+    "reading": "りなさんはだいがくのがくせいです。",
+    "translation": "Rina mahasiswa universitas.",
+    "id": "B01-R2-E033",
+    "audio_ids": [
+      "B01-R2-E033-puck",
+      "B01-R2-E033-leda"
+    ]
+  },
+  {
+    "text": "アリさんは銀行員です。",
+    "reading": "ありさんはぎんこういんです。",
+    "translation": "Ali pegawai bank.",
+    "id": "B01-R2-E034",
+    "audio_ids": [
+      "B01-R2-E034-puck",
+      "B01-R2-E034-leda"
+    ]
+  },
+  {
+    "text": "あの方は研究者ですか。",
+    "reading": "あのかたはけんきゅうしゃですか。",
+    "translation": "Apakah beliau peneliti?",
+    "id": "B01-R2-E035",
+    "audio_ids": [
+      "B01-R2-E035-puck",
+      "B01-R2-E035-leda"
+    ]
+  },
+  {
+    "text": "いいえ、医者です。",
+    "reading": "いいえ、いしゃです。",
+    "translation": "Tidak, beliau dokter.",
+    "id": "B01-R2-E036",
+    "audio_ids": [
+      "B01-R2-E036-puck",
+      "B01-R2-E036-leda"
+    ]
+  },
+  {
+    "text": "初めまして。アリです。インドネシアから来ました。",
+    "reading": "はじめまして。ありです。いんどねしあからきました。",
+    "translation": "Salam kenal. Saya Ali. Saya berasal dari Indonesia.",
+    "id": "B01-R2-E037",
+    "audio_ids": [
+      "B01-R2-E037-puck",
+      "B01-R2-E037-leda"
+    ]
+  },
+  {
+    "text": "私は学生です。よろしくお願いします。",
+    "reading": "わたしはがくせいです。よろしくおねがいします。",
+    "translation": "Saya mahasiswa. Senang berkenalan dengan Anda.",
+    "id": "B01-R2-E038",
+    "audio_ids": [
+      "B01-R2-E038-puck",
+      "B01-R2-E038-leda"
+    ]
+  }
+]

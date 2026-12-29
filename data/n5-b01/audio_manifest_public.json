@@ -1,0 +1,1930 @@
+[
+  {
+    "id": "B01-V001-puck",
+    "text": "私",
+    "reading": "わたし",
+    "voice": "Puck",
+    "file": "B01-V001-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V001-puck.mp3"
+  },
+  {
+    "id": "B01-V001-leda",
+    "text": "私",
+    "reading": "わたし",
+    "voice": "Leda",
+    "file": "B01-V001-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V001-leda.mp3"
+  },
+  {
+    "id": "B01-V002-puck",
+    "text": "あなた",
+    "reading": "あなた",
+    "voice": "Puck",
+    "file": "B01-V002-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V002-puck.mp3"
+  },
+  {
+    "id": "B01-V002-leda",
+    "text": "あなた",
+    "reading": "あなた",
+    "voice": "Leda",
+    "file": "B01-V002-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V002-leda.mp3"
+  },
+  {
+    "id": "B01-V003-puck",
+    "text": "あの人",
+    "reading": "あのひと",
+    "voice": "Puck",
+    "file": "B01-V003-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V003-puck.mp3"
+  },
+  {
+    "id": "B01-V003-leda",
+    "text": "あの人",
+    "reading": "あのひと",
+    "voice": "Leda",
+    "file": "B01-V003-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V003-leda.mp3"
+  },
+  {
+    "id": "B01-V004-puck",
+    "text": "あの方",
+    "reading": "あのかた",
+    "voice": "Puck",
+    "file": "B01-V004-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V004-puck.mp3"
+  },
+  {
+    "id": "B01-V004-leda",
+    "text": "あの方",
+    "reading": "あのかた",
+    "voice": "Leda",
+    "file": "B01-V004-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V004-leda.mp3"
+  },
+  {
+    "id": "B01-V005-puck",
+    "text": "さん",
+    "reading": "さん",
+    "voice": "Puck",
+    "file": "B01-V005-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V005-puck.mp3"
+  },
+  {
+    "id": "B01-V005-leda",
+    "text": "さん",
+    "reading": "さん",
+    "voice": "Leda",
+    "file": "B01-V005-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V005-leda.mp3"
+  },
+  {
+    "id": "B01-V006-puck",
+    "text": "ちゃん",
+    "reading": "ちゃん",
+    "voice": "Puck",
+    "file": "B01-V006-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V006-puck.mp3"
+  },
+  {
+    "id": "B01-V006-leda",
+    "text": "ちゃん",
+    "reading": "ちゃん",
+    "voice": "Leda",
+    "file": "B01-V006-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V006-leda.mp3"
+  },
+  {
+    "id": "B01-V007-puck",
+    "text": "先生",
+    "reading": "せんせい",
+    "voice": "Puck",
+    "file": "B01-V007-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V007-puck.mp3"
+  },
+  {
+    "id": "B01-V007-leda",
+    "text": "先生",
+    "reading": "せんせい",
+    "voice": "Leda",
+    "file": "B01-V007-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V007-leda.mp3"
+  },
+  {
+    "id": "B01-V008-puck",
+    "text": "教師",
+    "reading": "きょうし",
+    "voice": "Puck",
+    "file": "B01-V008-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V008-puck.mp3"
+  },
+  {
+    "id": "B01-V008-leda",
+    "text": "教師",
+    "reading": "きょうし",
+    "voice": "Leda",
+    "file": "B01-V008-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V008-leda.mp3"
+  },
+  {
+    "id": "B01-V009-puck",
+    "text": "学生",
+    "reading": "がくせい",
+    "voice": "Puck",
+    "file": "B01-V009-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V009-puck.mp3"
+  },
+  {
+    "id": "B01-V009-leda",
+    "text": "学生",
+    "reading": "がくせい",
+    "voice": "Leda",
+    "file": "B01-V009-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V009-leda.mp3"
+  },
+  {
+    "id": "B01-V010-puck",
+    "text": "会社員",
+    "reading": "かいしゃいん",
+    "voice": "Puck",
+    "file": "B01-V010-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V010-puck.mp3"
+  },
+  {
+    "id": "B01-V010-leda",
+    "text": "会社員",
+    "reading": "かいしゃいん",
+    "voice": "Leda",
+    "file": "B01-V010-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V010-leda.mp3"
+  },
+  {
+    "id": "B01-V011-puck",
+    "text": "社員",
+    "reading": "しゃいん",
+    "voice": "Puck",
+    "file": "B01-V011-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V011-puck.mp3"
+  },
+  {
+    "id": "B01-V011-leda",
+    "text": "社員",
+    "reading": "しゃいん",
+    "voice": "Leda",
+    "file": "B01-V011-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V011-leda.mp3"
+  },
+  {
+    "id": "B01-V012-puck",
+    "text": "銀行員",
+    "reading": "ぎんこういん",
+    "voice": "Puck",
+    "file": "B01-V012-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V012-puck.mp3"
+  },
+  {
+    "id": "B01-V012-leda",
+    "text": "銀行員",
+    "reading": "ぎんこういん",
+    "voice": "Leda",
+    "file": "B01-V012-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V012-leda.mp3"
+  },
+  {
+    "id": "B01-V013-puck",
+    "text": "医者",
+    "reading": "いしゃ",
+    "voice": "Puck",
+    "file": "B01-V013-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V013-puck.mp3"
+  },
+  {
+    "id": "B01-V013-leda",
+    "text": "医者",
+    "reading": "いしゃ",
+    "voice": "Leda",
+    "file": "B01-V013-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V013-leda.mp3"
+  },
+  {
+    "id": "B01-V014-puck",
+    "text": "研究者",
+    "reading": "けんきゅうしゃ",
+    "voice": "Puck",
+    "file": "B01-V014-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V014-puck.mp3"
+  },
+  {
+    "id": "B01-V014-leda",
+    "text": "研究者",
+    "reading": "けんきゅうしゃ",
+    "voice": "Leda",
+    "file": "B01-V014-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V014-leda.mp3"
+  },
+  {
+    "id": "B01-V015-puck",
+    "text": "大学",
+    "reading": "だいがく",
+    "voice": "Puck",
+    "file": "B01-V015-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V015-puck.mp3"
+  },
+  {
+    "id": "B01-V015-leda",
+    "text": "大学",
+    "reading": "だいがく",
+    "voice": "Leda",
+    "file": "B01-V015-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V015-leda.mp3"
+  },
+  {
+    "id": "B01-V016-puck",
+    "text": "病院",
+    "reading": "びょういん",
+    "voice": "Puck",
+    "file": "B01-V016-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V016-puck.mp3"
+  },
+  {
+    "id": "B01-V016-leda",
+    "text": "病院",
+    "reading": "びょういん",
+    "voice": "Leda",
+    "file": "B01-V016-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V016-leda.mp3"
+  },
+  {
+    "id": "B01-V017-puck",
+    "text": "日本",
+    "reading": "にほん",
+    "voice": "Puck",
+    "file": "B01-V017-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V017-puck.mp3"
+  },
+  {
+    "id": "B01-V017-leda",
+    "text": "日本",
+    "reading": "にほん",
+    "voice": "Leda",
+    "file": "B01-V017-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V017-leda.mp3"
+  },
+  {
+    "id": "B01-V018-puck",
+    "text": "インドネシア",
+    "reading": "インドネシア",
+    "voice": "Puck",
+    "file": "B01-V018-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V018-puck.mp3"
+  },
+  {
+    "id": "B01-V018-leda",
+    "text": "インドネシア",
+    "reading": "インドネシア",
+    "voice": "Leda",
+    "file": "B01-V018-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V018-leda.mp3"
+  },
+  {
+    "id": "B01-V019-puck",
+    "text": "アメリカ",
+    "reading": "アメリカ",
+    "voice": "Puck",
+    "file": "B01-V019-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V019-puck.mp3"
+  },
+  {
+    "id": "B01-V019-leda",
+    "text": "アメリカ",
+    "reading": "アメリカ",
+    "voice": "Leda",
+    "file": "B01-V019-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V019-leda.mp3"
+  },
+  {
+    "id": "B01-V020-puck",
+    "text": "イギリス",
+    "reading": "イギリス",
+    "voice": "Puck",
+    "file": "B01-V020-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V020-puck.mp3"
+  },
+  {
+    "id": "B01-V020-leda",
+    "text": "イギリス",
+    "reading": "イギリス",
+    "voice": "Leda",
+    "file": "B01-V020-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V020-leda.mp3"
+  },
+  {
+    "id": "B01-V021-puck",
+    "text": "インド",
+    "reading": "インド",
+    "voice": "Puck",
+    "file": "B01-V021-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V021-puck.mp3"
+  },
+  {
+    "id": "B01-V021-leda",
+    "text": "インド",
+    "reading": "インド",
+    "voice": "Leda",
+    "file": "B01-V021-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V021-leda.mp3"
+  },
+  {
+    "id": "B01-V022-puck",
+    "text": "韓国",
+    "reading": "かんこく",
+    "voice": "Puck",
+    "file": "B01-V022-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V022-puck.mp3"
+  },
+  {
+    "id": "B01-V022-leda",
+    "text": "韓国",
+    "reading": "かんこく",
+    "voice": "Leda",
+    "file": "B01-V022-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V022-leda.mp3"
+  },
+  {
+    "id": "B01-V023-puck",
+    "text": "タイ",
+    "reading": "タイ",
+    "voice": "Puck",
+    "file": "B01-V023-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V023-puck.mp3"
+  },
+  {
+    "id": "B01-V023-leda",
+    "text": "タイ",
+    "reading": "タイ",
+    "voice": "Leda",
+    "file": "B01-V023-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V023-leda.mp3"
+  },
+  {
+    "id": "B01-V024-puck",
+    "text": "中国",
+    "reading": "ちゅうごく",
+    "voice": "Puck",
+    "file": "B01-V024-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V024-puck.mp3"
+  },
+  {
+    "id": "B01-V024-leda",
+    "text": "中国",
+    "reading": "ちゅうごく",
+    "voice": "Leda",
+    "file": "B01-V024-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V024-leda.mp3"
+  },
+  {
+    "id": "B01-V025-puck",
+    "text": "ドイツ",
+    "reading": "ドイツ",
+    "voice": "Puck",
+    "file": "B01-V025-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V025-puck.mp3"
+  },
+  {
+    "id": "B01-V025-leda",
+    "text": "ドイツ",
+    "reading": "ドイツ",
+    "voice": "Leda",
+    "file": "B01-V025-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V025-leda.mp3"
+  },
+  {
+    "id": "B01-V026-puck",
+    "text": "ブラジル",
+    "reading": "ブラジル",
+    "voice": "Puck",
+    "file": "B01-V026-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V026-puck.mp3"
+  },
+  {
+    "id": "B01-V026-leda",
+    "text": "ブラジル",
+    "reading": "ブラジル",
+    "voice": "Leda",
+    "file": "B01-V026-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V026-leda.mp3"
+  },
+  {
+    "id": "B01-V027-puck",
+    "text": "人",
+    "reading": "じん",
+    "voice": "Puck",
+    "file": "B01-V027-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V027-puck.mp3"
+  },
+  {
+    "id": "B01-V027-leda",
+    "text": "人",
+    "reading": "じん",
+    "voice": "Leda",
+    "file": "B01-V027-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V027-leda.mp3"
+  },
+  {
+    "id": "B01-V028-puck",
+    "text": "誰",
+    "reading": "だれ",
+    "voice": "Puck",
+    "file": "B01-V028-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V028-puck.mp3"
+  },
+  {
+    "id": "B01-V028-leda",
+    "text": "誰",
+    "reading": "だれ",
+    "voice": "Leda",
+    "file": "B01-V028-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V028-leda.mp3"
+  },
+  {
+    "id": "B01-V029-puck",
+    "text": "どなた",
+    "reading": "どなた",
+    "voice": "Puck",
+    "file": "B01-V029-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V029-puck.mp3"
+  },
+  {
+    "id": "B01-V029-leda",
+    "text": "どなた",
+    "reading": "どなた",
+    "voice": "Leda",
+    "file": "B01-V029-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V029-leda.mp3"
+  },
+  {
+    "id": "B01-V030-puck",
+    "text": "何歳",
+    "reading": "なんさい",
+    "voice": "Puck",
+    "file": "B01-V030-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V030-puck.mp3"
+  },
+  {
+    "id": "B01-V030-leda",
+    "text": "何歳",
+    "reading": "なんさい",
+    "voice": "Leda",
+    "file": "B01-V030-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V030-leda.mp3"
+  },
+  {
+    "id": "B01-V031-puck",
+    "text": "おいくつ",
+    "reading": "おいくつ",
+    "voice": "Puck",
+    "file": "B01-V031-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V031-puck.mp3"
+  },
+  {
+    "id": "B01-V031-leda",
+    "text": "おいくつ",
+    "reading": "おいくつ",
+    "voice": "Leda",
+    "file": "B01-V031-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V031-leda.mp3"
+  },
+  {
+    "id": "B01-V032-puck",
+    "text": "歳",
+    "reading": "さい",
+    "voice": "Puck",
+    "file": "B01-V032-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V032-puck.mp3"
+  },
+  {
+    "id": "B01-V032-leda",
+    "text": "歳",
+    "reading": "さい",
+    "voice": "Leda",
+    "file": "B01-V032-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V032-leda.mp3"
+  },
+  {
+    "id": "B01-V033-puck",
+    "text": "はい",
+    "reading": "はい",
+    "voice": "Puck",
+    "file": "B01-V033-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V033-puck.mp3"
+  },
+  {
+    "id": "B01-V033-leda",
+    "text": "はい",
+    "reading": "はい",
+    "voice": "Leda",
+    "file": "B01-V033-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V033-leda.mp3"
+  },
+  {
+    "id": "B01-V034-puck",
+    "text": "いいえ",
+    "reading": "いいえ",
+    "voice": "Puck",
+    "file": "B01-V034-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V034-puck.mp3"
+  },
+  {
+    "id": "B01-V034-leda",
+    "text": "いいえ",
+    "reading": "いいえ",
+    "voice": "Leda",
+    "file": "B01-V034-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V034-leda.mp3"
+  },
+  {
+    "id": "B01-V035-puck",
+    "text": "初めまして",
+    "reading": "はじめまして",
+    "voice": "Puck",
+    "file": "B01-V035-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V035-puck.mp3"
+  },
+  {
+    "id": "B01-V035-leda",
+    "text": "初めまして",
+    "reading": "はじめまして",
+    "voice": "Leda",
+    "file": "B01-V035-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V035-leda.mp3"
+  },
+  {
+    "id": "B01-V036-puck",
+    "text": "失礼ですが",
+    "reading": "しつれいですが",
+    "voice": "Puck",
+    "file": "B01-V036-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V036-puck.mp3"
+  },
+  {
+    "id": "B01-V036-leda",
+    "text": "失礼ですが",
+    "reading": "しつれいですが",
+    "voice": "Leda",
+    "file": "B01-V036-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V036-leda.mp3"
+  },
+  {
+    "id": "B01-V037-puck",
+    "text": "お名前は",
+    "reading": "おなまえは",
+    "voice": "Puck",
+    "file": "B01-V037-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V037-puck.mp3"
+  },
+  {
+    "id": "B01-V037-leda",
+    "text": "お名前は",
+    "reading": "おなまえは",
+    "voice": "Leda",
+    "file": "B01-V037-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V037-leda.mp3"
+  },
+  {
+    "id": "B01-V038-puck",
+    "text": "こちらは",
+    "reading": "こちらは",
+    "voice": "Puck",
+    "file": "B01-V038-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V038-puck.mp3"
+  },
+  {
+    "id": "B01-V038-leda",
+    "text": "こちらは",
+    "reading": "こちらは",
+    "voice": "Leda",
+    "file": "B01-V038-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V038-leda.mp3"
+  },
+  {
+    "id": "B01-V039-puck",
+    "text": "よろしくお願いします",
+    "reading": "よろしくおねがいします",
+    "voice": "Puck",
+    "file": "B01-V039-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V039-puck.mp3"
+  },
+  {
+    "id": "B01-V039-leda",
+    "text": "よろしくお願いします",
+    "reading": "よろしくおねがいします",
+    "voice": "Leda",
+    "file": "B01-V039-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V039-leda.mp3"
+  },
+  {
+    "id": "B01-V040-puck",
+    "text": "から来ました",
+    "reading": "からきました",
+    "voice": "Puck",
+    "file": "B01-V040-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V040-puck.mp3"
+  },
+  {
+    "id": "B01-V040-leda",
+    "text": "から来ました",
+    "reading": "からきました",
+    "voice": "Leda",
+    "file": "B01-V040-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V040-leda.mp3"
+  },
+  {
+    "id": "B01-G01-E01",
+    "text": "私は学生です。",
+    "reading": "わたしはがくせいです。",
+    "voice": "Puck",
+    "file": "B01-G01-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G01-E01.mp3"
+  },
+  {
+    "id": "B01-G01-E02",
+    "text": "私は医者です。",
+    "reading": "わたしはいしゃです。",
+    "voice": "Leda",
+    "file": "B01-G01-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G01-E02.mp3"
+  },
+  {
+    "id": "B01-G02-E01",
+    "text": "私は学生じゃありません。",
+    "reading": "わたしはがくせいじゃありません。",
+    "voice": "Puck",
+    "file": "B01-G02-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G02-E01.mp3"
+  },
+  {
+    "id": "B01-G02-E02",
+    "text": "私は医者ではありません。",
+    "reading": "わたしはいしゃではありません。",
+    "voice": "Leda",
+    "file": "B01-G02-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G02-E02.mp3"
+  },
+  {
+    "id": "B01-G03-E01",
+    "text": "田中さんは学生ですか。",
+    "reading": "たなかさんはがくせいですか。",
+    "voice": "Puck",
+    "file": "B01-G03-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G03-E01.mp3"
+  },
+  {
+    "id": "B01-G03-E02",
+    "text": "あの方はどなたですか。",
+    "reading": "あのかたはどなたですか。",
+    "voice": "Leda",
+    "file": "B01-G03-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G03-E02.mp3"
+  },
+  {
+    "id": "B01-G04-E01",
+    "text": "私も学生です。",
+    "reading": "わたしもがくせいです。",
+    "voice": "Puck",
+    "file": "B01-G04-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G04-E01.mp3"
+  },
+  {
+    "id": "B01-G04-E02",
+    "text": "山田さんも医者です。",
+    "reading": "やまださんもいしゃです。",
+    "voice": "Leda",
+    "file": "B01-G04-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G04-E02.mp3"
+  },
+  {
+    "id": "B01-G05-E01",
+    "text": "大学の学生です。",
+    "reading": "だいがくのがくせいです。",
+    "voice": "Puck",
+    "file": "B01-G05-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G05-E01.mp3"
+  },
+  {
+    "id": "B01-G05-E02",
+    "text": "病院の医者です。",
+    "reading": "びょういんのいしゃです。",
+    "voice": "Leda",
+    "file": "B01-G05-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G05-E02.mp3"
+  },
+  {
+    "id": "B01-G06-E01",
+    "text": "私はアギスです。",
+    "reading": "わたしはアギスです。",
+    "voice": "Puck",
+    "file": "B01-G06-E01.mp3",
+    "path": "./assets/n5-b01/audio/B01-G06-E01.mp3"
+  },
+  {
+    "id": "B01-G06-E02",
+    "text": "田中さんは先生です。",
+    "reading": "たなかさんはせんせいです。",
+    "voice": "Leda",
+    "file": "B01-G06-E02.mp3",
+    "path": "./assets/n5-b01/audio/B01-G06-E02.mp3"
+  },
+  {
+    "id": "B01-C01-prompt",
+    "text": "初めまして。田中です。",
+    "reading": "はじめまして。たなかです。",
+    "voice": "Leda",
+    "file": "B01-C01-prompt.mp3",
+    "path": "./assets/n5-b01/audio/B01-C01-prompt.mp3"
+  },
+  {
+    "id": "B01-C01-reply",
+    "text": "初めまして。アギスです。",
+    "reading": "はじめまして。アギスです。",
+    "voice": "Puck",
+    "file": "B01-C01-reply.mp3",
+    "path": "./assets/n5-b01/audio/B01-C01-reply.mp3"
+  },
+  {
+    "id": "B01-C02-prompt",
+    "text": "インドネシア人ですか。",
+    "reading": "インドネシアじんですか。",
+    "voice": "Leda",
+    "file": "B01-C02-prompt.mp3",
+    "path": "./assets/n5-b01/audio/B01-C02-prompt.mp3"
+  },
+  {
+    "id": "B01-C02-reply",
+    "text": "はい、インドネシア人です。",
+    "reading": "はい、インドネシアじんです。",
+    "voice": "Puck",
+    "file": "B01-C02-reply.mp3",
+    "path": "./assets/n5-b01/audio/B01-C02-reply.mp3"
+  },
+  {
+    "id": "B01-C03-prompt",
+    "text": "学生ですか。",
+    "reading": "がくせいですか。",
+    "voice": "Leda",
+    "file": "B01-C03-prompt.mp3",
+    "path": "./assets/n5-b01/audio/B01-C03-prompt.mp3"
+  },
+  {
+    "id": "B01-C03-reply",
+    "text": "はい、学生です。",
+    "reading": "はい、がくせいです。",
+    "voice": "Puck",
+    "file": "B01-C03-reply.mp3",
+    "path": "./assets/n5-b01/audio/B01-C03-reply.mp3"
+  },
+  {
+    "id": "B01-C04-prompt",
+    "text": "よろしくお願いします。",
+    "reading": "よろしくおねがいします。",
+    "voice": "Leda",
+    "file": "B01-C04-prompt.mp3",
+    "path": "./assets/n5-b01/audio/B01-C04-prompt.mp3"
+  },
+  {
+    "id": "B01-C04-reply",
+    "text": "こちらこそ、よろしくお願いします。",
+    "reading": "こちらこそ、よろしくおねがいします。",
+    "voice": "Puck",
+    "file": "B01-C04-reply.mp3",
+    "path": "./assets/n5-b01/audio/B01-C04-reply.mp3"
+  },
+  {
+    "id": "B01-AGE01",
+    "text": "1歳",
+    "reading": "いっさい",
+    "voice": "Leda",
+    "file": "B01-AGE01.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE01.mp3"
+  },
+  {
+    "id": "B01-AGE02",
+    "text": "2歳",
+    "reading": "にさい",
+    "voice": "Leda",
+    "file": "B01-AGE02.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE02.mp3"
+  },
+  {
+    "id": "B01-AGE03",
+    "text": "3歳",
+    "reading": "さんさい",
+    "voice": "Leda",
+    "file": "B01-AGE03.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE03.mp3"
+  },
+  {
+    "id": "B01-AGE04",
+    "text": "4歳",
+    "reading": "よんさい",
+    "voice": "Leda",
+    "file": "B01-AGE04.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE04.mp3"
+  },
+  {
+    "id": "B01-AGE05",
+    "text": "5歳",
+    "reading": "ごさい",
+    "voice": "Leda",
+    "file": "B01-AGE05.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE05.mp3"
+  },
+  {
+    "id": "B01-AGE06",
+    "text": "6歳",
+    "reading": "ろくさい",
+    "voice": "Leda",
+    "file": "B01-AGE06.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE06.mp3"
+  },
+  {
+    "id": "B01-AGE07",
+    "text": "7歳",
+    "reading": "ななさい",
+    "voice": "Leda",
+    "file": "B01-AGE07.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE07.mp3"
+  },
+  {
+    "id": "B01-AGE08",
+    "text": "8歳",
+    "reading": "はっさい",
+    "voice": "Leda",
+    "file": "B01-AGE08.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE08.mp3"
+  },
+  {
+    "id": "B01-AGE09",
+    "text": "9歳",
+    "reading": "きゅうさい",
+    "voice": "Leda",
+    "file": "B01-AGE09.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE09.mp3"
+  },
+  {
+    "id": "B01-AGE10",
+    "text": "10歳",
+    "reading": "じゅっさい",
+    "voice": "Leda",
+    "file": "B01-AGE10.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE10.mp3"
+  },
+  {
+    "id": "B01-AGE11",
+    "text": "11歳",
+    "reading": "じゅういっさい",
+    "voice": "Leda",
+    "file": "B01-AGE11.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE11.mp3"
+  },
+  {
+    "id": "B01-AGE12",
+    "text": "12歳",
+    "reading": "じゅうにさい",
+    "voice": "Leda",
+    "file": "B01-AGE12.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE12.mp3"
+  },
+  {
+    "id": "B01-AGE13",
+    "text": "13歳",
+    "reading": "じゅうさんさい",
+    "voice": "Leda",
+    "file": "B01-AGE13.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE13.mp3"
+  },
+  {
+    "id": "B01-AGE14",
+    "text": "14歳",
+    "reading": "じゅうよんさい",
+    "voice": "Leda",
+    "file": "B01-AGE14.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE14.mp3"
+  },
+  {
+    "id": "B01-AGE15",
+    "text": "15歳",
+    "reading": "じゅうごさい",
+    "voice": "Leda",
+    "file": "B01-AGE15.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE15.mp3"
+  },
+  {
+    "id": "B01-AGE16",
+    "text": "16歳",
+    "reading": "じゅうろくさい",
+    "voice": "Leda",
+    "file": "B01-AGE16.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE16.mp3"
+  },
+  {
+    "id": "B01-AGE17",
+    "text": "17歳",
+    "reading": "じゅうななさい",
+    "voice": "Leda",
+    "file": "B01-AGE17.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE17.mp3"
+  },
+  {
+    "id": "B01-AGE18",
+    "text": "18歳",
+    "reading": "じゅうはっさい",
+    "voice": "Leda",
+    "file": "B01-AGE18.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE18.mp3"
+  },
+  {
+    "id": "B01-AGE19",
+    "text": "19歳",
+    "reading": "じゅうきゅうさい",
+    "voice": "Leda",
+    "file": "B01-AGE19.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE19.mp3"
+  },
+  {
+    "id": "B01-AGE20",
+    "text": "20歳",
+    "reading": "はたち",
+    "voice": "Leda",
+    "file": "B01-AGE20.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE20.mp3"
+  },
+  {
+    "id": "B01-AGE21",
+    "text": "21歳",
+    "reading": "にじゅういっさい",
+    "voice": "Leda",
+    "file": "B01-AGE21.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE21.mp3"
+  },
+  {
+    "id": "B01-AGE22",
+    "text": "22歳",
+    "reading": "にじゅうにさい",
+    "voice": "Leda",
+    "file": "B01-AGE22.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE22.mp3"
+  },
+  {
+    "id": "B01-AGE23",
+    "text": "23歳",
+    "reading": "にじゅうさんさい",
+    "voice": "Leda",
+    "file": "B01-AGE23.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE23.mp3"
+  },
+  {
+    "id": "B01-AGE24",
+    "text": "24歳",
+    "reading": "にじゅうよんさい",
+    "voice": "Leda",
+    "file": "B01-AGE24.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE24.mp3"
+  },
+  {
+    "id": "B01-AGE25",
+    "text": "25歳",
+    "reading": "にじゅうごさい",
+    "voice": "Leda",
+    "file": "B01-AGE25.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE25.mp3"
+  },
+  {
+    "id": "B01-AGE26",
+    "text": "26歳",
+    "reading": "にじゅうろくさい",
+    "voice": "Leda",
+    "file": "B01-AGE26.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE26.mp3"
+  },
+  {
+    "id": "B01-AGE27",
+    "text": "27歳",
+    "reading": "にじゅうななさい",
+    "voice": "Leda",
+    "file": "B01-AGE27.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE27.mp3"
+  },
+  {
+    "id": "B01-AGE28",
+    "text": "28歳",
+    "reading": "にじゅうはっさい",
+    "voice": "Leda",
+    "file": "B01-AGE28.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE28.mp3"
+  },
+  {
+    "id": "B01-AGE29",
+    "text": "29歳",
+    "reading": "にじゅうきゅうさい",
+    "voice": "Leda",
+    "file": "B01-AGE29.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE29.mp3"
+  },
+  {
+    "id": "B01-AGE30",
+    "text": "30歳",
+    "reading": "さんじゅっさい",
+    "voice": "Leda",
+    "file": "B01-AGE30.mp3",
+    "path": "./assets/n5-b01/audio/B01-AGE30.mp3"
+  },
+  {
+    "id": "B01-R2-E001-puck",
+    "text": "初めまして。リナです。",
+    "reading": "はじめまして。りなです。",
+    "voice": "Puck",
+    "file": "B01-R2-E001-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E001-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E001-leda",
+    "text": "初めまして。リナです。",
+    "reading": "はじめまして。りなです。",
+    "voice": "Leda",
+    "file": "B01-R2-E001-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E001-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E002-puck",
+    "text": "よろしくお願いします。",
+    "reading": "よろしくおねがいします。",
+    "voice": "Puck",
+    "file": "B01-R2-E002-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E002-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E003-puck",
+    "text": "失礼ですが、お名前は？",
+    "reading": "しつれいですが、おなまえは？",
+    "voice": "Puck",
+    "file": "B01-R2-E003-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E003-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E003-leda",
+    "text": "失礼ですが、お名前は？",
+    "reading": "しつれいですが、おなまえは？",
+    "voice": "Leda",
+    "file": "B01-R2-E003-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E003-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E004-puck",
+    "text": "アリです。",
+    "reading": "ありです。",
+    "voice": "Puck",
+    "file": "B01-R2-E004-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E004-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E004-leda",
+    "text": "アリです。",
+    "reading": "ありです。",
+    "voice": "Leda",
+    "file": "B01-R2-E004-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E004-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E005-leda",
+    "text": "私は学生です。",
+    "reading": "わたしはがくせいです。",
+    "voice": "Leda",
+    "file": "B01-R2-E005-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E005-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E006-puck",
+    "text": "私は教師です。",
+    "reading": "わたしはきょうしです。",
+    "voice": "Puck",
+    "file": "B01-R2-E006-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E006-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E006-leda",
+    "text": "私は教師です。",
+    "reading": "わたしはきょうしです。",
+    "voice": "Leda",
+    "file": "B01-R2-E006-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E006-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E007-puck",
+    "text": "私は銀行員です。",
+    "reading": "わたしはぎんこういんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E007-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E007-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E007-leda",
+    "text": "私は銀行員です。",
+    "reading": "わたしはぎんこういんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E007-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E007-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E008-puck",
+    "text": "私は研究者です。",
+    "reading": "わたしはけんきゅうしゃです。",
+    "voice": "Puck",
+    "file": "B01-R2-E008-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E008-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E008-leda",
+    "text": "私は研究者です。",
+    "reading": "わたしはけんきゅうしゃです。",
+    "voice": "Leda",
+    "file": "B01-R2-E008-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E008-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E009-puck",
+    "text": "私は医者です。",
+    "reading": "わたしはいしゃです。",
+    "voice": "Puck",
+    "file": "B01-R2-E009-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E009-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E010-puck",
+    "text": "私は会社員です。",
+    "reading": "わたしはかいしゃいんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E010-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E010-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E010-leda",
+    "text": "私は会社員です。",
+    "reading": "わたしはかいしゃいんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E010-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E010-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E011-puck",
+    "text": "私は医者じゃありません。",
+    "reading": "わたしはいしゃじゃありません。",
+    "voice": "Puck",
+    "file": "B01-R2-E011-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E011-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E011-leda",
+    "text": "私は医者じゃありません。",
+    "reading": "わたしはいしゃじゃありません。",
+    "voice": "Leda",
+    "file": "B01-R2-E011-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E011-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E012-leda",
+    "text": "私は学生じゃありません。",
+    "reading": "わたしはがくせいじゃありません。",
+    "voice": "Leda",
+    "file": "B01-R2-E012-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E012-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E013-puck",
+    "text": "私は教師ではありません。",
+    "reading": "わたしはきょうしではありません。",
+    "voice": "Puck",
+    "file": "B01-R2-E013-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E013-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E013-leda",
+    "text": "私は教師ではありません。",
+    "reading": "わたしはきょうしではありません。",
+    "voice": "Leda",
+    "file": "B01-R2-E013-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E013-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E014-puck",
+    "text": "私は会社員ではありません。",
+    "reading": "わたしはかいしゃいんではありません。",
+    "voice": "Puck",
+    "file": "B01-R2-E014-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E014-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E014-leda",
+    "text": "私は会社員ではありません。",
+    "reading": "わたしはかいしゃいんではありません。",
+    "voice": "Leda",
+    "file": "B01-R2-E014-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E014-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E015-puck",
+    "text": "学生ですか。",
+    "reading": "がくせいですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E015-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E015-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E016-leda",
+    "text": "はい、学生です。",
+    "reading": "はい、がくせいです。",
+    "voice": "Leda",
+    "file": "B01-R2-E016-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E016-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E017-puck",
+    "text": "あの方はどなたですか。",
+    "reading": "あのかたはどなたですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E017-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E017-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E018-puck",
+    "text": "あの人はだれですか。",
+    "reading": "あのひとはだれですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E018-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E018-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E018-leda",
+    "text": "あの人はだれですか。",
+    "reading": "あのひとはだれですか。",
+    "voice": "Leda",
+    "file": "B01-R2-E018-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E018-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E019-puck",
+    "text": "リナさんは医者ですか。",
+    "reading": "りなさんはいしゃですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E019-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E019-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E019-leda",
+    "text": "リナさんは医者ですか。",
+    "reading": "りなさんはいしゃですか。",
+    "voice": "Leda",
+    "file": "B01-R2-E019-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E019-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E020-puck",
+    "text": "いいえ、教師です。",
+    "reading": "いいえ、きょうしです。",
+    "voice": "Puck",
+    "file": "B01-R2-E020-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E020-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E020-leda",
+    "text": "いいえ、教師です。",
+    "reading": "いいえ、きょうしです。",
+    "voice": "Leda",
+    "file": "B01-R2-E020-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E020-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E021-leda",
+    "text": "私も学生です。",
+    "reading": "わたしもがくせいです。",
+    "voice": "Leda",
+    "file": "B01-R2-E021-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E021-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E022-puck",
+    "text": "アリさんも会社員です。",
+    "reading": "ありさんもかいしゃいんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E022-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E022-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E022-leda",
+    "text": "アリさんも会社員です。",
+    "reading": "ありさんもかいしゃいんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E022-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E022-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E023-puck",
+    "text": "春風大学の学生です。",
+    "reading": "はるかぜだいがくのがくせいです。",
+    "voice": "Puck",
+    "file": "B01-R2-E023-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E023-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E023-leda",
+    "text": "春風大学の学生です。",
+    "reading": "はるかぜだいがくのがくせいです。",
+    "voice": "Leda",
+    "file": "B01-R2-E023-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E023-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E024-puck",
+    "text": "青空病院の医者です。",
+    "reading": "あおぞらびょういんのいしゃです。",
+    "voice": "Puck",
+    "file": "B01-R2-E024-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E024-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E024-leda",
+    "text": "青空病院の医者です。",
+    "reading": "あおぞらびょういんのいしゃです。",
+    "voice": "Leda",
+    "file": "B01-R2-E024-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E024-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E025-puck",
+    "text": "こちらはリナさんです。",
+    "reading": "こちらはりなさんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E025-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E025-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E025-leda",
+    "text": "こちらはリナさんです。",
+    "reading": "こちらはりなさんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E025-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E025-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E026-puck",
+    "text": "こちらはユイちゃんです。",
+    "reading": "こちらはゆいちゃんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E026-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E026-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E026-leda",
+    "text": "こちらはユイちゃんです。",
+    "reading": "こちらはゆいちゃんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E026-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E026-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E027-puck",
+    "text": "私はインドネシア人です。",
+    "reading": "わたしはいんどねしあじんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E027-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E027-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E027-leda",
+    "text": "私はインドネシア人です。",
+    "reading": "わたしはいんどねしあじんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E027-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E027-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E028-puck",
+    "text": "ミナさんは韓国人です。",
+    "reading": "みなさんはかんこくじんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E028-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E028-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E028-leda",
+    "text": "ミナさんは韓国人です。",
+    "reading": "みなさんはかんこくじんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E028-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E028-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E029-puck",
+    "text": "インドから来ました。",
+    "reading": "いんどからきました。",
+    "voice": "Puck",
+    "file": "B01-R2-E029-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E029-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E029-leda",
+    "text": "インドから来ました。",
+    "reading": "いんどからきました。",
+    "voice": "Leda",
+    "file": "B01-R2-E029-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E029-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E030-puck",
+    "text": "ブラジル人です。",
+    "reading": "ぶらじるじんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E030-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E030-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E030-leda",
+    "text": "ブラジル人です。",
+    "reading": "ぶらじるじんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E030-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E030-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E031-puck",
+    "text": "おいくつですか。",
+    "reading": "おいくつですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E031-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E031-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E031-leda",
+    "text": "おいくつですか。",
+    "reading": "おいくつですか。",
+    "voice": "Leda",
+    "file": "B01-R2-E031-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E031-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E032-puck",
+    "text": "二十歳です。",
+    "reading": "はたちです。",
+    "voice": "Puck",
+    "file": "B01-R2-E032-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E032-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E032-leda",
+    "text": "二十歳です。",
+    "reading": "はたちです。",
+    "voice": "Leda",
+    "file": "B01-R2-E032-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E032-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E033-puck",
+    "text": "リナさんは大学の学生です。",
+    "reading": "りなさんはだいがくのがくせいです。",
+    "voice": "Puck",
+    "file": "B01-R2-E033-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E033-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E033-leda",
+    "text": "リナさんは大学の学生です。",
+    "reading": "りなさんはだいがくのがくせいです。",
+    "voice": "Leda",
+    "file": "B01-R2-E033-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E033-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E034-puck",
+    "text": "アリさんは銀行員です。",
+    "reading": "ありさんはぎんこういんです。",
+    "voice": "Puck",
+    "file": "B01-R2-E034-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E034-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E034-leda",
+    "text": "アリさんは銀行員です。",
+    "reading": "ありさんはぎんこういんです。",
+    "voice": "Leda",
+    "file": "B01-R2-E034-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E034-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E035-puck",
+    "text": "あの方は研究者ですか。",
+    "reading": "あのかたはけんきゅうしゃですか。",
+    "voice": "Puck",
+    "file": "B01-R2-E035-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E035-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E035-leda",
+    "text": "あの方は研究者ですか。",
+    "reading": "あのかたはけんきゅうしゃですか。",
+    "voice": "Leda",
+    "file": "B01-R2-E035-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E035-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E036-puck",
+    "text": "いいえ、医者です。",
+    "reading": "いいえ、いしゃです。",
+    "voice": "Puck",
+    "file": "B01-R2-E036-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E036-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E036-leda",
+    "text": "いいえ、医者です。",
+    "reading": "いいえ、いしゃです。",
+    "voice": "Leda",
+    "file": "B01-R2-E036-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E036-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E037-puck",
+    "text": "初めまして。アリです。インドネシアから来ました。",
+    "reading": "はじめまして。ありです。いんどねしあからきました。",
+    "voice": "Puck",
+    "file": "B01-R2-E037-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E037-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E037-leda",
+    "text": "初めまして。アリです。インドネシアから来ました。",
+    "reading": "はじめまして。ありです。いんどねしあからきました。",
+    "voice": "Leda",
+    "file": "B01-R2-E037-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E037-leda.mp3"
+  },
+  {
+    "id": "B01-R2-E038-puck",
+    "text": "私は学生です。よろしくお願いします。",
+    "reading": "わたしはがくせいです。よろしくおねがいします。",
+    "voice": "Puck",
+    "file": "B01-R2-E038-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E038-puck.mp3"
+  },
+  {
+    "id": "B01-R2-E038-leda",
+    "text": "私は学生です。よろしくお願いします。",
+    "reading": "わたしはがくせいです。よろしくおねがいします。",
+    "voice": "Leda",
+    "file": "B01-R2-E038-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-E038-leda.mp3"
+  },
+  {
+    "id": "B01-V017-NAT-puck",
+    "text": "日本人",
+    "reading": "にほんじん",
+    "voice": "Puck",
+    "file": "B01-V017-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V017-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V017-NAT-leda",
+    "text": "日本人",
+    "reading": "にほんじん",
+    "voice": "Leda",
+    "file": "B01-V017-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V017-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V018-NAT-puck",
+    "text": "インドネシア人",
+    "reading": "インドネシアじん",
+    "voice": "Puck",
+    "file": "B01-V018-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V018-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V018-NAT-leda",
+    "text": "インドネシア人",
+    "reading": "インドネシアじん",
+    "voice": "Leda",
+    "file": "B01-V018-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V018-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V019-NAT-puck",
+    "text": "アメリカ人",
+    "reading": "アメリカじん",
+    "voice": "Puck",
+    "file": "B01-V019-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V019-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V019-NAT-leda",
+    "text": "アメリカ人",
+    "reading": "アメリカじん",
+    "voice": "Leda",
+    "file": "B01-V019-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V019-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V020-NAT-puck",
+    "text": "イギリス人",
+    "reading": "イギリスじん",
+    "voice": "Puck",
+    "file": "B01-V020-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V020-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V020-NAT-leda",
+    "text": "イギリス人",
+    "reading": "イギリスじん",
+    "voice": "Leda",
+    "file": "B01-V020-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V020-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V021-NAT-puck",
+    "text": "インド人",
+    "reading": "インドじん",
+    "voice": "Puck",
+    "file": "B01-V021-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V021-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V021-NAT-leda",
+    "text": "インド人",
+    "reading": "インドじん",
+    "voice": "Leda",
+    "file": "B01-V021-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V021-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V022-NAT-puck",
+    "text": "韓国人",
+    "reading": "かんこくじん",
+    "voice": "Puck",
+    "file": "B01-V022-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V022-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V022-NAT-leda",
+    "text": "韓国人",
+    "reading": "かんこくじん",
+    "voice": "Leda",
+    "file": "B01-V022-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V022-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V023-NAT-puck",
+    "text": "タイ人",
+    "reading": "タイじん",
+    "voice": "Puck",
+    "file": "B01-V023-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V023-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V023-NAT-leda",
+    "text": "タイ人",
+    "reading": "タイじん",
+    "voice": "Leda",
+    "file": "B01-V023-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V023-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V024-NAT-puck",
+    "text": "中国人",
+    "reading": "ちゅうごくじん",
+    "voice": "Puck",
+    "file": "B01-V024-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V024-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V024-NAT-leda",
+    "text": "中国人",
+    "reading": "ちゅうごくじん",
+    "voice": "Leda",
+    "file": "B01-V024-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V024-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V025-NAT-puck",
+    "text": "ドイツ人",
+    "reading": "ドイツじん",
+    "voice": "Puck",
+    "file": "B01-V025-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V025-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V025-NAT-leda",
+    "text": "ドイツ人",
+    "reading": "ドイツじん",
+    "voice": "Leda",
+    "file": "B01-V025-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V025-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-V026-NAT-puck",
+    "text": "ブラジル人",
+    "reading": "ブラジルじん",
+    "voice": "Puck",
+    "file": "B01-V026-NAT-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-V026-NAT-puck.mp3"
+  },
+  {
+    "id": "B01-V026-NAT-leda",
+    "text": "ブラジル人",
+    "reading": "ブラジルじん",
+    "voice": "Leda",
+    "file": "B01-V026-NAT-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-V026-NAT-leda.mp3"
+  },
+  {
+    "id": "B01-D01",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D01.mp3",
+    "path": "./assets/n5-b01/audio/B01-D01.mp3"
+  },
+  {
+    "id": "B01-D02",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D02.mp3",
+    "path": "./assets/n5-b01/audio/B01-D02.mp3"
+  },
+  {
+    "id": "B01-D03",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D03.mp3",
+    "path": "./assets/n5-b01/audio/B01-D03.mp3"
+  },
+  {
+    "id": "B01-D04",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D04.mp3",
+    "path": "./assets/n5-b01/audio/B01-D04.mp3"
+  },
+  {
+    "id": "B01-D05",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D05.mp3",
+    "path": "./assets/n5-b01/audio/B01-D05.mp3"
+  },
+  {
+    "id": "B01-D06",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-D06.mp3",
+    "path": "./assets/n5-b01/audio/B01-D06.mp3"
+  },
+  {
+    "id": "B01-R2-D02",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-R2-D02.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-D02.mp3"
+  },
+  {
+    "id": "B01-R2-D08",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-R2-D08.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-D08.mp3"
+  },
+  {
+    "id": "B01-R2-D10",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-R2-D10.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-D10.mp3"
+  },
+  {
+    "id": "B01-R2-D16",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-R2-D16.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-D16.mp3"
+  },
+  {
+    "id": "B01-R2-D18",
+    "text": "",
+    "reading": "",
+    "voice": "multi",
+    "file": "B01-R2-D18.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-D18.mp3"
+  },
+  {
+    "id": "B01-R2-L01",
+    "text": "ナオです。学生です。19歳です。",
+    "reading": "なおです。がくせいです。じゅうきゅうさいです。",
+    "voice": "Leda",
+    "file": "B01-R2-L01.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-L01.mp3"
+  },
+  {
+    "id": "B01-R2-L02",
+    "text": "ケンです。医者です。28歳です。",
+    "reading": "けんです。いしゃです。にじゅうはっさいです。",
+    "voice": "Puck",
+    "file": "B01-R2-L02.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-L02.mp3"
+  },
+  {
+    "id": "B01-R2-L03",
+    "text": "ミオです。教師です。26歳です。",
+    "reading": "みおです。きょうしです。にじゅうろくさいです。",
+    "voice": "Leda",
+    "file": "B01-R2-L03.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-L03.mp3"
+  },
+  {
+    "id": "B01-R2-L04",
+    "text": "ソラです。銀行員です。24歳です。",
+    "reading": "そらです。ぎんこういんです。にじゅうよんさいです。",
+    "voice": "Puck",
+    "file": "B01-R2-L04.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-L04.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA01-puck",
+    "text": "どうぞよろしくお願いします。",
+    "reading": "どうぞよろしくおねがいします。",
+    "voice": "Puck",
+    "file": "B01-R2-EXTRA01-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA01-puck.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA01-leda",
+    "text": "どうぞよろしくお願いします。",
+    "reading": "どうぞよろしくおねがいします。",
+    "voice": "Leda",
+    "file": "B01-R2-EXTRA01-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA01-leda.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA02-puck",
+    "text": "おはようございます。",
+    "reading": "おはようございます。",
+    "voice": "Puck",
+    "file": "B01-R2-EXTRA02-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA02-puck.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA02-leda",
+    "text": "おはようございます。",
+    "reading": "おはようございます。",
+    "voice": "Leda",
+    "file": "B01-R2-EXTRA02-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA02-leda.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA03-puck",
+    "text": "こちらはアリさんです。",
+    "reading": "こちらはありさんです。",
+    "voice": "Puck",
+    "file": "B01-R2-EXTRA03-puck.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA03-puck.mp3"
+  },
+  {
+    "id": "B01-R2-EXTRA03-leda",
+    "text": "こちらはアリさんです。",
+    "reading": "こちらはありさんです。",
+    "voice": "Leda",
+    "file": "B01-R2-EXTRA03-leda.mp3",
+    "path": "./assets/n5-b01/audio/B01-R2-EXTRA03-leda.mp3"
+  },
+  {
+    "id": "SFX-B01-CORRECT-01",
+    "text": "",
+    "reading": "",
+    "voice": "",
+    "file": "SFX-B01-CORRECT-01.mp3",
+    "path": "./assets/n5-b01/audio/SFX-B01-CORRECT-01.mp3"
+  },
+  {
+    "id": "SFX-B01-RETRY-01",
+    "text": "",
+    "reading": "",
+    "voice": "",
+    "file": "SFX-B01-RETRY-01.mp3",
+    "path": "./assets/n5-b01/audio/SFX-B01-RETRY-01.mp3"
+  }
+]

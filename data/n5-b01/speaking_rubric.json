@@ -1,0 +1,17 @@
+{
+  "mode": "record_replay",
+  "score_status": "not_assessed",
+  "privacy": "local by default; explicit consent before upload; delete recording control",
+  "self_check": [
+    "Kata lengkap",
+    "Bunyi panjang dan pendek",
+    "Jeda natural",
+    "Partikel は dibaca wa"
+  ],
+  "final_task": {
+    "prompt": "Perkenalkan nama, kebangsaan, profesi atau status; tutup dengan salam.",
+    "accepted": "Any truthful or fictional profile; no exact transcript requirement",
+    "model": "B01-R2-E037-puck",
+    "note": "Model audio reference resolve by examples.json; no automated pronunciation percentage until validated."
+  }
+}

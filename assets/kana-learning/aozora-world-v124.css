@@ -1,0 +1,978 @@
+/* =====================================================================
+ * assets/kana-learning/aozora-world-v124.css — NIHONGOGACOR BUILD 12.4
+ * AOZORA LIVING WORLD ULTIMATE EDITION
+ *
+ * Palette calibrated to 02_MOTION_DAN_WARNA.md:
+ *   Putih #FAFDFF · Hangat #FFF9EF · Gelap #142B39
+ *   Primary #087A63 · Lip #075646 · Specular #56D9AD
+ *   Selected #D7F8EA · Check #006A54
+ *   Ink #163C40 · Secondary #466467 · Dark Ink #F2FAFF
+ * Zero Android blue tap highlight on interactive world & Koro surfaces.
+ * ===================================================================== */
+
+/* ==================== 1. AOZORA COLOR SYSTEM & P0 TAP HYGIENE ==================== */
+:root,
+[data-theme="light"] {
+  --aoz-paper: #FAFDFF;
+  --aoz-surface: #FFFFFF;
+  --aoz-ink: #163C40;
+  --aoz-muted: #466467;
+  --aoz-line: #D4E2E2;
+  --aoz-shadow: #C7D8D8;
+  --aoz-green: #087A63;
+  --aoz-green-lip: #075646;
+  --aoz-green-hi: #56D9AD;
+  --aoz-selected: #D7F8EA;
+  --aoz-check: #006A54;
+}
+[data-theme="warm"] {
+  --aoz-paper: #FFF9EF;
+  --aoz-surface: #FFFDF8;
+  --aoz-ink: #163C40;
+  --aoz-muted: #466467;
+  --aoz-line: #DFD9C9;
+  --aoz-shadow: #D2CBB9;
+  --aoz-green: #087A63;
+  --aoz-green-lip: #075646;
+  --aoz-green-hi: #56D9AD;
+  --aoz-selected: #D7F8EA;
+  --aoz-check: #006A54;
+}
+[data-theme="dark"] {
+  --aoz-paper: #142B39;
+  --aoz-surface: #1C3747;
+  --aoz-ink: #F2FAFF;
+  --aoz-muted: #A9C6D2;
+  --aoz-line: #2E4E60;
+  --aoz-shadow: #0C1C26;
+  --aoz-green: #169C7F;
+  --aoz-green-lip: #0B6451;
+  --aoz-green-hi: #56D9AD;
+  --aoz-selected: #1E4D45;
+  --aoz-check: #56D9AD;
+}
+
+/* P0: Strictly prevent native Android blue rectangle flash on world & Koro surfaces,
+   while preserving pinch-zoom, vertical scroll, form selection, and keyboard focus outlines! */
+.aoz-stage-root,
+.aoz-stage-root *,
+#koroRoomOverlay .kr-stage,
+#koroRoomOverlay .kr-actor-btn,
+#homeShibaMount,
+.aoz-actor-btn {
+  -webkit-tap-highlight-color: transparent !important;
+}
+.aoz-stage-root {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.aoz-pano-layer,
+.aoz-fx-canvas {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ==================== 2. AOZORA LIVING PANORAMA ANIMATIONS ==================== */
+.aoz-pano-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+.aoz-pano-layer.is-swapping {
+  opacity: 0.25;
+}
+.aoz-pano-svg,
+.aoz-mini-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.aoz-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Gentle atmospheric motion (all GPU transform/opacity only) */
+@keyframes aozTrainGlide {
+  from { transform: translateX(1240px); }
+  to   { transform: translateX(-620px); }
+}
+@keyframes aozCloudDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-68px); }
+}
+@keyframes aozBranchSway {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-1.5deg); }
+}
+@keyframes aozGlintTwinkle {
+  from { opacity: 0.85; }
+  to   { opacity: 0.2; }
+}
+@keyframes aozBoatBob {
+  0%, 100% { transform: translate(248px, 168px) rotate(-1.2deg); }
+  50%      { transform: translate(256px, 165px) rotate(1.4deg); }
+}
+
+.aoz-train {
+  animation: aozTrainGlide 26s linear -5s infinite;
+  will-change: transform;
+}
+.aoz-clouds {
+  animation: aozCloudDrift 28s ease-in-out infinite alternate;
+}
+.aoz-branch {
+  transform-origin: 100% 0;
+  animation: aozBranchSway 4.6s ease-in-out infinite alternate;
+}
+.aoz-glints {
+  animation: aozGlintTwinkle 2.4s ease-in-out infinite alternate;
+}
+.aoz-boat {
+  animation: aozBoatBob 5.8s ease-in-out infinite;
+}
+
+/* Dark theme atmospheric dimming (preserves local color, never flat sepia/invert!) */
+[data-theme="dark"] .aoz-pano-svg,
+[data-theme="dark"] .aoz-mini-svg {
+  filter: brightness(0.68) saturate(0.92);
+}
+
+/* ==================== 3. SINGLE-OWNER GPU TRANSLATE3D KORO STAGE ==================== */
+.aoz-actor-layer {
+  position: absolute;
+  left: 0;
+  bottom: 5.5%;
+  width: clamp(148px, 21vw, 276px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  will-change: transform;
+}
+.aoz-actor-btn {
+  pointer-events: auto;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 12px 10px rgba(20, 46, 52, 0.22));
+}
+.aoz-actor-btn:focus-visible {
+  outline: 3px solid #FFC758;
+  outline-offset: 6px;
+  border-radius: 20px;
+}
+.aoz-actor-btn > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.aoz-bubble {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px 14px;
+  border-radius: 15px 15px 15px 4px;
+  background: var(--aoz-surface, #FFFDF8);
+  color: var(--aoz-ink, #163C40);
+  border: 1px solid var(--aoz-line, #D4E2E2);
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 6px 18px rgba(20, 44, 48, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+}
+.aoz-bubble.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== 4. FULL-BLEED AOZORA WELCOME & ONBOARDING (#obV101) ==================== */
+#obV101.aoz-v124 {
+  background: var(--aoz-paper) !important;
+  color: var(--aoz-ink);
+  display: block !important;
+  height: auto !important;
+  min-height: 100svh;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+#obV101.aoz-v124.hidden {
+  display: none !important;
+}
+#obV101.aoz-v124 .ob1-scene {
+  display: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#obV101.aoz-v124 .ob1-scene.is-active {
+  display: block !important;
+  animation: none !important;
+}
+
+#obV101.aoz-v124 .aoz-world-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+/* Soft natural left reading feather — NEVER washes out the village or leaves a hard sky seam! */
+#obV101.aoz-v124 .aoz-world-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--aoz-paper) 0%,
+    var(--aoz-paper) 20%,
+    color-mix(in srgb, var(--aoz-paper) 92%, transparent) 33%,
+    color-mix(in srgb, var(--aoz-paper) 54%, transparent) 44%,
+    transparent 58%
+  );
+}
+#obV101.aoz-v124 .aoz-pano-layer {
+  left: 0;
+}
+
+/* Season Selector Circular Icon (Top-Right, Accessible Menu) */
+.aoz-season-fab-slot {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 20;
+}
+.aoz-season-menu-wrap {
+  position: relative;
+}
+.aoz-season-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 60, 64, 0.14);
+  background: rgba(255, 253, 248, 0.90);
+  color: #163C40;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(18, 44, 52, 0.14);
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease;
+}
+.aoz-season-fab:active {
+  transform: scale(0.95);
+}
+[data-theme="dark"] .aoz-season-fab {
+  background: rgba(20, 43, 57, 0.88);
+  color: #F2FAFF;
+  border-color: rgba(242, 250, 255, 0.18);
+}
+.aoz-season-pop {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--aoz-surface);
+  border: 1px solid var(--aoz-line);
+  box-shadow: 0 14px 32px rgba(14, 34, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 30;
+}
+.aoz-season-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--aoz-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.aoz-season-opt:hover {
+  background: color-mix(in srgb, var(--aoz-selected) 60%, transparent);
+}
+.aoz-season-opt.is-selected {
+  background: var(--aoz-selected);
+  color: var(--aoz-check);
+}
+.aoz-s-chk {
+  font-weight: 900;
+}
+
+/* Content column (Landscape >= 800px: left 39-44%, max 540px, outer margin 5-7vw) */
+#obV101.aoz-v124 .aoz-flow-col {
+  position: relative;
+  z-index: 6;
+  width: min(44vw, 520px);
+  min-height: 100svh;
+  margin-left: clamp(24px, 6vw, 84px);
+  padding: max(22px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Onboarding top nav bar inside left column (Kembali · 5 dots · Batal) */
+#obV101.aoz-v124 .aoz-step-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+#obV101.aoz-v124 .aoz-step-nav.hidden {
+  display: none !important;
+}
+#obV101.aoz-v124 .aoz-nav-link {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--aoz-muted);
+  font-size: 13.5px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+#obV101.aoz-v124 .aoz-nav-link:hover {
+  color: var(--aoz-green);
+}
+#obV101.aoz-v124 .aoz-dots-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#obV101.aoz-v124 .aoz-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#obV101.aoz-v124 .aoz-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--aoz-line);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+#obV101.aoz-v124 .aoz-dots i.is-done {
+  background: #5FA68F;
+}
+#obV101.aoz-v124 .aoz-dots i.is-active {
+  width: 24px;
+  background: var(--aoz-green);
+}
+#obV101.aoz-v124 .aoz-step-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--aoz-muted);
+}
+
+/* Welcome Typography (exact 2-line title, calm hierarchy) */
+#obV101.aoz-v124 .aoz-hero-title {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  color: var(--aoz-ink);
+}
+#obV101.aoz-v124 .aoz-hero-title .aoz-line-1,
+#obV101.aoz-v124 .aoz-hero-title .aoz-line-2 {
+  display: block;
+}
+#obV101.aoz-v124 .aoz-hero-title .aoz-line-2 {
+  color: var(--aoz-green);
+}
+#obV101.aoz-v124 .aoz-hero-desc {
+  margin: 14px 0 22px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.48;
+  color: var(--aoz-muted);
+  max-width: 400px;
+}
+
+/* Tactile Buttons (52-56px CTA, 16px radius, 4px bottom lip, subtle specular highlight) */
+#obV101.aoz-v124 .aoz-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  max-width: 368px;
+}
+.aoz-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--aoz-green);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(86, 217, 173, 0.55), 0 4px 0 var(--aoz-green-lip);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease;
+}
+.aoz-btn-primary:hover:not(:disabled) {
+  background: #0A8C72;
+}
+.aoz-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(86, 217, 173, 0.4), 0 2px 0 var(--aoz-green-lip);
+}
+.aoz-btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.aoz-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 16px;
+  background: var(--aoz-surface);
+  color: var(--aoz-ink);
+  font-size: 15.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--aoz-shadow);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, border-color 150ms ease;
+}
+.aoz-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--aoz-shadow);
+}
+
+.aoz-btn-ghost {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--aoz-muted);
+  font-size: 14.5px;
+  font-weight: 750;
+  cursor: pointer;
+  align-self: center;
+}
+.aoz-btn-ghost:hover {
+  color: var(--aoz-green);
+}
+
+/* Onboarding Step Cards & Choices */
+#obV101.aoz-v124 .aoz-step-h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--aoz-ink);
+}
+#obV101.aoz-v124 .aoz-step-sub {
+  margin: 8px 0 16px;
+  font-size: 15.5px;
+  color: var(--aoz-muted);
+}
+#obV101.aoz-v124 .aoz-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#obV101.aoz-v124 .aoz-choice-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#obV101.aoz-v124 .aoz-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 15px;
+  background: var(--aoz-surface);
+  color: var(--aoz-ink);
+  font-size: 14.5px;
+  font-weight: 750;
+  text-align: left;
+  box-shadow: 0 3px 0 var(--aoz-shadow);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease, border-color 150ms ease;
+}
+#obV101.aoz-v124 .aoz-choice:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--aoz-shadow);
+}
+#obV101.aoz-v124 .aoz-choice.is-selected {
+  background: var(--aoz-selected);
+  border-color: var(--aoz-green);
+  box-shadow: 0 3px 0 var(--aoz-green);
+}
+#obV101.aoz-v124 .aoz-choice-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--aoz-selected);
+  color: var(--aoz-check);
+}
+#obV101.aoz-v124 .aoz-choice.is-selected .aoz-choice-ico {
+  background: var(--aoz-surface);
+}
+#obV101.aoz-v124 .aoz-choice-chk {
+  margin-left: auto;
+  font-weight: 900;
+  color: var(--aoz-check);
+}
+
+/* S2 Kana 4-tile grid + reserved 1-line feedback */
+#obV101.aoz-v124 .aoz-kana-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+#obV101.aoz-v124 .aoz-kana-btn {
+  min-height: 82px;
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 16px;
+  background: var(--aoz-surface);
+  color: var(--aoz-ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--aoz-shadow);
+  cursor: pointer;
+  transition: transform 80ms ease, border-color 150ms ease, background 150ms ease;
+}
+#obV101.aoz-v124 .aoz-kana-btn:active {
+  transform: translateY(2px);
+}
+#obV101.aoz-v124 .aoz-kana-btn.is-correct {
+  background: var(--aoz-selected);
+  border-color: var(--aoz-green);
+  color: var(--aoz-check);
+  box-shadow: 0 4px 0 var(--aoz-green);
+}
+#obV101.aoz-v124 .aoz-kana-btn.is-wrong {
+  background: #FFF0EC;
+  border-color: #D65B45;
+  color: #B63A24;
+}
+#obV101.aoz-v124 .aoz-fb-line {
+  min-height: 28px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--aoz-check);
+}
+#obV101.aoz-v124 .aoz-fb-line.is-err {
+  color: #C44732;
+}
+
+/* S4 Koro Customization Tabs (scrollable inside container, zero page horizontal scroll) */
+#obV101.aoz-v124 .aoz-name-field {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 13px;
+  background: var(--aoz-surface);
+  color: var(--aoz-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+#obV101.aoz-v124 .aoz-tabs-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin: 12px 0 8px;
+  scrollbar-width: none;
+}
+#obV101.aoz-v124 .aoz-tabs-strip::-webkit-scrollbar { display: none; }
+#obV101.aoz-v124 .aoz-tab-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 11px;
+  background: var(--aoz-surface);
+  color: var(--aoz-muted);
+  font-size: 13.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+#obV101.aoz-v124 .aoz-tab-btn.is-active {
+  background: var(--aoz-green);
+  border-color: var(--aoz-green);
+  color: #FFFFFF;
+}
+#obV101.aoz-v124 .aoz-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 2px 2px 6px;
+}
+#obV101.aoz-v124 .aoz-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(22, 60, 64, 0.16);
+  flex-shrink: 0;
+}
+
+/* Inline step action row (close to choices — NEVER pushed to bottom screen edge!) */
+#obV101.aoz-v124 .aoz-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+#obV101.aoz-v124 .aoz-step-actions .aoz-btn-primary {
+  min-width: 158px;
+}
+
+/* ==================== 5. ENTRANCE CHOREOGRAPHY (OPEN / REFRESH) ==================== */
+@keyframes aozSlideLine {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes aozParallaxSettle {
+  from { transform: translateY(7px); }
+  to   { transform: translateY(0); }
+}
+@keyframes aozStepIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes aozStepBack {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+#obV101.aoz-v124.is-entering .aoz-parallax-mid {
+  animation: aozParallaxSettle 320ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-hero-title .aoz-line-1 {
+  animation: aozSlideLine 280ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-hero-title .aoz-line-2 {
+  animation: aozSlideLine 280ms cubic-bezier(0.22, 1, 0.36, 1) 145ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-hero-desc {
+  animation: aozSlideLine 260ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-cta-stack > :nth-child(1) {
+  animation: aozSlideLine 260ms cubic-bezier(0.22, 1, 0.36, 1) 265ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-cta-stack > :nth-child(2) {
+  animation: aozSlideLine 260ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+}
+#obV101.aoz-v124.is-entering .aoz-cta-stack > :nth-child(3) {
+  animation: aozSlideLine 260ms cubic-bezier(0.22, 1, 0.36, 1) 355ms both;
+}
+#obV101.aoz-v124.is-warm-reload .aoz-hero-title .aoz-line-1,
+#obV101.aoz-v124.is-warm-reload .aoz-hero-title .aoz-line-2,
+#obV101.aoz-v124.is-warm-reload .aoz-hero-desc,
+#obV101.aoz-v124.is-warm-reload .aoz-cta-stack > * {
+  animation-duration: 210ms;
+  animation-delay: 40ms;
+}
+#obV101.aoz-v124 .aoz-step-body.anim-fwd {
+  animation: aozStepIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#obV101.aoz-v124 .aoz-step-body.anim-back {
+  animation: aozStepBack 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==================== 6. PORTRAIT & MOBILE RESPONSIVE (< 800px / PORTRAIT) ==================== */
+@media (max-width: 799px), (orientation: portrait) and (max-width: 900px) {
+  #obV101.aoz-v124 {
+    --aoz-pano-h: clamp(236px, 42svh, 390px);
+  }
+  #obV101.aoz-v124[data-step="1"],
+  #obV101.aoz-v124[data-step="2"],
+  #obV101.aoz-v124[data-step="3"],
+  #obV101.aoz-v124[data-step="4"],
+  #obV101.aoz-v124[data-step="5"] {
+    --aoz-pano-h: clamp(180px, 28svh, 250px);
+  }
+  #obV101.aoz-v124 .aoz-world-backdrop {
+    position: relative;
+    height: var(--aoz-pano-h);
+    width: 100%;
+    flex-shrink: 0;
+  }
+  #obV101.aoz-v124 .aoz-pano-layer {
+    left: 0;
+  }
+  #obV101.aoz-v124 .aoz-world-backdrop::after {
+    background: linear-gradient(180deg, transparent 74%, var(--aoz-paper) 100%);
+  }
+  #obV101.aoz-v124 .aoz-actor-layer {
+    width: clamp(118px, 34vw, 174px);
+    bottom: 2%;
+  }
+  #obV101.aoz-v124 .aoz-flow-col {
+    width: 100%;
+    max-width: 540px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 8px clamp(16px, 5vw, 22px) max(26px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+  }
+  #obV101.aoz-v124[data-step="0"] .aoz-flow-col {
+    text-align: center;
+    align-items: center;
+  }
+  #obV101.aoz-v124 .aoz-hero-title {
+    font-size: clamp(32px, 9.2vw, 44px);
+  }
+  #obV101.aoz-v124 .aoz-hero-desc {
+    margin: 10px auto 18px;
+    font-size: 16px;
+  }
+  #obV101.aoz-v124 .aoz-cta-stack {
+    max-width: 100%;
+  }
+  #obV101.aoz-v124 .aoz-step-h2 {
+    font-size: clamp(23px, 6.5vw, 30px);
+  }
+}
+
+@media (max-width: 360px) {
+  #obV101.aoz-v124 .aoz-choice-grid,
+  #obV101.aoz-v124 .aoz-opt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 7. BERANDA UPGRADES (AOZORA MINI WORLDS & MOBILE KORO ROW) ==================== */
+.aoz-world-tile {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 20px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--lip, var(--aoz-shadow));
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.aoz-world-tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--lip, var(--aoz-shadow));
+}
+.aoz-world-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(96px, 13vw, 152px);
+  overflow: hidden;
+}
+.aoz-world-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(16, 40, 42, 0.42) 100%);
+  pointer-events: none;
+}
+.aoz-world-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 253, 246, 0.94);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(22, 48, 46, 0.18);
+}
+.aoz-world-tile.is-hira .aoz-world-chip { color: #B84C68; }
+.aoz-world-tile.is-kata .aoz-world-chip { color: #206C91; }
+.aoz-world-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 2;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(14, 34, 38, 0.72);
+}
+.aoz-world-foot {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aoz-world-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aoz-world-title {
+  font-size: 17px;
+  font-weight: 850;
+  color: var(--ink);
+}
+.aoz-world-stat {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-rail Koro Miniature Park */
+.aoz-koro-park-card {
+  overflow: hidden;
+  padding: 0 !important;
+}
+.aoz-koro-park-stage {
+  position: relative;
+  height: 152px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+.aoz-koro-park-stage .aoz-mini-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.aoz-koro-park-stage #homeShibaMount {
+  position: relative;
+  z-index: 2;
+  width: 132px !important;
+  height: 124px !important;
+  margin: 26px auto 0;
+  background: transparent !important;
+  filter: drop-shadow(0 8px 8px rgba(18, 44, 48, 0.22));
+}
+.aoz-koro-park-body {
+  padding: 14px 16px 16px;
+}
+
+/* Compact mobile Koro + Koban strip on narrow phones (< 640px) */
+@media (max-width: 639px) {
+  .aoz-koro-park-card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    text-align: left !important;
+  }
+  .aoz-koro-park-stage {
+    height: 100%;
+    min-height: 112px;
+  }
+  .aoz-koro-park-stage #homeShibaMount {
+    width: 92px !important;
+    height: 92px !important;
+    margin: 14px auto 0;
+  }
+  .aoz-koro-park-body {
+    padding: 12px 14px;
+  }
+  .aoz-koro-park-body .aoz-koro-head-row {
+    justify-content: flex-start !important;
+  }
+}
+
+/* ==================== 8. AUTH MODAL AMBIENT AOZORA UPGRADE ==================== */
+#authModal {
+  z-index: 160 !important;
+}
+#authModal .ng-auth-card {
+  background: var(--aoz-surface);
+  border: 1.5px solid var(--aoz-line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+#authModal .aoz-auth-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--aoz-muted);
+  margin-bottom: 4px;
+}
+
+/* ==================== 9. REDUCED MOTION & HIDDEN PAUSE ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .aoz-train,
+  .aoz-clouds,
+  .aoz-branch,
+  .aoz-glints,
+  .aoz-boat,
+  #obV101.aoz-v124.is-entering *,
+  #obV101.aoz-v124 .aoz-step-body {
+    animation: none !important;
+    transition: none !important;
+  }
+  .aoz-fx-canvas {
+    display: none !important;
+  }
+}
+html[data-motion="off"] .aoz-train,
+html[data-motion="off"] .aoz-clouds,
+html[data-motion="off"] .aoz-branch,
+html[data-motion="off"] .aoz-glints,
+html[data-motion="off"] .aoz-boat {
+  animation: none !important;
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#FFFFFF"/>
+  <g transform="translate(450,300) rotate(33.6901)">
+    <path d="M -150,0 A 150,150 0 0,1 150,0 Z" fill="#CD2E3A"/>
+    <path d="M 150,0 A 150,150 0 0,1 -150,0 Z" fill="#0047A0"/>
+    <circle cx="-75" cy="0" r="75" fill="#CD2E3A"/>
+    <circle cx="75" cy="0" r="75" fill="#0047A0"/>
+  </g>
+  <g transform="translate(450,300) rotate(-146.3099)">
+    <rect x="225.0" y="-150" width="25" height="300" fill="#000000"/>
+    <rect x="262.5" y="-150" width="25" height="300" fill="#000000"/>
+    <rect x="300.0" y="-150" width="25" height="300" fill="#000000"/>
+  </g>
+  <g transform="translate(450,300) rotate(-33.6901)">
+    <rect x="225.0" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="225.0" y="6.25" width="25" height="143.75" fill="#000000"/>
+    <rect x="262.5" y="-150" width="25" height="300" fill="#000000"/>
+    <rect x="300.0" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="300.0" y="6.25" width="25" height="143.75" fill="#000000"/>
+  </g>
+  <g transform="translate(450,300) rotate(33.6901)">
+    <rect x="225.0" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="225.0" y="6.25" width="25" height="143.75" fill="#000000"/>
+    <rect x="262.5" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="262.5" y="6.25" width="25" height="143.75" fill="#000000"/>
+    <rect x="300.0" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="300.0" y="6.25" width="25" height="143.75" fill="#000000"/>
+  </g>
+  <g transform="translate(450,300) rotate(146.3099)">
+    <rect x="225.0" y="-150" width="25" height="300" fill="#000000"/>
+    <rect x="262.5" y="-150" width="25" height="143.75" fill="#000000"/>
+    <rect x="262.5" y="6.25" width="25" height="143.75" fill="#000000"/>
+    <rect x="300.0" y="-150" width="25" height="300" fill="#000000"/>
+  </g>
+</svg>

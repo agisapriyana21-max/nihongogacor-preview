@@ -1,0 +1,9 @@
+{
+  "policy": "Preserve spaced-repetition review rows inside 405-item question_bank while preventing identical consecutive prompts.",
+  "rules": [
+    "Shuffle option order at runtime for every review attempt.",
+    "Alternate speaker voice (Puck vs Leda) on repeated listening review prompts.",
+    "Never schedule two items sharing the same (type, prompt, answer) key within the same 3-activity window.",
+    "For mastery tracking, require >=2 separate recall evidences without hints."
+  ]
+}
