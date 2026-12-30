@@ -263,8 +263,8 @@
       </div>
 
       <div class="c27-rail-card c27-rail-pet" id="c27RailPetCard" role="button" tabindex="0" title="Buka Kamar ${safe(petName)}">
-        <div class="c27-rail-pet-circle" id="c27RailPetSvg">${getActivePetSVG('c27rail')}</div>
-        <div class="c27-rail-title" style="margin-top:8px;">${safe(petName)}</div>
+        <img class="v29-room" src="./assets/clean26/scenes/home.svg" alt="">
+        <div class="c27-rail-title" style="margin-top:4px;">Kamar ${safe(petName)}</div>
         <div class="c27-rail-sub">Siap lanjut pelajaran hari ini?</div>
         <div class="c27-rail-pet-links">
           <button type="button" id="c27RailRoomBtn">Kamar</button>
@@ -276,18 +276,10 @@
     const revBtn = wrap.querySelector('#c27RailRevBtn');
     const roomBtn = wrap.querySelector('#c27RailRoomBtn');
     const shopBtn = wrap.querySelector('#c27RailShopBtn');
-    const petSvg = wrap.querySelector('#c27RailPetSvg');
+
     if (revBtn) revBtn.onclick = openQuickReview;
     if (roomBtn) roomBtn.onclick = (e) => { e.stopPropagation(); sfx('tap'); global.KoroLiving && global.KoroLiving.openRoom(); };
     if (shopBtn) shopBtn.onclick = (e) => { e.stopPropagation(); sfx('tap'); typeof global.switchTab === 'function' && global.switchTab('toko'); };
-    if (petSvg) {
-      if (global.KoroMotion) global.KoroMotion.registerContainer(petSvg, { followPointer: false });
-      petSvg.onclick = (e) => {
-        e.stopPropagation();
-        sfx('pet_happy');
-        if (global.KoroMotion) global.KoroMotion.trigger(petSvg, 'pet', 1.1);
-      };
-    }
     const petCard = wrap.querySelector('#c27RailPetCard');
     if (petCard) petCard.onclick = () => { sfx('tap'); global.KoroLiving && global.KoroLiving.openRoom(); };
   }
@@ -701,7 +693,8 @@
     }
   }
 
-  const OFFSETS = [0, -34, -46, -18, 26, 44, 18];
+  const OFFSETS = [0, -58, -24, 52, 32, -38, -56, 10, 56];
+  const SCENES = ['sakura','bridge','fuji','home','pagoda','harbor'];
 
   function render() {
     const listHost = $('homeSessionRows');
@@ -729,9 +722,10 @@
 
     let sectionsHtml = '';
     let globalIdx = 0;
-    sections.forEach((sec) => {
+    let companionShown = false;
+    sections.forEach((sec, sectionIndex) => {
       sectionsHtml += `<div class="c26-section-div"><span>${safe(sec.title)}</span></div><div class="c26-path">`;
-      sec.nodes.forEach((nd) => {
+      sec.nodes.forEach((nd, localIndex) => {
         const myIdx = flatNodes.length;
         flatNodes.push(nd);
         const dx = OFFSETS[globalIdx % OFFSETS.length];
@@ -752,17 +746,26 @@
               ? ICO.lock
               : safe(nd.glyph);
 
-        const showPet = nd.isCurrent || (nd.isExam && nd.unlocked);
+        const showPet = nd.isCurrent && !companionShown;
+        if (showPet) companionShown = true;
+        const nextDx = OFFSETS[globalIdx % OFFSETS.length];
+        const scene = SCENES[(sectionIndex + Math.floor(localIndex/2) + (activeStage === 'katakana' ? 5 : 0)) % SCENES.length];
+        const sceneSide = localIndex % 4 === 0 ? 'left' : 'right';
+        const road = localIndex + 1 < sec.nodes.length
+          ? `<svg class="v29-road ${nd.done ? 'passed' : ''}" viewBox="0 0 240 156" aria-hidden="true">
+             <path d="M${120+dx} 0 C${120+dx} 90 ${120+nextDx} 66 ${120+nextDx} 156"/></svg>` : '';
         const petSide = dx >= 0 ? 'is-left' : 'is-right';
 
         sectionsHtml += `
           <div class="c26-node-row">
+            ${road}
+            ${localIndex % 2 === 0 ? `<img loading="lazy" decoding="async" alt="" class="v29-scenery ${sceneSide}" src="./assets/clean26/scenes/${scene}.svg">` : ''}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
-              ${nd.isCurrent ? `<div class="c26-bubble-tag">${nd.pilot ? (nd.resume ? 'Lanjut' : 'Mulai') : safe(nd.title)}</div>` : ''}
+
               <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-label="${safe(nd.title)}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
-              <div class="c26-node-title">${safe(nd.title)}
+              <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
                 ${nd.pilot ? `<span class="v28-parts" aria-label="Bagian ${nd.part+1} dari 3">${[0,1,2].map(i =>
                   `<i class="${(nd.done && !nd.resume) || i < nd.part ? 'done' : i === nd.part ? 'now' : ''}"></i>`).join('')}</span>` : ''}
               </div>
@@ -790,7 +793,7 @@
       <!-- Atum-Clean Floating Stat Strip (No Heavy Top Header Bar on Tablet/Desktop!) -->
       <div class="c27-stat-strip" role="toolbar" aria-label="Status harian">
         <button type="button" class="c27-stat-item is-streak" id="c27StreakBtn" title="Hari belajar & runtunan">
-          <span class="c27-stat-av">${getActivePetSVG('c27av')}</span>
+
           <span class="c27-stat-ico is-paw">${ICO.paw}</span>
           <b class="tnum">${stats.streak}</b>
         </button>

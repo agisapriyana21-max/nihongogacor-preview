@@ -572,7 +572,7 @@ html[data-theme="dark"] body #homeRightRail .btn-ghost {
   --c26-n-fg: var(--muted);
   --c26-n-border: var(--line-strong);
   --c26-n-lip: var(--line);
-  opacity: 0.78;
+  opacity: 1;
 }
 html[data-theme="dark"] .c26-node-btn.is-ready {
   --c26-n-bg: #1E293B;
@@ -2113,3 +2113,63 @@ body.is-session-focus #homeRightRail * {
 }
 [data-theme="dark"] #ngV103WorkshopOverlay.v28 .v105-stroke-ghost { stroke:#526782 }
 [data-theme="dark"] #ngV103WorkshopOverlay.v28 .v105-stroke-active-guide { stroke:#22886e }
+
+/* 29 · A single companion travels along an illustrated route. */
+.c26-path { gap:0; padding:14px 0 0; container-type:inline-size }
+.c26-node-row { height:156px; align-items:flex-start; isolation:isolate }
+.c26-node-title { padding:3px 8px; background:var(--bg); border-radius:12px; white-space:nowrap }
+.c26-node-btn.is-current + .c26-node-title { background:var(--surface); box-shadow:0 2px 0 var(--line); border:1px solid var(--accent-border) }
+.v29-road { position:absolute; top:40px; width:240px; height:156px; pointer-events:none }
+.v29-road path { fill:none; stroke:var(--line-strong); stroke-width:6; stroke-linecap:round; stroke-dasharray:2 12 }
+.v29-road.passed path { stroke:#79cdaa }
+.v29-room { width:112px; height:72px; margin:auto }
+.v29-scenery { position:absolute; width:29%; max-width:180px; top:55px; pointer-events:none; user-select:none }
+.v29-scenery.left { left:0 }
+.v29-scenery.right { right:0 }
+.c26-node-row:has(.c26-path-pet) .v29-scenery { top:94px; width:24% }
+.c26-path-pet { top:42px }
+@container (max-width:480px) {
+  .v29-scenery { width:25%; top:101px }
+  .c26-path-pet { width:70px; height:70px }
+  .c26-path-pet.is-right { left:calc(100% + 4px) }
+  .c26-path-pet.is-left { right:calc(100% + 4px) }
+  .c26-node-slot { width:80px }
+}
+.v28-words img { width:clamp(36px,10vw,60px); border-radius:10px }
+.v28-picture { width:min(185px,24dvh); overflow:hidden; border-radius:24px }
+.v28-picture img,.c26-ex-ico img,.c26-wb-icon-hero img { border-radius:inherit; width:100% }
+.v29-practice { width:min(100%,470px); margin:auto; text-align:center; color:var(--ink) }
+.v29-practice>strong { color:var(--accent); font-size:14px }
+.v29-practice h2 { font-size:clamp(22px,4vw,29px); font-weight:850; letter-spacing:-.035em; margin:6px 0 20px }
+.v29-example { display:flex; align-items:center; justify-content:center; gap:6%; padding:16px; background:var(--surface); border-radius:24px; border:1px solid var(--line-strong); box-shadow:0 4px var(--line) }
+.v29-example>img,.v29-example>svg { width:46%; border-radius:16px; flex:none }
+.v29-example>div { min-width:0; overflow-wrap:anywhere }
+.v29-example b { font:700 clamp(30px,6vw,44px)/1.3 "Noto Sans JP",sans-serif }
+.v29-example span { display:block; font-weight:700; margin:5px 0 14px; color:var(--muted) }
+#ngV103WorkshopOverlay .v29-example button { font-size:14px; min-height:44px; padding:6px 12px }
+.v29-practice p { margin:26px 0 16px; color:var(--ink-soft); font-weight:650 }
+.v29-bank { display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
+.v29-bank button { min-width:64px; height:62px; border:1.5px solid var(--line-strong); border-radius:14px; padding:0 8px; background:var(--surface); box-shadow:0 4px var(--line-strong); font:700 28px "Noto Sans JP",sans-serif }
+.v29-bank button:disabled { color:#15803d; background:#dcfce7; box-shadow:none; transform:translateY(3px) }
+@media(prefers-reduced-motion:no-preference) {
+  .v29-example { animation:v29-in .2s ease-out }
+  @keyframes v29-in { from { opacity:.3; transform:translateY(7px) } }
+}
+/* Small drifting petals only beside the active point. */
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.is-session-focus) .c26-node-row:has(.is-current)::before,
+  body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
+    content:""; position:absolute; top:0; left:calc(50% + 86px); width:10px; height:6px;
+    border-radius:80% 0 80% 0; background:#fa9faf; pointer-events:none;
+    animation:petal29 4.6s ease-in-out infinite;
+  }
+  body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
+    left:calc(50% - 115px); animation-delay:-2.3s; background:#7bcba6;
+  }
+  @keyframes petal29 {
+    0% { opacity:0; transform:translate(0,-6px) rotate(0deg) }
+    35% { opacity:.9; transform:translate(14px,28px) rotate(80deg) }
+    75% { opacity:.65; transform:translate(-6px,64px) rotate(196deg) }
+    100% { opacity:0; transform:translate(6px,85px) rotate(250deg) }
+  }
+}

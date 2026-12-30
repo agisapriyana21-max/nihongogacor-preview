@@ -162,33 +162,34 @@
     }
   }
 
-  // V11.5 P0 Fix: Accept both object {kana, rom} and (kana, rom, slow); never slice romaji to 2 chars
-  function playWordAudio(wordOrKana, romOrSlow, slowOpt) {
-    if (isMuted() || !wordOrKana) return;
-    let kana = '', rom = '', slow = false;
-    if (typeof wordOrKana === 'string') {
-      kana = wordOrKana;
-      if (typeof romOrSlow === 'boolean') slow = romOrSlow;
-      else { rom = String(romOrSlow || ''); slow = !!slowOpt; }
-    } else {
-      kana = String(wordOrKana.kana || '');
-      rom = String(wordOrKana.rom || wordOrKana.romaji || '');
-      slow = !!romOrSlow;
-    }
-    if (kana && speakJaKana(kana, slow)) return;
-    if (kana) {
-      try {
-        if ('speechSynthesis' in global) {
-          global.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(kana);
-          u.lang = 'ja-JP';
-          u.rate = slow ? 0.68 : 0.92;
-          global.speechSynthesis.speak(u);
-          return;
-        }
-      } catch (_) {}
-    }
-    if (rom && rom.length <= 3) playKanaAudio(rom, slow, kana);
+  // Word files are indexed by kana code points, never by a sequence of letter clips.
+  function stopClip() {
+    if (!activeAudio) return;
+    activeAudio.pause();
+    activeAudio = null;
+    duckSfx(false);
+  }
+
+  function playWordAudio(word, romOrSlow, slowOpt) {
+    if (isMuted() || !word) return;
+    const kana = typeof word === 'string' ? word : word.kana;
+    if (!kana) return;
+    const slow = typeof romOrSlow === 'boolean' ? romOrSlow : !!slowOpt;
+    stopClip();
+    global.speechSynthesis?.cancel();
+    const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
+    const clip = new Audio('./assets/audio/words29/' + key + '.mp3');
+    activeAudio = clip;
+    clip.playbackRate = slow ? 0.8 : 1;
+    clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
+    clip.onended = () => { if (activeAudio === clip) stopClip(); };
+    const fallback = () => {
+      if (activeAudio !== clip) return;
+      stopClip();
+      if (!isMuted()) speakJaKana(kana, slow);
+    };
+    clip.onerror = fallback;
+    clip.play().catch(fallback);
   }
 
   // V11.5 Lazy Vocabulary Illustration Manifest Loader (never pre-caches all images)
@@ -469,6 +470,7 @@
   }
 
   function cleanupStepResources() {
+    stopClip();
     hideFeedback();
     hideActionDock();
     if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
@@ -520,7 +522,7 @@
   function closeOverlay(saveProgress) {
     transitionSeq++;
     cleanupStepResources();
-    if (activeAudio) { try { activeAudio.pause(); } catch (_) {} activeAudio = null; }
+    stopClip();
     if (saveProgress && activeSession && !activeSession.completed) {
       global.NGLearningEngineV103.saveSnapshot(activeSession);
     }
@@ -582,6 +584,7 @@
       const nextMuted = !isMuted();
       E.savePrefs({ muteSfx: nextMuted });
       if (global.state) global.state.soundOn = !nextMuted;
+      if (nextMuted) stopClip();
       if (nextMuted && global.speechSynthesis) try { global.speechSynthesis.cancel(); } catch (_) {}
       else playSfx('tap');
       const mb = root.querySelector('#v105MuteBtn');
@@ -2371,30 +2374,73 @@
     }
   }
 
-  // Play both recorded morae in order, including on devices without Japanese TTS.
-  function playVowels(word) {
-    if (isMuted()) return showNotice('Nyalakan suara atau gunakan petunjuk visual.');
-    const session = activeSession;
-    const index = session.currentIndex;
-    const play = i => {
-      if (activeSession !== session || session.currentIndex !== index || !rootEl?.classList.contains('is-open')) return;
-      playKanaAudio(word.rom[i], false, word.kana[i]);
-      const clip = activeAudio;
-      if (clip && i + 1 < word.rom.length) {
-        clip.addEventListener('ended', () => {
-          if (activeAudio === clip && !isMuted()) play(i + 1);
-        }, {once:true});
-      }
-    };
-    play(0);
+  // Give easily confused words their own picture instead of a category symbol.
+  const wordArt = {
+    'たまご':'<path fill="#fffdf4" d="M12 39C12 26 23 6 32 6s20 20 20 33a20 20 0 1 1-40 0Z"/><circle fill="#ffb63f" cx="32" cy="38" r="12"/>',
+    'トマト':'<path fill="#f46557" d="M32 17C3 6-2 54 32 55 67 54 61 6 32 17Z"/><path fill="#66bf85" d="M31 16L18 10l5 8-8 5 14-1 6 7 1-8 12-2-11-4 2-9Z"/>',
+    'バナナ':'<path fill="#ffd454" d="M9 36Q39 54 46 12l-2-5h8l-1 7C66 43 27 74 9 40Z"/><path d="M19 44q24 9 31-19"/>',
+    'レモン':'<path fill="#ffda4d" d="M8 43Q5 15 42 14L54 9l-1 10Q62 50 20 50L9 55Z"/><path fill="#64b887" d="M45 14Q26 16 24 4q17-3 21 10Z"/>',
+    'チーズ':'<path fill="#ffb943" d="M8 31l30-18q16 5 18 19v18H8Z"/><path fill="#ffe782" d="M8 31l30-18q16 5 18 19Z"/><circle cx="21" cy="42" r="4"/><circle cx="42" cy="38" r="3"/>',
+    'パン':'<path fill="#e4a162" d="M14 30C-4 18 11 7 27 9 43 4 64 14 53 30v24H14Z"/><path fill="#ffedbe" d="M19 28C8 20 14 13 27 14 44 11 56 20 46 28v20H19Z"/>',
+    'ラーメン':'<path d="M30 32L52 6M37 32L60 10M16 20q-6-4 0-10M24 20q-6-4 0-10"/><path fill="#ef7963" d="M5 30h54Q54 53 39 53v4H25v-4Q10 51 5 30Z"/><path d="M9 39h46" stroke="#fff0ce"/>',
+    'でんわ':'<rect x="16" y="4" width="32" height="56" rx="7" fill="#9ccaff"/><path d="M27 10h10M30 53h4"/>',
+    'めがね':'<g fill="#b5daf4"><circle cx="18" cy="36" r="12"/><circle cx="46" cy="36" r="12"/></g><path d="M29 33q3-4 6 0M6 34l4-17h6m42 17-4-17h-6"/>',
+    'コンピューター':'<rect x="9" y="10" width="46" height="34" rx="4" fill="#9ad7f6"/><path fill="#c6d3e8" d="M9 44h46l6 9H3Z"/><path stroke="white" d="M16 23l6-6m-3 13 9-9"/>',
+    'テレビ':'<path d="M23 56h18M32 48v8M22 6l10 9L42 6"/><rect x="5" y="15" width="54" height="33" rx="5" fill="#97caeb"/><path d="M46 16v31m6-22v2m0 5v2"/>',
+    'きんぎょ':'<path fill="#fd8058" d="M42 32L58 19v26L42 36C21 63-9 32 18 21Q32 13 42 32Z"/><circle cx="18" cy="30" r="2"/><path d="M24 25q8 6 0 14"/>',
+    'ぎゅうにゅう':'<path fill="#f8fafc" d="M21 6h23v9l6 9v32H14V24l7-9Z"/><path fill="#94c5fb" d="M14 24h36v20H14Z"/><path d="M21 15h23m-6 9v32"/>'
+  };
+  function wordPicture(word) {
+    if (Object.hasOwn(wordArt,word.kana)) return `<svg viewBox="0 0 64 64" stroke="#344b67" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${wordArt[word.kana]}</svg>`;
+    const art = {'あい':'h-001', 'いえ':'h-002', 'うえ':'h-003', 'あお':'h-004',
+      'あおい':'h-004', 'アオ':'h-004', 'あき':'h-006'};
+    if (art[word.kana]) return `<img alt="${esc(word.meaning)}" src="./assets/kana-learning/illustrations/${art[word.kana]}.webp" decoding="async">`;
+    return global.NGCurriculumV103.getSvg(word.svg);
   }
 
-  function vowelPicture(word) {
-    const art = {
-      up: '<svg viewBox="0 0 64 64" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 46V10M15 27L32 10L49 27"/><path opacity=".5" d="M13 55H51"/></svg>',
-      blue: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#2563eb"/><path d="M17 28Q20 19 29 17" stroke="#93c5fd" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
-    };
-    return art[word.svg] || global.NGBridgeContent.getIconSvg(word.svg);
+  // Rehearse each new word before unaided listening or spelling. Checkpoints
+  // are additive so a Build 28 learner can resume without changing the score.
+  function rehearseWords(stage, step, words) {
+    const E = global.NGLearningEngineV103;
+    const index = activeSession.practiceIndex || 0;
+    const w = words[index];
+    const tokens = E.splitKanaWord(w.kana);
+    const tiles = E.shuffle(tokens);
+    let filled = 0;
+    stage.innerHTML = `<div class="v29-practice">
+      <strong>Latihan tanpa nilai · ${index+1}/${words.length}</strong>
+      <h2>Yuk, susun bareng</h2>
+      <div class="v29-example">
+        ${wordPicture(w)}
+        <div><b lang="ja">${esc(w.kana)}</b><span>${esc(w.rom)} · ${esc(w.meaning)}</span>
+          <button class="v103-btn v103-btn-soft" data-repeat>${ICO.sound} Dengar</button></div>
+      </div>
+      <p role="status">Ikuti contoh di atas. Ketuk <b>${esc(tokens[0])}</b> dulu.</p>
+      <div class="v29-bank">${tiles.map((c,i)=>`<button data-piece="${i}" lang="ja">${esc(c)}</button>`).join('')}</div>
+    </div>`;
+    const listen = () => playWordAudio(w);
+    stage.querySelector('[data-repeat]').onclick = listen;
+    listen();
+    const dock = setActionDock(index + 1 < words.length ? 'Kata selanjutnya' : 'Siap mencoba sendiri', () => {
+      activeSession.practiceIndex = index + 1;
+      E.saveSnapshot(activeSession);
+      renderCurrentStep();
+    }, {disabled:true});
+    const msg = stage.querySelector('p');
+    stage.querySelectorAll('[data-piece]').forEach((btn,i) => btn.onclick = () => {
+      if (tiles[i] !== tokens[filled]) {
+        msg.textContent = 'Coba pilih ' + tokens[filled] + ' dulu, ya.';
+        return;
+      }
+      btn.disabled = true;
+      filled++;
+      playSfx('select');
+      if (filled === tokens.length) {
+        msg.textContent = w.kana + ' berarti ' + w.meaning.toLowerCase() + '.';
+        dock.disabled = false;
+        listen();
+      } else msg.textContent = tokens.slice(0,filled).join('') + ' ＋ ' + tokens[filled] + ' …';
+    });
   }
 
   function renderVowelIntro(stage, step) {
@@ -2409,7 +2455,7 @@
           `<button data-vowel="${i}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
         <h3>Dua huruf, satu kata</h3>
         <div class="v28-words">${step.words.map((w,i) =>
-          `<button data-word="${i}">${vowelPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
+          `<button data-word="${i}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
         <p class="v28-meta">3 bagian · 4–7 menit · Progres tersimpan otomatis</p>
       </div>`;
     mountKoro(stage.querySelector('#v28Pet'), 'greet');
@@ -2417,13 +2463,13 @@
       const it = step.items[i];
       playKanaAudio(it.rom, false, it.ch);
     });
-    stage.querySelectorAll('[data-word]').forEach((b,i) => b.onclick = () => playVowels(step.words[i]));
+    stage.querySelectorAll('[data-word]').forEach((b,i) => b.onclick = () => playWordAudio(step.words[i]));
     setActionDock('Mulai menulis', nextStep);
   }
 
   function wordCue(step) {
     const w = step.word;
-    if (step.cue === 'picture') return `<div class="v28-picture" role="img" aria-label="${esc(w.meaning)}">${vowelPicture(w)}</div>`;
+    if (step.cue === 'picture') return `<div class="v28-picture" role="img" aria-label="${esc(w.meaning)}">${wordPicture(w)}</div>`;
     if (step.cue === 'meaning') return `<div class="v28-meaning">${esc(w.meaning)}</div>`;
     return `<button id="v28Hear" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button>
       <button class="ngr-link-btn" id="v28Visual">Gunakan arti kata</button>`;
@@ -2432,7 +2478,7 @@
   function bindWordCue(stage, step) {
     const hear = stage.querySelector('#v28Hear');
     if (!hear) return;
-    hear.onclick = () => playVowels(step.word);
+    hear.onclick = () => playWordAudio(step.word);
     const visual = stage.querySelector('#v28Visual');
     visual.onclick = () => {
       visual.textContent = step.word.meaning;
@@ -2515,7 +2561,7 @@
           <div class="c26-concept-examples">
             ${words.map((w, i) => `
               <button type="button" class="c26-ex-chip" data-cw-idx="${i}">
-                <span class="c26-ex-ico">${BC && BC.getIconSvg ? BC.getIconSvg(w.svg) : ''}</span>
+                <span class="c26-ex-ico">${wordPicture(w)}</span>
                 <span>
                   <div class="c26-ex-jp">${esc(w.kana)}</div>
                   <div class="c26-ex-meta">${esc(w.rom)} · ${esc(w.meaning)}</div>
@@ -2702,6 +2748,12 @@
     const isHero = step.type === 'stroke_animation' || step.type === 'guided_tracing' || step.type === 'free_writing';
     transitionStage((stage) => {
       refreshTopBar();
+      if (activeSession.mode === 'row' && (step.type === 'word_listening' || step.type === 'word_builder')) {
+        const words = activeSession.pilot28
+          ? activeSession.steps.filter(x => x.type === 'word_listening' || x.type === 'word_builder').map(x => x.word)
+          : [step.word];
+        if ((activeSession.practiceIndex || 0) < words.length) return rehearseWords(stage, step, words);
+      }
       switch (step.type) {
         case 'concept_intro': renderConceptIntro(stage, step); break;
         case 'discovery': renderDiscovery(stage, step); break;
@@ -3590,7 +3642,7 @@
     };
     const audioBtn = stage.querySelector('#ngrViAudio');
     if (audioBtn) audioBtn.onclick = playWhole;
-    if (!isMuted()) setTimeout(() => playWordAudio(w.kana, w.rom), 260);
+    if (!isMuted()) playWordAudio(w);
     const goNext = () => { playSfx('tap'); nextStep(); };
     const nextBtn = stage.querySelector('#ngrViNext');
     if (nextBtn) nextBtn.onclick = goNext;
@@ -3606,7 +3658,7 @@
       const pilot = activeSession.pilot28;
       const BC = global.NGBridgeContent;
       const iconHtml = (BC && BC.getIconSvg && step.word && step.word.svg)
-        ? `<div class="c26-wb-icon-hero" aria-hidden="true">${BC.getIconSvg(step.word.svg)}</div>`
+        ? `<div class="c26-wb-icon-hero" aria-hidden="true">${wordPicture(step.word)}</div>`
         : '';
       stage.innerHTML = `
         <div class="ngr-center">
@@ -3635,7 +3687,20 @@
           </div>
         </div>
       `;
-      if (pilot) bindWordCue(stage, step);
+      if (pilot) {
+        bindWordCue(stage, step);
+        const hint = document.createElement('button');
+        hint.className = 'ngr-link-btn';
+        hint.textContent = 'Lihat contoh (dengan bantuan)';
+        hint.onclick = () => {
+          activeSession.stepAssistUsed ||= {};
+          activeSession.stepAssistUsed[step.id] = true;
+          E.saveSnapshot(activeSession);
+          hint.textContent = step.word.kana + ' · ' + step.word.rom + ' · ' + step.word.meaning;
+          playWordAudio(step.word);
+        };
+        stage.querySelector('.v103-tile-bank').after(hint);
+      }
       else stage.querySelector('#v103WbAudio').onclick = () => playWordAudio(step.word, false);
       stage.querySelectorAll('[data-tid]').forEach(btn => {
         btn.onclick = () => {
@@ -3659,9 +3724,8 @@
         if (built === step.word.kana) {
           currentStepState.resolved = true;
           playSfx('ok');
-          if (pilot) { if (!isMuted()) playVowels(step.word); }
-          else playWordAudio(step.word, false);
-          E.recordStepResult(activeSession, step, { correct: true, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
+          playWordAudio(step.word);
+          E.recordStepResult(activeSession, step, { correct: true, assisted: !!activeSession.stepAssistUsed?.[step.id], firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
           refreshTopBar();
           showFeedback({ kind: 'ok', title: 'Susunan tepat!', detail: `${step.word.kana} (${step.word.rom}) = ${step.word.meaning}`, primaryLabel: 'Lanjut →', onPrimary: nextStep, koroMood: pickMeaningfulKoroMood('ok', 'word') });
         } else {
