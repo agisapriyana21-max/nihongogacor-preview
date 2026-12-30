@@ -518,6 +518,7 @@
   }
 
   function closeOverlay(saveProgress) {
+    transitionSeq++;
     cleanupStepResources();
     if (activeAudio) { try { activeAudio.pause(); } catch (_) {} activeAudio = null; }
     if (saveProgress && activeSession && !activeSession.completed) {
@@ -525,7 +526,7 @@
     }
     shellActive = false;
     if (rootEl) {
-      rootEl.classList.remove('is-open');
+      rootEl.classList.remove('is-open', 'v28');
       rootEl.innerHTML = '';
     }
     document.body.classList.remove('is-session-focus');
@@ -597,7 +598,11 @@
     const pillEl = rootEl.querySelector('#v105StreakPill');
 
     if (titleEl) {
-      titleEl.textContent = activeSession.title;
+      const step = activeSession.steps[activeSession.currentIndex];
+      const part = step?.subroundIndex;
+      titleEl.textContent = activeSession.pilot28 && step
+        ? (activeSession.retry ? 'Uji ulang' : (part + 1) + '/3') + ' · ' + ['Kenali & tulis','Tebak & dengar','Susun & ingat'][part]
+        : activeSession.title;
       titleEl.title = activeSession.title;
     }
     if (countEl) {
@@ -2314,7 +2319,7 @@
     });
     if (snap) {
       root.querySelector('#v103ResumeBtn').onclick = () => { playSfx('tap'); snap.entrySeen = true; startSession(snap); };
-      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(); openHub(sc); };
+      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(!!snap.pilot28); openHub(sc); };
     }
     root.querySelector('#v103PrefLeft').onchange = (e) => { E.savePrefs({ leftHanded: e.target.checked }); applyPrefsClasses(); };
     root.querySelector('#v103PrefKoro').onchange = (e) => { E.savePrefs({ hideKoro: e.target.checked }); };
@@ -2336,13 +2341,15 @@
       showNotice(E.getRowPrereqMessage(sc, rowOrIdx) || 'Selesaikan baris sebelumnya untuk membuka sesi ini.');
       return false;
     }
-    const session = E.buildRowSession(sc, rowOrIdx, opts);
+    const fresh = E.buildRowSession(sc, rowOrIdx, opts);
+    const session = (fresh.pilot28 && E.loadPilot()) || fresh;
     startSession(session);
     return true;
   }
 
   function startSession(session) {
     activeSession = session;
+    if (session.pilot28) global.NGLearningEngineV103.saveSnapshot(session);
     if (!activeSession.milestonesShown) activeSession.milestonesShown = {};
     const root = ensureRoot();
     shellActive = false;
@@ -2350,6 +2357,7 @@
     document.body.style.overflow = 'hidden';
     document.body.classList.add('is-session-focus');
     root.classList.add('is-open');
+    root.classList.toggle('v28', !!session.pilot28);
 
     const firstStep = activeSession.steps && activeSession.steps[0];
     if (firstStep && firstStep.type === 'concept_intro' && activeSession.currentIndex === 0) {
@@ -2363,7 +2371,119 @@
     }
   }
 
+  // Play both recorded morae in order, including on devices without Japanese TTS.
+  function playVowels(word) {
+    if (isMuted()) return showNotice('Nyalakan suara atau gunakan petunjuk visual.');
+    const session = activeSession;
+    const index = session.currentIndex;
+    const play = i => {
+      if (activeSession !== session || session.currentIndex !== index || !rootEl?.classList.contains('is-open')) return;
+      playKanaAudio(word.rom[i], false, word.kana[i]);
+      const clip = activeAudio;
+      if (clip && i + 1 < word.rom.length) {
+        clip.addEventListener('ended', () => {
+          if (activeAudio === clip && !isMuted()) play(i + 1);
+        }, {once:true});
+      }
+    };
+    play(0);
+  }
+
+  function vowelPicture(word) {
+    const art = {
+      up: '<svg viewBox="0 0 64 64" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 46V10M15 27L32 10L49 27"/><path opacity=".5" d="M13 55H51"/></svg>',
+      blue: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#2563eb"/><path d="M17 28Q20 19 29 17" stroke="#93c5fd" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+    };
+    return art[word.svg] || global.NGBridgeContent.getIconSvg(word.svg);
+  }
+
+  function renderVowelIntro(stage, step) {
+    stage.innerHTML = `
+      <div class="v28-intro">
+        <div class="v28-head">
+          <div><strong>HIRAGANA　/　01</strong><h2>Lima vokal pertama</h2></div>
+          <div id="v28Pet" aria-hidden="true"></div>
+        </div>
+        <p>Hiragana adalah salah satu aksara Jepang. Ketuk tiap huruf untuk mendengar bunyinya.</p>
+        <div class="v28-vowels">${step.items.map((it,i) =>
+          `<button data-vowel="${i}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
+        <h3>Dua huruf, satu kata</h3>
+        <div class="v28-words">${step.words.map((w,i) =>
+          `<button data-word="${i}">${vowelPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
+        <p class="v28-meta">3 bagian · 4–7 menit · Progres tersimpan otomatis</p>
+      </div>`;
+    mountKoro(stage.querySelector('#v28Pet'), 'greet');
+    stage.querySelectorAll('[data-vowel]').forEach((b,i) => b.onclick = () => {
+      const it = step.items[i];
+      playKanaAudio(it.rom, false, it.ch);
+    });
+    stage.querySelectorAll('[data-word]').forEach((b,i) => b.onclick = () => playVowels(step.words[i]));
+    setActionDock('Mulai menulis', nextStep);
+  }
+
+  function wordCue(step) {
+    const w = step.word;
+    if (step.cue === 'picture') return `<div class="v28-picture" role="img" aria-label="${esc(w.meaning)}">${vowelPicture(w)}</div>`;
+    if (step.cue === 'meaning') return `<div class="v28-meaning">${esc(w.meaning)}</div>`;
+    return `<button id="v28Hear" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button>
+      <button class="ngr-link-btn" id="v28Visual">Gunakan arti kata</button>`;
+  }
+
+  function bindWordCue(stage, step) {
+    const hear = stage.querySelector('#v28Hear');
+    if (!hear) return;
+    hear.onclick = () => playVowels(step.word);
+    const visual = stage.querySelector('#v28Visual');
+    visual.onclick = () => {
+      visual.textContent = step.word.meaning;
+      const prompt = stage.querySelector('.ngr-prompt');
+      prompt.textContent = step.type === 'word_listening' ? 'Pilih kata sesuai arti' : 'Susun kata sesuai arti';
+      visual.disabled = true;
+    };
+    if (isMuted()) visual.click();
+  }
+
+  function renderWordListening(stage, step) {
+    const E = global.NGLearningEngineV103;
+    stage.innerHTML = `<div class="ngr-center v28-task">
+      <h2 class="ngr-prompt">Kata mana yang kamu dengar?</h2>
+      ${wordCue(step)}
+      <div class="ngr-options">${step.options.map((w,i) =>
+        `<button class="ngr-option" lang="ja" aria-pressed="false" data-heard="${i}">${esc(w.kana)}</button>`).join('')}</div>
+    </div>`;
+    bindWordCue(stage, step);
+    const buttons = [...stage.querySelectorAll('[data-heard]')];
+    let selected;
+    const check = setActionDock('Periksa', () => {
+      if (!selected || currentStepState.resolved) return;
+      const correct = step.options[selected.dataset.heard].kana === step.word.kana;
+      E.recordStepResult(activeSession, step, { correct, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
+      selected.disabled = true;
+      selected.classList.remove('is-selected');
+      selected.classList.add(correct ? 'is-correct' : 'is-wrong');
+      selected = null;
+      check.disabled = true;
+      currentStepState.resolved = correct;
+      currentStepState.firstAttempt = false;
+      playSfx(correct ? 'ok' : 'bad');
+      showFeedback(correct
+        ? {kind:'ok', title:'Tepat!', detail:step.word.kana + ' · ' + step.word.meaning, primaryLabel:'Lanjut', onPrimary:nextStep}
+        : {kind:'bad', title:'Coba sekali lagi', detail:'Perhatikan urutan kedua bunyinya.', primaryLabel:'Coba lagi', onPrimary:() => {}});
+    }, {disabled:true});
+    buttons.forEach(b => b.onclick = () => {
+      if (currentStepState.resolved) return;
+      selected = b;
+      buttons.forEach(other => {
+        other.classList.toggle('is-selected', other === b);
+        other.setAttribute('aria-pressed', String(other === b));
+      });
+      check.disabled = false;
+      playSfx('select');
+    });
+  }
+
   function renderConceptIntro(stage, step) {
+    if (activeSession.pilot28) return renderVowelIntro(stage, step);
     const c = step.concept || { tag: 'Pengantar', title: 'Kenali Huruf Baru', paragraphs: [], tip: '' };
     const BC = global.NGBridgeContent;
     const words = step.words || [];
@@ -2488,7 +2608,7 @@
     const st = activeSession.streak;
     const isMilestone = (st === 5 || st === 10 || st === 15 || st === 20);
     const isFinalStep = (activeSession.currentIndex + 1) >= activeSession.steps.length;
-    if (isMilestone && !activeSession.milestonesShown[st]) {
+    if (!activeSession.pilot28 && isMilestone && !activeSession.milestonesShown[st]) {
       activeSession.milestonesShown[st] = true;
       if (isFinalStep) {
         // V11.3: Merge combo celebration into final Session Results (no double celebration screen)
@@ -2577,7 +2697,7 @@
     if (!activeSession) return;
     const step = activeSession.steps[activeSession.currentIndex];
     if (!step) { renderSummary(); return; }
-    currentStepState = { firstAttempt: true, resolved: false, wrongAttempts: 0 };
+    currentStepState = { firstAttempt: !activeSession.scoredSteps?.[step.id], resolved: false, wrongAttempts: 0 };
 
     const isHero = step.type === 'stroke_animation' || step.type === 'guided_tracing' || step.type === 'free_writing';
     transitionStage((stage) => {
@@ -2590,6 +2710,7 @@
         case 'stroke_animation': renderStrokeAnimation(stage, step); break;
         case 'guided_tracing': renderWritingBoard(stage, step, 'guided'); break;
         case 'free_writing': renderWritingBoard(stage, step, 'recall'); break;
+        case 'word_listening': renderWordListening(stage, step); break;
         case 'match_pairs': renderMatchPairs(stage, step); break;
         case 'memory_flip': renderMemoryFlip(stage, step); break;
         case 'vocab_intro': renderVocabIntro(stage, step); break;
@@ -2803,8 +2924,10 @@
       visFallback.onclick = () => {
         const pc = stage.querySelector('#ngrPromptCard');
         if (pc) pc.innerHTML = `<span class="romaji-big">${esc(it.rom)}</span>`;
+        stage.querySelector('.ngr-prompt').textContent = 'Pilih huruf yang tepat';
         visFallback.remove();
       };
+      if (activeSession.pilot28 && isMuted()) visFallback.click();
     }
 
     let selectedIdx = null;
@@ -2812,6 +2935,11 @@
     const ansZone = stage.querySelector('#ngrAnswerZone');
 
     function renderCheckButton() {
+      if (activeSession.pilot28) {
+        ansZone.hidden = true;
+        setActionDock('Periksa', handleCheck, {disabled:selectedIdx === null});
+        return;
+      }
       ansZone.innerHTML = `<button type="button" class="v103-btn v103-btn-primary v103-btn-wide" id="ngrCheckBtn" ${selectedIdx === null ? 'disabled' : ''}>Periksa</button>`;
       ansZone.querySelector('#ngrCheckBtn').onclick = handleCheck;
     }
@@ -3039,7 +3167,7 @@
     const total = glyphDef ? glyphDef.strokes.length : 0;
     const isGuided = mode === 'guided';
     const isStrict = !!(step.noGuide || (activeSession && (activeSession.allowHints === false || activeSession.isMasteryChallenge || activeSession.isGraduationExam)));
-    const allowSkip = !isStrict;
+    const allowSkip = !isStrict && !(activeSession.pilot28 && isGuided);
     const allowKb = !(activeSession && activeSession.isGraduationExam) && !isStrict;
     const allowHintBtn = !isStrict;
     const stepAssistMap = (activeSession && activeSession.stepAssistUsed && typeof activeSession.stepAssistUsed === 'object')
@@ -3346,6 +3474,9 @@
           }
         } else {
           currentStepState.firstAttempt = false;
+          if (activeSession.pilot28) {
+            E.recordStepResult(activeSession, step, {correct:false, kanaChars:[a.dataset.k, k]});
+          }
           busy = true;
           a.classList.add('is-wrong');
           b.classList.add('is-wrong');
@@ -3472,22 +3603,25 @@
 
     function renderWB() {
       const ready = chosen.length === step.targetTokens.length;
+      const pilot = activeSession.pilot28;
       const BC = global.NGBridgeContent;
       const iconHtml = (BC && BC.getIconSvg && step.word && step.word.svg)
         ? `<div class="c26-wb-icon-hero" aria-hidden="true">${BC.getIconSvg(step.word.svg)}</div>`
         : '';
       stage.innerHTML = `
         <div class="ngr-center">
-          <div class="ngr-eyebrow">Susun Kata</div>
+          ${pilot ? `<h2 class="ngr-prompt">Susun kata ${step.cue === 'audio' ? 'yang kamu dengar' : step.cue === 'picture' ? 'sesuai gambar' : 'sesuai arti'}</h2>
+            <div class="v28-task">${wordCue(step)}</div>` : `<div class="ngr-eyebrow">Susun Kata</div>
           ${iconHtml}
           <h2 class="ngr-prompt">${esc(step.word.meaning)} <span style="color:var(--accent);">(${esc(step.word.rom)})</span></h2>
           <div class="ngr-audio-row" style="margin-top:10px;">
             <button type="button" class="v103-btn v103-btn-mint" id="v103WbAudio">${ICO.sound}<span>Dengar Kata</span></button>
           </div>
+          `}
           <div class="v103-slots">
             ${step.targetTokens.map((_, idx) => {
               const c = chosen[idx];
-              return `<button type="button" class="v103-slot ${c ? 'is-filled' : ''}" data-slot="${idx}">${c ? esc(c.ch) : ''}</button>`;
+              return `<button type="button" class="v103-slot ${c ? 'is-filled' : ''}" aria-label="Posisi ${idx+1} ${c ? esc(c.ch) : 'kosong'}" data-slot="${idx}">${c ? esc(c.ch) : ''}</button>`;
             }).join('')}
           </div>
           <div class="v103-tile-bank">
@@ -3501,7 +3635,8 @@
           </div>
         </div>
       `;
-      stage.querySelector('#v103WbAudio').onclick = () => playWordAudio(step.word, false);
+      if (pilot) bindWordCue(stage, step);
+      else stage.querySelector('#v103WbAudio').onclick = () => playWordAudio(step.word, false);
       stage.querySelectorAll('[data-tid]').forEach(btn => {
         btn.onclick = () => {
           if (currentStepState.resolved || chosen.length >= step.targetTokens.length) return;
@@ -3516,21 +3651,26 @@
           if (chosen[idx]) { playSfx('tap'); chosen.splice(idx, 1); renderWB(); }
         };
       });
-      stage.querySelector('#ngrWbCheck').onclick = () => {
+      const check = pilot ? setActionDock('Periksa', null, {disabled:!ready}) : stage.querySelector('#ngrWbCheck');
+      if (pilot) stage.querySelector('#ngrWbZone').hidden = true;
+      check.onclick = () => {
+        if (currentStepState.resolved || !ready) return;
         const built = chosen.map(c => c.ch).join('');
         if (built === step.word.kana) {
           currentStepState.resolved = true;
           playSfx('ok');
-          playWordAudio(step.word, false);
+          if (pilot) { if (!isMuted()) playVowels(step.word); }
+          else playWordAudio(step.word, false);
           E.recordStepResult(activeSession, step, { correct: true, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
           refreshTopBar();
           showFeedback({ kind: 'ok', title: 'Susunan tepat!', detail: `${step.word.kana} (${step.word.rom}) = ${step.word.meaning}`, primaryLabel: 'Lanjut →', onPrimary: nextStep, koroMood: pickMeaningfulKoroMood('ok', 'word') });
         } else {
           playSfx('bad');
           currentStepState.firstAttempt = false;
+          if (pilot) E.recordStepResult(activeSession, step, {correct:false, kanaChars:step.targetTokens});
           chosen.length = 0;
           renderWB();
-          showFeedback({ kind: 'bad', title: 'Urutan belum pas', detail: 'Coba susun ulang keping hurufnya.', primaryLabel: 'Coba Lagi', onPrimary: renderWB });
+          showFeedback({ kind: 'bad', title: 'Urutan belum pas', detail: pilot ? 'Mulai dengan ' + step.targetTokens[0] + ', lalu pilih huruf kedua.' : 'Coba susun ulang keping hurufnya.', primaryLabel: 'Coba Lagi', onPrimary: renderWB });
         }
       };
     }
@@ -3754,7 +3894,7 @@
 
     // Persist to PHP/MySQL backend (idempotent by sessionId); review modes never inflate/overwrite masteredChars
     if (typeof global.completeGuidedSessionSaveV103 === 'function') {
-      const masteredToPersist = isAnyReviewMode ? [] : summary.masteredChars;
+      const masteredToPersist = isAnyReviewMode || (activeSession.pilot28 && !summary.passed) ? [] : summary.masteredChars;
       global.completeGuidedSessionSaveV103(masteredToPersist, summary.expEarned, activeSession.script, activeSession.sessionId);
     }
     if (typeof global.renderHomeShibaWidget === 'function') {
@@ -3776,7 +3916,10 @@
           : summary.accuracy >= 95
             ? 'Luar Biasa Mahir!'
             : 'Hebat! Kamu Lulus!';
-    const tierSub = !summary.passed
+    const needsReview = activeSession.pilot28 && summary.passed && !E.isRowUnlocked(activeSession.script, nextRowIdx);
+    const tierSub = activeSession.pilot28 && !summary.passed
+      ? summary.firstAttemptCorrect + '/10 tepat pertama. Target 8/10 tanpa melewati soal. Latih lagi ' + (activeSession.weak || []).join(' ') + '.'
+      : !summary.passed
       ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
       : `おつかれさま！ ${summary.firstAttemptCorrect}/${summary.firstAttemptTotal} tepat pertama · ${mm}:${ss}`;
 
@@ -3844,7 +3987,7 @@
               <div class="c27-cel-actions">
                 ${summary.passed
                   ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
-                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">ULANGI SESI INI</button>
+                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${activeSession.pilot28 ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
                      <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
               </div>
             </div>
@@ -3895,7 +4038,11 @@
           const goScreen2 = stage.querySelector('#c27NextCelBtn');
           if (goScreen2) goScreen2.onclick = () => { playSfx('tap'); renderCelScreen(1); };
           const retryBtn = stage.querySelector('#v105RetryRowBtn');
-          if (retryBtn) retryBtn.onclick = () => { playSfx('tap'); open(activeSession.script, activeSession.rowIdx); };
+          if (retryBtn) retryBtn.onclick = () => {
+            playSfx('tap');
+            if (activeSession.pilot28) startSession(E.buildRowSession('hiragana', 'a', {weak:activeSession.weak || []}));
+            else open(activeSession.script, activeSession.rowIdx);
+          };
           const dashBtn = stage.querySelector('#v103DoneDashBtn');
           if (dashBtn) dashBtn.onclick = () => {
             closeOverlay(false);
@@ -3951,14 +4098,18 @@
             <p class="c27-cel-sub">${unlockedNextLabel ? `Pelajaran berikutnya <strong>${esc(unlockedNextLabel)}</strong> sekarang sudah bisa kamu buka!` : 'Progres belajarmu tersimpan rapi. Siap lanjut latihan berikutnya?'}</p>
             <div class="c27-cel-actions">
               ${nextRowIdx !== null
-                ? `<button type="button" class="c27-cel-cta" id="v103NextRowBtn">LANJUT KE POS BERIKUTNYA →</button>`
+                ? `<button type="button" class="c27-cel-cta" id="v103NextRowBtn">${needsReview ? 'MULAI ULASAN あ〜お' : 'LANJUT KE POS BERIKUTNYA →'}</button>`
                 : ''}
               <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta Belajar</button>
             </div>
           </div>
         `;
         const nextBtn = stage.querySelector('#v103NextRowBtn');
-        if (nextBtn) nextBtn.onclick = () => { playSfx('tap'); open(activeSession.script, nextRowIdx); };
+        if (nextBtn) nextBtn.onclick = () => {
+          playSfx('tap');
+          if (needsReview) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', 'a');
+          else open(activeSession.script, nextRowIdx);
+        };
         stage.querySelector('#v103DoneDashBtn').onclick = () => {
           playSfx('tap');
           closeOverlay(false);

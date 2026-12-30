@@ -222,6 +222,7 @@
     if (!rail) return;
 
     const E = global.NGLearningEngineV103;
+    if (['hiragana','katakana'].includes(activeStage) && E?.dailySessions) prog = E.dailySessions();
     let dueCount = 10;
     try {
       const info = global.NGN5V130 && global.NGN5V130.trailInfo ? global.NGN5V130.trailInfo() : null;
@@ -382,9 +383,14 @@
         else if (it.type === 'unit_review') { glyph = '★'; title = 'Ujian Unit ' + (it.chapterNum || ''); }
         else if (it.type === 'row_review' || it.type === 'review') { glyph = '↻'; title = it.type === 'row_review' ? 'Ulasan ' + (first || '') : (it.title || 'Ulasan'); }
 
+        const pilot = !z && kind === 'lesson' && it.row?.id === 'a';
+        const saved = pilot && E.loadPilot();
+        const part = saved ? saved.steps[saved.currentIndex].subroundIndex : 0;
+        if (pilot) sub = saved ? 'Langkah ' + (saved.currentIndex + 1) + ' dari ' + saved.steps.length
+          : '3 bagian · 16 langkah · 4–7 menit';
         const done = !!(it.claimed || it.passed || it.status === 'mastery' || it.status === 'completed');
         curSec.nodes.push({
-          raw: it,
+          raw: it, pilot, part, resume: !!saved,
           kind,
           glyph,
           title,
@@ -555,6 +561,7 @@
       ctaLabel = 'Latih Lagi (+10 XP)';
     }
 
+    if (nodeObj.pilot) ctaLabel = nodeObj.resume ? 'Lanjutkan latihan' : nodeObj.done ? 'Latih lagi' : 'Mulai belajar';
     if (!isLocked && nodeObj.kind === 'lesson' && nodeObj.done) {
       secBtn = `<button type="button" class="c26-pop-sec" data-pop-act="mini">Latihan Cepat Huruf Ini</button>`;
     }
@@ -751,11 +758,14 @@
         sectionsHtml += `
           <div class="c26-node-row">
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
-              ${nd.isCurrent ? `<div class="c26-bubble-tag">${safe(nd.title)}</div>` : ''}
+              ${nd.isCurrent ? `<div class="c26-bubble-tag">${nd.pilot ? (nd.resume ? 'Lanjut' : 'Mulai') : safe(nd.title)}</div>` : ''}
               <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-label="${safe(nd.title)}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
-              <div class="c26-node-title">${safe(nd.title)}</div>
+              <div class="c26-node-title">${safe(nd.title)}
+                ${nd.pilot ? `<span class="v28-parts" aria-label="Bagian ${nd.part+1} dari 3">${[0,1,2].map(i =>
+                  `<i class="${(nd.done && !nd.resume) || i < nd.part ? 'done' : i === nd.part ? 'now' : ''}"></i>`).join('')}</span>` : ''}
+              </div>
               ${showPet ? `<div class="c26-path-pet ${petSide}" data-c26-pet="1" title="Sapa teman belajarmu!">${getActivePetSVG('c27_' + myIdx)}</div>` : ''}
             </div>
           </div>
@@ -941,7 +951,10 @@
   if (scrollerEl) {
     scrollerEl.addEventListener('scroll', () => { if (popoverWrap) closePopover(); }, { passive: true });
   }
-  window.addEventListener('scroll', () => { if (popoverWrap) closePopover(); }, { passive: true });
+  // Android phone layout scrolls the body, while tablets scroll the center column.
+  window.addEventListener('scroll', (event) => {
+    if (popoverWrap && (event.target === window || !popoverWrap.contains(event.target))) closePopover();
+  }, { passive: true, capture: true });
   window.addEventListener('resize', () => { if (popoverWrap) closePopover(); }, { passive: true });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closePopover();

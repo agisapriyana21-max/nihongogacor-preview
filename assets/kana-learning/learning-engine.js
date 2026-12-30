@@ -381,6 +381,44 @@
       }
     }
 
+    // Build 28 pilot. All five vowels are independently tested, even before
+    // counting the matching board and the four vocabulary tasks.
+    if (sc === 'hiragana' && row.id === 'a' && (!options.mode || options.mode === 'row')) {
+      const vocab = [
+        { kana: 'あい', rom: 'ai', meaning: 'Cinta', svg: 'heart' },
+        { kana: 'いえ', rom: 'ie', meaning: 'Rumah', svg: 'house' },
+        { kana: 'うえ', rom: 'ue', meaning: 'Atas', svg: 'up' },
+        { kana: 'あお', rom: 'ao', meaning: 'Biru', svg: 'blue' }
+      ];
+      const retry = Array.isArray(options.weak);
+      const weak = new Set(options.weak || []);
+      const order = shuffle(focusItems, rng).sort((a,b) => Number(weak.has(b.ch)) - Number(weak.has(a.ch)));
+      if (retry) steps.length = 0;
+      else {
+        steps[0].words = vocab;
+        focusItems.forEach((it,i) => pushTrace(it, 'vowel_' + i, 0, 'Kenali & tulis'));
+      }
+      pushKanaQuiz(order[0], 'read', 1, 'Kenali bunyi', 'kana_to_romaji');
+      pushKanaQuiz(order[1], 'pick', 1, 'Kenali bunyi', 'romaji_to_kana');
+      pushSoundQuiz(order[2], 'hear', 1, 'Kenali bunyi');
+      const task = { scored: true, independent: true, subroundTotal: 3 };
+      steps.push({ ...task, id: 'pairs', type: 'match_pairs', modality: 'read',
+        subroundIndex: 1, items: focusItems });
+      const [heard, picture, audio, meaning] = shuffle(vocab, rng);
+      steps.push({ ...task, id: 'hear_word', type: 'word_listening', modality: 'listen',
+        subroundIndex: 1, word: heard, options: shuffle(vocab, rng), targetTokens: [...heard.kana] });
+      [picture, audio, meaning].forEach((word,i) => {
+        steps.push({ ...task, id: 'build_' + i, type: 'word_builder', modality: 'spelling',
+          subroundIndex: 2, cue: ['picture','audio','meaning'][i], word,
+          ...buildWordTiles(word.kana, focusItems.map(it => it.ch), rng) });
+      });
+      order.slice(3).forEach((item,i) => steps.push({ ...task, id: 'recall_' + i,
+        type: 'free_writing', modality: 'write', subroundIndex: 2, item }));
+      const session = makeSessionBase({ script: sc, mode: 'row', rowIdx: row.idx,
+        rowId: row.id, title: 'あ〜お · Vokal dasar', items: focusItems, steps });
+      return { ...session, pilot28: true, retry, entrySeen: retry };
+    }
+
     if (pattern === 0) {
       // Pattern A (e.g. Baris A あ〜お): Bunpo Classic Trace-First -> Quick 2x2 Quiz -> Word Builder -> Match Pairs
       focusItems.forEach((it, idx) => pushTrace(it, 'p0_' + idx, 0, 'Ronde 1 · Tulis Huruf'));
@@ -716,6 +754,11 @@
     if (!session.recordedEvents) session.recordedEvents = {};
 
     const firstScoringForStep = !!(step.scored && !session.scoredSteps[step.id]);
+    if (session.pilot28 && !step.scored) return;
+    if (session.pilot28 && isSkipped && !firstScoringForStep) {
+      // A rejected stroke already used the first attempt, but skipping still blocks a pass.
+      session.skippedCount += 1;
+    }
     if (firstScoringForStep) {
       session.scoredSteps[step.id] = true;
       session.firstAttemptTotal = (Number(session.firstAttemptTotal) || 0) + 1;
@@ -723,6 +766,10 @@
       if (isAssisted) session.assistedCount = (Number(session.assistedCount) || 0) + 1;
       if (isCorrect && isFirst && !isSkipped && !isAssisted) {
         session.firstAttemptCorrect = (Number(session.firstAttemptCorrect) || 0) + 1;
+      }
+      if (session.pilot28 && (!isCorrect || !isFirst || isAssisted || isSkipped)) {
+        const targets = out.kanaChars || step.targetTokens || [step.item?.ch];
+        session.weak = [...new Set([...(session.weak || []), ...targets.filter(Boolean)])];
       }
       // Track completed subrounds cleanly
       if (typeof step.subroundIndex === 'number') {
@@ -782,6 +829,7 @@
       }
     }
 
+    if (session.pilot28 && firstScoringForStep) saveSnapshot(session);
     if (!session.recoveryInserted && session.missedQueue.length > 0) {
       const cpIdx = session.steps.findIndex(s => s.type === 'mini_checkpoint');
       if (cpIdx > session.currentIndex) {
@@ -834,7 +882,8 @@
     const exactRatioPass = session.firstAttemptTotal > 0
       ? (100 * session.firstAttemptCorrect >= effThreshold * session.firstAttemptTotal)
       : true;
-    const passed = (isMastery || isUnitReview || isRowReview)
+    const complete = !session.pilot28 || session.firstAttemptTotal === 10;
+    const passed = !complete ? false : (isMastery || isUnitReview || isRowReview)
       ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
       : (exactRatioPass && skippedCount === 0);
     // On passing a streamlined row lesson, credit all target chars in this row as practiced/mastered
@@ -880,7 +929,27 @@
   }
 
   // ==================== PAUSE / RESUME SNAPSHOT (SCOPED) ====================
+  // A separate checkpoint survives other practice sessions and is scoped to this learner.
+  const pilotKey = () => scopedKey('ng_v28_vowels');
+  function loadPilot() {
+    const s = lsGet(pilotKey(), null);
+    return s?.pilot28 && !s.completed && s.steps?.[s.currentIndex] ? s : null;
+  }
+
+  function dailySessions(id) {
+    const day = new Date().toDateString();
+    const key = scopedKey('ng_v28_daily');
+    const prev = lsGet(key, null);
+    const ids = prev?.day === day ? prev.ids : [];
+    if (id && !ids.includes(id)) {
+      ids.push(id);
+      lsSet(key, {day, ids});
+    }
+    return {done: ids.length, total: 3, unit: 'sesi kana', pct: Math.min(100, Math.round(ids.length * 100 / 3))};
+  }
+
   function saveSnapshot(session) {
+    if (session?.pilot28 && !session.completed) lsSet(pilotKey(), session);
     if (!session || session.completed) { clearSnapshot(); return; }
     lsSet(scopedKey(SNAPSHOT_KEY), { savedAt: Date.now(), session });
   }
@@ -890,7 +959,8 @@
     if (Date.now() - (wrap.savedAt || 0) > 86400000) { clearSnapshot(); return null; }
     return wrap.session;
   }
-  function clearSnapshot() {
+  function clearSnapshot(discardPilot = false) {
+    if (discardPilot) lsDel(pilotKey());
     lsDel(scopedKey(SNAPSHOT_KEY));
   }
 
@@ -946,6 +1016,8 @@
       expEarned: summary ? summary.expEarned : 35,
       masteredChars: summary ? summary.masteredChars : []
     };
+    if (session.pilot28) lsDel(pilotKey());
+    if (summary?.passed) dailySessions(sid);
     markAwarded(sid, result);
     clearSnapshot();
     return result;
@@ -2247,7 +2319,7 @@
     buildMistakeRetrySession,
     recordStepResult,
     computeSessionSummary,
-    saveSnapshot,
+    loadPilot, dailySessions, saveSnapshot,
     loadSnapshot,
     clearSnapshot,
     awardSessionOnce,

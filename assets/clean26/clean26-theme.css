@@ -2057,3 +2057,59 @@ body.is-session-focus #homeRightRail * {
   animation: c27SpinPop 560ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
 }
 
+
+/* Build 28 · Hiragana vowels */
+.v28-parts { display:flex; gap:4px; margin:6px auto 0; justify-content:center }
+.v28-parts i { width:13px; height:5px; border-radius:8px; background:var(--line-strong) }
+.v28-parts .now { background:var(--accent) }
+.v28-parts .done { background:#16a34a }
+#ngV103WorkshopOverlay.v28 [hidden] { display:none!important }
+#ngV103WorkshopOverlay.v28 .ngf-action-dock { background:var(--bg); border:none; box-shadow:none }
+#ngV103WorkshopOverlay.v28 .ngf-dock-inner { max-width:520px }
+.v28-intro { width:min(100%,520px); margin:auto; text-align:left; color:var(--ink) }
+.v28-head { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.v28-head strong { color:var(--accent); letter-spacing:.1em; font-size:12px; font-weight:850 }
+.v28-head h2 { font-size:clamp(22px,4.9vw,32px); letter-spacing:-.045em; line-height:1.25; margin:5px 0 }
+#v28Pet { width:clamp(66px,18vw,92px); flex:none }
+#v28Pet svg { width:100%; height:auto }
+.v28-intro p { color:var(--muted); font-size:15px; line-height:1.6; margin:10px 0 20px }
+.v28-intro h3 { margin:26px 0 12px; font-size:17px; letter-spacing:-.02em }
+.v28-vowels,.v28-words { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(6px,1.6vw,12px) }
+.v28-intro button { font:inherit; cursor:pointer; border:1.5px solid var(--line-strong); border-radius:16px; background:var(--surface); color:var(--ink); box-shadow:0 3px var(--line-strong); min-width:0; padding:12px 2px; touch-action:manipulation }
+.v28-intro button:active { transform:translateY(2px); box-shadow:none }
+.v28-intro button:is(:hover,:focus-visible) { border-color:var(--accent) }
+.v28-vowels button { color:var(--accent); font-size:15px; font-weight:800 }
+.v28-intro b { font:700 clamp(27px,7.6vw,40px)/1.35 "Noto Sans JP",sans-serif; color:var(--ink); display:block }
+.v28-words { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.v28-words button { display:flex; align-items:center; text-align:left; gap:clamp(4px,1vw,12px); padding:12px clamp(6px,1.4vw,14px) }
+.v28-words svg:first-child { width:clamp(30px,8vw,46px); flex:none }
+.v28-words svg:last-child { margin-left:auto; width:17px; color:var(--muted) }
+.v28-words b { font-size:22px }
+.v28-words small { display:block; color:var(--muted); font-size:13px; font-weight:600 }
+.v28-intro .v28-meta { text-align:center; font-size:12px; margin:24px 0 0 }
+.v28-task { display:flex; align-items:center; flex-direction:column; gap:12px; margin:16px auto }
+.v28-picture { width:108px }
+.v28-meaning { font-size:34px; font-weight:800; color:var(--accent) }
+#ngV103WorkshopOverlay.v28 .ngr-match-grid { width:min(100%,420px); margin:18px auto; display:grid; grid-template-columns:1fr 1fr; gap:20px }
+#ngV103WorkshopOverlay.v28 .ngr-match-col { display:grid; gap:10px }
+#ngV103WorkshopOverlay.v28 .ngr-match-col button { min-height:clamp(48px,8dvh,68px); padding:4px; height:auto }
+#ngV103WorkshopOverlay.v28 .v103-tile-bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:min(100%,400px); margin:24px auto; gap:8px }
+#ngV103WorkshopOverlay.v28 .v103-tile { min-width:0; width:100%; padding:0; font-size:28px }
+@media(max-width:360px) { .v28-words svg:last-child { display:none } }
+@media(prefers-reduced-motion:reduce) { #ngV103WorkshopOverlay.v28 * { animation:none!important; transition:none!important } }
+#onboardingScreen.hidden { display:none!important }
+.v28-intro h2,.v28-intro h3 { font-weight:800 }
+#ngV103WorkshopOverlay.v28 .v28-task .ngr-options { width:min(100%,420px) }
+#ngV103WorkshopOverlay.v28 [data-heard] { min-height:72px; font-size:28px }
+#ngV103WorkshopOverlay.v28 .ngr-center.v28-task { width:min(100%,520px) }
+#ngV103WorkshopOverlay.v28 {
+  --v103-board-bg:var(--surface);
+  --v103-surface:var(--surface);
+  --v103-surface-2:var(--bg);
+  --v103-line:var(--line);
+  --v103-line-strong:var(--line-strong);
+  --v103-ink:var(--ink);
+  --v103-muted:var(--muted);
+}
+[data-theme="dark"] #ngV103WorkshopOverlay.v28 .v105-stroke-ghost { stroke:#526782 }
+[data-theme="dark"] #ngV103WorkshopOverlay.v28 .v105-stroke-active-guide { stroke:#22886e }
