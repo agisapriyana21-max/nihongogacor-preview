@@ -94,16 +94,16 @@
     const isComplex = profile === 'loop' || profile === 'complex';
     if (isFree) {
       return {
-        minLenRatio: isShort ? 0.30 : 0.44,
-        maxLenRatio: isShort ? 2.80 : 1.72,
-        maxStartDist: isShort ? 0.28 : 0.23,
-        maxEndDist: isShort ? 0.28 : 0.22,
-        maxFwdPair: isShort ? 0.24 : 0.145,
-        maxMeanDist: isShort ? 0.165 : (isComplex ? 0.135 : 0.125),
-        maxP90Dist: isShort ? 0.26 : (isComplex ? 0.24 : 0.22),
-        minCoverage: isShort ? 0.58 : 0.68,
-        coverageRadius: isShort ? 0.19 : 0.165,
-        minMonoScore: isShort ? 0.48 : (isComplex ? 0.55 : 0.62)
+        minLenRatio: isShort ? 0.28 : 0.38,
+        maxLenRatio: isShort ? 3.00 : 1.95,
+        maxStartDist: isShort ? 0.36 : 0.34,
+        maxEndDist: isShort ? 0.38 : 0.35,
+        maxFwdPair: isShort ? 0.32 : 0.26,
+        maxMeanDist: isShort ? 0.22 : (isComplex ? 0.21 : 0.19),
+        maxP90Dist: isShort ? 0.36 : (isComplex ? 0.35 : 0.32),
+        minCoverage: isShort ? 0.48 : 0.50,
+        coverageRadius: isShort ? 0.25 : 0.24,
+        minMonoScore: isShort ? 0.38 : (isComplex ? 0.40 : 0.46)
       };
     }
     return {

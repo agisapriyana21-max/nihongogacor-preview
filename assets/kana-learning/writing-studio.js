@@ -605,22 +605,63 @@
       notifyState();
     }
 
-    function clientToSvg(e) {
-      const m = svg.getScreenCTM();
-      if (!m) return null;
-      try {
-        const inv = m.inverse();
-        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(inv);
-        if (!Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return null;
-        return { x: pt.x, y: pt.y };
-      } catch (_) {
-        return null;
+    let cachedRect = null;
+    let rawPathStr = '';
+    let lastRenderedIdx = 0;
+
+    function refreshBoardMetrics() {
+      const r = svg.getBoundingClientRect();
+      if (!r || r.width < 10 || r.height < 10) {
+        cachedRect = null;
+        return;
       }
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      const vw = (vb && vb.width > 0) ? vb.width : (glyph.cells === 2 ? 1800 : 1000);
+      const vh = (vb && vb.height > 0) ? vb.height : 1000;
+      cachedRect = { left: r.left, top: r.top, sx: vw / r.width, sy: vh / r.height };
+    }
+
+    function clientToSvg(e) {
+      if (!cachedRect) refreshBoardMetrics();
+      if (!cachedRect) return null;
+      const x = (e.clientX - cachedRect.left) * cachedRect.sx;
+      const y = (e.clientY - cachedRect.top) * cachedRect.sy;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return { x, y };
     }
 
     function flushRawDraw() {
       drawQueued = false;
-      rawActivePath.setAttribute('d', ptsToQuadraticPath(currentPts));
+      const n = currentPts.length;
+      if (n === 0) {
+        rawActivePath.setAttribute('d', '');
+        rawPathStr = '';
+        lastRenderedIdx = 0;
+        return;
+      }
+      if (lastRenderedIdx === 0) {
+        rawPathStr = `M ${currentPts[0].x.toFixed(1)} ${currentPts[0].y.toFixed(1)}`;
+        if (n === 1) {
+          rawActivePath.setAttribute('d', rawPathStr + ' l 0.1 0.1');
+          lastRenderedIdx = 1;
+          return;
+        }
+        lastRenderedIdx = 1;
+      }
+      let chunk = '';
+      for (let i = lastRenderedIdx; i < n; i++) {
+        const prev = currentPts[i - 1];
+        const cur = currentPts[i];
+        const mx = ((prev.x + cur.x) * 0.5).toFixed(1);
+        const my = ((prev.y + cur.y) * 0.5).toFixed(1);
+        chunk += ` Q ${prev.x.toFixed(1)} ${prev.y.toFixed(1)} ${mx} ${my}`;
+      }
+      if (chunk) {
+        rawPathStr += chunk;
+        lastRenderedIdx = n;
+        const tail = currentPts[n - 1];
+        rawActivePath.setAttribute('d', `${rawPathStr} L ${tail.x.toFixed(1)} ${tail.y.toFixed(1)}`);
+      }
     }
 
     function fadeOutRejectedRaw() {
@@ -694,10 +735,13 @@
       rawActivePath.classList.remove('is-bad');
       rawActivePath.style.opacity = '';
 
+      refreshBoardMetrics();
       const p = clientToSvg(e);
       if (!p) return;
       activePointerId = e.pointerId;
       currentPts = [p];
+      rawPathStr = '';
+      lastRenderedIdx = 0;
       try { svg.setPointerCapture(e.pointerId); } catch (_) {}
       flushRawDraw();
     }
@@ -709,7 +753,7 @@
       const list = samples && samples.length ? samples : [e];
       for (const ev of list) {
         const p = clientToSvg(ev);
-        if (p && (!currentPts.length || distPt(currentPts[currentPts.length - 1], p) > 2.2)) {
+        if (p && (!currentPts.length || distPt(currentPts[currentPts.length - 1], p) > 4.5)) {
           currentPts.push(p);
         }
       }
@@ -732,6 +776,8 @@
 
       const drawn = currentPts.slice();
       currentPts = [];
+      rawPathStr = '';
+      lastRenderedIdx = 0;
 
       if (isRecall) {
         if (polylineLength(drawn) < 20) {

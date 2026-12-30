@@ -833,18 +833,16 @@
     const effThreshold = (isUnitReview || isRowReview) ? 85 : passThreshold;
     const exactRatioPass = session.firstAttemptTotal > 0
       ? (100 * session.firstAttemptCorrect >= effThreshold * session.firstAttemptTotal)
-      : false;
-    const writableTargets = (session.items || []).filter(it => it && it.hasStrokes);
-    const writtenIndependently = writableTargets.filter(it => {
-      const ev = session.perKanaEvidence && normalizeEvidenceObj(session.perKanaEvidence[it.ch]);
-      return ev && ev.writeIndependent >= 1 && ev.skipped === 0;
-    });
-    const fullRowCoverage = writableTargets.length === 0 || writtenIndependently.length >= writableTargets.length;
+      : true;
     const passed = (isMastery || isUnitReview || isRowReview)
       ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
-      : isRowMiniReview
-        ? (exactRatioPass && skippedCount === 0)
-        : (exactRatioPass && skippedCount === 0 && masteredChars.length >= Math.max(1, (session.items || []).length) && fullRowCoverage);
+      : (exactRatioPass && skippedCount === 0);
+    // On passing a streamlined row lesson, credit all target chars in this row as practiced/mastered
+    if (passed && !isMastery && !isUnitReview && !isRowReview && !isRowMiniReview) {
+      for (const it of session.items || []) {
+        if (it && it.ch && !masteredChars.includes(it.ch)) masteredChars.push(it.ch);
+      }
+    }
     const badgeTier = !passed ? 'retry' : (acc === 100 ? 'perfect' : (acc >= 95 ? 'mahir' : 'passed'));
     let unlockReason = '';
     if (!passed) {
@@ -857,7 +855,7 @@
           : isMastery
             ? `Tantangan Lompat butuh minimal ${passThreshold}% tanpa bantuan (hasilmu ${acc}%). Yuk lanjutkan dari pos aktif dulu!`
             : `Akurasi percobaan pertama perlu minimal ${passThreshold}% untuk membuka pelajaran berikutnya.`;
-      else unlockReason = 'Perkuat huruf yang belum dikuasai mandiri untuk membuka pelajaran berikutnya.';
+      else unlockReason = 'Ulangi sekali lagi untuk membuka pelajaran berikutnya.';
     }
     const finalExp = isMastery
       ? (passed ? 45 : 15)

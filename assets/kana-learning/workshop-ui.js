@@ -528,9 +528,13 @@
       rootEl.classList.remove('is-open');
       rootEl.innerHTML = '';
     }
+    document.body.classList.remove('is-session-focus');
     document.body.style.overflow = '';
     if (typeof global.renderHomeGuidedPath === 'function') {
       try { global.renderHomeGuidedPath(); } catch (_) {}
+    }
+    if (global.NGTrail && typeof global.NGTrail.render === 'function') {
+      try { global.NGTrail.render(); } catch (_) {}
     }
   }
 
@@ -2344,6 +2348,7 @@
     shellActive = false;
     applyPrefsClasses();
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('is-session-focus');
     root.classList.add('is-open');
 
     const firstStep = activeSession.steps && activeSession.steps[0];
@@ -3756,118 +3761,214 @@
       try { global.renderHomeShibaWidget(); } catch (_) {}
     }
 
+    const streakDays = (global.NGBridgeContent && typeof global.NGBridgeContent.touchStreak === 'function')
+      ? global.NGBridgeContent.touchStreak()
+      : 1;
     const mm = Math.floor(summary.elapsedSec / 60);
     const ss = String(summary.elapsedSec % 60).padStart(2, '0');
-    const circum = 2 * Math.PI * 43;
-    const targetOffset = circum * (1 - summary.accuracy / 100);
-    const kobanText = isMasteryChallenge
-      ? (summary.passed ? 'Placement Mastery' : 'Perlu ≥ 90%')
-      : (reward.kobanAdded > 0
-        ? `+${reward.kobanAdded} Koban`
-        : (summary.passed ? `Cap harian (${reward.daily}/${reward.cap})` : 'Lulus ≥ 80% untuk Koban'));
-    const tierBadge = !summary.passed ? '' : (
-      isMasteryChallenge ? '⚡ Tantangan Lompat Lulus (≥90%)' :
-      activeSession.mode === 'unit_review' ? '印 Cap Unit Lulus (≥85%)' :
-      summary.badgeTier === 'perfect' ? '✦ Sempurna 100%' :
-      summary.badgeTier === 'mahir' ? '★ Mahir (≥95%)' : '✓ Lulus (≥80%)'
-    );
+    const kobanNum = reward.kobanAdded > 0 ? `+${reward.kobanAdded}` : (summary.passed ? '✓' : '0');
+    const tierTitle = !summary.passed
+      ? 'Sedikit lagi berhasil!'
+      : isGrad
+        ? 'Selamat Wisuda!'
+        : summary.accuracy === 100
+          ? 'Sempurna 100%!'
+          : summary.accuracy >= 95
+            ? 'Luar Biasa Mahir!'
+            : 'Hebat! Kamu Lulus!';
+    const tierSub = !summary.passed
+      ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
+      : `おつかれさま！ ${summary.firstAttemptCorrect}/${summary.firstAttemptTotal} tepat pertama · ${mm}:${ss}`;
 
-    transitionStage((stage) => {
-      refreshTopBar('Selesai', 100);
-      stage.innerHTML = `
-        <div class="ngr-results">
-          <div class="ngr-center">
-            <div class="ngr-celebration">
-              ${summary.passed ? renderSparks() : ''}
-              <div class="ngr-hero-koro" id="ngrSumKoro" role="button" tabindex="0" aria-label="Sapa Koro"></div>
-            </div>
-            ${activeSession.mergedCombo ? `<div class="ngr-combo-merged-pill">🔥 Combo ${activeSession.mergedCombo}× Beruntun!</div>` : ''}
-            ${summary.passed ? `<div class="ngr-paw-stamp ngr-badge-tier is-${summary.badgeTier || 'passed'}">${isGrad ? ICO.crown : ICO.check}<span>${isGrad ? 'Wisuda Kana Lulus!' : tierBadge}</span></div>` : ''}
-            <h1 class="ngr-h1">${summary.passed ? (isGrad ? 'Selamat Wisuda!' : 'Sesi selesai!') : 'Hampir terbuka!'}</h1>
-            <p class="ngr-sub">${summary.passed ? 'おつかれさま！ Progresmu tersimpan rapi.' : 'Sedikit lagi! Ulangi sekali lagi untuk membuka baris berikutnya.'}</p>
-          </div>
-          <div class="ngr-center">
-            <div class="ngr-ring-wrap" aria-label="Akurasi pertama ${summary.accuracy}%">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="43" fill="none" stroke="var(--v103-surface-3)" stroke-width="9"/>
-                <circle id="ngrResRing" cx="50" cy="50" r="43" fill="none" stroke="${summary.passed ? 'var(--v103-matcha)' : 'var(--v103-gold)'}" stroke-width="9" stroke-linecap="round"
-                  stroke-dasharray="${circum.toFixed(2)}"
-                  stroke-dashoffset="${isReducedMotion() ? targetOffset.toFixed(2) : circum.toFixed(2)}"/>
-              </svg>
-              <div>
-                <strong id="ngrResVal">${isReducedMotion() ? summary.accuracy + '%' : '0%'}</strong>
-                <small>Tepat pertama</small>
+    const petCheers = ['Yatta! 🎉', 'Sugoi! ✨', 'Mantap! 🔥', 'Keren banget! ⭐', 'Ganbatte! 🐾'];
+    let cheerIdx = 0;
+
+    function fireVictoryBurst() {
+      if (!summary.passed || isReducedMotion()) return;
+      playSfx(isGrad ? 'graduate' : 'victory');
+      if (reward.kobanAdded > 0) setTimeout(() => playSfx('coin'), 420);
+      if (global.confetti) {
+        try {
+          global.confetti({ particleCount: 65, spread: 70, origin: { y: 0.56 }, colors: ['#2563EB', '#F59E0B', '#22C55E', '#60A5FA'] });
+          if (summary.accuracy >= 90) {
+            setTimeout(() => {
+              try {
+                global.confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0.1, y: 0.6 }, colors: ['#2563EB', '#F59E0B', '#22C55E'] });
+                global.confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 0.9, y: 0.6 }, colors: ['#2563EB', '#F59E0B', '#22C55E'] });
+              } catch (_) {}
+            }, 260);
+          }
+        } catch (_) {}
+      }
+    }
+
+    function renderCelScreen(screenIdx) {
+      transitionStage((stage) => {
+        refreshTopBar(summary.passed ? 'Selesai' : 'Hasil', 100);
+
+        if (screenIdx === 0) {
+          stage.innerHTML = `
+            <div class="c27-cel-wrap">
+              <div class="c27-pet-stage ${summary.passed ? 'is-victory' : ''}" id="c27PetStage" role="button" tabindex="0" aria-label="Ketuk teman belajarmu untuk selebrasi">
+                <div class="c27-pet-aura" aria-hidden="true"></div>
+                <div class="c27-pet-speech" id="c27PetSpeech">${summary.passed ? 'Ketuk aku! ✨' : 'Ayo coba lagi!'}</div>
+                <div class="c27-pet-actor ${summary.passed ? 'is-dancing' : ''}" id="ngrSumKoro"></div>
+                <div class="c27-pet-sparks" id="c27PetSparks" aria-hidden="true"></div>
+              </div>
+
+              ${summary.passed ? `<div class="c27-cel-pill">${summary.accuracy === 100 ? '✦ SEMPURNA 100%' : summary.accuracy >= 95 ? '★ MAHIR' : '✓ POS LULUS'}</div>` : ''}
+              <h1 class="c27-cel-title">${esc(tierTitle)}</h1>
+              <p class="c27-cel-sub">${esc(tierSub)}</p>
+
+              <div class="c27-stat-trio">
+                <div class="c27-stat-box is-acc">
+                  <small>Akurasi</small>
+                  <strong id="ngrResVal">${isReducedMotion() ? summary.accuracy + '%' : '0%'}</strong>
+                </div>
+                <div class="c27-stat-box is-exp">
+                  <small>EXP Didapat</small>
+                  <strong id="ngrResExp">+${isReducedMotion() ? summary.expEarned : 0}</strong>
+                </div>
+                <div class="c27-stat-box is-koban">
+                  <small>${summary.passed ? 'Koban' : 'Streak'}</small>
+                  <strong>${summary.passed ? esc(kobanNum) + ' 🪙' : summary.bestStreak + '×'}</strong>
+                </div>
+              </div>
+
+              ${(isGrad && summary.passed && global.NGCertificateV115) ? `
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+                  <button type="button" class="v103-btn v103-btn-primary" id="ngrDlCertLand">🎓 Sertifikat A4</button>
+                  <button type="button" class="v103-btn v103-btn-soft" id="ngrDlCertPort">📱 Kartu Story</button>
+                </div>` : ''}
+
+              <div class="c27-cel-actions">
+                ${summary.passed
+                  ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
+                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">ULANGI SESI INI</button>
+                     <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
               </div>
             </div>
+          `;
 
-            <div class="ngr-stats-grid">
-              <div class="ngr-stat-card"><strong id="ngrResExp">+${isReducedMotion() ? summary.expEarned : 0}</strong><span>EXP</span></div>
-              <div class="ngr-stat-card"><strong>${summary.bestStreak}x</strong><span>Streak Terbaik</span></div>
-              <div class="ngr-stat-card"><strong>${mm}:${ss}</strong><span>Durasi</span></div>
-              <div class="ngr-stat-card"><strong>${esc(kobanText)}</strong><span>Reward</span></div>
-            </div>
+          const kEl = stage.querySelector('#ngrSumKoro');
+          const stageBox = stage.querySelector('#c27PetStage');
+          const speechEl = stage.querySelector('#c27PetSpeech');
+          const sparksEl = stage.querySelector('#c27PetSparks');
+          mountKoro(kEl, summary.passed ? 'victory' : 'pet');
 
-            ${(isGrad && summary.passed && global.NGCertificateV115) ? `
-              <div class="ngr-cert-actions-v115" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
-                <button type="button" class="v103-btn v103-btn-primary" id="ngrDlCertLand">🎓 Unduh Sertifikat PNG (A4)</button>
-                <button type="button" class="v103-btn v103-btn-soft" id="ngrDlCertPort">📱 Kartu Story PNG (9:16)</button>
-              </div>` : ''}
-            ${unlockedNextLabel
-              ? `<div class="ngr-unlock-banner">Baris berikutnya terbuka: <strong>${esc(unlockedNextLabel)}</strong>!</div>`
-              : (!summary.passed && summary.unlockReason
-                ? `<div class="ngr-unlock-banner is-locked-note">${esc(summary.unlockReason)}</div>`
-                : '')}
+          const triggerPetAction = () => {
+            playSfx('pet_happy');
+            if (global.KoroMotion) global.KoroMotion.trigger(kEl, summary.passed ? 'happy_jump' : 'pet', 1.25);
+            kEl.classList.remove('is-spin-pop');
+            void kEl.offsetWidth;
+            kEl.classList.add('is-spin-pop');
+            if (speechEl) {
+              speechEl.textContent = petCheers[cheerIdx % petCheers.length];
+              cheerIdx += 1;
+            }
+            if (sparksEl && !isReducedMotion()) {
+              sparksEl.innerHTML = '<span>✦</span><span>★</span><span>✨</span><span>✦</span>';
+              sparksEl.classList.remove('is-burst');
+              void sparksEl.offsetWidth;
+              sparksEl.classList.add('is-burst');
+            }
+          };
+          if (stageBox) stageBox.onclick = triggerPetAction;
 
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              ${summary.passed && nextRowIdx !== null
-                ? `<button type="button" class="v103-btn v103-btn-primary v103-btn-wide" id="v103NextRowBtn">Lanjut ke Baris Berikutnya →</button>`
-                : `<button type="button" class="v103-btn v103-btn-primary v103-btn-wide" id="v105RetryRowBtn">Ulangi Sesi Ini →</button>`}
-              ${summary.needsPracticeChars.length
-                ? `<button type="button" class="v103-btn v103-btn-sky v103-btn-wide" id="v105RetryMistakesBtn">Latih Huruf Lemah (${summary.needsPracticeChars.length})</button>`
-                : ''}
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" class="v103-btn v103-btn-soft" id="v103BackHubBtn">Jalur Belajar</button>
-                <button type="button" class="v103-btn v103-btn-soft" id="v103DoneDashBtn">Kembali ke peta</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
+          if (!isReducedMotion()) {
+            const valEl = stage.querySelector('#ngrResVal');
+            const expEl = stage.querySelector('#ngrResExp');
+            const t0 = performance.now();
+            function animNums(ts) {
+              if (!valEl || !document.body.contains(valEl)) return;
+              const p = Math.min(1, (ts - t0) / 720);
+              const q = 1 - Math.pow(1 - p, 3);
+              valEl.textContent = Math.round(summary.accuracy * q) + '%';
+              if (expEl) expEl.textContent = '+' + Math.round(summary.expEarned * q);
+              if (p < 1) requestAnimationFrame(animNums);
+            }
+            requestAnimationFrame(animNums);
+          }
 
-      const kEl = stage.querySelector('#ngrSumKoro');
-      mountKoro(kEl, summary.passed ? 'jump' : 'pet');
-      kEl.onclick = () => { playSfx('tap'); if (global.KoroMotion) global.KoroMotion.trigger(kEl, 'pet', 1.1); };
+          fireVictoryBurst();
 
-      if (!isReducedMotion()) {
-        const ring = stage.querySelector('#ngrResRing');
-        const val = stage.querySelector('#ngrResVal');
-        const t0 = performance.now();
-        function animRing(ts) {
-          if (!ring || !document.body.contains(ring)) return;
-          const p = Math.min(1, (ts - t0) / 760);
-          const q = 1 - Math.pow(1 - p, 3);
-          ring.setAttribute('stroke-dashoffset', (circum * (1 - (summary.accuracy * q) / 100)).toFixed(2));
-          val.textContent = Math.round(summary.accuracy * q) + '%';
-          if (p < 1) requestAnimationFrame(animRing);
+          const goScreen2 = stage.querySelector('#c27NextCelBtn');
+          if (goScreen2) goScreen2.onclick = () => { playSfx('tap'); renderCelScreen(1); };
+          const retryBtn = stage.querySelector('#v105RetryRowBtn');
+          if (retryBtn) retryBtn.onclick = () => { playSfx('tap'); open(activeSession.script, activeSession.rowIdx); };
+          const dashBtn = stage.querySelector('#v103DoneDashBtn');
+          if (dashBtn) dashBtn.onclick = () => {
+            closeOverlay(false);
+            if (typeof global.renderHome === 'function') global.renderHome();
+            if (typeof global.renderBelajar === 'function') global.renderBelajar();
+          };
+          return;
         }
-        requestAnimationFrame(animRing);
-      }
 
-      const nextBtn = stage.querySelector('#v103NextRowBtn');
-      if (nextBtn) nextBtn.onclick = () => { playSfx('tap'); open(activeSession.script, nextRowIdx); };
-      const retryRowBtn = stage.querySelector('#v105RetryRowBtn');
-      if (retryRowBtn) retryRowBtn.onclick = () => { playSfx('tap'); open(activeSession.script, activeSession.rowIdx); };
-      const retryMistakesBtn = stage.querySelector('#v105RetryMistakesBtn');
-      if (retryMistakesBtn) {
-        retryMistakesBtn.onclick = () => { playSfx('tap'); startSession(E.buildMistakeRetrySession(activeSession.script, summary.needsPracticeChars)); };
-      }
-      stage.querySelector('#v103BackHubBtn').onclick = () => { playSfx('tap'); closeOverlay(false); global.NGTrail?.jump('active'); };
-      stage.querySelector('#v103DoneDashBtn').onclick = () => {
-        closeOverlay(false);
-        if (typeof global.renderHome === 'function') global.renderHome();
-        if (typeof global.renderBelajar === 'function') global.renderBelajar();
-      };
-    }, 'is-hero');
+        if (screenIdx === 1) {
+          const days = ['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg'];
+          const todayIdx = (new Date().getDay() + 6) % 7;
+          const startIdx = Math.max(0, Math.min(2, todayIdx - 2));
+          const sliceDays = days.slice(startIdx, startIdx + 5);
+          playSfx('ok');
+
+          stage.innerHTML = `
+            <div class="c27-cel-wrap">
+              <div class="c27-streak-row">
+                ${sliceDays.map((d, i) => {
+                  const isToday = (startIdx + i) === todayIdx;
+                  const isLit = isToday || ((startIdx + i) < todayIdx && (todayIdx - (startIdx + i)) < streakDays);
+                  return `
+                    <div class="c27-day-item ${isLit ? 'is-lit' : ''} ${isToday ? 'is-today' : ''}">
+                      <span class="c27-day-lbl">${d}</span>
+                      <span class="c27-day-badge">🐾</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <h1 class="c27-cel-title">Runtunan ${streakDays} hari!</h1>
+              <p class="c27-cel-sub">Mantap! Terus jaga ritme belajarmu setiap hari agar huruf Jepang menempel kuat di ingatan.</p>
+              <div class="c27-cel-actions">
+                <button type="button" class="c27-cel-cta" id="c27ToScreen3">LANJUTKAN</button>
+              </div>
+            </div>
+          `;
+          stage.querySelector('#c27ToScreen3').onclick = () => { playSfx('tap'); renderCelScreen(2); };
+          return;
+        }
+
+        // Screen 2: Milestone & Next Row Unlocked!
+        playSfx('unlock');
+        stage.innerHTML = `
+          <div class="c27-cel-wrap">
+            <div class="c27-medal-hero">
+              <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="26" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+                <path d="M32 15L36.8 24.8L47.6 26.4L39.8 34L41.6 44.8L32 39.7L22.4 44.8L24.2 34L16.4 26.4L27.2 24.8L32 15Z" fill="#2563EB"/>
+              </svg>
+            </div>
+            <h1 class="c27-cel-title">${unlockedNextLabel ? 'Pos Baru Terbuka!' : 'Fantastis!'}</h1>
+            <p class="c27-cel-sub">${unlockedNextLabel ? `Pelajaran berikutnya <strong>${esc(unlockedNextLabel)}</strong> sekarang sudah bisa kamu buka!` : 'Progres belajarmu tersimpan rapi. Siap lanjut latihan berikutnya?'}</p>
+            <div class="c27-cel-actions">
+              ${nextRowIdx !== null
+                ? `<button type="button" class="c27-cel-cta" id="v103NextRowBtn">LANJUT KE POS BERIKUTNYA →</button>`
+                : ''}
+              <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta Belajar</button>
+            </div>
+          </div>
+        `;
+        const nextBtn = stage.querySelector('#v103NextRowBtn');
+        if (nextBtn) nextBtn.onclick = () => { playSfx('tap'); open(activeSession.script, nextRowIdx); };
+        stage.querySelector('#v103DoneDashBtn').onclick = () => {
+          playSfx('tap');
+          closeOverlay(false);
+          if (typeof global.renderHome === 'function') global.renderHome();
+          if (typeof global.renderBelajar === 'function') global.renderBelajar();
+        };
+      }, 'is-narrow');
+    }
+
+    renderCelScreen(0);
   }
 
   global.NGKanaWorkshop = {
