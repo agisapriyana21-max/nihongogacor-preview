@@ -553,6 +553,28 @@
       });
     }
 
+    // Keep the ten-answer milestone attainable on regular kana rows. Spread
+    // short recall checks around the final activities, after all introductions.
+    if ((!options.mode || options.mode === 'row') && focusItems.length &&
+        !['special', 'graduation'].includes(row.category)) {
+      const missing = 10 - steps.filter(x => x.scored).length;
+      const pool = shuffle(focusItems, rng);
+      const uses = item => steps.filter(x => x.scored && x.item?.ch === item.ch).length;
+      const lastIntro = steps.reduce((last, x, i) => x.scored ? last : i, 0);
+      const end = steps.length;
+      for (let i = 0; i < missing; i++) {
+        pool.sort((a,b) => uses(a) - uses(b));
+        const item = pool[0];
+        const id = 'recall30_' + i;
+        if (i % 3 === 1) pushSoundQuiz(item, id, finalSr, 'Dengar kembali');
+        else pushKanaQuiz(item, id, finalSr, 'Ingat kembali', i % 3 ? 'kana_to_romaji' : 'romaji_to_kana');
+        const extra = steps.pop();
+        const pos = lastIntro + 1 + Math.floor((i+1)*(end-lastIntro-1)/(missing+1)) + i;
+        extra.subroundIndex = steps[pos]?.subroundIndex ?? finalSr;
+        steps.splice(pos, 0, extra);
+      }
+    }
+
     return makeSessionBase({
       script: sc,
       mode: options.mode || 'row',
@@ -778,11 +800,12 @@
       }
     }
 
-    if (isCorrect && !isSkipped) {
-      session.streak = (Number(session.streak) || 0) + 1;
-      if (session.streak > (Number(session.bestStreak) || 0)) session.bestStreak = session.streak;
-    } else {
-      session.streak = 0;
+    // Count each assessment once. Practice, corrections and restored answers
+    // cannot increase the combo or move it past the number of scored steps.
+    if (firstScoringForStep) {
+      const clean = isCorrect && isFirst && !isSkipped && !isAssisted;
+      session.streak = clean ? (session.streak || 0) + 1 : 0;
+      session.bestStreak = Math.max(session.bestStreak || 0, session.streak);
     }
 
     const chars = Array.isArray(out.kanaChars) && out.kanaChars.length
