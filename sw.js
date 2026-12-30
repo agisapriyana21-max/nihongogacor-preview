@@ -3,58 +3,58 @@ const SCOPE_PATH = (self.registration && self.registration.scope)
   ? new URL(self.registration.scope).pathname.replace(/\/+$/, '') || '/root'
   : '/belajar';
 const SCOPE_TAG = '::' + SCOPE_PATH + '::';
-const CACHE_NAME = 'ng-belajar-v3100' + SCOPE_TAG + 'clean26-v3100';
+const CACHE_NAME = 'ng-belajar-v3200' + SCOPE_TAG + 'clean26-v3200';
 
 const ASSETS = [
   ...['sakura','bridge','pagoda','home','harbor','fuji'].map(name => './assets/clean26/scenes/' + name + '.svg'),
-  ...['30423044','30443048','30463048','3042304a'].map(name => './assets/audio/words29/' + name + '.mp3?v=3100'),
+  ...['30423044','30443048','30463048','3042304a'].map(name => './assets/audio/words29/' + name + '.mp3?v=3200'),
   ...['001','002','003','004'].map(id => './assets/kana-learning/illustrations/h-' + id + '.webp'),
   './',
   './index.html',
   './data/kana.json',
   './manifest.webmanifest',
-  './assets/shiba.js?v=3100',
-  './assets/ng-icons.js?v=3100',
-  './assets/koro-motion.js?v=3100',
-  './assets/v1021-polish.css?v=3100',
-  './assets/v119-ui-renaissance.css?v=3100',
-  './assets/onboarding-v101.css?v=3100',
-  './assets/kana-learning/seasons-v123.js?v=3100',
-  './assets/kana-learning/aozora-world-v124.js?v=3100',
-  './assets/kana-learning/living-universe-v126.js?v=3100',
-  './assets/koro-companion-v125.js?v=3100',
-  './assets/kemono-friends-v127.js?v=3100',
-  './assets/n5/n5-engine-v130.js?v=3100',
-  './assets/onboarding-v101.js?v=3100',
-  './assets/koro-living.css?v=3100',
-  './assets/koro-living.js?v=3100',
-  './assets/kana-learning/workshop.css?v=3100',
-  './assets/kana-learning/living-world-v119.css?v=3100',
-  './assets/kana-learning/living-kingdom-v120.css?v=3100',
-  './assets/kana-learning/kana-flow-v121.css?v=3100',
-  './assets/kana-learning/memory-magic-v122.css?v=3100',
-  './assets/kana-learning/seasons-v123.css?v=3100',
-  './assets/kana-learning/aozora-world-v124.css?v=3100',
-  './assets/koro-companion-v125.css?v=3100',
-  './assets/kana-learning/living-universe-v126.css?v=3100',
-  './assets/kemono-friends-v127.css?v=3100',
-  './assets/n5/n5-b01.css?v=3100',
-  './assets/trail-v18.css?v=3100',
-  './assets/clean26/clean26-theme.css?v=3100',
-  './assets/clean26/bridge-content.js?v=3100',
-  './assets/clean26/bridge-player.js?v=3100',
-  './assets/clean26/trail26-clean.js?v=3100',
-  './assets/kana-learning/sfx-engine.js?v=3100',
-  './assets/kana-learning/strokes-all.js?v=3100',
-  './assets/kana-learning/writing-validator.js?v=3100',
-  './assets/kana-learning/curriculum-v103.js?v=3100',
-  './assets/kana-learning/memory-magic-data-v122.js?v=3100',
-  './assets/kana-learning/memory-magic-v122.js?v=3100',
-  './assets/kana-learning/writing-studio.js?v=3100',
-  './assets/kana-learning/learning-engine.js?v=3100',
-  './assets/kana-learning/certificate-v115.js?v=3100',
-  './assets/kana-learning/living-kingdom-v120.js?v=3100',
-  './assets/kana-learning/workshop-ui.js?v=3100'
+  './assets/shiba.js?v=3200',
+  './assets/ng-icons.js?v=3200',
+  './assets/koro-motion.js?v=3200',
+  './assets/v1021-polish.css?v=3200',
+  './assets/v119-ui-renaissance.css?v=3200',
+  './assets/onboarding-v101.css?v=3200',
+  './assets/kana-learning/seasons-v123.js?v=3200',
+  './assets/kana-learning/aozora-world-v124.js?v=3200',
+  './assets/kana-learning/living-universe-v126.js?v=3200',
+  './assets/koro-companion-v125.js?v=3200',
+  './assets/kemono-friends-v127.js?v=3200',
+  './assets/n5/n5-engine-v130.js?v=3200',
+  './assets/onboarding-v101.js?v=3200',
+  './assets/koro-living.css?v=3200',
+  './assets/koro-living.js?v=3200',
+  './assets/kana-learning/workshop.css?v=3200',
+  './assets/kana-learning/living-world-v119.css?v=3200',
+  './assets/kana-learning/living-kingdom-v120.css?v=3200',
+  './assets/kana-learning/kana-flow-v121.css?v=3200',
+  './assets/kana-learning/memory-magic-v122.css?v=3200',
+  './assets/kana-learning/seasons-v123.css?v=3200',
+  './assets/kana-learning/aozora-world-v124.css?v=3200',
+  './assets/koro-companion-v125.css?v=3200',
+  './assets/kana-learning/living-universe-v126.css?v=3200',
+  './assets/kemono-friends-v127.css?v=3200',
+  './assets/n5/n5-b01.css?v=3200',
+  './assets/trail-v18.css?v=3200',
+  './assets/clean26/clean26-theme.css?v=3200',
+  './assets/clean26/bridge-content.js?v=3200',
+  './assets/clean26/bridge-player.js?v=3200',
+  './assets/clean26/trail26-clean.js?v=3200',
+  './assets/kana-learning/sfx-engine.js?v=3200',
+  './assets/kana-learning/strokes-all.js?v=3200',
+  './assets/kana-learning/writing-validator.js?v=3200',
+  './assets/kana-learning/curriculum-v103.js?v=3200',
+  './assets/kana-learning/memory-magic-data-v122.js?v=3200',
+  './assets/kana-learning/memory-magic-v122.js?v=3200',
+  './assets/kana-learning/writing-studio.js?v=3200',
+  './assets/kana-learning/learning-engine.js?v=3200',
+  './assets/kana-learning/certificate-v115.js?v=3200',
+  './assets/kana-learning/living-kingdom-v120.js?v=3200',
+  './assets/kana-learning/workshop-ui.js?v=3200'
 ];
 
 self.addEventListener('install', (e) => {
@@ -97,6 +97,19 @@ self.addEventListener('fetch', (e) => {
         return cached || net;
       })
     );
+    return;
+  }
+
+  // Immutable lesson illustrations. Cache each on first use.
+  if (url.pathname.includes('/assets/kana-learning/illustrations/')) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const hit = await cache.match(e.request);
+      if (hit) return hit;
+      const res = await fetch(e.request);
+      if (res.ok && res.status === 200) await cache.put(e.request, res.clone()).catch(() => {});
+      return res;
+    })());
     return;
   }
 

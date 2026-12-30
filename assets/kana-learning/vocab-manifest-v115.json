@@ -2,8 +2,8 @@
   "version": "11.5.0",
   "artDirection": "Koro Japanese Picture Dictionary (gouache/watercolor editorial, 512x512 WebP)",
   "totalEntries": 172,
-  "generatedEntries": 8,
-  "pendingEntries": 164,
+  "generatedEntries": 94,
+  "pendingEntries": 78,
   "entries": [
     {
       "id": "h-001",
@@ -47,8 +47,8 @@
       "kana": "いけ",
       "romaji": "ike",
       "meaning": "kolam",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-005.webp",
+      "status": "generated"
     },
     {
       "id": "h-006",
@@ -65,8 +65,8 @@
       "kana": "かお",
       "romaji": "kao",
       "meaning": "wajah",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-007.webp",
+      "status": "generated"
     },
     {
       "id": "h-008",
@@ -74,8 +74,8 @@
       "kana": "こえ",
       "romaji": "koe",
       "meaning": "suara",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-008.webp",
+      "status": "generated"
     },
     {
       "id": "h-009",
@@ -83,8 +83,8 @@
       "kana": "すし",
       "romaji": "sushi",
       "meaning": "sushi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-009.webp",
+      "status": "generated"
     },
     {
       "id": "h-010",
@@ -92,8 +92,8 @@
       "kana": "かさ",
       "romaji": "kasa",
       "meaning": "payung",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-010.webp",
+      "status": "generated"
     },
     {
       "id": "h-011",
@@ -101,8 +101,8 @@
       "kana": "あさ",
       "romaji": "asa",
       "meaning": "pagi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-011.webp",
+      "status": "generated"
     },
     {
       "id": "h-012",
@@ -110,8 +110,8 @@
       "kana": "いす",
       "romaji": "isu",
       "meaning": "kursi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-012.webp",
+      "status": "generated"
     },
     {
       "id": "h-013",
@@ -119,8 +119,8 @@
       "kana": "つき",
       "romaji": "tsuki",
       "meaning": "bulan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-013.webp",
+      "status": "generated"
     },
     {
       "id": "h-014",
@@ -128,8 +128,8 @@
       "kana": "とけい",
       "romaji": "tokei",
       "meaning": "jam",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-014.webp",
+      "status": "generated"
     },
     {
       "id": "h-015",
@@ -137,8 +137,8 @@
       "kana": "て",
       "romaji": "te",
       "meaning": "tangan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-015.webp",
+      "status": "generated"
     },
     {
       "id": "h-016",
@@ -146,8 +146,8 @@
       "kana": "くつ",
       "romaji": "kutsu",
       "meaning": "sepatu",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-016.webp",
+      "status": "generated"
     },
     {
       "id": "h-017",
@@ -155,8 +155,8 @@
       "kana": "ねこ",
       "romaji": "neko",
       "meaning": "kucing",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-017.webp",
+      "status": "generated"
     },
     {
       "id": "h-018",
@@ -164,8 +164,8 @@
       "kana": "いぬ",
       "romaji": "inu",
       "meaning": "anjing",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-018.webp",
+      "status": "generated"
     },
     {
       "id": "h-019",
@@ -173,8 +173,8 @@
       "kana": "なつ",
       "romaji": "natsu",
       "meaning": "musim panas",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-019.webp",
+      "status": "generated"
     },
     {
       "id": "h-020",
@@ -182,8 +182,8 @@
       "kana": "くに",
       "romaji": "kuni",
       "meaning": "negara",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-020.webp",
+      "status": "generated"
     },
     {
       "id": "h-021",
@@ -191,8 +191,8 @@
       "kana": "はな",
       "romaji": "hana",
       "meaning": "bunga",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-021.webp",
+      "status": "generated"
     },
     {
       "id": "h-022",
@@ -200,8 +200,8 @@
       "kana": "ふね",
       "romaji": "fune",
       "meaning": "kapal",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-022.webp",
+      "status": "generated"
     },
     {
       "id": "h-023",
@@ -209,8 +209,8 @@
       "kana": "ほし",
       "romaji": "hoshi",
       "meaning": "bintang",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-023.webp",
+      "status": "generated"
     },
     {
       "id": "h-024",
@@ -218,8 +218,8 @@
       "kana": "ひと",
       "romaji": "hito",
       "meaning": "orang",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-024.webp",
+      "status": "generated"
     },
     {
       "id": "h-025",
@@ -227,8 +227,8 @@
       "kana": "みみ",
       "romaji": "mimi",
       "meaning": "telinga",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-025.webp",
+      "status": "generated"
     },
     {
       "id": "h-026",
@@ -236,8 +236,8 @@
       "kana": "め",
       "romaji": "me",
       "meaning": "mata",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-026.webp",
+      "status": "generated"
     },
     {
       "id": "h-027",
@@ -245,8 +245,8 @@
       "kana": "まち",
       "romaji": "machi",
       "meaning": "kota",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-027.webp",
+      "status": "generated"
     },
     {
       "id": "h-028",
@@ -254,8 +254,8 @@
       "kana": "くも",
       "romaji": "kumo",
       "meaning": "awan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-028.webp",
+      "status": "generated"
     },
     {
       "id": "h-029",
@@ -263,8 +263,8 @@
       "kana": "やま",
       "romaji": "yama",
       "meaning": "gunung",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-029.webp",
+      "status": "generated"
     },
     {
       "id": "h-030",
@@ -272,8 +272,8 @@
       "kana": "ゆき",
       "romaji": "yuki",
       "meaning": "salju",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-030.webp",
+      "status": "generated"
     },
     {
       "id": "h-031",
@@ -281,8 +281,8 @@
       "kana": "ゆめ",
       "romaji": "yume",
       "meaning": "mimpi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-031.webp",
+      "status": "generated"
     },
     {
       "id": "h-032",
@@ -290,8 +290,8 @@
       "kana": "そら",
       "romaji": "sora",
       "meaning": "langit",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-032.webp",
+      "status": "generated"
     },
     {
       "id": "h-033",
@@ -299,8 +299,8 @@
       "kana": "とり",
       "romaji": "tori",
       "meaning": "burung",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-033.webp",
+      "status": "generated"
     },
     {
       "id": "h-034",
@@ -308,8 +308,8 @@
       "kana": "くるま",
       "romaji": "kuruma",
       "meaning": "mobil",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-034.webp",
+      "status": "generated"
     },
     {
       "id": "h-035",
@@ -317,8 +317,8 @@
       "kana": "よる",
       "romaji": "yoru",
       "meaning": "malam",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-035.webp",
+      "status": "generated"
     },
     {
       "id": "h-036",
@@ -326,8 +326,8 @@
       "kana": "かわ",
       "romaji": "kawa",
       "meaning": "sungai",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-036.webp",
+      "status": "generated"
     },
     {
       "id": "h-037",
@@ -335,8 +335,8 @@
       "kana": "ほん",
       "romaji": "hon",
       "meaning": "buku",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-037.webp",
+      "status": "generated"
     },
     {
       "id": "h-038",
@@ -344,8 +344,8 @@
       "kana": "にわ",
       "romaji": "niwa",
       "meaning": "halaman",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-038.webp",
+      "status": "generated"
     },
     {
       "id": "h-039",
@@ -353,8 +353,8 @@
       "kana": "かぎ",
       "romaji": "kagi",
       "meaning": "kunci",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-039.webp",
+      "status": "generated"
     },
     {
       "id": "h-040",
@@ -362,8 +362,8 @@
       "kana": "めがね",
       "romaji": "megane",
       "meaning": "kacamata",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-040.webp",
+      "status": "generated"
     },
     {
       "id": "h-041",
@@ -371,8 +371,8 @@
       "kana": "たまご",
       "romaji": "tamago",
       "meaning": "telur",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-041.webp",
+      "status": "generated"
     },
     {
       "id": "h-042",
@@ -380,8 +380,8 @@
       "kana": "みず",
       "romaji": "mizu",
       "meaning": "air",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-042.webp",
+      "status": "generated"
     },
     {
       "id": "h-043",
@@ -389,8 +389,8 @@
       "kana": "かぜ",
       "romaji": "kaze",
       "meaning": "angin",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-043.webp",
+      "status": "generated"
     },
     {
       "id": "h-044",
@@ -398,8 +398,8 @@
       "kana": "ちず",
       "romaji": "chizu",
       "meaning": "peta",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-044.webp",
+      "status": "generated"
     },
     {
       "id": "h-045",
@@ -407,8 +407,8 @@
       "kana": "まど",
       "romaji": "mado",
       "meaning": "jendela",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-045.webp",
+      "status": "generated"
     },
     {
       "id": "h-046",
@@ -416,8 +416,8 @@
       "kana": "でんわ",
       "romaji": "denwa",
       "meaning": "telepon",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-046.webp",
+      "status": "generated"
     },
     {
       "id": "h-047",
@@ -425,8 +425,8 @@
       "kana": "からだ",
       "romaji": "karada",
       "meaning": "tubuh",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-047.webp",
+      "status": "generated"
     },
     {
       "id": "h-048",
@@ -434,8 +434,8 @@
       "kana": "かばん",
       "romaji": "kaban",
       "meaning": "tas",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-048.webp",
+      "status": "generated"
     },
     {
       "id": "h-049",
@@ -443,8 +443,8 @@
       "kana": "たべもの",
       "romaji": "tabemono",
       "meaning": "makanan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-049.webp",
+      "status": "generated"
     },
     {
       "id": "h-050",
@@ -452,8 +452,8 @@
       "kana": "ぼうし",
       "romaji": "boushi",
       "meaning": "topi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-050.webp",
+      "status": "generated"
     },
     {
       "id": "h-051",
@@ -461,8 +461,8 @@
       "kana": "えんぴつ",
       "romaji": "enpitsu",
       "meaning": "pensil",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-051.webp",
+      "status": "generated"
     },
     {
       "id": "h-052",
@@ -470,8 +470,8 @@
       "kana": "さんぽ",
       "romaji": "sanpo",
       "meaning": "jalan santai",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-052.webp",
+      "status": "generated"
     },
     {
       "id": "h-053",
@@ -479,8 +479,8 @@
       "kana": "たんぽぽ",
       "romaji": "tanpopo",
       "meaning": "bunga dandelion",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-053.webp",
+      "status": "generated"
     },
     {
       "id": "h-054",
@@ -488,8 +488,8 @@
       "kana": "きょう",
       "romaji": "kyou",
       "meaning": "hari ini",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-054.webp",
+      "status": "generated"
     },
     {
       "id": "h-055",
@@ -497,8 +497,8 @@
       "kana": "きょねん",
       "romaji": "kyonen",
       "meaning": "tahun lalu",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-055.webp",
+      "status": "generated"
     },
     {
       "id": "h-056",
@@ -506,8 +506,8 @@
       "kana": "きゃく",
       "romaji": "kyaku",
       "meaning": "tamu",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-056.webp",
+      "status": "generated"
     },
     {
       "id": "h-057",
@@ -515,8 +515,8 @@
       "kana": "しゃしん",
       "romaji": "shashin",
       "meaning": "foto",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-057.webp",
+      "status": "generated"
     },
     {
       "id": "h-058",
@@ -524,8 +524,8 @@
       "kana": "しゅみ",
       "romaji": "shumi",
       "meaning": "hobi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-058.webp",
+      "status": "generated"
     },
     {
       "id": "h-059",
@@ -533,8 +533,8 @@
       "kana": "しょうゆ",
       "romaji": "shouyu",
       "meaning": "kecap asin",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-059.webp",
+      "status": "generated"
     },
     {
       "id": "h-060",
@@ -542,8 +542,8 @@
       "kana": "おちゃ",
       "romaji": "ocha",
       "meaning": "teh hijau",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-060.webp",
+      "status": "generated"
     },
     {
       "id": "h-061",
@@ -551,8 +551,8 @@
       "kana": "ちゅうい",
       "romaji": "chuui",
       "meaning": "perhatian",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-061.webp",
+      "status": "generated"
     },
     {
       "id": "h-062",
@@ -560,8 +560,8 @@
       "kana": "ちょっと",
       "romaji": "chotto",
       "meaning": "sebentar / sedikit",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-062.webp",
+      "status": "generated"
     },
     {
       "id": "h-063",
@@ -569,8 +569,8 @@
       "kana": "にゃん",
       "romaji": "nyan",
       "meaning": "meong (kucing)",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-063.webp",
+      "status": "generated"
     },
     {
       "id": "h-064",
@@ -578,8 +578,8 @@
       "kana": "にゅうがく",
       "romaji": "nyuugaku",
       "meaning": "masuk sekolah",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-064.webp",
+      "status": "generated"
     },
     {
       "id": "h-065",
@@ -587,8 +587,8 @@
       "kana": "こんにゃく",
       "romaji": "konnyaku",
       "meaning": "konnyaku",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-065.webp",
+      "status": "generated"
     },
     {
       "id": "h-066",
@@ -596,8 +596,8 @@
       "kana": "ひゃく",
       "romaji": "hyaku",
       "meaning": "seratus",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-066.webp",
+      "status": "generated"
     },
     {
       "id": "h-067",
@@ -605,8 +605,8 @@
       "kana": "ひょう",
       "romaji": "hyou",
       "meaning": "tabel / macan tutul",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-067.webp",
+      "status": "generated"
     },
     {
       "id": "h-068",
@@ -614,8 +614,8 @@
       "kana": "ひゃっかてん",
       "romaji": "hyakkaten",
       "meaning": "toserba",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-068.webp",
+      "status": "generated"
     },
     {
       "id": "h-069",
@@ -623,8 +623,8 @@
       "kana": "みゃく",
       "romaji": "myaku",
       "meaning": "denyut nadi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-069.webp",
+      "status": "generated"
     },
     {
       "id": "h-070",
@@ -632,8 +632,8 @@
       "kana": "みょうじ",
       "romaji": "myouji",
       "meaning": "nama keluarga",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-070.webp",
+      "status": "generated"
     },
     {
       "id": "h-071",
@@ -641,8 +641,8 @@
       "kana": "さんみゃく",
       "romaji": "sanmyaku",
       "meaning": "pegunungan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-071.webp",
+      "status": "generated"
     },
     {
       "id": "h-072",
@@ -650,8 +650,8 @@
       "kana": "りょこう",
       "romaji": "ryokou",
       "meaning": "perjalanan wisata",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-072.webp",
+      "status": "generated"
     },
     {
       "id": "h-073",
@@ -659,8 +659,8 @@
       "kana": "りょうり",
       "romaji": "ryouri",
       "meaning": "masakan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-073.webp",
+      "status": "generated"
     },
     {
       "id": "h-074",
@@ -668,8 +668,8 @@
       "kana": "りゅう",
       "romaji": "ryuu",
       "meaning": "naga",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-074.webp",
+      "status": "generated"
     },
     {
       "id": "h-075",
@@ -677,8 +677,8 @@
       "kana": "ぎゅうにゅう",
       "romaji": "gyuunyuu",
       "meaning": "susu sapi",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-075.webp",
+      "status": "generated"
     },
     {
       "id": "h-076",
@@ -686,8 +686,8 @@
       "kana": "ぎゃく",
       "romaji": "gyaku",
       "meaning": "kebalikan",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-076.webp",
+      "status": "generated"
     },
     {
       "id": "h-077",
@@ -695,8 +695,8 @@
       "kana": "きんぎょ",
       "romaji": "kingyo",
       "meaning": "ikan mas koki",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-077.webp",
+      "status": "generated"
     },
     {
       "id": "h-078",
@@ -704,8 +704,8 @@
       "kana": "じゅぎょう",
       "romaji": "jugyou",
       "meaning": "pelajaran kelas",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-078.webp",
+      "status": "generated"
     },
     {
       "id": "h-079",
@@ -713,8 +713,8 @@
       "kana": "じょうず",
       "romaji": "jouzu",
       "meaning": "pandai / mahir",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-079.webp",
+      "status": "generated"
     },
     {
       "id": "h-080",
@@ -722,8 +722,8 @@
       "kana": "じんじゃ",
       "romaji": "jinja",
       "meaning": "kuil Shinto",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-080.webp",
+      "status": "generated"
     },
     {
       "id": "h-081",
@@ -731,8 +731,8 @@
       "kana": "びょういん",
       "romaji": "byouin",
       "meaning": "rumah sakit",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-081.webp",
+      "status": "generated"
     },
     {
       "id": "h-082",
@@ -740,8 +740,8 @@
       "kana": "さんびゃく",
       "romaji": "sanbyaku",
       "meaning": "tiga ratus",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-082.webp",
+      "status": "generated"
     },
     {
       "id": "h-083",
@@ -749,8 +749,8 @@
       "kana": "びょうき",
       "romaji": "byouki",
       "meaning": "sakit",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-083.webp",
+      "status": "generated"
     },
     {
       "id": "h-084",
@@ -758,8 +758,8 @@
       "kana": "ろっぴゃく",
       "romaji": "roppyaku",
       "meaning": "enam ratus",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-084.webp",
+      "status": "generated"
     },
     {
       "id": "h-085",
@@ -767,8 +767,8 @@
       "kana": "はっぴょう",
       "romaji": "happyou",
       "meaning": "presentasi / pengumuman",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-085.webp",
+      "status": "generated"
     },
     {
       "id": "h-086",
@@ -776,8 +776,8 @@
       "kana": "ぴょん",
       "romaji": "pyon",
       "meaning": "melompat",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-086.webp",
+      "status": "generated"
     },
     {
       "id": "h-087",
@@ -785,8 +785,8 @@
       "kana": "がっこう",
       "romaji": "gakkou",
       "meaning": "sekolah",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-087.webp",
+      "status": "generated"
     },
     {
       "id": "h-088",
@@ -794,8 +794,8 @@
       "kana": "きって",
       "romaji": "kitte",
       "meaning": "perangko",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-088.webp",
+      "status": "generated"
     },
     {
       "id": "h-089",
@@ -803,8 +803,8 @@
       "kana": "ざっし",
       "romaji": "zasshi",
       "meaning": "majalah",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-089.webp",
+      "status": "generated"
     },
     {
       "id": "h-090",
@@ -812,8 +812,8 @@
       "kana": "おばあさん",
       "romaji": "obaasan",
       "meaning": "nenek",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-090.webp",
+      "status": "generated"
     },
     {
       "id": "h-091",
@@ -821,8 +821,8 @@
       "kana": "せんせい",
       "romaji": "sensei",
       "meaning": "guru",
-      "illustration": null,
-      "status": "pending_asset"
+      "illustration": "./assets/kana-learning/illustrations/h-091.webp",
+      "status": "generated"
     },
     {
       "id": "k-092",

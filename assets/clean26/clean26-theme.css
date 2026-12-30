@@ -2236,3 +2236,11 @@ body.is-session-focus #homeRightRail * {
  .guide31 p {font-size:14px;margin:6px 0 14px}
  .guide31 .v28-meta {margin-top:16px}
 }
+
+/* Reserve square space before decoding so that cards stay still. */
+img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;height:auto}
+.guide31 .v28-words img.kana-watercolor {width:clamp(56px,9vw,72px);border-radius:12px}
+.c26-wb-icon-hero:has(.kana-watercolor) {width:clamp(88px,16vh,132px);height:auto;border-radius:18px}
+@media(max-height:700px) {
+  .guide31 .v28-words img.kana-watercolor {width:44px}
+}

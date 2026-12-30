@@ -178,7 +178,7 @@
     stopClip();
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
-    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3100');
+    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3200');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -192,32 +192,108 @@
     clip.play().catch(fallback);
   }
 
-  // V11.5 Lazy Vocabulary Illustration Manifest Loader (never pre-caches all images)
-  let _v115ManifestCache = null;
-  let _v115ManifestLoading = false;
-  function ensureVocabManifestV115() {
-    if (_v115ManifestCache || _v115ManifestLoading || typeof fetch !== 'function') return;
-    _v115ManifestLoading = true;
-    fetch('./assets/kana-learning/vocab-manifest-v115.json?v=1800')
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data && Array.isArray(data.entries)) {
-          const map = {};
-          data.entries.forEach(e => {
-            if (e && e.illustration && (e.status === 'generated' || e.status === 'generated_shared_equivalent')) {
-              map[`${e.script}::${e.kana}`] = e.illustration;
-            }
-          });
-          _v115ManifestCache = map;
-        }
-      })
-      .catch(() => {})
-      .finally(() => { _v115ManifestLoading = false; });
-  }
-  function getVerifiedIllustrationUrl(script, kana) {
-    ensureVocabManifestV115();
-    if (!_v115ManifestCache) return null;
-    return _v115ManifestCache[`${script === 'katakana' ? 'katakana' : 'hiragana'}::${kana}`] || null;
+  // Synchronous lookup keeps the first render independent of manifest fetch timing.
+  // Only the WebP files shown in the current lesson are requested.
+  const vocabularyArt = Object.freeze({
+    "あい": "h-001",
+    "いえ": "h-002",
+    "うえ": "h-003",
+    "あおい": "h-004",
+    "いけ": "h-005",
+    "あき": "h-006",
+    "かお": "h-007",
+    "こえ": "h-008",
+    "すし": "h-009",
+    "かさ": "h-010",
+    "あさ": "h-011",
+    "いす": "h-012",
+    "つき": "h-013",
+    "とけい": "h-014",
+    "て": "h-015",
+    "くつ": "h-016",
+    "ねこ": "h-017",
+    "いぬ": "h-018",
+    "なつ": "h-019",
+    "くに": "h-020",
+    "はな": "h-021",
+    "ふね": "h-022",
+    "ほし": "h-023",
+    "ひと": "h-024",
+    "みみ": "h-025",
+    "め": "h-026",
+    "まち": "h-027",
+    "くも": "h-028",
+    "やま": "h-029",
+    "ゆき": "h-030",
+    "ゆめ": "h-031",
+    "そら": "h-032",
+    "とり": "h-033",
+    "くるま": "h-034",
+    "よる": "h-035",
+    "かわ": "h-036",
+    "ほん": "h-037",
+    "にわ": "h-038",
+    "かぎ": "h-039",
+    "めがね": "h-040",
+    "たまご": "h-041",
+    "みず": "h-042",
+    "かぜ": "h-043",
+    "ちず": "h-044",
+    "まど": "h-045",
+    "でんわ": "h-046",
+    "からだ": "h-047",
+    "かばん": "h-048",
+    "たべもの": "h-049",
+    "ぼうし": "h-050",
+    "えんぴつ": "h-051",
+    "さんぽ": "h-052",
+    "たんぽぽ": "h-053",
+    "きょう": "h-054",
+    "きょねん": "h-055",
+    "きゃく": "h-056",
+    "しゃしん": "h-057",
+    "しゅみ": "h-058",
+    "しょうゆ": "h-059",
+    "おちゃ": "h-060",
+    "ちゅうい": "h-061",
+    "ちょっと": "h-062",
+    "にゃん": "h-063",
+    "にゅうがく": "h-064",
+    "こんにゃく": "h-065",
+    "ひゃく": "h-066",
+    "ひょう": "h-067",
+    "ひゃっかてん": "h-068",
+    "みゃく": "h-069",
+    "みょうじ": "h-070",
+    "さんみゃく": "h-071",
+    "りょこう": "h-072",
+    "りょうり": "h-073",
+    "りゅう": "h-074",
+    "ぎゅうにゅう": "h-075",
+    "ぎゃく": "h-076",
+    "きんぎょ": "h-077",
+    "じゅぎょう": "h-078",
+    "じょうず": "h-079",
+    "じんじゃ": "h-080",
+    "びょういん": "h-081",
+    "さんびゃく": "h-082",
+    "びょうき": "h-083",
+    "ろっぴゃく": "h-084",
+    "はっぴょう": "h-085",
+    "ぴょん": "h-086",
+    "がっこう": "h-087",
+    "きって": "h-088",
+    "ざっし": "h-089",
+    "おばあさん": "h-090",
+    "せんせい": "h-091",
+    "アオ": "h-004",
+    "エア": "k-002",
+    "アオイ": "h-004",
+    "あお": "h-004"
+  });
+  function illustrationUrl(kana) {
+    return Object.hasOwn(vocabularyArt,kana)
+      ? './assets/kana-learning/illustrations/' + vocabularyArt[kana] + '.webp' : null;
   }
 
   function playSfx(kind, opts) {
@@ -2376,95 +2452,24 @@
 
   // Give easily confused words their own picture instead of a category symbol.
   const wordArt = {
-    'たまご':'<path fill="#fffdf4" d="M12 39C12 26 23 6 32 6s20 20 20 33a20 20 0 1 1-40 0Z"/><circle fill="#ffb63f" cx="32" cy="38" r="12"/>',
+
     'トマト':'<path fill="#f46557" d="M32 17C3 6-2 54 32 55 67 54 61 6 32 17Z"/><path fill="#66bf85" d="M31 16L18 10l5 8-8 5 14-1 6 7 1-8 12-2-11-4 2-9Z"/>',
     'バナナ':'<path fill="#ffd454" d="M9 36Q39 54 46 12l-2-5h8l-1 7C66 43 27 74 9 40Z"/><path d="M19 44q24 9 31-19"/>',
     'レモン':'<path fill="#ffda4d" d="M8 43Q5 15 42 14L54 9l-1 10Q62 50 20 50L9 55Z"/><path fill="#64b887" d="M45 14Q26 16 24 4q17-3 21 10Z"/>',
     'チーズ':'<path fill="#ffb943" d="M8 31l30-18q16 5 18 19v18H8Z"/><path fill="#ffe782" d="M8 31l30-18q16 5 18 19Z"/><circle cx="21" cy="42" r="4"/><circle cx="42" cy="38" r="3"/>',
     'パン':'<path fill="#e4a162" d="M14 30C-4 18 11 7 27 9 43 4 64 14 53 30v24H14Z"/><path fill="#ffedbe" d="M19 28C8 20 14 13 27 14 44 11 56 20 46 28v20H19Z"/>',
     'ラーメン':'<path d="M30 32L52 6M37 32L60 10M16 20q-6-4 0-10M24 20q-6-4 0-10"/><path fill="#ef7963" d="M5 30h54Q54 53 39 53v4H25v-4Q10 51 5 30Z"/><path d="M9 39h46" stroke="#fff0ce"/>',
-    'でんわ':'<rect x="16" y="4" width="32" height="56" rx="7" fill="#9ccaff"/><path d="M27 10h10M30 53h4"/>',
-    'めがね':'<g fill="#b5daf4"><circle cx="18" cy="36" r="12"/><circle cx="46" cy="36" r="12"/></g><path d="M29 33q3-4 6 0M6 34l4-17h6m42 17-4-17h-6"/>',
+
+
     'コンピューター':'<rect x="9" y="10" width="46" height="34" rx="4" fill="#9ad7f6"/><path fill="#c6d3e8" d="M9 44h46l6 9H3Z"/><path stroke="white" d="M16 23l6-6m-3 13 9-9"/>',
     'テレビ':'<path d="M23 56h18M32 48v8M22 6l10 9L42 6"/><rect x="5" y="15" width="54" height="33" rx="5" fill="#97caeb"/><path d="M46 16v31m6-22v2m0 5v2"/>',
-    'きんぎょ':'<path fill="#fd8058" d="M42 32L58 19v26L42 36C21 63-9 32 18 21Q32 13 42 32Z"/><circle cx="18" cy="30" r="2"/><path d="M24 25q8 6 0 14"/>',
-    'ぎゅうにゅう':'<path fill="#f8fafc" d="M21 6h23v9l6 9v32H14V24l7-9Z"/><path fill="#94c5fb" d="M14 24h36v20H14Z"/><path d="M21 15h23m-6 9v32"/>'
+
+
   };
-  // Small vector scenes for concepts that previously reused a generic icon.
-  function pictureDictionary() {
-    const blue='#83cafa', red='#fa8071', gold='#ffcb61', green='#83d6ac', paper='#fff9eb';
-    const path=(d,color='none')=>`<path d="${d}" fill="${color}"/>`;
-    const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
-    const box=(x,y,w,h,color,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
-    const label=(text,y=41)=>`<text x="32" y="${y}" text-anchor="middle" font-size="17" font-weight="900" stroke="none" fill="#273f62">${text}</text>`;
-    const page=box(10,13,44,40,paper)+box(10,13,44,10,red)+path('M21 8v10M43 8v10');
-    const hills=path('M4 46L19 19l9 12L40 12l20 34Z',green)+path('M32 25l8-13 8 13-8-3Z',paper);
-    const school=box(7,23,50,30,paper)+path('M5 23L32 8l27 15Z',red)+box(26,38,12,15,blue)+path('M14 31h6m24 0h6M14 40h6m24 0h6');
-    const board=box(6,9,52,36,green)+path('M12 51h40M32 45v11');
-    const book=box(12,7,40,50,paper)+path('M19 7v50M25 43h19M25 49h12');
-    const mug=path('M9 26h46q-2 25-19 25h-8Q11 51 9 26Z',paper);
-    const badge=dot(32,32,25,gold)+dot(32,32,20,paper);
-    const head=dot(32,32,20,'#ffdbb2')+path('M24 31v2m16-2v2M27 40q5 5 10 0');
-    const hair=path('M12 29Q11 8 32 9q20 0 20 20L34 17Q25 27 12 29Z','#745442');
-    const pin=path('M32 45Q8 18 32 14Q56 18 32 45Z',red)+dot(32,25,4,paper);
-    return {
-      'いけ':path('M6 40Q9 24 33 29Q62 21 58 42Q48 59 18 51Q8 50 6 40Z',blue)+path('M15 37V14m5 22 5-17M36 44h10')+dot(19,37,7,green),
-      'かお':head+hair,'みみ':path('M12 28C11 1 53 1 51 27Q51 35 41 43C37 64 15 58 18 43Z','#ffcfad')+path('M22 26Q25 11 38 20Q46 27 34 34Q25 36 29 45'),
-      'なつ':dot(44,18,10,gold)+path('M6 37Q22 30 33 38T59 37V52H6Z',blue)+path('M12 47L20 20M4 24Q19 1 36 32Z',red),
-      'まち':box(5,23,19,31,blue)+box(22,8,21,46,gold)+box(41,31,17,23,red)+path('M30 18h5m-5 9h5m-5 9h5m-23-4h4m-4 8h4m33 0h3'),
-      'ゆめ':dot(15,53,3,blue)+dot(23,45,5,blue)+path('M14 35C-3 27 9 10 19 15Q32-2 43 15C64 8 66 38 47 35Z',paper)+path('M32 11l3 8 8 1-7 5 2 7-6-5-7 5 2-8-6-4 8-1Z',gold),
-      'そら':dot(32,32,27,blue)+dot(44,19,8,gold)+path('M11 38Q7 29 19 29Q26 13 36 29Q51 28 47 38Z',paper),
-      'よる':dot(32,32,27,'#344881')+path('M40 12Q14 37 51 42C17 68-3 16 40 12Z',gold)+path('M45 19v10m-5-5h10',gold),
-      'かわ':hills+path('M28 31Q49 36 32 42T52 56H13Q5 49 24 42T28 31Z',blue),
-      'にわ':path('M5 48h54M9 47V30l5-5 5 5v17m7 0V30l5-5 5 5v17M5 38h40',gold)+path('M48 50V18')+dot(48,22,12,green),
-      'みず':path('M32 5Q-5 48 32 56Q69 48 32 5Z',blue)+path('M20 37q0 8 9 10'),
-      'かぜ':path('M5 24H36C49 24 43 6 33 15M9 32H50C62 32 58 16 50 22M17 40H40Q56 48 41 54Q34 54 34 49'),
-      'ちず':path('M5 16L22 9 42 17 59 9V48L42 55 22 48 5 55ZM22 9v39m20-31v38',green)+pin,
-      'まど':box(7,8,50,45,blue)+dot(45,19,6,gold)+path('M32 8v45M7 31h50M4 54h56'),
-      'からだ':dot(32,12,7,'#ffd8aa')+path('M26 21h12l19 12-4 6-15-9 4 25h-7l-3-14-3 14h-7l4-25-15 9-4-6Z',blue),
-      'たべもの':dot(32,32,25,paper)+dot(32,32,18,gold)+dot(26,29,8,paper)+dot(26,29,4,gold)+path('M39 21q13 10 0 19Z',red),
-      'さんぽ':dot(37,12,6,gold)+path('M33 22L17 29 11 40M32 22l-7 16-14 15m14-15 15 4 7 13M32 22l9 10 13-3').replace('<path','<path stroke-width="5"'),
-      'たんぽぽ':path('M32 53V26M32 47Q9 46 10 35Q27 35 32 47Q36 35 53 35Q52 47 32 47Z',green)+dot(32,20,14,gold)+dot(32,20,7,'#ffa334'),
-      'きょう':page+dot(32,38,9,red),'きょねん':page+path('M45 37H20l7-7m-7 7 7 7'),
-      'きゃく':box(10,7,32,49,gold)+dot(34,33,2,red)+path('M60 30H43l6-6m-6 6 6 6'),
-      'しゅみ':path('M25 42V14l27-6v29M25 22l27-6')+dot(18,43,8,red)+dot(45,38,8,blue),
-      'しょうゆ':path('M23 16h18l10 32q0 7-19 7t-19-7Z','#8c5036')+path('M14 10h30v10H22Z',red)+box(24,30,16,15,paper),
-      'おちゃ':mug+'<ellipse cx="32" cy="26" rx="23" ry="6" fill="#97c969"/>'+path('M26 15q-4-4 0-9m10 9q-4-4 0-9'),
-      'ちゅうい':path('M32 6L60 54H4Z',gold)+path('M32 23v14m0 7v1'),
-      'ちょっと':dot(32,36,19,blue)+box(25,7,14,7,gold)+path('M32 14v5m0 6v11l8-4'),
-      'にゅうがく':school+dot(15,17,7,'#ffa8bc')+dot(49,12,5,'#ffa8bc'),
-      'こんにゃく':path('M6 26L39 12 58 25V43L22 55 6 42Z','#b7aec3')+path('M6 26l16 13 36-14M22 39v16M23 26h1m6 3h1m7-7h1m4 14h1'),
-      'ひゃく':badge+label('100',38),'さんびゃく':badge+label('300',38),'ろっぴゃく':badge+label('600',38),
-      'ひょう':box(7,11,50,42,paper)+box(7,11,50,11,blue)+path('M23 11v42m17-42v42M7 32h50M7 42h50'),
-      'ひゃっかてん':school+path('M6 22h52v10H6Z',gold)+path('M14 23v9m9-9v9m18-9v9m9-9v9'),
-      'みゃく':path('M32 55C-20 21 15 0 32 19C49 0 84 21 32 55Z',red)+path('M6 32h15l5-8 6 17 7-14 4 5h15'),
-      'みょうじ':box(6,16,52,33,paper)+box(23,10,18,10,blue)+label('田中',39),
-      'さんみゃく':hills+path('M8 53L25 32l7 9 9-6 15 18Z',blue),
-      'りょこう':box(10,20,44,32,gold,7)+path('M24 20v-9h16v9M19 21v30m26-30v30M19 54v3m26-3v3')+dot(32,34,6,red),
-      'りょうり':box(10,24,44,28,red,8)+path('M5 24h54M24 22q8-12 16 0M5 31h5m44 0h5M22 14q-4-4 0-8m19 8q-4-4 0-8'),
-      'りゅう':path('M10 47Q19 64 42 48Q63 34 47 18L53 5 40 13 26 6 27 17 8 25 12 35H34Q45 45 10 47Z',green)+dot(30,23,2,paper)+path('M16 28h1m31-8 10-2-6 8 7 5-8 3',gold),
-      'ぎゃく':path('M7 22h48L45 12m10 10L45 32M57 42H9l10-10M9 42l10 10'),
-      'じゅぎょう':board+path('M15 20h21M15 28h12M48 18L35 35'),
-      'じょうず':badge+path('M19 33l9 10 17-22').replace('<path','<path stroke-width="5"'),
-      'じんじゃ':path('M16 55l3-37h5l-2 37Zm32 0-3-37h-5l2 37ZM6 9Q32 16 58 9L55 17H9ZM9 25h46v5H9Z',red),
-      'びょういん':box(8,18,48,36,paper)+box(22,7,20,21,paper)+path('M32 12v11m-6-6h12').replace('<path','<path stroke="#eb6556" stroke-width="4"')+box(24,39,16,15,blue)+path('M14 34h5m26 0h5'),
-      'びょうき':head+path('M22 32l4-2m12 0 4 2')+box(16,36,32,13,paper)+box(21,16,22,7,blue),
-      'はっぴょう':board+path('M14 36l10-12 9 6 15-14M39 16h9v8'),
-      'ぴょん':path('M10 54Q30-28 54 48M44 41l10 7 3-12')+dot(17,33,8,gold),
-      'がっこう':school+dot(32,20,7,paper)+path('M32 16v5h4'),
-      'きって':box(12,7,40,50,paper)+box(17,12,30,40,blue)+dot(32,31,10,'#fba5bd')+dot(32,31,4,gold),
-      'ざっし':book+box(24,14,22,22,red)+dot(35,25,6,gold),
-      'おばあさん':dot(32,10,7,'#c8c8cc')+head+hair.replace('#745442','#c8c8cc')+dot(24,33,6,'none')+dot(40,33,6,'none')+path('M30 33h4'),
-      'せんせい':board+dot(19,28,9,gold)+path('M7 55Q7 37 19 37T31 55Z',blue)+path('M29 44l19-25')
-    };
-  }
-  const hiraPictures = pictureDictionary();
   function wordPicture(word) {
-    if (Object.hasOwn(hiraPictures,word.kana)) return `<svg viewBox="0 0 64 64" aria-hidden="true" stroke="#354764" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="64" height="64" rx="15" fill="#fff4dc" stroke="none"/>${hiraPictures[word.kana]}</svg>`;
+    const src = illustrationUrl(word.kana);
+    if (src) return `<img alt="${esc(word.meaning)}" src="${src}" decoding="async" class="kana-watercolor">`;
     if (Object.hasOwn(wordArt,word.kana)) return `<svg viewBox="0 0 64 64" stroke="#344b67" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${wordArt[word.kana]}</svg>`;
-    const art = {'あい':'h-001', 'いえ':'h-002', 'うえ':'h-003', 'あお':'h-004',
-      'あおい':'h-004', 'アオ':'h-004', 'あき':'h-006'};
-    if (art[word.kana]) return `<img alt="${esc(word.meaning)}" src="./assets/kana-learning/illustrations/${art[word.kana]}.webp" decoding="async">`;
     return global.NGCurriculumV103.getSvg(word.svg);
   }
 
@@ -3755,8 +3760,7 @@
   function renderVocabIntro(stage, step) {
     const C = global.NGCurriculumV103;
     const w = step.word || { kana: '', rom: '', meaning: '', svg: 'star' };
-    const scNow = activeSession ? activeSession.script : 'hiragana';
-    const webpUrl = getVerifiedIllustrationUrl(scNow, w.kana);
+    const webpUrl = illustrationUrl(w.kana);
     const svgHtml = webpUrl
       ? `<img src="${esc(webpUrl)}" width="112" height="112" loading="lazy" decoding="async" alt="${esc(w.meaning || w.kana)}" class="ngr-vocab-webp">`
       : ((C && typeof C.getSvg === 'function') ? C.getSvg(w.svg) : '');
@@ -3805,7 +3809,7 @@
       const ready = chosen.length === step.targetTokens.length;
       const pilot = activeSession.pilot28;
       const BC = global.NGBridgeContent;
-      const iconHtml = (BC && BC.getIconSvg && step.word && step.word.svg)
+      const iconHtml = step.word && (illustrationUrl(step.word.kana) || step.word.svg)
         ? `<div class="c26-wb-icon-hero" aria-hidden="true">${wordPicture(step.word)}</div>`
         : '';
       stage.innerHTML = `
