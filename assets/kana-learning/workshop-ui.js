@@ -178,7 +178,7 @@
     stopClip();
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
-    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3000');
+    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3100');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -603,7 +603,7 @@
     if (titleEl) {
       const step = activeSession.steps[activeSession.currentIndex];
       const part = step?.subroundIndex;
-      titleEl.textContent = activeSession.pilot28 && step
+      titleEl.textContent = step?.id === 'recap31' ? 'Penguatan tanpa nilai' : activeSession.pilot28 && step
         ? (activeSession.retry ? 'Uji ulang' : (part + 1) + '/3') + ' · ' + ['Kenali & tulis','Tebak & dengar','Susun & ingat'][part]
         : activeSession.title;
       titleEl.title = activeSession.title;
@@ -2390,7 +2390,77 @@
     'きんぎょ':'<path fill="#fd8058" d="M42 32L58 19v26L42 36C21 63-9 32 18 21Q32 13 42 32Z"/><circle cx="18" cy="30" r="2"/><path d="M24 25q8 6 0 14"/>',
     'ぎゅうにゅう':'<path fill="#f8fafc" d="M21 6h23v9l6 9v32H14V24l7-9Z"/><path fill="#94c5fb" d="M14 24h36v20H14Z"/><path d="M21 15h23m-6 9v32"/>'
   };
+  // Small vector scenes for concepts that previously reused a generic icon.
+  function pictureDictionary() {
+    const blue='#83cafa', red='#fa8071', gold='#ffcb61', green='#83d6ac', paper='#fff9eb';
+    const path=(d,color='none')=>`<path d="${d}" fill="${color}"/>`;
+    const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+    const box=(x,y,w,h,color,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
+    const label=(text,y=41)=>`<text x="32" y="${y}" text-anchor="middle" font-size="17" font-weight="900" stroke="none" fill="#273f62">${text}</text>`;
+    const page=box(10,13,44,40,paper)+box(10,13,44,10,red)+path('M21 8v10M43 8v10');
+    const hills=path('M4 46L19 19l9 12L40 12l20 34Z',green)+path('M32 25l8-13 8 13-8-3Z',paper);
+    const school=box(7,23,50,30,paper)+path('M5 23L32 8l27 15Z',red)+box(26,38,12,15,blue)+path('M14 31h6m24 0h6M14 40h6m24 0h6');
+    const board=box(6,9,52,36,green)+path('M12 51h40M32 45v11');
+    const book=box(12,7,40,50,paper)+path('M19 7v50M25 43h19M25 49h12');
+    const mug=path('M9 26h46q-2 25-19 25h-8Q11 51 9 26Z',paper);
+    const badge=dot(32,32,25,gold)+dot(32,32,20,paper);
+    const head=dot(32,32,20,'#ffdbb2')+path('M24 31v2m16-2v2M27 40q5 5 10 0');
+    const hair=path('M12 29Q11 8 32 9q20 0 20 20L34 17Q25 27 12 29Z','#745442');
+    const pin=path('M32 45Q8 18 32 14Q56 18 32 45Z',red)+dot(32,25,4,paper);
+    return {
+      'いけ':path('M6 40Q9 24 33 29Q62 21 58 42Q48 59 18 51Q8 50 6 40Z',blue)+path('M15 37V14m5 22 5-17M36 44h10')+dot(19,37,7,green),
+      'かお':head+hair,'みみ':path('M12 28C11 1 53 1 51 27Q51 35 41 43C37 64 15 58 18 43Z','#ffcfad')+path('M22 26Q25 11 38 20Q46 27 34 34Q25 36 29 45'),
+      'なつ':dot(44,18,10,gold)+path('M6 37Q22 30 33 38T59 37V52H6Z',blue)+path('M12 47L20 20M4 24Q19 1 36 32Z',red),
+      'まち':box(5,23,19,31,blue)+box(22,8,21,46,gold)+box(41,31,17,23,red)+path('M30 18h5m-5 9h5m-5 9h5m-23-4h4m-4 8h4m33 0h3'),
+      'ゆめ':dot(15,53,3,blue)+dot(23,45,5,blue)+path('M14 35C-3 27 9 10 19 15Q32-2 43 15C64 8 66 38 47 35Z',paper)+path('M32 11l3 8 8 1-7 5 2 7-6-5-7 5 2-8-6-4 8-1Z',gold),
+      'そら':dot(32,32,27,blue)+dot(44,19,8,gold)+path('M11 38Q7 29 19 29Q26 13 36 29Q51 28 47 38Z',paper),
+      'よる':dot(32,32,27,'#344881')+path('M40 12Q14 37 51 42C17 68-3 16 40 12Z',gold)+path('M45 19v10m-5-5h10',gold),
+      'かわ':hills+path('M28 31Q49 36 32 42T52 56H13Q5 49 24 42T28 31Z',blue),
+      'にわ':path('M5 48h54M9 47V30l5-5 5 5v17m7 0V30l5-5 5 5v17M5 38h40',gold)+path('M48 50V18')+dot(48,22,12,green),
+      'みず':path('M32 5Q-5 48 32 56Q69 48 32 5Z',blue)+path('M20 37q0 8 9 10'),
+      'かぜ':path('M5 24H36C49 24 43 6 33 15M9 32H50C62 32 58 16 50 22M17 40H40Q56 48 41 54Q34 54 34 49'),
+      'ちず':path('M5 16L22 9 42 17 59 9V48L42 55 22 48 5 55ZM22 9v39m20-31v38',green)+pin,
+      'まど':box(7,8,50,45,blue)+dot(45,19,6,gold)+path('M32 8v45M7 31h50M4 54h56'),
+      'からだ':dot(32,12,7,'#ffd8aa')+path('M26 21h12l19 12-4 6-15-9 4 25h-7l-3-14-3 14h-7l4-25-15 9-4-6Z',blue),
+      'たべもの':dot(32,32,25,paper)+dot(32,32,18,gold)+dot(26,29,8,paper)+dot(26,29,4,gold)+path('M39 21q13 10 0 19Z',red),
+      'さんぽ':dot(37,12,6,gold)+path('M33 22L17 29 11 40M32 22l-7 16-14 15m14-15 15 4 7 13M32 22l9 10 13-3').replace('<path','<path stroke-width="5"'),
+      'たんぽぽ':path('M32 53V26M32 47Q9 46 10 35Q27 35 32 47Q36 35 53 35Q52 47 32 47Z',green)+dot(32,20,14,gold)+dot(32,20,7,'#ffa334'),
+      'きょう':page+dot(32,38,9,red),'きょねん':page+path('M45 37H20l7-7m-7 7 7 7'),
+      'きゃく':box(10,7,32,49,gold)+dot(34,33,2,red)+path('M60 30H43l6-6m-6 6 6 6'),
+      'しゅみ':path('M25 42V14l27-6v29M25 22l27-6')+dot(18,43,8,red)+dot(45,38,8,blue),
+      'しょうゆ':path('M23 16h18l10 32q0 7-19 7t-19-7Z','#8c5036')+path('M14 10h30v10H22Z',red)+box(24,30,16,15,paper),
+      'おちゃ':mug+'<ellipse cx="32" cy="26" rx="23" ry="6" fill="#97c969"/>'+path('M26 15q-4-4 0-9m10 9q-4-4 0-9'),
+      'ちゅうい':path('M32 6L60 54H4Z',gold)+path('M32 23v14m0 7v1'),
+      'ちょっと':dot(32,36,19,blue)+box(25,7,14,7,gold)+path('M32 14v5m0 6v11l8-4'),
+      'にゅうがく':school+dot(15,17,7,'#ffa8bc')+dot(49,12,5,'#ffa8bc'),
+      'こんにゃく':path('M6 26L39 12 58 25V43L22 55 6 42Z','#b7aec3')+path('M6 26l16 13 36-14M22 39v16M23 26h1m6 3h1m7-7h1m4 14h1'),
+      'ひゃく':badge+label('100',38),'さんびゃく':badge+label('300',38),'ろっぴゃく':badge+label('600',38),
+      'ひょう':box(7,11,50,42,paper)+box(7,11,50,11,blue)+path('M23 11v42m17-42v42M7 32h50M7 42h50'),
+      'ひゃっかてん':school+path('M6 22h52v10H6Z',gold)+path('M14 23v9m9-9v9m18-9v9m9-9v9'),
+      'みゃく':path('M32 55C-20 21 15 0 32 19C49 0 84 21 32 55Z',red)+path('M6 32h15l5-8 6 17 7-14 4 5h15'),
+      'みょうじ':box(6,16,52,33,paper)+box(23,10,18,10,blue)+label('田中',39),
+      'さんみゃく':hills+path('M8 53L25 32l7 9 9-6 15 18Z',blue),
+      'りょこう':box(10,20,44,32,gold,7)+path('M24 20v-9h16v9M19 21v30m26-30v30M19 54v3m26-3v3')+dot(32,34,6,red),
+      'りょうり':box(10,24,44,28,red,8)+path('M5 24h54M24 22q8-12 16 0M5 31h5m44 0h5M22 14q-4-4 0-8m19 8q-4-4 0-8'),
+      'りゅう':path('M10 47Q19 64 42 48Q63 34 47 18L53 5 40 13 26 6 27 17 8 25 12 35H34Q45 45 10 47Z',green)+dot(30,23,2,paper)+path('M16 28h1m31-8 10-2-6 8 7 5-8 3',gold),
+      'ぎゃく':path('M7 22h48L45 12m10 10L45 32M57 42H9l10-10M9 42l10 10'),
+      'じゅぎょう':board+path('M15 20h21M15 28h12M48 18L35 35'),
+      'じょうず':badge+path('M19 33l9 10 17-22').replace('<path','<path stroke-width="5"'),
+      'じんじゃ':path('M16 55l3-37h5l-2 37Zm32 0-3-37h-5l2 37ZM6 9Q32 16 58 9L55 17H9ZM9 25h46v5H9Z',red),
+      'びょういん':box(8,18,48,36,paper)+box(22,7,20,21,paper)+path('M32 12v11m-6-6h12').replace('<path','<path stroke="#eb6556" stroke-width="4"')+box(24,39,16,15,blue)+path('M14 34h5m26 0h5'),
+      'びょうき':head+path('M22 32l4-2m12 0 4 2')+box(16,36,32,13,paper)+box(21,16,22,7,blue),
+      'はっぴょう':board+path('M14 36l10-12 9 6 15-14M39 16h9v8'),
+      'ぴょん':path('M10 54Q30-28 54 48M44 41l10 7 3-12')+dot(17,33,8,gold),
+      'がっこう':school+dot(32,20,7,paper)+path('M32 16v5h4'),
+      'きって':box(12,7,40,50,paper)+box(17,12,30,40,blue)+dot(32,31,10,'#fba5bd')+dot(32,31,4,gold),
+      'ざっし':book+box(24,14,22,22,red)+dot(35,25,6,gold),
+      'おばあさん':dot(32,10,7,'#c8c8cc')+head+hair.replace('#745442','#c8c8cc')+dot(24,33,6,'none')+dot(40,33,6,'none')+path('M30 33h4'),
+      'せんせい':board+dot(19,28,9,gold)+path('M7 55Q7 37 19 37T31 55Z',blue)+path('M29 44l19-25')
+    };
+  }
+  const hiraPictures = pictureDictionary();
   function wordPicture(word) {
+    if (Object.hasOwn(hiraPictures,word.kana)) return `<svg viewBox="0 0 64 64" aria-hidden="true" stroke="#354764" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="64" height="64" rx="15" fill="#fff4dc" stroke="none"/>${hiraPictures[word.kana]}</svg>`;
     if (Object.hasOwn(wordArt,word.kana)) return `<svg viewBox="0 0 64 64" stroke="#344b67" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${wordArt[word.kana]}</svg>`;
     const art = {'あい':'h-001', 'いえ':'h-002', 'うえ':'h-003', 'あお':'h-004',
       'あおい':'h-004', 'アオ':'h-004', 'あき':'h-006'};
@@ -2443,28 +2513,76 @@
     });
   }
 
-  function renderVowelIntro(stage, step) {
-    stage.innerHTML = `
-      <div class="v28-intro">
-        <div class="v28-head">
-          <div><strong>HIRAGANA　/　01</strong><h2>Lima vokal pertama</h2></div>
-          <div id="v28Pet" aria-hidden="true"></div>
-        </div>
-        <p>Hiragana adalah salah satu aksara Jepang. Ketuk tiap huruf untuk mendengar bunyinya.</p>
-        <div class="v28-vowels">${step.items.map((it,i) =>
-          `<button data-vowel="${i}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
-        <h3>Dua huruf, satu kata</h3>
-        <div class="v28-words">${step.words.map((w,i) =>
-          `<button data-word="${i}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
-        <p class="v28-meta">3 bagian · 4–7 menit · Progres tersimpan otomatis</p>
-      </div>`;
+  const rowNotes = {
+    a: 'Baca dari kiri ke kanan. Bunyi え seperti e pada “sate”, bukan e pada “besar”.',
+    k: 'Tambahkan bunyi k di depan tiap vokal. Coba dengarkan か dan こ, lalu perhatikan bedanya.',
+    s: 'Di tengah baris ini ada し. Bunyinya shi, mirip “syi”, bukan si.',
+    t: 'Perhatikan dua bunyi khas di sini. ち dibaca chi dan つ dibaca tsu.',
+    n: 'Awali setiap vokal dengan n. Bandingkan lengkungan akhir ぬ dan simpul pada ね.',
+    h: 'ふ dibaca fu. Dekatkan kedua bibir dan hembuskan udara pelan tanpa menggigit bibir.',
+    m: 'Rapatkan bibir sebelum mengucapkan vokal. Perhatikan dua garis mendatar pada ま.',
+    y: 'Hanya ada tiga bunyi di baris ini. Huruf や, ゆ, dan よ ukuran penuh masing-masing punya satu ketukan.',
+    r: 'Sentuhkan ujung lidah sebentar di belakang gigi atas. Coba ucapkan ra tanpa menggetarkan r panjang.',
+    w: 'わ dibaca wa. を biasanya menandai objek dan berbunyi o. Beri ん satu ketukan sendiri.',
+    g: 'Dua tanda kecil di kanan atas disebut dakuten. Tambahkan pada か dan bunyinya berubah dari ka menjadi が (ga).',
+    z: 'Dakuten mengubah さ menjadi ざ. Khusus し, hasilnya じ dan dibaca ji.',
+    d: 'た berubah menjadi だ. Dalam bahasa Jepang standar, ぢ dan づ biasanya terdengar seperti じ dan ず. Ingat ejaannya lewat kata.',
+    b: 'Beri dua garis kecil pada は untuk membuat ば. Perhatikan perubahan bunyi h menjadi b.',
+    p: 'Lingkaran kecil disebut handakuten. Bandingkan は (ha), ば (ba), dan ぱ (pa).',
+    'special-small': 'っ memberi jeda satu ketukan sebelum konsonan, seperti pada きって. Sebaliknya, ゃ ゅ ょ kecil menyatu dengan huruf sebelumnya.',
+    'special-long': 'おう dan えい sering dibaca panjang, dua ketukan. ん juga punya satu ketukan. Saat menjadi partikel topik, は dibaca wa.'
+  };
+
+  function renderHiraGuide(stage, step) {
+    const s = activeSession, items = step.items, words = step.words;
+    const first = s.rowId === 'a';
+    const count = first ? 3 : 2;
+    const i = Math.min(count-1, Math.max(0, Number(s.guidePage) || 0));
+    const welcome = first && i === 0, vocab = i === count-1;
+    const sample = items[0];
+    const title = welcome ? 'Kenalan dengan Hiragana' : vocab ? (first ? 'Dua huruf, satu kata' : 'Coba baca kata ini') :
+      first ? 'Lima vokal pertama' : step.row.title;
+    const note = rowNotes[s.rowId] || ('Gabungkan ' + sample.ch[0] + ' dengan ゃ, ゅ, atau ょ kecil. Baca ' + sample.ch + ' (' + sample.rom + ') dalam satu ketukan, tanpa jeda.');
+    const explanation = welcome ? 'Bahasa Jepang memakai tiga jenis tulisan. Kita mulai dari Hiragana, 46 huruf dasar untuk menuliskan bunyi bahasa Jepang.' :
+      vocab ? (first ? 'あ dibaca a dan い dibaca i. Kalau digabung, あい berarti cinta. Ketuk kartu untuk mendengar kata utuh.' : 'Ketuk kartu untuk mendengar kata utuh. Cari bunyi yang baru kamu pelajari di dalamnya.') : note;
+    const move = page => {
+      stopClip();
+      s.guidePage = page;
+      global.NGLearningEngineV103.saveSnapshot(s);
+      renderHiraGuide(stage,step);
+      stage.querySelector('h2').focus({preventScroll:true});
+    };
+    stage.innerHTML = `<section class="v28-intro guide31">
+      <div class="g31-nav">${i ? '<button data-prev>← Kembali</button>' : '<strong>HIRAGANA</strong>'}
+        <span>Persiapan ${i+1} / ${count}</span></div>
+      <div class="v28-head"><h2 tabindex="-1">${esc(title)}</h2><div id="v28Pet" aria-hidden="true"></div></div>
+      <p>${esc(explanation)}</p>
+      ${welcome ? `<div class="g31-scripts">
+        <div><b lang="ja">さくら</b>Hiragana</div>
+        <div><b lang="ja">サクラ</b>Katakana</div>
+        <div><b lang="ja">桜</b>Kanji</div>
+      </div><p>Ketiganya bisa dibaca <em>sakura</em>, bunga sakura. Di pos ini, cukup kenali lima vokal dulu.</p>` :
+      vocab ? `<div class="v28-words">${words.map((w,j) =>
+        `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
+        <p class="v28-meta">Latihan terpandu bebas nilai · Lulus dengan 8 dari 10 tepat pada percobaan pertama, tanpa melewati soal.</p>` :
+      `<div class="v28-vowels" style="--cols:${items.length}">${items.map((it,j) =>
+        `<button data-vowel="${j}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
+        <p class="v28-meta">${step.row.category==='special' ? 'Ketuk untuk mendengar contoh dalam kata atau frasa.' : 'Ketuk tiap huruf untuk mendengar bunyinya.'}</p>`}
+    </section>`;
     mountKoro(stage.querySelector('#v28Pet'), 'greet');
-    stage.querySelectorAll('[data-vowel]').forEach((b,i) => b.onclick = () => {
-      const it = step.items[i];
-      playKanaAudio(it.rom, false, it.ch);
+    stage.querySelector('[data-prev]')?.addEventListener('click',()=>move(i-1));
+    stage.querySelectorAll('[data-vowel]').forEach((b,j) => b.onclick = () => {
+      const it = items[j];
+      const example = {'っ':'きって','ゃ':'きゃく','ゅ':'ぎゅうにゅう','ょ':'りょこう','おう':'がっこう','えい':'せんせい','ん':'ほん'};
+      if (step.row.category === 'special') {
+        if (it.ch === 'は') return speakJaKana('わたしは');
+        return playWordAudio(example[it.ch]);
+      }
+      playKanaAudio(it.rom,false,it.ch);
     });
-    stage.querySelectorAll('[data-word]').forEach((b,i) => b.onclick = () => playWordAudio(step.words[i]));
-    setActionDock('Mulai menulis', nextStep);
+    stage.querySelectorAll('[data-word]').forEach((b,j) => b.onclick = () => playWordAudio(words[j]));
+    setActionDock(vocab ? (first ? 'Mulai menulis' : 'Mulai latihan') : welcome ? 'Kenali lima vokal' : 'Dengarkan contoh kata',
+      vocab ? nextStep : () => move(i+1));
   }
 
   function wordCue(step) {
@@ -2529,7 +2647,7 @@
   }
 
   function renderConceptIntro(stage, step) {
-    if (activeSession.pilot28) return renderVowelIntro(stage, step);
+    if (activeSession.script === 'hiragana' && activeSession.mode === 'row' && activeSession.rowId !== 'graduation') return renderHiraGuide(stage, step);
     const c = step.concept || { tag: 'Pengantar', title: 'Kenali Huruf Baru', paragraphs: [], tip: '' };
     const BC = global.NGBridgeContent;
     const words = step.words || [];
@@ -2651,6 +2769,7 @@
   function nextStep() {
     if (advanceLock || !activeSession) return;
     advanceLock = true;
+    global.NGLearningEngineV103.appendRowRecap(activeSession);
     const st = activeSession.streak;
     const isMilestone = (st === 5 || st === 10 || st === 15 || st === 20);
     const isFinalStep = (activeSession.currentIndex + 1) >= activeSession.steps.length;
@@ -2800,7 +2919,7 @@
         case 'missing_kana': renderSelectCheckChoice(stage, step, 'missing'); break;
         case 'visual_vocab': renderSelectCheckChoice(stage, step, 'visual'); break;
         case 'speed_challenge': renderSpeedChallenge(stage, step); break;
-        case 'mistake_recovery': renderMultiRoundQuiz(stage, step, 'Pulihkan Kesalahan'); break;
+        case 'mistake_recovery': renderMultiRoundQuiz(stage, step, 'Penguatan tanpa nilai'); break;
         case 'mini_checkpoint': renderMultiRoundQuiz(stage, step, 'Uji Ingatan Mandiri'); break;
         default: advanceToNextStep();
       }
@@ -3248,7 +3367,7 @@
     const total = glyphDef ? glyphDef.strokes.length : 0;
     const isGuided = mode === 'guided';
     const isStrict = !!(step.noGuide || (activeSession && (activeSession.allowHints === false || activeSession.isMasteryChallenge || activeSession.isGraduationExam)));
-    const allowSkip = !isStrict && !(activeSession.pilot28 && isGuided);
+    const allowSkip = !isStrict && !(activeSession.script === 'hiragana' && activeSession.mode === 'row' && isGuided);
     const allowKb = !(activeSession && activeSession.isGraduationExam) && !isStrict;
     const allowHintBtn = !isStrict;
     const stepAssistMap = (activeSession && activeSession.stepAssistUsed && typeof activeSession.stepAssistUsed === 'object')
@@ -3555,7 +3674,7 @@
           }
         } else {
           currentStepState.firstAttempt = false;
-          if (activeSession.pilot28) {
+          if (activeSession.script === 'hiragana' && activeSession.mode === 'row') {
             E.recordStepResult(activeSession, step, {correct:false, kanaChars:[a.dataset.k, k]});
           }
           busy = true;
@@ -3760,7 +3879,7 @@
         } else {
           playSfx('bad');
           currentStepState.firstAttempt = false;
-          if (pilot) E.recordStepResult(activeSession, step, {correct:false, kanaChars:step.targetTokens});
+          if (activeSession.script === 'hiragana' && activeSession.mode === 'row') E.recordStepResult(activeSession, step, {correct:false, kanaChars:step.targetTokens});
           chosen.length = 0;
           renderWB();
           showFeedback({ kind: 'bad', title: 'Urutan belum pas', detail: pilot ? 'Mulai dengan ' + step.targetTokens[0] + ', lalu pilih huruf kedua.' : 'Coba susun ulang keping hurufnya.', primaryLabel: 'Coba Lagi', onPrimary: renderWB });
@@ -3985,7 +4104,7 @@
 
     // Persist to PHP/MySQL backend (idempotent by sessionId); review modes never inflate/overwrite masteredChars
     if (typeof global.completeGuidedSessionSaveV103 === 'function') {
-      const masteredToPersist = isAnyReviewMode || (activeSession.pilot28 && !summary.passed) ? [] : summary.masteredChars;
+      const masteredToPersist = isAnyReviewMode || (activeSession.script === 'hiragana' && activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
       global.completeGuidedSessionSaveV103(masteredToPersist, summary.expEarned, activeSession.script, activeSession.sessionId);
     }
     if (typeof global.renderHomeShibaWidget === 'function') {
@@ -4007,9 +4126,10 @@
           : summary.accuracy >= 95
             ? 'Luar Biasa Mahir!'
             : 'Hebat! Kamu Lulus!';
-    const needsReview = activeSession.pilot28 && summary.passed && !E.isRowUnlocked(activeSession.script, nextRowIdx);
-    const tierSub = activeSession.pilot28 && !summary.passed
-      ? summary.firstAttemptCorrect + '/10 tepat pertama. Target 8/10 tanpa melewati soal. Latih lagi ' + (activeSession.weak || []).join(' ') + '.'
+    const hiraRow = activeSession.script === 'hiragana' && activeSession.mode === 'row' && !isGrad;
+    const needsReview = hiraRow && summary.passed && !E.isRowReviewPassed('hiragana',activeSession.rowId);
+    const tierSub = hiraRow && !summary.passed
+      ? summary.firstAttemptCorrect + '/' + summary.firstAttemptTotal + ' tepat pertama. Target 80% tanpa melewati soal.' + (activeSession.weak?.length ? ' Latih lagi ' + activeSession.weak.slice(0,3).join(' ') + '.' : '')
       : !summary.passed
       ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
       : `おつかれさま！ ${summary.firstAttemptCorrect}/${summary.firstAttemptTotal} tepat pertama · ${mm}:${ss}`;
@@ -4037,6 +4157,7 @@
               <div class="f30-record">${finale ? '★ ' + finale + '× di garis akhir' : 'Terbaik · ' + best + '× beruntun'}</div>
               <h1 class="c27-cel-title">${esc(tierTitle)}</h1>
               <p class="c27-cel-sub">${esc(tierSub)}</p>
+              ${hiraRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
 
               <div class="c27-stat-trio">
                 <div class="c27-stat-box is-acc">
@@ -4062,7 +4183,7 @@
               <div class="c27-cel-actions">
                 ${summary.passed
                   ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
-                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${activeSession.pilot28 ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
+                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${hiraRow ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
                      <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
               </div>
             </div>
@@ -4102,7 +4223,9 @@
           const retryBtn = stage.querySelector('#v105RetryRowBtn');
           if (retryBtn) retryBtn.onclick = () => {
             playSfx('tap');
-            if (activeSession.pilot28) startSession(E.buildRowSession('hiragana', 'a', {weak:activeSession.weak || []}));
+            if (hiraRow) startSession(E.buildRowSession('hiragana', activeSession.rowId, {weak:activeSession.weak || []}));
+            else if (activeSession.script === 'hiragana' && isRowReviewMode) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', activeSession.rowId);
+            else if (activeSession.script === 'hiragana' && activeSession.mode === 'unit_review') global.NGKanaWorkshop.startUnitReview('hiragana', activeSession.chapterId);
             else open(activeSession.script, activeSession.rowIdx);
           };
           const dashBtn = stage.querySelector('#v103DoneDashBtn');
@@ -4160,7 +4283,7 @@
             <p class="c27-cel-sub">${unlockedNextLabel ? `Pelajaran berikutnya <strong>${esc(unlockedNextLabel)}</strong> sekarang sudah bisa kamu buka!` : 'Progres belajarmu tersimpan rapi. Siap lanjut latihan berikutnya?'}</p>
             <div class="c27-cel-actions">
               ${nextRowIdx !== null
-                ? `<button type="button" class="c27-cel-cta" id="v103NextRowBtn">${needsReview ? 'MULAI ULASAN あ〜お' : 'LANJUT KE POS BERIKUTNYA →'}</button>`
+                ? `<button type="button" class="c27-cel-cta" id="v103NextRowBtn">${needsReview ? 'MULAI ULASAN · MIN. 85%' : 'LANJUT KE POS BERIKUTNYA →'}</button>`
                 : ''}
               <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta Belajar</button>
             </div>
@@ -4169,7 +4292,7 @@
         const nextBtn = stage.querySelector('#v103NextRowBtn');
         if (nextBtn) nextBtn.onclick = () => {
           playSfx('tap');
-          if (needsReview) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', 'a');
+          if (needsReview) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', activeSession.rowId);
           else open(activeSession.script, nextRowIdx);
         };
         stage.querySelector('#v103DoneDashBtn').onclick = () => {

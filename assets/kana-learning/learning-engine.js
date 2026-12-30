@@ -278,6 +278,7 @@
     }
     const distractorPool = taughtPool.length >= 2 ? taughtPool : focusItems;
 
+    const hira = sc === 'hiragana' && (!options.mode || options.mode === 'row') && row.category !== 'graduation';
     const words = C.getRowWords(sc, row) || [];
     const lookalikes = C.getLookalikesForRow(sc, focusItems, row) || [];
     const steps = [];
@@ -303,7 +304,7 @@
       concept,
       row,
       items: focusItems,
-      words: words.slice(0, 3),
+      words: hira ? words : words.slice(0, 3),
       badge: concept.tag || 'Pengantar'
     });
 
@@ -361,6 +362,7 @@
     }
 
     function pushSoundQuiz(it, uid, srIdx, srLabel) {
+      if (hira && row.category === 'special') return pushKanaQuiz(it, uid, srIdx, srLabel, 'kana_to_romaji');
       const distSound = pickDistractors(it, distractorPool, 3, rng, { audioOnly: true });
       if (distSound.length >= 2) {
         steps.push({
@@ -436,7 +438,7 @@
     } else {
       // Pattern C (e.g. Baris S, H, R): Read & Listen Mix -> Key Stroke Tracing -> Recall
       focusItems.slice(0, 2).forEach((it, idx) => pushKanaQuiz(it, 'p2q_' + idx, 0, 'Ronde 1 · Kenali Bunyi', idx === 0 ? 'kana_to_romaji' : 'romaji_to_kana'));
-      focusItems.slice(0, 3).forEach((it, idx) => pushTrace(it, 'p2t_' + idx, 1, 'Ronde 2 · Tulis Goresan'));
+      (hira ? focusItems : focusItems.slice(0, 3)).forEach((it, idx) => pushTrace(it, 'p2t_' + idx, 1, 'Ronde 2 · Tulis Goresan'));
       if (focusItems[focusItems.length - 1]) pushSoundQuiz(focusItems[focusItems.length - 1], 'p2s_0', 1, 'Ronde 2 · Dengarkan');
       if (focusItems[2]) pushKanaQuiz(focusItems[2], 'p2q2_0', 1, 'Ronde 2 · Tebak Cepat', 'romaji_to_kana');
     }
@@ -556,7 +558,7 @@
     // Keep the ten-answer milestone attainable on regular kana rows. Spread
     // short recall checks around the final activities, after all introductions.
     if ((!options.mode || options.mode === 'row') && focusItems.length &&
-        !['special', 'graduation'].includes(row.category)) {
+        (hira || !['special', 'graduation'].includes(row.category))) {
       const missing = 10 - steps.filter(x => x.scored).length;
       const pool = shuffle(focusItems, rng);
       const uses = item => steps.filter(x => x.scored && x.item?.ch === item.ch).length;
@@ -575,7 +577,9 @@
       }
     }
 
+    const retry = hira && Array.isArray(options.weak);
     return makeSessionBase({
+      entrySeen: retry,
       script: sc,
       mode: options.mode || 'row',
       rowIdx: row.idx,
@@ -583,7 +587,7 @@
       title: (sc === 'katakana' ? row.kLabel : row.label) + ' · ' + row.title,
       subtitle: sc === 'katakana' ? 'Kana Adventure · Katakana' : 'Kana Adventure · Hiragana',
       items: focusItems,
-      steps
+      steps: retry ? steps.filter(x => x.scored) : steps
     });
   }
 
@@ -776,8 +780,9 @@
     if (!session.recordedEvents) session.recordedEvents = {};
 
     const firstScoringForStep = !!(step.scored && !session.scoredSteps[step.id]);
-    if (session.pilot28 && !step.scored) return;
-    if (session.pilot28 && isSkipped && !firstScoringForStep) {
+    const hira = session.script === 'hiragana' && session.mode === 'row';
+    if (hira && !step.scored) return;
+    if (hira && isSkipped && !firstScoringForStep) {
       // A rejected stroke already used the first attempt, but skipping still blocks a pass.
       session.skippedCount += 1;
     }
@@ -789,7 +794,7 @@
       if (isCorrect && isFirst && !isSkipped && !isAssisted) {
         session.firstAttemptCorrect = (Number(session.firstAttemptCorrect) || 0) + 1;
       }
-      if (session.pilot28 && (!isCorrect || !isFirst || isAssisted || isSkipped)) {
+      if (hira && (!isCorrect || !isFirst || isAssisted || isSkipped)) {
         const targets = out.kanaChars || step.targetTokens || [step.item?.ch];
         session.weak = [...new Set([...(session.weak || []), ...targets.filter(Boolean)])];
       }
@@ -852,7 +857,7 @@
       }
     }
 
-    if (session.pilot28 && firstScoringForStep) saveSnapshot(session);
+    if (hira && firstScoringForStep) saveSnapshot(session);
     if (!session.recoveryInserted && session.missedQueue.length > 0) {
       const cpIdx = session.steps.findIndex(s => s.type === 'mini_checkpoint');
       if (cpIdx > session.currentIndex) {
@@ -874,6 +879,26 @@
         session.recoveryInserted = true;
       }
     }
+  }
+
+  // Only once, after the scored section. Corrections never change first-attempt credit.
+  function appendRowRecap(s) {
+    if (s.script !== 'hiragana' || s.mode !== 'row' || s.recoveryInserted ||
+        s.currentIndex !== s.steps.length - 1 || !s.weak?.length) return;
+    const taught = new Map();
+    const C = global.NGCurriculumV103;
+    for (const row of C.ADVENTURE_LESSONS) {
+      for (const it of C.getRowItems(s.script,row)) taught.set(it.ch,it);
+      if (row.id === s.rowId) break;
+    }
+    const pool = [...taught.values()];
+    const rng = createRng(Date.now());
+    const rounds = s.weak.map(ch => taught.get(ch)).filter(Boolean).slice(0,MAX_RECOVERY_ITEMS).map(item => ({
+      item, options: shuffle([item,...pickDistractors(item,pool,3,rng)],rng)
+    }));
+    if (!rounds.length) return;
+    s.recoveryInserted = true;
+    s.steps.push({id:'recap31',type:'mistake_recovery',scored:false,rounds,badge:'Penguatan tanpa nilai'});
   }
 
   function computeSessionSummary(session) {
@@ -905,7 +930,8 @@
     const exactRatioPass = session.firstAttemptTotal > 0
       ? (100 * session.firstAttemptCorrect >= effThreshold * session.firstAttemptTotal)
       : true;
-    const complete = !session.pilot28 || session.firstAttemptTotal === 10;
+    const complete = session.script !== 'hiragana' || session.mode !== 'row' ||
+      (session.firstAttemptTotal > 0 && session.firstAttemptTotal === session.steps.filter(step => step.scored).length);
     const passed = !complete ? false : (isMastery || isUnitReview || isRowReview)
       ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
       : (exactRatioPass && skippedCount === 0);
@@ -1019,6 +1045,7 @@
         const res = global.NGShiba.awardKoban(amt, 'Kana Adventure V11.0');
         added = (res && typeof res.added === 'number') ? res.added : 0;
         capped = !!(res && res.capped) || (amt > 0 && added < amt);
+        daily = Number(res?.state?.daily) || 0;
         if (typeof global.NGShiba.getKoban === 'function') {
           const k = global.NGShiba.getKoban();
           daily = k.daily || 0;
@@ -2336,7 +2363,7 @@
     loadSrs,
     recordSrsAttempt,
     getDueKana,
-    buildRowSession,
+    buildRowSession, appendRowRecap,
     buildAdaptiveReviewSession,
     buildLookalikeSession,
     buildMistakeRetrySession,
