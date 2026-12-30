@@ -178,7 +178,7 @@
     stopClip();
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
-    const clip = new Audio('./assets/audio/words29/' + key + '.mp3');
+    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=2910');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
