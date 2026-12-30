@@ -154,13 +154,16 @@
     return data;
   }
 
-  function awardKoban(amount) {
+  function awardKoban(amount, reason, sessionId) {
     const k = loadKoban();
+    const receipts = Array.isArray(k.sessionRewards) ? k.sessionRewards : [];
+    if (sessionId && receipts.includes(sessionId)) return { added: 0, state: k, duplicate: true };
     const remain = Math.max(0, DAILY_KOBAN_CAP - k.daily);
     const added = Math.min(remain, Math.max(0, Math.floor(amount)));
-    if (added > 0) {
+    if (added > 0 || (sessionId && amount > 0)) {
       k.coins += added;
       k.daily += added;
+      if (sessionId) k.sessionRewards = [...receipts.slice(-199),sessionId];
       saveKoban(k);
     }
     return { added, state: k };

@@ -136,7 +136,20 @@
     return false;
   }
 
+  const kataAudioExamples = {
+    'ッ':'カット','ャ':'シャツ','ュ':'ジュース','ョ':'チョコ','ー':'ケーキ',
+    'ファ':'ファイル','ティ':'パーティー','ヴァ':'ヴァイオリン','フォ':'フォーク',
+    'フィ':'フィルム','チェ':'チェック','ディ':'ディスク','ウェ':'ウェブ'
+  };
+
   function playKanaAudio(rom, slow, kanaFallback, onState) {
+    if (Object.hasOwn(kataAudioExamples,kanaFallback)) {
+      playWordAudio(kataAudioExamples[kanaFallback],slow);
+      return;
+    }
+    if (kanaFallback === 'ヂ') rom = 'ji';
+    if (kanaFallback === 'ヅ') rom = 'zu';
+    if (kanaFallback === 'ヲ') rom = 'o';
     if (isMuted() || (!rom && !kanaFallback)) { if (onState) onState(false); return; }
     try {
       if (activeAudio) { activeAudio.pause(); activeAudio = null; }
@@ -178,7 +191,8 @@
     stopClip();
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
-    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3300');
+    const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3400');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -292,6 +306,8 @@
     "あお": "h-004"
   });
   function illustrationUrl(kana) {
+    const art = global.NGCurriculumV103?.getKatakanaWord(kana)?.art;
+    if (art) return './assets/kana-learning/illustrations/'+art;
     return Object.hasOwn(vocabularyArt,kana)
       ? './assets/kana-learning/illustrations/' + vocabularyArt[kana] + '.webp' : null;
   }
@@ -2401,7 +2417,7 @@
     });
     if (snap) {
       root.querySelector('#v103ResumeBtn').onclick = () => { playSfx('tap'); snap.entrySeen = true; startSession(snap); };
-      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(!!snap.pilot28); openHub(sc); };
+      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(!!snap.pilot28); if(snap.katakana34) E.clearKatakanaRow(snap.rowId); openHub(sc); };
     }
     root.querySelector('#v103PrefLeft').onchange = (e) => { E.savePrefs({ leftHanded: e.target.checked }); applyPrefsClasses(); };
     root.querySelector('#v103PrefKoro').onchange = (e) => { E.savePrefs({ hideKoro: e.target.checked }); };
@@ -2426,20 +2442,21 @@
     const fresh = E.buildRowSession(sc, rowOrIdx, opts);
     const saved=E.loadSnapshot();
     const session = (fresh.pilot28 && E.loadPilot()) ||
+      (fresh.katakana34 && E.loadKatakanaRow(fresh.rowId)) ||
       (sc==='hiragana' && fresh.mode==='row' && saved?.mode==='row' && saved.script===sc && saved.rowId===fresh.rowId ? saved : fresh);
     startSession(session);
     return true;
   }
 
   function startSession(session) {
-    if(session?.script==='hiragana' && !session.assessment33) {
+    if(session && !session.assessment33) {
       const E=global.NGLearningEngineV103;
-      if(session.rowId==='graduation') session=E.buildGraduationExamSession('hiragana');
-      else if(session.mode==='review'&&!session.steps.length) return open('hiragana','a');
+      if(session.rowId==='graduation' && session.mode==='row') session=E.buildGraduationExamSession(session.script);
+      else if(session.mode==='review'&&!session.steps.length) return open(session.script,'a');
     }
     if(session?.assessment33) session=global.NGLearningEngineV103.resume33(session);
     activeSession = session;
-    if (session.pilot28) global.NGLearningEngineV103.saveSnapshot(session);
+    if (session.pilot28 || session.katakana34) global.NGLearningEngineV103.saveSnapshot(session);
     if (!activeSession.milestonesShown) activeSession.milestonesShown = {};
     const root = ensureRoot();
     shellActive = false;
@@ -2605,8 +2622,74 @@
       vocab ? nextStep : () => move(i+1));
   }
 
+  const kataNotes = {
+    a:'ア・イ・ウ・エ・オ berbunyi a, i, u, e, o. Bentuknya berbeda dari Hiragana, bunyinya tetap sama.',
+    k:'Di ケーキ dan キー, tanda ー menambah satu ketukan pada vokal sebelumnya. ク punya sapuan turun ke kiri. ケ punya goresan mendatar tambahan.',
+    s:'Mulai dua goresan pendek シ dari sebelah kiri. Selesaikan dengan menyapu dari bawah ke atas.',
+    t:'Bandingkan シ dan ツ. Pada ツ, dua goresan pendek ada di atas dan sapuan terakhir turun. ッ pada カット memberi jeda sebelum t.',
+    n:'ヌ punya persilangan goresan yang membedakannya dari ス. ネコ juga bisa dipakai sebagai label nama hewan.',
+    h:'Di コーヒー, kedua tanda ー menambah satu ketukan. Perhatikan ヘ yang berbentuk sudut.',
+    m:'Perhatikan ujung goresan マ dan ム. Baca マスク dengan tiga ketukan.',
+    y:'ヤ・ユ・ヨ adalah tiga bentuk penuh. ッ pada ヨット menahan bunyi sebelum t.',
+    r:'Bandingkan レ yang menyapu ke atas dan ル yang memiliki goresan pendek tambahan di kiri.',
+    w:'Bandingkan ソ dan ン lewat titik awal dan arah sapuan. ヲ terutama berguna untuk mengenali ejaan. ン punya satu ketukan.',
+    g:'Dua tanda kecil di kanan atas disebut dakuten. カ (ka) berubah menjadi ガ (ga).',
+    z:'Dakuten mengubah サ menjadi ザ. シ dengan dakuten menjadi ジ (ji).',
+    d:'Dalam bahasa Jepang standar, ヂ・ヅ biasanya berbunyi seperti ジ・ズ. Perhatikan bentuk dan ejaannya.',
+    b:'Dakuten pada ハ mengubah ha menjadi ba. Dengarkan バス sebagai kata utuh.',
+    p:'Lingkaran kecil disebut handakuten. Bandingkan ハ (ha), バ (ba), dan パ (pa).',
+    'special-small':'Dalam カット, ッ kecil menahan t satu ketukan. ャ・ュ・ョ kecil menyatu dengan huruf sebelumnya, seperti キャ.',
+    'special-long':'Baca ー mengikuti vokal sebelumnya. Huruf kecil ァ・ィ・ェ・ォ dan ヴ membentuk bunyi serapan dalam ファ・ティ・ヴァ dan kombinasi sejenis.'
+  };
+
+  function renderKatakanaGuide(stage, step) {
+    const s = activeSession;
+    const first = s.rowId === 'a', extended = s.rowId === 'special-long';
+    const pages = [];
+    if (first) pages.push({title:'Kenalan dengan Katakana', text:'Katakana sering dipakai untuk kata serapan dan nama asing. コーヒー berarti kopi. Di Pelabuhan Aozora, mulai dari lima vokal.'});
+    const sample = step.items[0];
+    const note = kataNotes[s.rowId] || ('Baca '+sample.ch+' ('+sample.rom+') dalam satu ketukan. Ukuran ャ・ュ・ョ mengubah cara bacanya.');
+    const itemGroups = extended ? [step.items.slice(0,2),step.items.slice(2,6),step.items.slice(6)] : [step.items];
+    for (const [i,items] of itemGroups.entries()) {
+      pages.push({title:first?'Lima vokal pertama':extended?['Panjang dan ティ','Serapan ファ・ヴァ・フォ・フィ','Serapan チェ・ディ・ウェ'][i]:step.row.title,
+        text:i===0?note:'Ketuk kombinasinya untuk mendengar bunyi itu dalam satu kata utuh.',items});
+    }
+    for (let i=0; i<step.words.length; i+=4) {
+      pages.push({title:'Coba baca kata ini',text:first?'アオ dan アオイ adalah contoh alih aksara untuk melatih bunyi. Ketuk untuk mendengar kata utuh.':
+        'Lihat kana, arti dan gambar. Ketuk kartu untuk mendengar kata utuh.',words:step.words.slice(i,i+4)});
+    }
+    const i = Math.min(pages.length-1, Math.max(0, Number(s.guidePage)||0));
+    const page = pages[i];
+    function move(index) {
+      stopClip();
+      s.guidePage = index;
+      global.NGLearningEngineV103.saveSnapshot(s);
+      renderKatakanaGuide(stage,step);
+      stage.querySelector('h2').focus({preventScroll:true});
+    }
+    stage.innerHTML = `<section class="v28-intro guide31">
+      <div class="g31-nav">${i?'<button data-prev>← Kembali</button>':'<strong>PELABUHAN AOZORA</strong>'}<span>Persiapan ${i+1} / ${pages.length}</span></div>
+      <div class="v28-head"><h2 tabindex="-1">${esc(page.title)}</h2><div id="v28Pet" aria-hidden="true"></div></div>
+      <p>${esc(page.text)}</p>
+      ${page.items?`<div class="v28-vowels" style="--cols:${page.items.length}">${page.items.map((it,j)=>
+        `<button data-kata-form="${j}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>`:''}
+      ${page.words?`<div class="v28-words">${page.words.map((w,j)=>
+        `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>`:''}
+      ${first&&i===0?'<img class="kata34-harbor" src="./assets/clean26/scenes/harbor.svg" alt="">':''}
+    </section>`;
+    mountKoro(stage.querySelector('#v28Pet'),'greet');
+    stage.querySelector('[data-prev]')?.addEventListener('click',()=>move(i-1));
+    stage.querySelectorAll('[data-kata-form]').forEach((btn,j)=>btn.onclick=()=>{
+      const it = page.items[j];
+      playKanaAudio(it.rom,false,it.ch);
+    });
+    stage.querySelectorAll('[data-word]').forEach((btn,j)=>btn.onclick=()=>playWordAudio(page.words[j]));
+    setActionDock(i===pages.length-1?'Mulai latihan':'Lanjut',i===pages.length-1?nextStep:()=>move(i+1));
+  }
+
   function wordCue(step) {
     const w = step.word;
+    if (step.cue === 'image_meaning') return `<div class="clue33">${wordPicture(w)}<b>${esc(w.meaning)}</b></div>`;
     if (step.cue === 'picture') return `<div class="v28-picture" role="img" aria-label="${esc(w.meaning)}">${wordPicture(w)}</div>`;
     if (step.cue === 'meaning') return `<div class="v28-meaning">${esc(w.meaning)}</div>`;
     return `<button id="v28Hear" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button>
@@ -2667,6 +2750,7 @@
   }
 
   function renderConceptIntro(stage, step) {
+    if (activeSession.katakana34) return renderKatakanaGuide(stage, step);
     if (activeSession.script === 'hiragana' && activeSession.mode === 'row' && activeSession.rowId !== 'graduation') return renderHiraGuide(stage, step);
     const c = step.concept || { tag: 'Pengantar', title: 'Kenali Huruf Baru', paragraphs: [], tip: '' };
     const BC = global.NGBridgeContent;
@@ -2889,6 +2973,7 @@
   function advanceToNextStep() {
     cleanupStepResources();
     if (!activeSession) return;
+    if (activeSession.katakana34) activeSession.practiceIndex = 0;
     activeSession.currentIndex += 1;
     if (activeSession.currentIndex >= activeSession.steps.length) {
       renderSummary();
@@ -2910,7 +2995,7 @@
   const mods33=['read','listen','write','spelling','vocab'];
   function missing33(s) {
     if (!s.isGraduationExam) return [];
-    return global.NGLearningEngineV103.gates33().filter(g=>!g.passed||g.missing.length);
+    return global.NGLearningEngineV103.gates33(s.script).filter(g=>!g.passed||g.missing.length);
   }
   function overview33() {
     const s=activeSession,E=global.NGLearningEngineV103;
@@ -2922,7 +3007,7 @@
       const size=s.sizes[0];
       stage.innerHTML=`<section class="exam33">
         <div class="hero33"><div><strong>${final?'卒業試験':'確認テスト'}　/　${s.steps.length} SOAL</strong>
-        <h1>${esc(s.title)}</h1></div><img src="./assets/clean26/scenes/${final?'fuji':'bridge'}.svg" alt=""></div>
+        <h1>${esc(s.title)}</h1></div><img src="./assets/clean26/scenes/${s.script==='katakana'?'harbor':final?'fuji':'bridge'}.svg" alt=""></div>
         <p>${n?'Tersimpan · '+n+' jawaban terkunci. Lanjutkan saat kamu siap.':sim?'Latihan tanpa hadiah dan tanpa sertifikat.':final?'Lima bagian. Kamu bisa jeda dan melanjutkan dari peta.':'Jawab mandiri. Koreksi muncul setelah semua soal selesai.'}</p>
         ${missing.length?`<h3>Selesaikan dulu</h3>${missing.map(g=>`<button class="line33" data-gate="${g.id}"><b>Unit ${g.num}</b><span>${g.missing.length?g.missing.length+' ulasan tersisa':'Ujian unit'} →</span></button>`).join('')}`:
         names33.map((label,i)=>`<div class="line33"><em>0${i+1}</em><b>${label}</b><span>${n>=s.sizes.slice(0,i+1).reduce((a,b)=>a+b)?'Selesai':s.sizes[i]+' soal'}</span></div>`).join('')}
@@ -2931,11 +3016,11 @@
         </section>`;
       stage.querySelectorAll('[data-gate]').forEach(btn=>btn.onclick=()=>{
         const g=missing.find(x=>x.id===btn.dataset.gate);
-        if(!g.missing.length) global.NGKanaWorkshop.startUnitReview('hiragana',g.id);
-        else if(!global.NGKanaWorkshop.startTrailTask('hiragana','row_review',g.missing[0])) open('hiragana',g.missing[0]);
+        if(!g.missing.length) global.NGKanaWorkshop.startUnitReview(s.script,g.id);
+        else if(!global.NGKanaWorkshop.startTrailTask(s.script,'row_review',g.missing[0])) open(s.script,g.missing[0]);
       });
       const trial=stage.querySelector('#trial33');
-      if(trial) trial.onclick=()=>startSession(E.paper33('simulation'));
+      if(trial) trial.onclick=()=>startSession(E.paper33('simulation',null,{},s.script));
       setActionDock(missing.length?'Kembali ke peta':n?'Lanjutkan · '+names33[s.steps[n].part]:sim?'Mulai simulasi':'Mulai ujian',()=>{
         if(missing.length) return closeOverlay(false);
         E.savePaper33(s);question33();
@@ -2956,19 +3041,21 @@
       <div class="ngr-tools"><button class="ngr-mini-btn" data-back>Urungkan</button><button class="ngr-mini-btn" data-clear>Hapus</button></div></div></section>`;
     const pad=stage.querySelector('svg'),ink=pad.querySelector('g');
     let pointer=null;
+    let inkTransform;
     const dock=setActionDock('Kunci jawaban',()=>{
       const res=global.NGWritingValidator.validateFreeCharacter(strokes,glyph,vb);
       submit('Tulisan tangan',res.accepted);
     },{disabled:true});
     const sync=()=>{dock.disabled=pointer!==null||!strokes.length;};
     const point=e=>{
-      const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(pad.getScreenCTM().inverse());
+      const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(inkTransform);
       const x=Math.round(a.x),y=Math.round(a.y);
       strokes.at(-1).push([x,y]);
       ink.lastChild.points.appendItem(Object.assign(pad.createSVGPoint(),{x,y}));
     };
     pad.onpointerdown=e=>{
       if(pointer!==null||e.button!==0)return;
+      inkTransform=pad.getScreenCTM().inverse();
       pointer=e.pointerId;pad.setPointerCapture(pointer);
       strokes.push([]);ink.append(document.createElementNS(pad.namespaceURI,'polyline'));point(e);sync();
     };
@@ -3039,7 +3126,8 @@
 
   function report33(stage,s,report){
     const wrong=s.examResponses.flatMap((r,i)=>r.correct?[]:[{...s.steps[i],submitted:r.answer}]);
-    const title=s.isGraduationExam&&report.passed?'Lulus Hiragana!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
+    const scriptTitle = s.script === 'katakana' ? 'Katakana' : 'Hiragana';
+    const title=s.isGraduationExam&&report.passed?'Lulus '+scriptTitle+'!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
     stage.innerHTML=`<section class="exam33"><div class="hero33"><div><strong>${esc(s.title)}</strong>
       <h1>${title}</h1><b>${report.correct}/${report.total} tepat · ${report.exactPct}%</b></div>
       <div id="gradPet"></div></div>
@@ -3057,18 +3145,18 @@
       const api=global.NGCertificateV115;
       cert.disabled=true;
       try{
-        const canvas=await api.renderLandscapeCanvas({examType:'hiragana',displayName:global.state?.user?.name||'Pelajar NIHONGOGACOR',credentialCode:'HG-'+s.sessionId.split('_').slice(-2).join('-'),showScore:true,exactPct:report.exactPct});
-        api.downloadCanvasPng(canvas,'Wisuda-Hiragana.png');
+        const canvas=await api.renderLandscapeCanvas({examType:s.script,displayName:global.state?.user?.name||'Pelajar NIHONGOGACOR',credentialCode:(s.script==='katakana'?'KT-':'HG-')+s.sessionId.split('_').slice(-2).join('-'),showScore:true,exactPct:report.exactPct});
+        api.downloadCanvasPng(canvas,'Wisuda-'+scriptTitle+'.png');
       }catch{cert.textContent='Unduhan gagal · coba lagi'}finally{cert.disabled=false}
     };
     stage.querySelector('#map33').onclick=()=>closeOverlay(false);
-    const g=global.NGLearningEngineV103.gates33().find(x=>x.id===s.chapterId);
+    const g=global.NGLearningEngineV103.gates33(s.script).find(x=>x.id===s.chapterId);
     const unit=s.isRowReview&&report.passed&&g&&!g.missing.length&&!g.passed;
     setActionDock(s.mode==='simulation'?'Ke persiapan wisuda':unit?'Mulai ujian unit':report.passed?'Selesai':'Uji ulang',()=>{
-      if(s.mode==='simulation')return open('hiragana','graduation');
-      if(unit)return global.NGKanaWorkshop.startUnitReview('hiragana',s.chapterId);
+      if(s.mode==='simulation')return open(s.script,'graduation');
+      if(unit)return global.NGKanaWorkshop.startUnitReview(s.script,s.chapterId);
       if(report.passed)return closeOverlay(false);
-      startSession(global.NGLearningEngineV103.paper33(s.mode,s.isRowReview?s.rowId:s.chapterId));
+      startSession(global.NGLearningEngineV103.paper33(s.mode,s.isRowReview?s.rowId:s.chapterId,{},s.script));
     });
   }
 
@@ -3591,7 +3679,7 @@
     const total = glyphDef ? glyphDef.strokes.length : 0;
     const isGuided = mode === 'guided';
     const isStrict = !!(step.noGuide || (activeSession && (activeSession.allowHints === false || activeSession.isMasteryChallenge || activeSession.isGraduationExam)));
-    const allowSkip = !isStrict && !(activeSession.script === 'hiragana' && activeSession.mode === 'row' && isGuided);
+    const allowSkip = !isStrict && !(activeSession.mode === 'row' && isGuided);
     const allowKb = !(activeSession && activeSession.isGraduationExam) && !isStrict;
     const allowHintBtn = !isStrict;
     const stepAssistMap = (activeSession && activeSession.stepAssistUsed && typeof activeSession.stepAssistUsed === 'object')
@@ -3899,7 +3987,7 @@
           }
         } else {
           currentStepState.firstAttempt = false;
-          if (activeSession.script === 'hiragana' && activeSession.mode === 'row') {
+          if (activeSession.mode === 'row') {
             E.recordStepResult(activeSession, step, {correct:false, kanaChars:[a.dataset.k, k]});
           }
           busy = true;
@@ -4027,7 +4115,7 @@
 
     function renderWB() {
       const ready = chosen.length === step.targetTokens.length;
-      const pilot = activeSession.pilot28;
+      const pilot = activeSession.pilot28 || activeSession.katakana34;
       const BC = global.NGBridgeContent;
       const iconHtml = step.word && (illustrationUrl(step.word.kana) || step.word.svg)
         ? `<div class="c26-wb-icon-hero" aria-hidden="true">${wordPicture(step.word)}</div>`
@@ -4103,7 +4191,7 @@
         } else {
           playSfx('bad');
           currentStepState.firstAttempt = false;
-          if (activeSession.script === 'hiragana' && activeSession.mode === 'row') E.recordStepResult(activeSession, step, {correct:false, kanaChars:step.targetTokens});
+          if (activeSession.mode === 'row') E.recordStepResult(activeSession, step, {correct:false, kanaChars:step.targetTokens});
           chosen.length = 0;
           renderWB();
           showFeedback({ kind: 'bad', title: 'Urutan belum pas', detail: pilot ? 'Mulai dengan ' + step.targetTokens[0] + ', lalu pilih huruf kedua.' : 'Coba susun ulang keping hurufnya.', primaryLabel: 'Coba Lagi', onPrimary: renderWB });
@@ -4258,7 +4346,7 @@
         transitionStage(stage=>{refreshTopBar('Simulasi',100);report33(stage,activeSession,report)});
         return;
       }
-      if(activeSession.isGraduationExam && summary.passed) E.recordPassedRow('hiragana','graduation',[]);
+      if(activeSession.isGraduationExam && summary.passed) E.recordPassedRow(activeSession.script,'graduation',[]);
     }
 
     // Only grant Koban on genuine passing lesson completion (0 extra Koban on Mastery Challenge, row_review, or row_mini_review)
@@ -4339,7 +4427,7 @@
 
     // Persist to PHP/MySQL backend (idempotent by sessionId); review modes never inflate/overwrite masteredChars
     if (typeof global.completeGuidedSessionSaveV103 === 'function') {
-      const masteredToPersist = activeSession.assessment33 || isAnyReviewMode || (activeSession.script === 'hiragana' && activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
+      const masteredToPersist = activeSession.assessment33 || isAnyReviewMode || (activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
       global.completeGuidedSessionSaveV103(masteredToPersist, summary.expEarned, activeSession.script, activeSession.sessionId);
     }
     if (typeof global.renderHomeShibaWidget === 'function') {
@@ -4374,9 +4462,9 @@
           : summary.accuracy >= 95
             ? 'Luar Biasa Mahir!'
             : 'Hebat! Kamu Lulus!';
-    const hiraRow = activeSession.script === 'hiragana' && activeSession.mode === 'row' && !isGrad;
-    const needsReview = hiraRow && summary.passed && !E.isRowReviewPassed('hiragana',activeSession.rowId);
-    const tierSub = hiraRow && !summary.passed
+    const guidedRow = activeSession.mode === 'row' && !isGrad;
+    const needsReview = guidedRow && summary.passed && !E.isRowReviewPassed(activeSession.script,activeSession.rowId);
+    const tierSub = guidedRow && !summary.passed
       ? summary.firstAttemptCorrect + '/' + summary.firstAttemptTotal + ' tepat pertama. Target 80% tanpa melewati soal.' + (activeSession.weak?.length ? ' Latih lagi ' + activeSession.weak.slice(0,3).join(' ') + '.' : '')
       : !summary.passed
       ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
@@ -4405,9 +4493,9 @@
               <div class="f30-record">${finale ? '★ ' + finale + '× di garis akhir' : 'Terbaik · ' + best + '× beruntun'}</div>
               <h1 class="c27-cel-title">${esc(tierTitle)}</h1>
               <p class="c27-cel-sub">${esc(tierSub)}</p>
-              ${hiraRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
+              ${guidedRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
 
-              ${hiraRow && activeSession.weak?.length ? '<p class="note33">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList('hiragana').find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
+              ${guidedRow && activeSession.weak?.length ? '<p class="note33">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList(activeSession.script).find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
               <div class="c27-stat-trio">
                 <div class="c27-stat-box is-acc">
                   <small>Akurasi</small>
@@ -4432,7 +4520,7 @@
               <div class="c27-cel-actions">
                 ${summary.passed
                   ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
-                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${hiraRow ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
+                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${guidedRow ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
                      <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
               </div>
             </div>
@@ -4473,9 +4561,9 @@
           const retryBtn = stage.querySelector('#v105RetryRowBtn');
           if (retryBtn) retryBtn.onclick = () => {
             playSfx('tap');
-            if (hiraRow) startSession(E.buildRowSession('hiragana', activeSession.rowId, {weak:activeSession.weak || []}));
-            else if (activeSession.script === 'hiragana' && isRowReviewMode) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', activeSession.rowId);
-            else if (activeSession.script === 'hiragana' && activeSession.mode === 'unit_review') global.NGKanaWorkshop.startUnitReview('hiragana', activeSession.chapterId);
+            if (guidedRow) startSession(E.buildRowSession(activeSession.script, activeSession.rowId, {weak:activeSession.weak || []}));
+            else if (isRowReviewMode) global.NGKanaWorkshop.startTrailTask(activeSession.script, 'row_review', activeSession.rowId);
+            else if (activeSession.mode === 'unit_review') global.NGKanaWorkshop.startUnitReview(activeSession.script, activeSession.chapterId);
             else open(activeSession.script, activeSession.rowIdx);
           };
           const dashBtn = stage.querySelector('#v103DoneDashBtn');
@@ -4542,7 +4630,7 @@
         const nextBtn = stage.querySelector('#v103NextRowBtn');
         if (nextBtn) nextBtn.onclick = () => {
           playSfx('tap');
-          if (needsReview) global.NGKanaWorkshop.startTrailTask('hiragana', 'row_review', activeSession.rowId);
+          if (needsReview) global.NGKanaWorkshop.startTrailTask(activeSession.script, 'row_review', activeSession.rowId);
           else open(activeSession.script, nextRowIdx);
         };
         stage.querySelector('#v103DoneDashBtn').onclick = () => {

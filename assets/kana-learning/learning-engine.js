@@ -254,10 +254,8 @@
     }
 
     // Redirect graduation row to dedicated Graduation Exam builder if requested
-    if (sc==='hiragana' && row.id==='graduation') return paper33('graduation_exam',null,options);
-    if (row.id === 'graduation' && options.examMode) {
-      return buildGraduationExamSession(sc, options);
-    }
+    if (row.id === 'graduation') return paper33('graduation_exam', null, options, sc);
+
 
     const allPool = C.getAllKanaList(sc);
     const items = C.getRowItems(sc, row);
@@ -363,7 +361,7 @@
     }
 
     function pushSoundQuiz(it, uid, srIdx, srLabel) {
-      if (hira && row.category === 'special') return pushKanaQuiz(it, uid, srIdx, srLabel, 'kana_to_romaji');
+      if ((hira && row.category === 'special') || (sc === 'katakana' && !canListenKatakana(it))) return pushKanaQuiz(it, uid, srIdx, srLabel, 'kana_to_romaji');
       const distSound = pickDistractors(it, distractorPool, 3, rng, { audioOnly: true });
       if (distSound.length >= 2) {
         steps.push({
@@ -420,6 +418,51 @@
       const session = makeSessionBase({ script: sc, mode: 'row', rowIdx: row.idx,
         rowId: row.id, title: 'あ〜お · Vokal dasar', items: focusItems, steps });
       return { ...session, pilot28: true, retry, entrySeen: retry };
+    }
+
+    if (sc === 'katakana' && (!options.mode || options.mode === 'row')) {
+      const retry = Array.isArray(options.weak);
+      const weak = new Set(options.weak || []);
+      const order = shuffle(focusItems, rng).sort((a, b) => Number(weak.has(b.ch)) - Number(weak.has(a.ch)));
+      const special = row.category === 'special';
+      const long = row.id === 'special-long';
+      const vocab = shuffle(words, rng);
+      const task = {scored: true, independent: true, subroundTotal: 3};
+      if (retry) steps.length = 0;
+      else {
+        steps[0].words = words;
+        focusItems.forEach((item, i) => pushTrace(item, 'kata_' + i, 0, 'Kenali & tulis'));
+      }
+      const pair = ({k:['ク','ケ'],t:['シ','ツ'],w:['ソ','ン']})[row.id];
+      const otherForm = pair && pair[1];
+      const writer = order.find(it=>canListenKatakana(it) && it.ch!==otherForm);
+      order.forEach((it, i) => {
+        if (it === writer) return;
+        if (it.ch === otherForm) {
+          steps.push({...task,id:'kata_contrast',type:'similar_kana',item:it,modality:'read',subroundIndex:1,
+            options:shuffle(taughtPool.filter(candidate=>pair.includes(candidate.ch)),rng),
+            tip:'Perhatikan titik awal dan arah sapuan pada '+pair.join(' dan ')+'.'});
+        } else if (!special && i % 3 === 1) pushSoundQuiz(it, 'kata_' + i, 1, 'Tebak & dengar');
+        else pushKanaQuiz(it, 'kata_' + i, 1, 'Tebak & dengar',
+          special || ['ヂ','ヅ','ヲ'].includes(it.ch) || i % 2 === 0 ? 'kana_to_romaji' : 'romaji_to_kana');
+      });
+      if (!long) {
+        steps.push({...task, id:'kata_pairs', type:'match_pairs', items:focusItems, modality:'read', subroundIndex:1});
+        steps.push({...task, id:'kata_hear', type:'word_listening', word:vocab[0], options:vocab, targetTokens:splitKanaWord(vocab[0].kana),
+          modality:'listen', subroundIndex:2});
+      }
+      (long ? [vocab[0]] : vocab.slice(1, 3)).forEach((word, i) => {
+        steps.push({...task, id:'kata_word_'+i, type:'word_builder', word, cue:i ? 'meaning' : 'image_meaning',
+          modality:'spelling', subroundIndex:2, ...buildWordTiles(word.kana, taughtPool.map(item=>item.ch), rng)});
+      });
+      const recall = writer ? 1 : 0;
+      for (let i = 0; steps.filter(q => q.scored).length + recall < 10; i++) {
+        pushKanaQuiz(order[i % order.length], 'kata_extra_'+i, 2, 'Susun & ingat', 'kana_to_romaji');
+      }
+      if (writer) steps.push({...task, id:'kata_write', type:'free_writing', item:writer, modality:'write', subroundIndex:2});
+      const session = makeSessionBase({script:sc, mode:'row', rowIdx:row.idx, rowId:row.id,
+        title:row.kLabel+' · '+row.title, items:focusItems, steps, entrySeen:retry});
+      return {...session, katakana34:true, retry};
     }
 
     if (pattern === 0) {
@@ -628,11 +671,10 @@
     const dPool = learnedPool.length >= 2 ? learnedPool : dedup;
     const steps = [];
     function priority(modality) {
-      if (sc!=='hiragana') return dedup;
       const due=new Set(srsV2.combined.filter(r=>r.modality===modality).map(r=>r.formId));
       return dedup.slice().sort((a,b)=>Number(due.has(b.ch))-Number(due.has(a.ch)));
     }
-    priority('listen').filter(it=>sc!=='hiragana'||!['ぢ','づ','を'].includes(it.ch)).slice(0, sc==='hiragana'?3:2).forEach((it, i) => {
+    priority('listen').filter(it=>sc==='katakana'?canListenKatakana(it):!['ぢ','づ','を'].includes(it.ch)).slice(0,3).forEach((it, i) => {
       const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng, { audioOnly: true });
       if (dist.length >= 1) {
         steps.push({
@@ -650,7 +692,7 @@
         });
       }
     });
-    const writable = priority('write').filter(x => x.hasStrokes).slice(0, sc==='hiragana'?3:2);
+    const writable = priority('write').filter(x => x.hasStrokes && (sc!=='katakana'||canListenKatakana(x))).slice(0,3);
     writable.forEach((w, i) => {
       steps.push({ id: 'ar_fw_' + i, type: 'free_writing', scored: true, independent: true, modality: 'write', item: w, badge: 'Tulis Ulang Mandiri' });
     });
@@ -779,14 +821,14 @@
     const isAssisted = !!out.assisted || step.type === 'guided_tracing' || step.modality === 'write_guided';
     const isKeyboard = !!out.keyboard;
     const isFirst = out.firstAttempt !== false;
-    const countsIndependent = !!step.independent && !isAssisted && (session.script!=='hiragana' || isFirst);
+    const countsIndependent = !!step.independent && !isAssisted && isFirst;
     const modality = resolveStepModality(step);
 
     if (!session.scoredSteps) session.scoredSteps = {};
     if (!session.recordedEvents) session.recordedEvents = {};
 
     const firstScoringForStep = !!(step.scored && !session.scoredSteps[step.id]);
-    const hira = session.script === 'hiragana' && session.mode === 'row';
+    const hira = session.mode === 'row';
     if (hira && !step.scored) return;
     if (hira && isSkipped && !firstScoringForStep) {
       // A rejected stroke already used the first attempt, but skipping still blocks a pass.
@@ -889,7 +931,7 @@
 
   // Only once, after the scored section. Corrections never change first-attempt credit.
   function appendRowRecap(s) {
-    if (s.script !== 'hiragana' || s.mode !== 'row' || s.recoveryInserted ||
+    if (s.mode !== 'row' || s.recoveryInserted ||
         s.currentIndex !== s.steps.length - 1 || !s.weak?.length) return;
     const taught = new Map();
     const C = global.NGCurriculumV103;
@@ -936,7 +978,7 @@
     const exactRatioPass = session.firstAttemptTotal > 0
       ? (100 * session.firstAttemptCorrect >= effThreshold * session.firstAttemptTotal)
       : true;
-    const complete = session.script !== 'hiragana' || session.mode !== 'row' ||
+    const complete = session.mode !== 'row' ||
       (session.firstAttemptTotal > 0 && session.firstAttemptTotal === session.steps.filter(step => step.scored).length);
     const passed = !complete ? false : (isMastery || isUnitReview || isRowReview)
       ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
@@ -1003,7 +1045,15 @@
     return {done: ids.length, total: 3, unit: 'sesi kana', pct: Math.min(100, Math.round(ids.length * 100 / 3))};
   }
 
+  const kataSnapshotKey = rowId => scopedKey('ng34_kata_row_'+rowId);
+  function loadKatakanaRow(rowId) {
+    const saved = lsGet(kataSnapshotKey(rowId),null);
+    return saved?.katakana34 && saved.script==='katakana' && !saved.completed && saved.steps?.[saved.currentIndex] ? saved : null;
+  }
+  function clearKatakanaRow(rowId) { lsDel(kataSnapshotKey(rowId)); }
+
   function saveSnapshot(session) {
+    if (session?.katakana34 && !session.completed) lsSet(kataSnapshotKey(session.rowId),session);
     if (session?.pilot28 && !session.completed) lsSet(pilotKey(), session);
     if (!session || session.completed) { clearSnapshot(); return; }
     lsSet(scopedKey(SNAPSHOT_KEY), { savedAt: Date.now(), session });
@@ -1048,7 +1098,7 @@
     let cap = 15;
     try {
       if (global.NGShiba && typeof global.NGShiba.awardKoban === 'function') {
-        const res = global.NGShiba.awardKoban(amt, 'Kana Adventure V11.0');
+        const res = global.NGShiba.awardKoban(amt, 'Kana Adventure V11.0', sid);
         added = (res && typeof res.added === 'number') ? res.added : 0;
         capped = !!(res && res.capped) || (amt > 0 && added < amt);
         daily = Number(res?.state?.daily) || 0;
@@ -1073,6 +1123,7 @@
       masteredChars: summary ? summary.masteredChars : []
     };
     if (session.pilot28) lsDel(pilotKey());
+    if (session.katakana34) clearKatakanaRow(session.rowId);
     if (summary?.passed) dailySessions(sid);
     markAwarded(sid, result);
     if (!session.assessment33) clearSnapshot();
@@ -1742,7 +1793,7 @@
     } else {
       cur.stage = Math.max(0, (cur.stage || 0) - 1);
       cur.lapses = (cur.lapses || 0) + 1;
-      if(sc==='hiragana') cur.lastSessionId=o.sessionId || cur.lastSessionId;
+      cur.lastSessionId=o.sessionId || cur.lastSessionId;
       cur.dueAt = now + 4 * 3600000; // due again later today
     }
     cur.lastReviewedAt = now;
@@ -1772,14 +1823,19 @@
   // ==================== V11.5 GRADUATION EXAM ENGINE (50 / 50 / 100) ====================
   // Shared assessment blueprint. Rows are bucketed so long units cannot crowd out short ones.
   const parts33 = ['read','listen','write','spelling','vocab'];
-  function gates33() {
-    return getChaptersState('hiragana').chapters.filter(c=>c.nodes.some(n=>n.row.category!=='graduation')).map(c=>({
+  function gates33(script = 'hiragana') {
+    return getChaptersState(script).chapters.filter(c=>c.nodes.some(n=>n.row.category!=='graduation')).map(c=>({
       id:c.id, num:c.num, title:c.title, missing:c.nodes.filter(n=>n.row.category!=='graduation' &&
-        (!['completed','mastery'].includes(n.status)||!isRowReviewPassed('hiragana',n.row.id))).map(n=>n.row.id),
-      passed:isUnitReviewPassed('hiragana',c.id)
+        (!['completed','mastery'].includes(n.status)||!isRowReviewPassed(script,n.row.id))).map(n=>n.row.id),
+      passed:isUnitReviewPassed(script,c.id)
     }));
   }
-  function paper33(mode,key,opts={}) {
+  function canListenKatakana(item) {
+    return item && item.rom && !['ヂ','ヅ','ヲ','ッ','ャ','ュ','ョ','ー','ファ','ティ','ヴァ','フォ','フィ','チェ','ディ','ウェ'].includes(item.ch);
+  }
+
+  function paper33(mode,key,opts={},script='hiragana') {
+    if (script === 'katakana') return katakanaPaper(mode,key,opts);
     const C=global.NGCurriculumV103, rng=createRng(opts.seed||Date.now());
     const rows=C.ADVENTURE_LESSONS.filter(r=>r.category!=='graduation');
     const unit=mode==='unit_review', row=mode==='row_review', sim=mode==='simulation';
@@ -1867,6 +1923,94 @@
     return {...base,assessment33:true,chapterId:last.chapterId,isRowReview:row,isUnitReview:unit,isGraduationExam:final&&!sim,
       examType:'hiragana',passThreshold:final?90:85,allowHints:false,allowSkip:false,noFeedbackDuringExam:true,examResponses:[],sizes};
   }
+  function katakanaPaper(mode, key, opts) {
+    const C = global.NGCurriculumV103;
+    const rng = createRng(opts.seed || Date.now());
+    const all = C.ADVENTURE_LESSONS.filter(r => r.category !== 'graduation');
+    const isRow = mode === 'row_review', isUnit = mode === 'unit_review';
+    const final = !isRow && !isUnit, sim = mode === 'simulation';
+    const rows = all.filter(r => isRow ? r.id === key : isUnit ? r.chapterId === key : true);
+    if (!rows.length) return null;
+    const prior = all.slice(0, all.indexOf(rows[0]));
+    const last = rows[rows.length - 1];
+    const items = rs => rs.flatMap(row => C.getRowItems('katakana', row));
+    const words = rs => [...new Map(rs.flatMap(row => C.getRowWords('katakana', row)).map(word => [word.kana,word])).values()];
+    const pool = items(rows), known = items(prior).concat(pool);
+    const focusWords = words(rows);
+    const sizes = isRow ? [3,2,2,2,1] : isUnit ? [5,4,4,4,3] : Array(5).fill(sim ? 5 : 10);
+    const seen = new Set(), usedWords = new Set(), steps = [];
+    const chapters = [...new Set(rows.map(row => row.chapterId))];
+    const sectionChapters = () => shuffle(chapters,rng).map(chapter => rows.filter(row => row.chapterId === chapter));
+    const ruleBank = [
+      ['Apa fungsi ー dalam ケーキ?','Memanjangkan e','Menggandakan k','Membunyikan n','Mengubah k menjadi g'],
+      ['Pilih ejaan “potong”.','カット','カツト','カト','カート'],
+      ['Pilih bunyi satu ketukan “kya”.','キャ','キヤ','キョ','チャ'],
+      ['Bagaimana membentuk パ dari ハ?','Tambahkan lingkaran kecil','Tambahkan dua garis kecil','Tambahkan ャ kecil','Tambahkan ー'],
+      ['Pilih ejaan “map berkas”.','ファイル','フアイル','ファイール','フィルム'],
+      ['Pilih ejaan “pemeriksaan”.','チェック','チエック','チェツク','チェク'],
+      ['Pilih ejaan “web”.','ウェブ','ウエブ','ウェプ','ウォブ'],
+      ['Pilih ejaan “pesta”.','パーティー','パーテイー','パティ','パ一ティー']
+    ];
+    function pickItem(source, backup, filter) {
+      let list = shuffle(source.filter(filter),rng);
+      if (!list.length) list = shuffle(backup.filter(filter),rng);
+      const item = list.find(it => !seen.has(it.ch)) || list[0];
+      seen.add(item.ch);
+      return item;
+    }
+    function pickWord(source, backup) {
+      const pick = shuffle(source,rng).find(w => !usedWords.has(w.kana)) ||
+        shuffle(backup,rng).find(w => !usedWords.has(w.kana)) || shuffle(source.length ? source : backup,rng)[0];
+      usedWords.add(pick.kana);
+      return pick;
+    }
+    for (const [part,modality] of parts33.entries()) {
+      const groups = sectionChapters();
+      for (let i=0; i<sizes[part]; i++) {
+        const spaced = isUnit && prior.length > 0 && i===0 && part<4;
+        const selected = final ? groups[i%groups.length] : spaced ? prior : rows;
+        const source = items(selected), selectedWords = words(selected);
+        const q = {id:'k34_'+steps.length, part, modality, scored:true, independent:true, noGuide:true};
+        if (modality === 'listen') {
+          const word = pickWord(selectedWords,spaced ? words(prior) : focusWords);
+          const distractors = shuffle(words(prior.concat(rows)).filter(w => w.kana!==word.kana),rng).slice(0,3);
+          Object.assign(q,{type:'sound_recognition',word,answer:word.kana,choices:shuffle([word.kana,...distractors.map(w=>w.kana)],rng)});
+        } else if (modality === 'spelling') {
+          const word = pickWord(selectedWords,spaced ? words(prior) : focusWords);
+          Object.assign(q,{type:'word_builder',word,answer:word.kana,...buildWordTiles(word.kana,known.map(it=>it.ch),rng)});
+        } else if (modality === 'vocab') {
+          const specialRules = last.id === 'special-small' ? ruleBank.slice(1,3) : [ruleBank[0],...ruleBank.slice(4)];
+          const bank = final ? ruleBank : last.category==='special' ? specialRules : [];
+          if (i < Math.min(bank.length, final ? Math.ceil(sizes[part]/2) : sizes[part])) {
+            const [prompt,answer,...alternatives] = bank[i];
+            Object.assign(q,{type:'rule',prompt,answer,choices:shuffle([answer,...alternatives],rng)});
+          } else {
+            const word = pickWord(selectedWords,focusWords);
+            const alternatives = [...new Set(words(prior.concat(rows)).map(w=>w.meaning))].filter(m=>m!==word.meaning);
+            Object.assign(q,{type:'rule',word,prompt:'Apa arti '+word.kana+'?',answer:word.meaning,
+              choices:shuffle([word.meaning,...shuffle(alternatives,rng).slice(0,3)],rng)});
+          }
+        } else if (modality === 'write') {
+          // Romaji alone cannot disambiguate ヂ・ヅ・ヲ or specify small sign size.
+          const item = pickItem(source,known,it => it.hasStrokes && canListenKatakana(it));
+          Object.assign(q,{type:'free_writing',item,prompt:item.rom,answer:item.ch});
+        } else {
+          const item = pickItem(source,known,()=>true);
+          const label = it => ({'ヂ':'ji','ヅ':'zu','ヲ':'o (wo)'}[it.ch] || it.rom);
+          const answer = label(item);
+          const alternatives = [...new Set(shuffle(known,rng).map(label))].filter(value=>value!==answer);
+          Object.assign(q,{type:'kana_recognition',item,prompt:item.ch,answer,choices:shuffle([answer,...alternatives.slice(0,3)],rng)});
+        }
+        steps.push(q);
+      }
+    }
+    const rowId = isRow ? key : isUnit ? 'unit_'+key : sim ? 'simulation' : 'graduation';
+    const title = isRow ? 'Ulangan '+last.kLabel : isUnit ? 'Ujian Unit '+key.slice(2) : sim ? 'Simulasi Katakana' : 'Wisuda Katakana';
+    return {...makeSessionBase({script:'katakana',mode,rowId,rowIdx:final?28:last.idx,items:pool,steps,title,entrySeen:true}),
+      assessment33:true,chapterId:last.chapterId,isRowReview:isRow,isUnitReview:isUnit,isGraduationExam:final&&!sim,
+      examType:'katakana',passThreshold:final?90:85,allowHints:false,allowSkip:false,noFeedbackDuringExam:true,examResponses:[],sizes};
+  }
+
   function mark33(s,answer,accepted) {
     const q=s.steps[s.currentIndex];
     if(!q || s.completed || s.examResponses.length!==s.currentIndex) return false;
@@ -1878,11 +2022,11 @@
     savePaper33(s);
     return true;
   }
-  function paperKey33(s){return scopedKey('ng33_'+s.mode+'_'+s.rowId)}
+  function paperKey33(s){return scopedKey((s.script==='katakana'?'ng34_katakana_':'ng33_')+s.mode+'_'+s.rowId)}
   function savePaper33(s) { if(s.completed) lsDel(paperKey33(s)); else lsSet(paperKey33(s),s); }
   function resume33(s) {
     const a=lsGet(paperKey33(s),null);
-    return a?.assessment33 && a.mode===s.mode && a.rowId===s.rowId && !a.completed &&
+    return a?.assessment33 && a.script===s.script && a.mode===s.mode && a.rowId===s.rowId && !a.completed &&
       a.steps?.length===s.steps.length && a.examResponses?.length===a.currentIndex && a.currentIndex<=a.steps.length?a:s;
   }
   function grade33(s) {
@@ -1970,27 +2114,23 @@
   }
 
   function buildGraduationExamSession(examType, opts) {
-    if (examType==='hiragana') return paper33('graduation_exam',null,opts);
-    const et = ['hiragana', 'katakana', 'combined'].includes(examType) ? examType : 'hiragana';
+    if (examType !== 'combined') return paper33('graduation_exam',null,opts,examType);
+    const et = 'combined';
     const options = opts || {};
     const rng = createRng(options.seed || Date.now());
-    let steps = [];
-    if (et === 'combined') {
-      const hSteps = buildSingleScriptExamSteps('hiragana', rng);
-      const kSteps = buildSingleScriptExamSteps('katakana', rng);
-      for (let i = 0; i < Math.max(hSteps.length, kSteps.length); i++) {
-        if (hSteps[i]) steps.push(hSteps[i]);
-        if (kSteps[i]) steps.push(kSteps[i]);
-      }
-    } else {
-      steps = buildSingleScriptExamSteps(et, rng);
+    const steps = [];
+    const hSteps = buildSingleScriptExamSteps('hiragana', rng);
+    const kSteps = buildSingleScriptExamSteps('katakana', rng);
+    for (let i = 0; i < Math.max(hSteps.length, kSteps.length); i++) {
+      if (hSteps[i]) steps.push(hSteps[i]);
+      if (kSteps[i]) steps.push(kSteps[i]);
     }
     const base = makeSessionBase({
-      script: et === 'katakana' ? 'katakana' : 'hiragana',
+      script: 'hiragana',
       mode: 'graduation_exam',
       rowIdx: 28,
       rowId: 'graduation',
-      title: et === 'combined' ? 'Ujian Kelulusan HiraKata (100 Soal)' : (et === 'katakana' ? 'Ujian Kelulusan Katakana (50 Soal)' : 'Ujian Kelulusan Hiragana (50 Soal)'),
+      title: 'Ujian Kelulusan HiraKata (100 Soal)',
       subtitle: 'Ambang lulus tepat ≥90% total & ≥80% tiap modalitas · Tanpa petunjuk',
       items: [],
       steps,
@@ -2101,86 +2241,7 @@
     const C = global.NGCurriculumV103;
     if (!C) throw new Error('NGCurriculumV103 not loaded');
     const sc = script === 'katakana' ? 'katakana' : 'hiragana';
-    const rng = createRng((opts && opts.seed) || Date.now());
-    const unitRows = (C.ADVENTURE_LESSONS || []).filter(r => r.chapterId === chapterId && r.category !== 'graduation');
-    const unitItems = [];
-    const seen = new Set();
-    const unitWords = [];
-    unitRows.forEach(r => {
-      (C.getRowItems(sc, r) || []).forEach(it => {
-        if (!seen.has(it.ch)) { seen.add(it.ch); unitItems.push(it); }
-      });
-      (C.getRowWords(sc, r) || []).forEach(w => { if (w && w.kana) unitWords.push(w); });
-    });
-
-    if (unitItems.length === 0) return null;
-    if (sc==='hiragana') return paper33('unit_review',chapterId,opts);
-    const dPool = unitItems.length >= 2 ? unitItems : C.getRowItems(sc, unitRows[0]);
-    const writable = unitItems.filter(it => it.hasStrokes);
-    const steps = [];
-    let q = 0;
-
-    // 20 mixed questions (6 read, 5 listen, 5 write, 4 spelling/vocab) — learned unit items ONLY
-    for (let i = 0; i < 6; i++) {
-      const it = unitItems[i % unitItems.length];
-      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
-      steps.push({
-        id: `ur_r_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
-        item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Baca'
-      });
-    }
-    for (let i = 0; i < 5; i++) {
-      const it = unitItems[(i * 2 + 1) % unitItems.length];
-      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng, { audioOnly: true });
-      if (dist.length >= 1) {
-        steps.push({
-          id: `ur_l_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
-          item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Dengar'
-        });
-      }
-    }
-    for (let i = 0; i < Math.min(5, Math.max(writable.length, 0)); i++) {
-      const it = writable[i % writable.length];
-      steps.push({
-        id: `ur_w_${q++}`, type: 'free_writing', scored: true, independent: true, modality: 'write',
-        noGuide: true, item: it, badge: 'Ulangan Unit · Tulis Mandiri'
-      });
-    }
-    const vocabSlice = shuffle(unitWords, rng).slice(0, 4);
-    vocabSlice.forEach(w => {
-      const built = buildWordTiles(w.kana, unitItems.map(x => x.ch), rng);
-      steps.push({
-        id: `ur_v_${q++}`, type: 'word_builder', scored: true, independent: true, modality: 'vocab',
-        word: w, targetTokens: built.targetTokens, tiles: built.tiles, badge: 'Ulangan Unit · Kosakata'
-      });
-    });
-    // Ensure at least 16 questions if unit has fewer words
-    while (steps.length < 16) {
-      const it = unitItems[steps.length % unitItems.length];
-      const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
-      steps.push({
-        id: `ur_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'spelling',
-        item: it, options: shuffle([it, ...dist], rng), badge: 'Ulangan Unit · Ejaan'
-      });
-    }
-
-    const base = makeSessionBase({
-      script: sc,
-      mode: 'unit_review',
-      rowIdx: unitRows[unitRows.length - 1].idx,
-      rowId: `unit_${chapterId}`,
-      title: `Ulangan Unit · ${chapterId.toUpperCase()} (${steps.length} Soal)`,
-      subtitle: 'Ambang lulus tepat ≥85% tanpa bantuan · Hanya materi unit ini',
-      items: unitItems,
-      steps: shuffle(steps, rng).slice(0, 24),
-      entrySeen: true
-    });
-    base.isUnitReview = true;
-    base.chapterId = chapterId;
-    base.passThreshold = 85;
-    base.allowHints = false;
-    base.allowSkip = false;
-    return base;
+    return paper33('unit_review',chapterId,opts,sc);
   }
 
 
@@ -2214,8 +2275,8 @@
     let q = 0;
 
     // 2 sound recognition steps (strictly from this row)
-    for (let i = 0; i < Math.min(2, ordered.length); i++) {
-      const it = ordered[i];
+    const audible = sc === 'katakana' ? ordered.filter(canListenKatakana) : ordered;
+    for (const it of audible.slice(0,2)) {
       const dist = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
       if (dist.length >= 1) {
         steps.push({
@@ -2374,106 +2435,7 @@
     const node = path.find(n => n.row && n.row.id === row.id);
     if (!node || (node.status !== 'completed' && node.status !== 'mastery')) return null;
 
-    const rng = createRng((opts && opts.seed) || Date.now());
-    const rawItems = C.getRowItems(sc, row) || [];
-    const seenCh = new Set();
-    if(sc==='hiragana') return paper33('row_review',rowId,opts);
-    const rowItems = [];
-    rawItems.forEach(it => {
-      if (it && it.ch && !seenCh.has(it.ch)) { seenCh.add(it.ch); rowItems.push(it); }
-    });
-    if (rowItems.length === 0) return null;
-
-    // Distractor pool: strictly this row + previously unlocked/taught rows (zero future untaught kana)
-    const poolMap = new Map();
-    rowItems.forEach(it => poolMap.set(it.ch, it));
-    (C.ADVENTURE_LESSONS || []).forEach(r => {
-      if (r.category === 'graduation') return;
-      if (r.idx <= row.idx) {
-        (C.getRowItems(sc, r) || []).forEach(it => {
-          if (it && it.ch && !poolMap.has(it.ch)) poolMap.set(it.ch, it);
-        });
-      }
-    });
-    const dPool = Array.from(poolMap.values());
-    const writable = rowItems.filter(it => it.hasStrokes);
-    const steps = [];
-    let q = 0;
-
-    // Guarantee EVERY target kana in this row appears as a scored target at least once
-    const ordered = shuffle(rowItems.slice(), rng);
-    ordered.forEach((it, idx) => {
-      const distAudio = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
-      const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
-      if (idx % 2 === 0 && distAudio.length >= 1) {
-        steps.push({
-          id: `rr_l_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
-          item: it, options: shuffle([it, ...distAudio], rng), badge: 'Ulangan Kelompok · Dengar'
-        });
-      } else {
-        steps.push({
-          id: `rr_r_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
-          item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
-        });
-      }
-    });
-
-    // Add independent writing (no guide) for up to 3 writable items in this row
-    const writeSlice = shuffle(writable.slice(), rng).slice(0, Math.min(3, writable.length));
-    writeSlice.forEach(it => {
-      steps.push({
-        id: `rr_w_${q++}`, type: 'free_writing', scored: true, independent: true, modality: 'write',
-        noGuide: true, item: it, badge: 'Ulangan Kelompok · Tulis Mandiri'
-      });
-    });
-
-    // Fill to 8..12 balanced questions strictly targeting rowItems
-    const targetCount = Math.min(12, Math.max(8, rowItems.length * 2));
-    let cursor = 0;
-    while (steps.length < targetCount) {
-      const it = ordered[cursor % ordered.length];
-      cursor++;
-      if (cursor % 2 === 1) {
-        const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
-        steps.push({
-          id: `rr_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
-          item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
-        });
-      } else {
-        const distAudio = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng, { audioOnly: true });
-        if (distAudio.length >= 1) {
-          steps.push({
-            id: `rr_a_${q++}`, type: 'sound_recognition', scored: true, independent: true, modality: 'listen',
-            item: it, options: shuffle([it, ...distAudio], rng), badge: 'Ulangan Kelompok · Dengar'
-          });
-        } else {
-          const distRead = pickDistractors(it, dPool, Math.min(3, Math.max(1, dPool.length - 1)), rng);
-          steps.push({
-            id: `rr_x_${q++}`, type: 'kana_recognition', scored: true, independent: true, modality: 'read',
-            item: it, options: shuffle([it, ...distRead], rng), badge: 'Ulangan Kelompok · Baca'
-          });
-        }
-      }
-    }
-
-    const finalSteps = shuffle(steps, rng).slice(0, 12);
-    const jpLbl = sc === 'katakana' ? row.kLabel : row.label;
-    const base = makeSessionBase({
-      script: sc,
-      mode: 'row_review',
-      rowIdx: row.idx,
-      rowId: row.id,
-      title: `Ulangan ${jpLbl} (${finalSteps.length} Soal)`,
-      subtitle: 'Uji penguasaan ≥85% tanpa bantuan · Khusus kelompok ini',
-      items: rowItems,
-      steps: finalSteps,
-      entrySeen: true
-    });
-    base.isRowReview = true;
-    base.passThreshold = 85;
-    base.allowHints = false;
-    base.allowSkip = false;
-    return base;
+    return paper33('row_review',rowId,opts,sc);
   }
 
   const api = {
@@ -2502,7 +2464,9 @@
     buildMistakeRetrySession,
     recordStepResult,
     computeSessionSummary,
-    loadPilot, dailySessions, saveSnapshot,
+    loadPilot,
+    loadKatakanaRow,
+    clearKatakanaRow, dailySessions, saveSnapshot,
     loadSnapshot,
     clearSnapshot,
     awardSessionOnce,

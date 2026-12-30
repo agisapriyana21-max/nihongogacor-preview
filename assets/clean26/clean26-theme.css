@@ -2311,3 +2311,11 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
  #ngV103WorkshopOverlay:not(.is-reduced) :is(.ngr-option,.answers33 button,.tiles33 button,.v28-words button,.ngr-mini-btn,.v103-btn){transition:transform .17s,background-color .17s,box-shadow .17s,border-color .17s}
  #ngV103WorkshopOverlay:not(.is-reduced) button:not(:disabled):active{transform:translateY(2px) scale(.983)}
 }
+
+.kata34-harbor {
+  display: block;
+  width: min(100%, 360px);
+  height: 150px;
+  object-fit: contain;
+  margin: 16px auto 0;
+}

@@ -499,9 +499,9 @@
       id: 'special-long', idx: 27, chapterId: 'ch8', category: 'special',
       label: '長音・助詞', kLabel: 'ー・ヴァファ', title: 'Bunyi Panjang & Aturan Khusus',
       roms: ['ou / panjang', 'ei / panjang', 'n (suku kata)', 'wa (partikel)'],
-      kRoms: ['ー (panjang)', 'fa', 'ti', 'va'],
+      kRoms: ['vokal panjang', 'ti', 'fa', 'va', 'fo', 'fi', 'che', 'di', 'we'],
       hChars: ['おう', 'えい', 'ん', 'は'],
-      kChars: ['ー', 'ファ', 'ティ', 'ヴァ'],
+      kChars: ['ー', 'ティ', 'ファ', 'ヴァ', 'フォ', 'フィ', 'チェ', 'ディ', 'ウェ'],
       specialNote: 'Di Hiragana, vokal panjang sering ditulis おう/えい (とけい, せんせい) dan partikel は/へ/を dibaca wa/e/o. Di Katakana, garis ー memanjangkan vokal (コーヒー) dan kombinasi kecil dipakai untuk serapan asing (ファ, ティ, ヴァ).',
       contrastPairs: {
         hiragana: [
@@ -757,9 +757,253 @@
     return chars.map((ch, i) => buildKanaItem(script, ch, roms[i] || ch, row));
   }
 
+  // Katakana vocabulary from the Build 34 curriculum and asset audit.
+  const katakanaWords = {
+    "アオ": {"kana": "アオ", "rom": "ao", "meaning": "warna biru", "art": "h-004.webp", "audio": "30a230aa.mp3", "contextCue": false},
+    "エア": {"kana": "エア", "rom": "ea", "meaning": "udara", "art": "k-002.webp", "audio": "30a830a2.mp3", "contextCue": false},
+    "アオイ": {"kana": "アオイ", "rom": "aoi", "meaning": "berwarna biru", "art": "h-004.webp", "audio": "30a230aa30a4.mp3", "contextCue": false},
+    "ケーキ": {"kana": "ケーキ", "rom": "keeki", "meaning": "kue tart", "art": "kata-001.webp", "audio": "30b130fc30ad.mp3", "contextCue": false},
+    "ココア": {"kana": "ココア", "rom": "kokoa", "meaning": "minuman kakao", "art": "kata-002.webp", "audio": "30b330b330a2.mp3", "contextCue": false},
+    "キー": {"kana": "キー", "rom": "kii", "meaning": "kunci", "art": "kata-003.webp", "audio": "30ad30fc.mp3", "contextCue": false},
+    "アイス": {"kana": "アイス", "rom": "aisu", "meaning": "es krim", "art": "kata-004.webp", "audio": "30a230a430b9.mp3", "contextCue": false},
+    "ソース": {"kana": "ソース", "rom": "soosu", "meaning": "saus", "art": "kata-005.webp", "audio": "30bd30fc30b9.mp3", "contextCue": false},
+    "スキー": {"kana": "スキー", "rom": "sukii", "meaning": "ski", "art": "kata-006.webp", "audio": "30b930ad30fc.mp3", "contextCue": false},
+    "テスト": {"kana": "テスト", "rom": "tesuto", "meaning": "tes / ujian", "art": "kata-007.webp", "audio": "30c630b930c8.mp3", "contextCue": false},
+    "カット": {"kana": "カット", "rom": "katto", "meaning": "potong", "art": "kata-008.webp", "audio": "30ab30c330c8.mp3", "contextCue": false},
+    "コート": {"kana": "コート", "rom": "kooto", "meaning": "mantel", "art": "kata-009.webp", "audio": "30b330fc30c8.mp3", "contextCue": false},
+    "ノート": {"kana": "ノート", "rom": "nooto", "meaning": "buku catatan", "art": "kata-010.webp", "audio": "30ce30fc30c8.mp3", "contextCue": false},
+    "テニス": {"kana": "テニス", "rom": "tenisu", "meaning": "tenis", "art": "kata-011.webp", "audio": "30c630cb30b9.mp3", "contextCue": false},
+    "ネコ": {"kana": "ネコ", "rom": "neko", "meaning": "kucing", "art": "h-017.webp", "audio": "306d3053.mp3", "contextCue": false},
+    "コーヒー": {"kana": "コーヒー", "rom": "koohii", "meaning": "kopi", "art": "kata-012.webp", "audio": "30b330fc30d230fc.mp3", "contextCue": false},
+    "ハット": {"kana": "ハット", "rom": "hatto", "meaning": "topi", "art": "kata-013.webp", "audio": "30cf30c330c8.mp3", "contextCue": false},
+    "ヘア": {"kana": "ヘア", "rom": "hea", "meaning": "rambut", "art": "kata-014.webp", "audio": "30d830a2.mp3", "contextCue": false},
+    "メモ": {"kana": "メモ", "rom": "memo", "meaning": "catatan", "art": "kata-015.webp", "audio": "30e130e2.mp3", "contextCue": false},
+    "トマト": {"kana": "トマト", "rom": "tomato", "meaning": "tomat", "art": "kata-016.webp", "audio": "30c830de30c8.mp3", "contextCue": false},
+    "マスク": {"kana": "マスク", "rom": "masuku", "meaning": "masker", "art": "kata-017.webp", "audio": "30de30b930af.mp3", "contextCue": false},
+    "タイヤ": {"kana": "タイヤ", "rom": "taiya", "meaning": "ban", "art": "kata-018.webp", "audio": "30bf30a430e4.mp3", "contextCue": false},
+    "ヨット": {"kana": "ヨット", "rom": "yotto", "meaning": "kapal layar", "art": "kata-019.webp", "audio": "30e830c330c8.mp3", "contextCue": false},
+    "ユーモア": {"kana": "ユーモア", "rom": "yuumoa", "meaning": "humor", "art": "kata-020.webp", "audio": "30e630fc30e230a2.mp3", "contextCue": true},
+    "カメラ": {"kana": "カメラ", "rom": "kamera", "meaning": "kamera", "art": "kata-021.webp", "audio": "30ab30e130e9.mp3", "contextCue": false},
+    "ホテル": {"kana": "ホテル", "rom": "hoteru", "meaning": "hotel", "art": "kata-022.webp", "audio": "30db30c630eb.mp3", "contextCue": false},
+    "ミルク": {"kana": "ミルク", "rom": "miruku", "meaning": "susu", "art": "kata-023.webp", "audio": "30df30eb30af.mp3", "contextCue": false},
+    "クラス": {"kana": "クラス", "rom": "kurasu", "meaning": "kelas", "art": "kata-024.webp", "audio": "30af30e930b9.mp3", "contextCue": false},
+    "ワイン": {"kana": "ワイン", "rom": "wain", "meaning": "minuman anggur", "art": "kata-025.webp", "audio": "30ef30a430f3.mp3", "contextCue": false},
+    "レモン": {"kana": "レモン", "rom": "remon", "meaning": "lemon", "art": "kata-026.webp", "audio": "30ec30e230f3.mp3", "contextCue": false},
+    "ラーメン": {"kana": "ラーメン", "rom": "raamen", "meaning": "ramen", "art": "kata-027.webp", "audio": "30e930fc30e130f3.mp3", "contextCue": false},
+    "ゲーム": {"kana": "ゲーム", "rom": "geemu", "meaning": "gim", "art": "kata-028.webp", "audio": "30b230fc30e0.mp3", "contextCue": false},
+    "ギター": {"kana": "ギター", "rom": "gitaa", "meaning": "gitar", "art": "kata-029.webp", "audio": "30ae30bf30fc.mp3", "contextCue": false},
+    "グラス": {"kana": "グラス", "rom": "gurasu", "meaning": "gelas bertangkai", "art": "kata-030.webp", "audio": "30b030e930b9.mp3", "contextCue": false},
+    "ラジオ": {"kana": "ラジオ", "rom": "rajio", "meaning": "radio", "art": "kata-031.webp", "audio": "30e930b830aa.mp3", "contextCue": false},
+    "チーズ": {"kana": "チーズ", "rom": "chiizu", "meaning": "keju", "art": "kata-032.webp", "audio": "30c130fc30ba.mp3", "contextCue": false},
+    "サイズ": {"kana": "サイズ", "rom": "saizu", "meaning": "ukuran", "art": "kata-033.webp", "audio": "30b530a430ba.mp3", "contextCue": false},
+    "ドア": {"kana": "ドア", "rom": "doa", "meaning": "pintu", "art": "kata-034.webp", "audio": "30c930a2.mp3", "contextCue": false},
+    "カード": {"kana": "カード", "rom": "kaado", "meaning": "kartu", "art": "kata-035.webp", "audio": "30ab30fc30c9.mp3", "contextCue": false},
+    "サラダ": {"kana": "サラダ", "rom": "sarada", "meaning": "salad", "art": "kata-036.webp", "audio": "30b530e930c0.mp3", "contextCue": false},
+    "バス": {"kana": "バス", "rom": "basu", "meaning": "bus", "art": "kata-037.webp", "audio": "30d030b9.mp3", "contextCue": false},
+    "テレビ": {"kana": "テレビ", "rom": "terebi", "meaning": "televisi", "art": "kata-038.webp", "audio": "30c630ec30d3.mp3", "contextCue": false},
+    "バナナ": {"kana": "バナナ", "rom": "banana", "meaning": "pisang", "art": "kata-039.webp", "audio": "30d030ca30ca.mp3", "contextCue": false},
+    "パン": {"kana": "パン", "rom": "pan", "meaning": "roti", "art": "kata-040.webp", "audio": "30d130f3.mp3", "contextCue": false},
+    "ペン": {"kana": "ペン", "rom": "pen", "meaning": "pena", "art": "kata-041.webp", "audio": "30da30f3.mp3", "contextCue": false},
+    "ピアノ": {"kana": "ピアノ", "rom": "piano", "meaning": "piano", "art": "kata-042.webp", "audio": "30d430a230ce.mp3", "contextCue": false},
+    "コップ": {"kana": "コップ", "rom": "koppu", "meaning": "gelas minum", "art": "kata-043.webp", "audio": "30b330c330d7.mp3", "contextCue": false},
+    "キャンプ": {"kana": "キャンプ", "rom": "kyanpu", "meaning": "berkemah", "art": "kata-044.webp", "audio": "30ad30e330f330d7.mp3", "contextCue": false},
+    "キャップ": {"kana": "キャップ", "rom": "kyappu", "meaning": "topi cap", "art": "kata-045.webp", "audio": "30ad30e330c330d7.mp3", "contextCue": false},
+    "キューブ": {"kana": "キューブ", "rom": "kyuubu", "meaning": "kubus", "art": "kata-046.webp", "audio": "30ad30e530fc30d6.mp3", "contextCue": false},
+    "シャツ": {"kana": "シャツ", "rom": "shatsu", "meaning": "kemeja", "art": "kata-047.webp", "audio": "30b730e330c4.mp3", "contextCue": false},
+    "シャワー": {"kana": "シャワー", "rom": "shawaa", "meaning": "pancuran mandi", "art": "kata-048.webp", "audio": "30b730e330ef30fc.mp3", "contextCue": false},
+    "ショップ": {"kana": "ショップ", "rom": "shoppu", "meaning": "toko", "art": "kata-049.webp", "audio": "30b730e730c330d7.mp3", "contextCue": false},
+    "チョコ": {"kana": "チョコ", "rom": "choko", "meaning": "cokelat", "art": "kata-050.webp", "audio": "30c130e730b3.mp3", "contextCue": false},
+    "チャンス": {"kana": "チャンス", "rom": "chansu", "meaning": "kesempatan", "art": "kata-051.webp", "audio": "30c130e330f330b9.mp3", "contextCue": true},
+    "チューリップ": {"kana": "チューリップ", "rom": "chuurippu", "meaning": "bunga tulip", "art": "kata-052.webp", "audio": "30c130e530fc30ea30c330d7.mp3", "contextCue": false},
+    "ニュース": {"kana": "ニュース", "rom": "nyuusu", "meaning": "berita", "art": "kata-053.webp", "audio": "30cb30e530fc30b9.mp3", "contextCue": false},
+    "メニュー": {"kana": "メニュー", "rom": "menyuu", "meaning": "menu", "art": "kata-054.webp", "audio": "30e130cb30e530fc.mp3", "contextCue": false},
+    "ニューヨーク": {"kana": "ニューヨーク", "rom": "nyuuyooku", "meaning": "New York", "art": "kata-055.webp", "audio": "30cb30e530fc30e830fc30af.mp3", "contextCue": true},
+    "ヒューズ": {"kana": "ヒューズ", "rom": "hyuuzu", "meaning": "sekering", "art": "kata-056.webp", "audio": "30d230e530fc30ba.mp3", "contextCue": false},
+    "ヒュッテ": {"kana": "ヒュッテ", "rom": "hyutte", "meaning": "pondok gunung", "art": "kata-057.webp", "audio": "30d230e530c330c6.mp3", "contextCue": false},
+    "ヒョウ": {"kana": "ヒョウ", "rom": "hyou", "meaning": "macan tutul", "art": "kata-058.webp", "audio": "30d230e730a6.mp3", "contextCue": false},
+    "ミュージック": {"kana": "ミュージック", "rom": "myuujikku", "meaning": "musik", "art": "kata-059.webp", "audio": "30df30e530fc30b830c330af.mp3", "contextCue": false},
+    "ミュート": {"kana": "ミュート", "rom": "myuuto", "meaning": "bisukan suara", "art": "kata-060.webp", "audio": "30df30e530fc30c8.mp3", "contextCue": false},
+    "ミャンマー": {"kana": "ミャンマー", "rom": "myanmaa", "meaning": "Myanmar", "art": "kata-061.webp", "audio": "30df30e330f330de30fc.mp3", "contextCue": true},
+    "リュック": {"kana": "リュック", "rom": "ryukku", "meaning": "ransel", "art": "kata-062.webp", "audio": "30ea30e530c330af.mp3", "contextCue": false},
+    "リュート": {"kana": "リュート", "rom": "ryuuto", "meaning": "alat musik petik lute", "art": "kata-063.webp", "audio": "30ea30e530fc30c8.mp3", "contextCue": false},
+    "ギャグ": {"kana": "ギャグ", "rom": "gyagu", "meaning": "lelucon", "art": "kata-064.webp", "audio": "30ae30e330b0.mp3", "contextCue": true},
+    "ギャラリー": {"kana": "ギャラリー", "rom": "gyararii", "meaning": "galeri", "art": "kata-065.webp", "audio": "30ae30e330e930ea30fc.mp3", "contextCue": false},
+    "ギョーザ": {"kana": "ギョーザ", "rom": "gyooza", "meaning": "gyoza", "art": "kata-066.webp", "audio": "30ae30e730fc30b6.mp3", "contextCue": false},
+    "ジュース": {"kana": "ジュース", "rom": "juusu", "meaning": "jus", "art": "kata-067.webp", "audio": "30b830e530fc30b9.mp3", "contextCue": false},
+    "ジャケット": {"kana": "ジャケット", "rom": "jaketto", "meaning": "jaket", "art": "kata-068.webp", "audio": "30b830e330b130c330c8.mp3", "contextCue": false},
+    "ジャム": {"kana": "ジャム", "rom": "jamu", "meaning": "selai", "art": "kata-069.webp", "audio": "30b830e330e0.mp3", "contextCue": false},
+    "ビュー": {"kana": "ビュー", "rom": "byuu", "meaning": "pemandangan", "art": "kata-070.webp", "audio": "30d330e530fc.mp3", "contextCue": true},
+    "レビュー": {"kana": "レビュー", "rom": "rebyuu", "meaning": "ulasan", "art": "kata-071.webp", "audio": "30ec30d330e530fc.mp3", "contextCue": true},
+    "ピュア": {"kana": "ピュア", "rom": "pyua", "meaning": "murni", "art": "kata-072.webp", "audio": "30d430e530a2.mp3", "contextCue": true},
+    "コンピューター": {"kana": "コンピューター", "rom": "konpyuutaa", "meaning": "komputer", "art": "kata-073.webp", "audio": "30b330f330d430e530fc30bf30fc.mp3", "contextCue": false},
+    "ピョン": {"kana": "ピョン", "rom": "pyon", "meaning": "bunyi satu lompatan", "art": "h-086.webp", "audio": "307430873093.mp3", "contextCue": false},
+    "カップ": {"kana": "カップ", "rom": "kappu", "meaning": "cangkir bergagang", "art": "kata-074.webp", "audio": "30ab30c330d7.mp3", "contextCue": false},
+    "チケット": {"kana": "チケット", "rom": "chiketto", "meaning": "tiket", "art": "kata-075.webp", "audio": "30c130b130c330c8.mp3", "contextCue": false},
+    "パーティー": {"kana": "パーティー", "rom": "paatii", "meaning": "pesta", "art": "kata-076.webp", "audio": "30d130fc30c630a330fc.mp3", "contextCue": false},
+    "ファイル": {"kana": "ファイル", "rom": "fairu", "meaning": "map berkas", "art": "kata-077.webp", "audio": "30d530a130a430eb.mp3", "contextCue": false},
+    "ヴァイオリン": {"kana": "ヴァイオリン", "rom": "vaiorin", "meaning": "biola", "art": "kata-078.webp", "audio": "30f430a130a430aa30ea30f3.mp3", "contextCue": false},
+    "フォーク": {"kana": "フォーク", "rom": "fooku", "meaning": "garpu", "art": "kata-079.webp", "audio": "30d530a930fc30af.mp3", "contextCue": false},
+    "フィルム": {"kana": "フィルム", "rom": "firumu", "meaning": "film kamera", "art": "kata-080.webp", "audio": "30d530a330eb30e0.mp3", "contextCue": false},
+    "チェック": {"kana": "チェック", "rom": "chekku", "meaning": "pemeriksaan", "art": "kata-081.webp", "audio": "30c130a730c330af.mp3", "contextCue": false},
+    "ディスク": {"kana": "ディスク", "rom": "disuku", "meaning": "cakram", "art": "kata-082.webp", "audio": "30c730a330b930af.mp3", "contextCue": false},
+    "ウェブ": {"kana": "ウェブ", "rom": "webu", "meaning": "web", "art": "kata-083.webp", "audio": "30a630a730d6.mp3", "contextCue": true}
+  };
+  const katakanaWordsByRow = {
+    "a": [
+      "アオ",
+      "エア",
+      "アオイ"
+    ],
+    "k": [
+      "ケーキ",
+      "ココア",
+      "キー"
+    ],
+    "s": [
+      "アイス",
+      "ソース",
+      "スキー"
+    ],
+    "t": [
+      "テスト",
+      "カット",
+      "コート"
+    ],
+    "special-small": [
+      "カット",
+      "カップ",
+      "チケット"
+    ],
+    "n": [
+      "ノート",
+      "テニス",
+      "ネコ"
+    ],
+    "h": [
+      "コーヒー",
+      "ハット",
+      "ヘア"
+    ],
+    "special-long": [
+      "コーヒー",
+      "パーティー",
+      "ファイル",
+      "ヴァイオリン",
+      "フォーク",
+      "フィルム",
+      "チェック",
+      "ディスク",
+      "ウェブ"
+    ],
+    "m": [
+      "メモ",
+      "トマト",
+      "マスク"
+    ],
+    "y": [
+      "タイヤ",
+      "ヨット",
+      "ユーモア"
+    ],
+    "r": [
+      "カメラ",
+      "ホテル",
+      "ミルク",
+      "クラス"
+    ],
+    "w": [
+      "ワイン",
+      "レモン",
+      "ラーメン"
+    ],
+    "g": [
+      "ゲーム",
+      "ギター",
+      "グラス"
+    ],
+    "z": [
+      "ラジオ",
+      "チーズ",
+      "サイズ"
+    ],
+    "d": [
+      "ドア",
+      "カード",
+      "サラダ"
+    ],
+    "b": [
+      "バス",
+      "テレビ",
+      "バナナ"
+    ],
+    "p": [
+      "パン",
+      "ペン",
+      "ピアノ",
+      "コップ"
+    ],
+    "yoon1-k": [
+      "キャンプ",
+      "キャップ",
+      "キューブ"
+    ],
+    "yoon1-s": [
+      "シャツ",
+      "シャワー",
+      "ショップ"
+    ],
+    "yoon1-c": [
+      "チョコ",
+      "チャンス",
+      "チューリップ"
+    ],
+    "yoon2-n": [
+      "ニュース",
+      "メニュー",
+      "ニューヨーク"
+    ],
+    "yoon2-r": [
+      "メニュー",
+      "リュック",
+      "リュート"
+    ],
+    "yoon2-h": [
+      "ヒューズ",
+      "ヒュッテ",
+      "ヒョウ"
+    ],
+    "yoon2-m": [
+      "ミュージック",
+      "ミュート",
+      "ミャンマー"
+    ],
+    "yoon3-g": [
+      "ギャグ",
+      "ギャラリー",
+      "ギョーザ"
+    ],
+    "yoon3-j": [
+      "ジュース",
+      "ジャケット",
+      "ジャム"
+    ],
+    "yoon3-b": [
+      "ビュー",
+      "レビュー"
+    ],
+    "yoon3-p": [
+      "ピュア",
+      "コンピューター",
+      "ピョン"
+    ]
+  };
+
   function getRowWords(script, rowOrIdx) {
     const row = resolveLesson(rowOrIdx);
     if (!row) return [];
+    if (script === 'katakana' && katakanaWordsByRow[row.id]) {
+      return katakanaWordsByRow[row.id].map(kana => katakanaWords[kana]);
+    }
     return (script === 'katakana' ? row.kWords : row.hWords) || [];
   }
 
@@ -812,6 +1056,7 @@
     getRowById,
     getRowItems,
     getRowWords,
+    getKatakanaWord: kana => katakanaWords[kana],
     getAllKanaList,
     getLookalikesForRow,
     getSvg,
