@@ -101,7 +101,8 @@
       if (global.state && global.state.user) {
         exp = Number(global.state.user.exp || 0);
       }
-      if (E && typeof E.getKobanState === 'function') {
+      if (global.NGShiba?.loadKoban) koban = global.NGShiba.loadKoban().coins;
+      else if (E && typeof E.getKobanState === 'function') {
         koban = Number(E.getKobanState().balance ?? 150);
       } else {
         const kbEl = $('homeKobanBalance');
@@ -546,9 +547,9 @@
     } else if (nodeObj.kind === 'n5_exam') {
       ctaLabel = 'Mulai Shiken Bab 1';
     } else if (nodeObj.kind === 'unit_review' || nodeObj.kind === 'row_review' || nodeObj.kind === 'review') {
-      ctaLabel = 'Mulai Ulasan (+15 XP)';
+      ctaLabel = nodeObj.kind === 'unit_review' ? 'Ujian unit · 20 soal' : 'Mulai ulasan';
     } else if (nodeObj.kind === 'graduation') {
-      ctaLabel = 'Mulai Ujian Wisuda';
+      ctaLabel = activeStage==='hiragana'?'Persiapan wisuda · 50 soal':'Mulai Ujian Wisuda';
     } else if (nodeObj.done) {
       ctaLabel = 'Latih Lagi (+10 XP)';
     }

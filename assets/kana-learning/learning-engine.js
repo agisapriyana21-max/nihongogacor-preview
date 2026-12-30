@@ -254,6 +254,7 @@
     }
 
     // Redirect graduation row to dedicated Graduation Exam builder if requested
+    if (sc==='hiragana' && row.id==='graduation') return paper33('graduation_exam',null,options);
     if (row.id === 'graduation' && options.examMode) {
       return buildGraduationExamSession(sc, options);
     }
@@ -626,7 +627,12 @@
 
     const dPool = learnedPool.length >= 2 ? learnedPool : dedup;
     const steps = [];
-    dedup.slice(0, 2).forEach((it, i) => {
+    function priority(modality) {
+      if (sc!=='hiragana') return dedup;
+      const due=new Set(srsV2.combined.filter(r=>r.modality===modality).map(r=>r.formId));
+      return dedup.slice().sort((a,b)=>Number(due.has(b.ch))-Number(due.has(a.ch)));
+    }
+    priority('listen').filter(it=>sc!=='hiragana'||!['ぢ','づ','を'].includes(it.ch)).slice(0, sc==='hiragana'?3:2).forEach((it, i) => {
       const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng, { audioOnly: true });
       if (dist.length >= 1) {
         steps.push({
@@ -635,7 +641,7 @@
         });
       }
     });
-    dedup.slice(0, Math.min(4, dedup.length)).forEach((it, i) => {
+    priority('read').slice(0, Math.min(4, dedup.length)).forEach((it, i) => {
       const dist = pickDistractors(it, dPool, Math.min(3, dPool.length - 1), rng);
       if (dist.length >= 1) {
         steps.push({
@@ -644,7 +650,7 @@
         });
       }
     });
-    const writable = dedup.filter(x => x.hasStrokes).slice(0, 2);
+    const writable = priority('write').filter(x => x.hasStrokes).slice(0, sc==='hiragana'?3:2);
     writable.forEach((w, i) => {
       steps.push({ id: 'ar_fw_' + i, type: 'free_writing', scored: true, independent: true, modality: 'write', item: w, badge: 'Tulis Ulang Mandiri' });
     });
@@ -773,7 +779,7 @@
     const isAssisted = !!out.assisted || step.type === 'guided_tracing' || step.modality === 'write_guided';
     const isKeyboard = !!out.keyboard;
     const isFirst = out.firstAttempt !== false;
-    const countsIndependent = !!step.independent && !isAssisted;
+    const countsIndependent = !!step.independent && !isAssisted && (session.script!=='hiragana' || isFirst);
     const modality = resolveStepModality(step);
 
     if (!session.scoredSteps) session.scoredSteps = {};
@@ -1069,7 +1075,7 @@
     if (session.pilot28) lsDel(pilotKey());
     if (summary?.passed) dailySessions(sid);
     markAwarded(sid, result);
-    clearSnapshot();
+    if (!session.assessment33) clearSnapshot();
     return result;
   }
 
@@ -1736,6 +1742,7 @@
     } else {
       cur.stage = Math.max(0, (cur.stage || 0) - 1);
       cur.lapses = (cur.lapses || 0) + 1;
+      if(sc==='hiragana') cur.lastSessionId=o.sessionId || cur.lastSessionId;
       cur.dueAt = now + 4 * 3600000; // due again later today
     }
     cur.lastReviewedAt = now;
@@ -1763,6 +1770,129 @@
   }
 
   // ==================== V11.5 GRADUATION EXAM ENGINE (50 / 50 / 100) ====================
+  // Shared assessment blueprint. Rows are bucketed so long units cannot crowd out short ones.
+  const parts33 = ['read','listen','write','spelling','vocab'];
+  function gates33() {
+    return getChaptersState('hiragana').chapters.filter(c=>c.nodes.some(n=>n.row.category!=='graduation')).map(c=>({
+      id:c.id, num:c.num, title:c.title, missing:c.nodes.filter(n=>n.row.category!=='graduation' &&
+        (!['completed','mastery'].includes(n.status)||!isRowReviewPassed('hiragana',n.row.id))).map(n=>n.row.id),
+      passed:isUnitReviewPassed('hiragana',c.id)
+    }));
+  }
+  function paper33(mode,key,opts={}) {
+    const C=global.NGCurriculumV103, rng=createRng(opts.seed||Date.now());
+    const rows=C.ADVENTURE_LESSONS.filter(r=>r.category!=='graduation');
+    const unit=mode==='unit_review', row=mode==='row_review', sim=mode==='simulation';
+    const focus=rows.filter(r=>row?r.id===key:unit?r.chapterId===key:true);
+    if (!focus.length) return null;
+    const last=focus[focus.length-1], prior=rows.slice(0,rows.indexOf(focus[0]));
+    const items=rs=>rs.flatMap(r=>C.getRowItems('hiragana',r));
+    const known=items(prior.concat(focus)), old=items(prior.filter(r=>r.category!=='special'));
+    const rowWords=r=>C.getRowWords('hiragana',r).map(w=>r.id==='a' && w.kana==='あおい'
+      ? {kana:'あお',rom:'ao',meaning:'Biru',svg:'blue'} : w);
+    const pool=items(focus), words=shuffle([...new Map(focus.flatMap(rowWords).map(w=>[w.kana,w])).values()],rng);
+    const sizes=row?[3,2,2,2,1]:unit?[5,4,4,4,3]:Array(5).fill(sim?5:10);
+    const steps=[], seen=new Set();
+    const rules=[
+      ['Pilih ejaan “sekolah”.','がっこう','がこう','がっこ','がっこお'],
+      ['Huruf apa yang menahan bunyi sebelum konsonan berikutnya?','っ','つ','ゃ','ん'],
+      ['Pilih tulisan untuk bunyi “kyo” dalam satu ketukan.','きょ','きよ','きゅ','きや'],
+      ['Bagaimana membaca は sebagai partikel topik?','wa','ha','ba','pa'],
+      ['Pilih kata yang berarti “nenek”.','おばあさん','おばさん','おじさん','おじいさん'],
+      ['Berapa ketukan dalam ほん?','2','1','3','4'],
+      ['Pilih ejaan “guru”.','せんせい','せんせ','せせい','せんし'],
+      ['Pilih ejaan “perangko”.','きって','きて','きつて','きっで'],
+      ['Pilih bentuk か setelah ditambah dakuten.','が','ぱ','か','ぎ'],
+      ['Pilih bentuk は dengan handakuten.','ぱ','ば','は','ぽ']
+    ];
+    const final=!unit&&!row;
+    const specials=last.category==='special';
+    const listening=final?words.slice(sizes[3]):words;
+    const writing=old.filter(it=>words.some(w=>w.kana.includes(it.ch)));
+    const questions=final?shuffle(rules.slice(0,5),rng).concat(shuffle(rules.slice(5),rng)):
+      specials?shuffle(last.id==='special-small'? [rules[1],rules[7],rules[2]] : [rules[3],rules[4],rules[5]],rng):[];
+    const grouped=shuffle(focus.filter(r=>r.category!=='special'),rng);
+    let cursor=0;
+    function pick(list) {
+      const choices=shuffle(list,rng);
+      const item=choices.find(x=>!seen.has(x.ch))||choices[0];
+      seen.add(item.ch);
+      return item;
+    }
+    parts33.forEach((modality,m)=>{
+      for(let i=0;i<sizes[m];i++){
+        const q={id:'a33_'+steps.length,scored:true,independent:true,modality,part:m,noGuide:true};
+        const past=unit && old.length && i===0 && m<4;
+        if(m===4 && questions.length){
+          const [prompt,answer,...others]=questions[i];
+          Object.assign(q,{type:'rule',prompt,answer,choices:shuffle([answer,...others],rng)});
+        } else if(m===3 || m===4) {
+          let word=words[(i+(m===4?sizes[3]:0))%words.length];
+          if(past) word=shuffle(prior.flatMap(rowWords),rng)[0];
+          if(m===3) Object.assign(q,{type:'word_builder',word,answer:word.kana,...buildWordTiles(word.kana,pool.map(x=>x.ch),rng)});
+          else {
+            const alt=shuffle([...new Set(prior.concat(focus).flatMap(rowWords).map(w=>w.meaning))].filter(t=>t!==word.meaning),rng);
+            Object.assign(q,{type:'rule',word,prompt:'Apa arti '+word.kana+'?',answer:word.meaning,choices:shuffle([word.meaning,...alt.slice(0,3)],rng)});
+          }
+        } else {
+          let set=past?old:final?items([grouped[cursor++%grouped.length]]):pool;
+          if(m===1&&specials&&!past){
+            const w=listening[i%listening.length];
+            Object.assign(q,{type:'sound_recognition',word:w,answer:w.kana,choices:shuffle(listening.map(v=>v.kana).filter(x=>x!==w.kana),rng).slice(0,3)});
+            q.choices=shuffle([w.kana,...q.choices],rng);
+          } else {
+            if(m===1) set=set.filter(x=>!['ぢ','づ','を'].includes(x.ch));
+            if(m===2&&specials&&!final&&!past) set=writing;
+            if(m===2) set=set.filter(x=>x.hasStrokes && !['ぢ','づ','っ','ゃ','ゅ','ょ','おう','えい'].includes(x.ch) && !x.rom.includes('('));
+            if(!set.length) set=old.filter(x=>x.hasStrokes && !['ぢ','づ','を'].includes(x.ch));
+            const item=pick(set);
+            q.item=item;
+            if(m===2) Object.assign(q,{type:'free_writing',prompt:item.rom,answer:item.ch});
+            else {
+              const read=m===0;
+              const label=x=>read?({'ぢ':'ji','づ':'zu'}[x.ch]||x.rom):x.ch;
+              const answer=label(item);
+              const other=[...new Set(pickDistractors(item,known,known.length,rng,{audioOnly:!read})
+                .filter(x=>read||!x.rom.includes('(')).map(label))].filter(x=>x!==answer);
+              Object.assign(q,{type:read?'kana_recognition':'sound_recognition',prompt:read?item.ch:'',answer,choices:shuffle([answer,...other.slice(0,3)],rng)});
+            }
+          }
+        }
+        steps.push(q);
+      }
+    });
+    const rowId=row?key:unit?'unit_'+key:sim?'simulation':'graduation';
+    const title=row?'Ulangan '+last.label:unit?'Ujian Unit '+key.slice(2):sim?'Simulasi Hiragana':'Wisuda Hiragana';
+    const base=makeSessionBase({script:'hiragana',mode,rowId,rowIdx:final?28:last.idx,items:pool,steps,title,entrySeen:true});
+    return {...base,assessment33:true,chapterId:last.chapterId,isRowReview:row,isUnitReview:unit,isGraduationExam:final&&!sim,
+      examType:'hiragana',passThreshold:final?90:85,allowHints:false,allowSkip:false,noFeedbackDuringExam:true,examResponses:[],sizes};
+  }
+  function mark33(s,answer,accepted) {
+    const q=s.steps[s.currentIndex];
+    if(!q || s.completed || s.examResponses.length!==s.currentIndex) return false;
+    const correct=q.type==='free_writing'?accepted===true:q.answer===answer;
+    s.examResponses.push({id:q.id,script:s.script,modality:q.modality,answer,correct});
+    const kanaChars=q.targetTokens || (q.item?[q.item.ch]:q.word?splitKanaWord(q.word.kana):[]);
+    recordStepResult(s,q,{correct,kanaChars});
+    s.currentIndex++;
+    savePaper33(s);
+    return true;
+  }
+  function paperKey33(s){return scopedKey('ng33_'+s.mode+'_'+s.rowId)}
+  function savePaper33(s) { if(s.completed) lsDel(paperKey33(s)); else lsSet(paperKey33(s),s); }
+  function resume33(s) {
+    const a=lsGet(paperKey33(s),null);
+    return a?.assessment33 && a.mode===s.mode && a.rowId===s.rowId && !a.completed &&
+      a.steps?.length===s.steps.length && a.examResponses?.length===a.currentIndex && a.currentIndex<=a.steps.length?a:s;
+  }
+  function grade33(s) {
+    const complete=s.examResponses.length===s.steps.length && s.steps.every((q,i)=>q.id===s.examResponses[i]?.id);
+    const result=computeExamSummary(s);
+    const enough=parts33.every(k=>result.modalities[k].total>0 && result.modalities[k].pct>=80);
+    result.passed=complete && result.exactPct>=s.passThreshold && (s.passThreshold===85 || enough);
+    return result;
+  }
+
   function buildSingleScriptExamSteps(sc, rng) {
     const C = global.NGCurriculumV103;
     const allItems = C.getAllKanaList(sc);
@@ -1840,6 +1970,7 @@
   }
 
   function buildGraduationExamSession(examType, opts) {
+    if (examType==='hiragana') return paper33('graduation_exam',null,opts);
     const et = ['hiragana', 'katakana', 'combined'].includes(examType) ? examType : 'hiragana';
     const options = opts || {};
     const rng = createRng(options.seed || Date.now());
@@ -1908,7 +2039,7 @@
         if (sp < 80) scriptPass = false;
       });
     }
-    const passed = total > 0 && exactPct >= 90 && allModsPass && scriptPass;
+    const passed = total > 0 && resps.length===total && (!session.assessment33 || (session.steps.every((q,i)=>q.id===resps[i]?.id) && parts33.every(k=>mods[k].t>0))) && exactPct >= 90 && allModsPass && scriptPass;
     return { examType: session.examType, correct, total, exactPct, passed, modalities: modBreakdown, scripts };
   }
 
@@ -1983,6 +2114,7 @@
     });
 
     if (unitItems.length === 0) return null;
+    if (sc==='hiragana') return paper33('unit_review',chapterId,opts);
     const dPool = unitItems.length >= 2 ? unitItems : C.getRowItems(sc, unitRows[0]);
     const writable = unitItems.filter(it => it.hasStrokes);
     const steps = [];
@@ -2245,6 +2377,7 @@
     const rng = createRng((opts && opts.seed) || Date.now());
     const rawItems = C.getRowItems(sc, row) || [];
     const seenCh = new Set();
+    if(sc==='hiragana') return paper33('row_review',rowId,opts);
     const rowItems = [];
     rawItems.forEach(it => {
       if (it && it.ch && !seenCh.has(it.ch)) { seenCh.add(it.ch); rowItems.push(it); }
@@ -2394,7 +2527,7 @@
     loadSrsV2,
     recordSrsV2,
     getDueSrsV2,
-    buildGraduationExamSession,
+    buildGraduationExamSession, paper33, grade33, mark33, gates33, savePaper33, resume33,
     computeExamSummary,
     migrateSrsV1Once,
     isUnitReviewPassed,

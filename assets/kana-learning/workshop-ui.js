@@ -178,7 +178,7 @@
     stopClip();
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
-    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3200');
+    const clip = new Audio('./assets/audio/words29/' + key + '.mp3?v=3300');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -600,7 +600,8 @@
     cleanupStepResources();
     stopClip();
     if (saveProgress && activeSession && !activeSession.completed) {
-      global.NGLearningEngineV103.saveSnapshot(activeSession);
+      if(activeSession.assessment33) global.NGLearningEngineV103.savePaper33(activeSession);
+      else global.NGLearningEngineV103.saveSnapshot(activeSession);
     }
     shellActive = false;
     if (rootEl) {
@@ -675,6 +676,8 @@
     const countEl = rootEl.querySelector('#v105StepCount');
     const fillEl = rootEl.querySelector('#v105ProgressFill');
     const pillEl = rootEl.querySelector('#v105StreakPill');
+    if(pillEl?.classList.contains('wallet33'))return;
+    if(pillEl) pillEl.hidden=!!activeSession.assessment33;
 
     if (titleEl) {
       const step = activeSession.steps[activeSession.currentIndex];
@@ -727,7 +730,7 @@
     if (isReducedMotion() || !stage.firstChild) mount();
     else {
       stage.classList.add('is-exiting');
-      setTimeout(mount, 140);
+      setTimeout(mount, 95);
     }
   }
 
@@ -2421,12 +2424,20 @@
       return false;
     }
     const fresh = E.buildRowSession(sc, rowOrIdx, opts);
-    const session = (fresh.pilot28 && E.loadPilot()) || fresh;
+    const saved=E.loadSnapshot();
+    const session = (fresh.pilot28 && E.loadPilot()) ||
+      (sc==='hiragana' && fresh.mode==='row' && saved?.mode==='row' && saved.script===sc && saved.rowId===fresh.rowId ? saved : fresh);
     startSession(session);
     return true;
   }
 
   function startSession(session) {
+    if(session?.script==='hiragana' && !session.assessment33) {
+      const E=global.NGLearningEngineV103;
+      if(session.rowId==='graduation') session=E.buildGraduationExamSession('hiragana');
+      else if(session.mode==='review'&&!session.steps.length) return open('hiragana','a');
+    }
+    if(session?.assessment33) session=global.NGLearningEngineV103.resume33(session);
     activeSession = session;
     if (session.pilot28) global.NGLearningEngineV103.saveSnapshot(session);
     if (!activeSession.milestonesShown) activeSession.milestonesShown = {};
@@ -2438,6 +2449,10 @@
     root.classList.add('is-open');
     root.classList.toggle('v28', !!session.pilot28);
 
+    if(session.assessment33){
+      if(session.currentIndex===session.steps.length&&!missing33(session).length)return renderSummary();
+      return overview33();
+    }
     const firstStep = activeSession.steps && activeSession.steps[0];
     if (firstStep && firstStep.type === 'concept_intro' && activeSession.currentIndex === 0) {
       activeSession.entrySeen = true;
@@ -2889,6 +2904,210 @@
       E.recordStepResult(activeSession, step, { correct: false, firstAttempt: true, skipped: true });
     }
     advanceToNextStep();
+  }
+
+  const names33=['Membaca','Menyimak','Menulis mandiri','Menyusun kata','Makna & aturan'];
+  const mods33=['read','listen','write','spelling','vocab'];
+  function missing33(s) {
+    if (!s.isGraduationExam) return [];
+    return global.NGLearningEngineV103.gates33().filter(g=>!g.passed||g.missing.length);
+  }
+  function overview33() {
+    const s=activeSession,E=global.NGLearningEngineV103;
+    cleanupStepResources();
+    transitionStage(stage=>{
+      const n=s.currentIndex, missing=missing33(s), sim=s.mode==='simulation';
+      const final=s.isGraduationExam||sim;
+      refreshTopBar(n ? n+' / '+s.steps.length : 'Persiapan');
+      const size=s.sizes[0];
+      stage.innerHTML=`<section class="exam33">
+        <div class="hero33"><div><strong>${final?'卒業試験':'確認テスト'}　/　${s.steps.length} SOAL</strong>
+        <h1>${esc(s.title)}</h1></div><img src="./assets/clean26/scenes/${final?'fuji':'bridge'}.svg" alt=""></div>
+        <p>${n?'Tersimpan · '+n+' jawaban terkunci. Lanjutkan saat kamu siap.':sim?'Latihan tanpa hadiah dan tanpa sertifikat.':final?'Lima bagian. Kamu bisa jeda dan melanjutkan dari peta.':'Jawab mandiri. Koreksi muncul setelah semua soal selesai.'}</p>
+        ${missing.length?`<h3>Selesaikan dulu</h3>${missing.map(g=>`<button class="line33" data-gate="${g.id}"><b>Unit ${g.num}</b><span>${g.missing.length?g.missing.length+' ulasan tersisa':'Ujian unit'} →</span></button>`).join('')}`:
+        names33.map((label,i)=>`<div class="line33"><em>0${i+1}</em><b>${label}</b><span>${n>=s.sizes.slice(0,i+1).reduce((a,b)=>a+b)?'Selesai':s.sizes[i]+' soal'}</span></div>`).join('')}
+        <p class="note33">${final?'Target '+Math.ceil(s.steps.length*.9)+'/'+s.steps.length+' dan minimal '+Math.ceil(size*.8)+'/'+size+' tiap bagian.':'Target 85% · minimal '+Math.ceil(s.steps.length*.85)+'/'+s.steps.length+' tepat.'} Tanpa petunjuk. Siapkan suara dan area menulis.</p>
+        ${s.isGraduationExam&&!missing.length?'<button class="link33" id="trial33">Coba simulasi · 25 soal</button>':''}
+        </section>`;
+      stage.querySelectorAll('[data-gate]').forEach(btn=>btn.onclick=()=>{
+        const g=missing.find(x=>x.id===btn.dataset.gate);
+        if(!g.missing.length) global.NGKanaWorkshop.startUnitReview('hiragana',g.id);
+        else if(!global.NGKanaWorkshop.startTrailTask('hiragana','row_review',g.missing[0])) open('hiragana',g.missing[0]);
+      });
+      const trial=stage.querySelector('#trial33');
+      if(trial) trial.onclick=()=>startSession(E.paper33('simulation'));
+      setActionDock(missing.length?'Kembali ke peta':n?'Lanjutkan · '+names33[s.steps[n].part]:sim?'Mulai simulasi':'Mulai ujian',()=>{
+        if(missing.length) return closeOverlay(false);
+        E.savePaper33(s);question33();
+      });
+    });
+  }
+
+  function draw33(stage,q,submit) {
+    const glyph=global.NGStrokesAll.getGlyph(q.item.ch);
+    const vb=glyph.viewBox || [0,0,glyph.cells===2?1800:1000,1000];
+    const w=vb[2],h=vb[3], strokes=[];
+    stage.innerHTML=`<section class="ngr-write-stage"><div class="ngr-write-copy">
+      <strong class="label33">TULIS MANDIRI</strong><h2 class="ngr-prompt">Tulis bunyi ini</h2>
+      <div class="big33">${esc(q.prompt)}</div><p class="ngr-sub">Periksa bentuk dan urutan sebelum mengunci.</p></div>
+      <div class="ngr-board-panel"><svg aria-label="Papan tulis" class="ink33" viewBox="${vb.join(' ')}">
+        <path d="M0 ${h/2}H${w} M${w/2} 0V${h}" stroke="currentColor" opacity=".18" stroke-width="4" stroke-dasharray="14 12"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"></g></svg>
+      <div class="ngr-tools"><button class="ngr-mini-btn" data-back>Urungkan</button><button class="ngr-mini-btn" data-clear>Hapus</button></div></div></section>`;
+    const pad=stage.querySelector('svg'),ink=pad.querySelector('g');
+    let pointer=null;
+    const dock=setActionDock('Kunci jawaban',()=>{
+      const res=global.NGWritingValidator.validateFreeCharacter(strokes,glyph,vb);
+      submit('Tulisan tangan',res.accepted);
+    },{disabled:true});
+    const sync=()=>{dock.disabled=pointer!==null||!strokes.length;};
+    const point=e=>{
+      const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(pad.getScreenCTM().inverse());
+      const x=Math.round(a.x),y=Math.round(a.y);
+      strokes.at(-1).push([x,y]);
+      ink.lastChild.points.appendItem(Object.assign(pad.createSVGPoint(),{x,y}));
+    };
+    pad.onpointerdown=e=>{
+      if(pointer!==null||e.button!==0)return;
+      pointer=e.pointerId;pad.setPointerCapture(pointer);
+      strokes.push([]);ink.append(document.createElementNS(pad.namespaceURI,'polyline'));point(e);sync();
+    };
+    pad.onpointermove=e=>{if(e.pointerId===pointer)point(e)};
+    function undo(){strokes.pop();ink.lastChild?.remove();sync()}
+    pad.onpointerup=pad.onpointercancel=e=>{
+      if(e.pointerId!==pointer)return;
+      pointer=null;
+      if(e.type==='pointercancel'||strokes.at(-1).length<2)undo();
+      sync();
+    };
+    stage.querySelector('[data-back]').onclick=()=>{if(pointer===null)undo()};
+    stage.querySelector('[data-clear]').onclick=()=>{if(pointer===null){ink.replaceChildren();strokes.length=0;sync()}};
+  }
+
+  function question33(){
+    const s=activeSession,E=global.NGLearningEngineV103,q=s.steps[s.currentIndex];
+    if(!q)return renderSummary();
+    cleanupStepResources();
+    transitionStage(stage=>{
+      refreshTopBar();
+      rootEl.querySelector('#v105TopTitle').textContent=(q.part+1)+'/5 · '+names33[q.part];
+      let locked=false;
+      const submit=(value,accepted)=>{
+        if(locked||activeSession!==s||s.steps[s.currentIndex]!==q)return;
+        locked=true;
+        if(!E.mark33(s,value,accepted))return;
+        playSfx('tap');
+        if(s.steps[s.currentIndex]?.part!==q.part && s.currentIndex<s.steps.length && s.passThreshold===90)overview33();
+        else question33();
+      };
+      if(q.type==='free_writing')return draw33(stage,q,submit);
+      const build=q.type==='word_builder',listen=q.type==='sound_recognition';
+      const prompt=build?'Susun kata untuk arti ini':listen?'Pilih yang kamu dengar':q.type==='rule'?q.prompt:'Apa cara bacanya?';
+      stage.innerHTML=`<section class="task33"><strong class="label33">${esc(s.title)}</strong>
+        <h2>${esc(prompt)}</h2>
+        ${build?`<div class="clue33">${wordPicture(q.word)}<b>${esc(q.word.meaning)}</b></div><div class="tiles33" id="slots33"></div><div class="tiles33" id="bank33"></div>`:
+        `${listen?`<button id="hear33" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button><p role="status"></p>`:q.type==='rule'?'':`<div class="big33" lang="ja">${esc(q.prompt)}</div>`}
+        <div class="answers33">${q.choices.map((a,i)=>`<button data-choice="${i}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`}</section>`;
+      let answer;
+      const dock=setActionDock(s.currentIndex===s.steps.length-1?'Kunci & lihat hasil':'Kunci jawaban',()=>submit(answer),{disabled:true});
+      if(build){
+        const chosen=[],bank=stage.querySelector('#bank33'),slots=stage.querySelector('#slots33');
+        function update(){
+          bank.innerHTML=q.tiles.map((t,i)=>`<button data-t="${i}" ${chosen.includes(i)?'disabled':''}>${esc(t.ch)}</button>`).join('');
+          slots.innerHTML=q.targetTokens.map((_,i)=>`<button data-s="${i}" ${i>=chosen.length?'disabled':''}>${i<chosen.length?esc(q.tiles[chosen[i]].ch):'　'}</button>`).join('');
+          answer=chosen.map(i=>q.tiles[i].ch).join('');
+          dock.disabled=chosen.length!==q.targetTokens.length;
+        }
+        bank.onclick=e=>{if(e.target.hasAttribute('data-t')&&chosen.length<q.targetTokens.length){chosen.push(+e.target.dataset.t);update()}};
+        slots.onclick=e=>{if(e.target.hasAttribute('data-s')){chosen.splice(+e.target.dataset.s,1);update()}};
+        update();
+      }else{
+        stage.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{
+          answer=q.choices[+btn.dataset.choice];
+          stage.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(btn===x)));
+          dock.disabled=false;playSfx('select');
+        });
+        if(listen) stage.querySelector('#hear33').onclick=()=>{
+          const msg=stage.querySelector('[role=status]');
+          msg.textContent=isMuted()?'Aktifkan suara di atas, lalu ketuk lagi.':'';
+          if(isMuted())return;
+          if(q.word)playWordAudio(q.word);else playKanaAudio(q.item.rom,false,q.item.ch);
+        };
+      }
+    },q.type==='free_writing'?'is-hero':'is-narrow');
+  }
+
+  function report33(stage,s,report){
+    const wrong=s.examResponses.flatMap((r,i)=>r.correct?[]:[{...s.steps[i],submitted:r.answer}]);
+    const title=s.isGraduationExam&&report.passed?'Lulus Hiragana!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
+    stage.innerHTML=`<section class="exam33"><div class="hero33"><div><strong>${esc(s.title)}</strong>
+      <h1>${title}</h1><b>${report.correct}/${report.total} tepat · ${report.exactPct}%</b></div>
+      <div id="gradPet"></div></div>
+      ${mods33.map((k,i)=>{const m=report.modalities[k];return `<div class="line33"><b>${names33[i]}</b><span>${s.passThreshold===90&&m.pct<80?'Latih lagi · ':''}${m.correct}/${m.total}</span></div>`}).join('')}
+      <p>${s.passThreshold===90?'Target 90% total, minimal 80% tiap bagian.':'Target 85% dari seluruh soal.'}</p>
+      ${wrong.length?`<details><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
+      ${s.isGraduationExam&&report.passed?'<button class="link33" id="cert33">Unduh sertifikat internal · PNG</button>':''}
+      <button class="link33" id="map33">Kembali ke peta</button></section>`;
+    mountKoro(stage.querySelector('#gradPet'),report.passed?'victory':'pet');
+    stage.querySelectorAll('[data-repeat33]').forEach(b=>b.onclick=()=>{
+      const q=wrong.find(x=>x.id===b.dataset.repeat33);if(q.word)playWordAudio(q.word);else playKanaAudio(q.item.rom,false,q.item.ch);
+    });
+    const cert=stage.querySelector('#cert33');
+    if(cert) cert.onclick=async()=>{
+      const api=global.NGCertificateV115;
+      cert.disabled=true;
+      try{
+        const canvas=await api.renderLandscapeCanvas({examType:'hiragana',displayName:global.state?.user?.name||'Pelajar NIHONGOGACOR',credentialCode:'HG-'+s.sessionId.split('_').slice(-2).join('-'),showScore:true,exactPct:report.exactPct});
+        api.downloadCanvasPng(canvas,'Wisuda-Hiragana.png');
+      }catch{cert.textContent='Unduhan gagal · coba lagi'}finally{cert.disabled=false}
+    };
+    stage.querySelector('#map33').onclick=()=>closeOverlay(false);
+    const g=global.NGLearningEngineV103.gates33().find(x=>x.id===s.chapterId);
+    const unit=s.isRowReview&&report.passed&&g&&!g.missing.length&&!g.passed;
+    setActionDock(s.mode==='simulation'?'Ke persiapan wisuda':unit?'Mulai ujian unit':report.passed?'Selesai':'Uji ulang',()=>{
+      if(s.mode==='simulation')return open('hiragana','graduation');
+      if(unit)return global.NGKanaWorkshop.startUnitReview('hiragana',s.chapterId);
+      if(report.passed)return closeOverlay(false);
+      startSession(global.NGLearningEngineV103.paper33(s.mode,s.isRowReview?s.rowId:s.chapterId));
+    });
+  }
+
+  function flyKoban33(stage,reward){
+    const src=stage.querySelector('.is-koban strong,#gradPet');
+    const wallet=rootEl.querySelector('#v105StreakPill');
+    if(!src||!wallet||!reward.kobanAdded||reward.alreadyAwarded)return;
+    const balance=global.NGShiba.loadKoban().coins;
+    const n=reward.kobanAdded;
+    const icon='<i class="gold33" aria-hidden="true"></i>';
+    wallet.hidden=false; wallet.className='wallet33';
+    wallet.setAttribute('aria-label','Saldo Koban '+balance);
+    wallet.innerHTML=icon+'<b>'+balance+'</b>';
+    const amount=wallet.querySelector('b');
+    if(isReducedMotion()||!wallet.animate)return;
+    amount.textContent=balance-n;
+    const start=()=>{
+      if(!src.isConnected||!wallet.isConnected){amount.textContent=balance;return}
+      const a=src.getBoundingClientRect(),b=wallet.firstChild.getBoundingClientRect();
+      const x=a.left+a.width/2-10,y=a.top+a.height/2-11;
+      const dx=b.left-x,dy=b.top-y;
+      for(let i=0;i<n;i++){
+        const coin=wallet.firstChild.cloneNode();
+        coin.style.cssText='position:fixed;pointer-events:none;z-index:2147483647;left:'+x+'px;top:'+y+'px';
+        document.body.append(coin);
+        const anim=coin.animate([{transform:'scale(.65)'},{transform:'translate('+(dx*.38-35-i*6)+'px,'+dy*.58+'px) rotate(130deg)'},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)'}],
+          {duration:560,delay:i*65,easing:'cubic-bezier(.24,.65,.48,1)',fill:'backwards'});
+        anim.onfinish=()=>{
+          coin.remove();
+          if(!wallet.isConnected)return;
+          amount.textContent=balance-n+i+1;
+          if(i===n-1){
+            playSfx('coin');
+            wallet.animate([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],300);
+          }
+        };
+      }
+    };
+    setTimeout(start,370);
   }
 
   function renderCurrentStep() {
@@ -3400,6 +3619,7 @@
     stage.innerHTML = `
       <div class="ngr-write-stage">
         <div class="ngr-write-copy">
+          <strong class="label33">${isGuided?'LATIHAN GORESAN':'TULIS MANDIRI'}</strong>
           <div class="ngr-write-glyph ${isGuided ? '' : 'is-recall-only'}">
             ${isGuided ? renderGlyphMarkup(it.ch, '') : ''}
             <span class="reading">${esc(it.rom)}</span>
@@ -4029,6 +4249,17 @@
     const C = global.NGCurriculumV103;
     activeSession.completed = true;
     const summary = E.computeSessionSummary(activeSession);
+    const report=activeSession.assessment33?E.grade33(activeSession):null;
+    if(report){
+      E.savePaper33(activeSession);
+      summary.passed=report.passed && !missing33(activeSession).length;
+      report.passed=summary.passed;
+      if(activeSession.mode==='simulation'){
+        transitionStage(stage=>{refreshTopBar('Simulasi',100);report33(stage,activeSession,report)});
+        return;
+      }
+      if(activeSession.isGraduationExam && summary.passed) E.recordPassedRow('hiragana','graduation',[]);
+    }
 
     // Only grant Koban on genuine passing lesson completion (0 extra Koban on Mastery Challenge, row_review, or row_mini_review)
     const isMasteryChallenge = !!activeSession.isMasteryChallenge;
@@ -4108,13 +4339,26 @@
 
     // Persist to PHP/MySQL backend (idempotent by sessionId); review modes never inflate/overwrite masteredChars
     if (typeof global.completeGuidedSessionSaveV103 === 'function') {
-      const masteredToPersist = isAnyReviewMode || (activeSession.script === 'hiragana' && activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
+      const masteredToPersist = activeSession.assessment33 || isAnyReviewMode || (activeSession.script === 'hiragana' && activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
       global.completeGuidedSessionSaveV103(masteredToPersist, summary.expEarned, activeSession.script, activeSession.sessionId);
     }
     if (typeof global.renderHomeShibaWidget === 'function') {
       try { global.renderHomeShibaWidget(); } catch (_) {}
     }
 
+    if(report){
+      transitionStage(stage=>{
+        refreshTopBar('Hasil',100);
+        report33(stage,activeSession,report);
+        if(summary.passed) {
+          playSfx(isGrad?'graduate':'victory');
+          bounceFestival(stage.querySelector('#gradPet'),isGrad);
+          if(isGrad && !isReducedMotion())global.confetti?.({particleCount:70,spread:90});
+        }
+        flyKoban33(stage,reward);
+      });
+      return;
+    }
     const streakDays = (global.NGBridgeContent && typeof global.NGBridgeContent.touchStreak === 'function')
       ? global.NGBridgeContent.touchStreak()
       : 1;
@@ -4163,6 +4407,7 @@
               <p class="c27-cel-sub">${esc(tierSub)}</p>
               ${hiraRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
 
+              ${hiraRow && activeSession.weak?.length ? '<p class="note33">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList('hiragana').find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
               <div class="c27-stat-trio">
                 <div class="c27-stat-box is-acc">
                   <small>Akurasi</small>
@@ -4221,6 +4466,7 @@
           }
 
           fireVictoryBurst();
+          flyKoban33(stage,reward);
 
           const goScreen2 = stage.querySelector('#c27NextCelBtn');
           if (goScreen2) goScreen2.onclick = () => { playSfx('tap'); renderCelScreen(1); };

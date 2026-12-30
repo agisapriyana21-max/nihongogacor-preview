@@ -2244,3 +2244,70 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
 @media(max-height:700px) {
   .guide31 .v28-words img.kana-watercolor {width:44px}
 }
+
+/* 33 · Hiragana assessment and writing studio */
+#ngV103WorkshopOverlay .ngr-stage:has(.ngr-write-stage){width:100%!important;max-width:920px!important}
+#ngV103WorkshopOverlay .ngr-stage:has(.exam33){max-width:630px!important}
+#ngV103WorkshopOverlay .label33,.hero33 strong{color:var(--accent);letter-spacing:.09em;font-weight:800;line-height:1.6;font-size:12px}
+.exam33,.task33{width:100%;color:var(--ink);margin:auto}
+.exam33{background:var(--surface);padding:clamp(16px,3vw,30px);border:1.5px solid var(--line-strong);border-radius:24px;box-shadow:0 4px var(--line-strong);text-align:left}
+.hero33,.line33,.clue33,.tiles33,.wallet33{display:flex;align-items:center;gap:12px}
+.hero33,.line33{justify-content:space-between}
+.hero33 h1,.task33 h2{font-size:clamp(22px,3vw,31px);line-height:1.22;margin:7px 0;letter-spacing:-.04em;font-weight:850}
+.hero33 img,#gradPet{width:26%;max-width:120px;flex:none}
+#gradPet svg{display:block;width:100%;height:auto}
+.exam33 p,.task33 p,.note33{font-size:14px;line-height:1.6;color:var(--muted);margin:12px auto}
+.line33{border:0;border-top:1px solid var(--line-strong);background:none;padding:11px 0;font-size:15px;color:inherit;width:100%}
+.line33 em{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));font-weight:800;font-size:13px;font-style:normal;padding:5px 9px;border-radius:9px}
+.line33 span:last-child{margin-left:auto;color:var(--muted);font-size:14px}
+.exam33 button,.exam33 summary{cursor:pointer;font-weight:750;min-height:44px;color:var(--accent)}
+.exam33 summary{padding:10px 0}
+.link33,.line33 button{border:0;background:none;font:inherit;padding:9px 6px}
+.link33{width:100%;border-top:1px solid var(--line-strong)}
+.note33{border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));padding:11px 14px}
+.task33{text-align:center;max-width:520px}
+.big33{font-size:clamp(50px,9vw,78px);line-height:1.35;font-weight:800;margin:14px 0}
+.answers33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.answers33 button,.tiles33 button{border-radius:17px;padding:12px 8px;min-height:66px;border:1.5px solid var(--line-strong);box-shadow:0 4px var(--line-strong);color:var(--ink);background:var(--surface);font:750 clamp(17px,3.7vw,23px)/1.4 "Plus Jakarta Sans","Noto Sans JP",sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.answers33 button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));box-shadow:0 3px var(--accent)}
+.clue33,.tiles33{justify-content:center;margin:22px 0;flex-wrap:wrap}
+.clue33 img{width:clamp(90px,16vh,146px);border-radius:20px}
+.clue33 b{font-size:22px}
+.tiles33{gap:8px}
+.tiles33 button{min-width:48px;min-height:54px}
+.tiles33 button:disabled{opacity:.45;box-shadow:none;border-style:dashed}
+#slots33 button:not(:disabled){color:var(--accent)}
+#hear33{margin:20px auto 8px;width:auto;gap:10px;min-height:55px;padding:10px 24px}
+#hear33 svg{width:22px}
+.ink33{display:block;touch-action:none;background:var(--surface);border:2px solid var(--line-strong);border-radius:22px;width:100%;max-width:min(78vw,43dvh);box-shadow:0 4px var(--line-strong);color:var(--ink)}
+.ink33[viewBox^="0 0 1800"]{max-width:100%}
+.wallet33{gap:5px;padding:6px 10px;background:#fff0c9;color:#914b05;border-radius:18px;font-size:14px;font-weight:800}
+.gold33{display:inline-block;width:18px;height:21px;border-radius:50%;border:2px solid #d6780d;background:radial-gradient(ellipse,#ce780b 19%,#ffcb37 21% 52%,#ffed93 55%);box-shadow:0 2px #d68111}
+#ngV103WorkshopOverlay .v103-streak-pill[hidden]{display:none!important}
+#ngV103WorkshopOverlay .ngr-write-copy .big33{margin:0}
+#ngV103WorkshopOverlay .ngr-tools button{min-height:44px}
+@media(min-width:900px) and (orientation:landscape){
+ #ngV103WorkshopOverlay .ngr-stage .ngr-write-stage{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;max-width:850px!important;gap:clamp(22px,4vw,60px)!important}
+ #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy{align-items:flex-start!important;text-align:left!important;gap:12px!important;padding:22px 0;border-top:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong)}
+ #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy :is(.ngr-prompt,.ngr-sub){text-align:left!important}
+ #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy .ngr-prompt{font-size:28px!important}
+ #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy .ngr-sub{font-size:16px!important;line-height:1.6}
+ #ngV103WorkshopOverlay .ngr-stage .ngr-board-panel{max-width:440px!important}
+ #ngV103WorkshopOverlay .ngr-board-panel .ngr-board:not(.is-composite-board){width:min(46dvh,36vw,390px)!important;height:min(46dvh,36vw,390px)!important;max-width:none!important;max-height:none!important}
+ #ngV103WorkshopOverlay.v103-left-handed .ngr-board-panel{grid-column:1;grid-row:1}
+}
+@media(max-width:600px){
+ .line33{font-size:14px;gap:8px;padding:9px 0}
+ .exam33 p,.note33{font-size:13px}
+ #ngV103WorkshopOverlay .ngr-write-stage .label33{display:none}
+ #ngV103WorkshopOverlay .ngr-board-panel .ngr-board:not(.is-composite-board){width:min(76vw,40dvh)!important;height:min(76vw,40dvh)!important}
+ .tiles33 button{min-width:43px;padding:7px}
+ .wallet33{padding:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage:not(.is-exiting){transition:opacity .2s,transform .28s cubic-bezier(.21,.85,.33,1)!important}
+ #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-entering{transform:translateY(7px) scale(.992)!important;opacity:.3!important}
+ #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-exiting{transform:translateY(-4px)!important;opacity:.25!important;transition:opacity .09s,transform .09s!important;pointer-events:none}
+ #ngV103WorkshopOverlay:not(.is-reduced) :is(.ngr-option,.answers33 button,.tiles33 button,.v28-words button,.ngr-mini-btn,.v103-btn){transition:transform .17s,background-color .17s,box-shadow .17s,border-color .17s}
+ #ngV103WorkshopOverlay:not(.is-reduced) button:not(:disabled):active{transform:translateY(2px) scale(.983)}
+}
