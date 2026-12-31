@@ -361,14 +361,93 @@
       case 'celebrate':
       case 'victory':
       case 'finish':
-        // Joyful celebratory fanfare chord arpeggio
-        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((freq, i) => {
-          const d = i * 0.065;
-          burst(c, { delay: d, freq: 2800 + i * 220, q: 2.5, dur: 0.02, gain: 0.045 });
-          tone(c, { delay: d, f0: freq, dur: i >= 4 ? 0.42 : 0.18, gain: i === 5 ? 0.17 : 0.14, type: 'triangle', cutoff: 5200 });
-          tone(c, { delay: d, f0: freq * 0.5, dur: 0.2, gain: 0.055, type: 'sine', cutoff: 1800 });
+      case 'victory_clear': {
+        // Build 41.0 — Sakura Clear (~1.4s): wooden click + 6-note pentatonic marimba/bell + warm sustain
+        burst(c, { freq: 1650, q: 2.2, dur: 0.028, gain: 0.07 });
+        tone(c, { f0: 220, f1: 118, dur: 0.075, gain: 0.12, type: 'triangle', cutoff: 980 });
+        [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5].forEach((freq, i) => {
+          const d = 0.03 + i * 0.078;
+          burst(c, { delay: d, freq: 3200 + i * 260, q: 3.1, dur: 0.018, gain: 0.04 });
+          tone(c, { delay: d, f0: freq, dur: i === 5 ? 0.56 : 0.24, gain: i === 5 ? 0.18 : 0.145, attack: 0.003, type: 'triangle', cutoff: 5800 });
+          tone(c, { delay: d, f0: freq * 2, dur: i === 5 ? 0.34 : 0.14, gain: 0.055, attack: 0.003, type: 'sine', cutoff: 8800 });
+        });
+        // Warm fifth/octave bell sustain
+        [523.25, 783.99, 1046.5].forEach((freq) => {
+          tone(c, { delay: 0.52, f0: freq, dur: 0.86, gain: 0.095, attack: 0.014, type: 'sine', cutoff: 4200 });
+        });
+        burst(c, { delay: 0.68, freq: 4800, q: 2.6, dur: 0.06, gain: 0.04 });
+        break;
+      }
+
+      case 'victory_perfect': {
+        // Build 41.0 — Matsuri Gold (~1.9s): taiko + 7-note koto cascade + 3 firework shimmers + grand chord
+        tone(c, { f0: 150, f1: 60, dur: 0.2, gain: 0.24, type: 'sine', cutoff: 580 });
+        burst(c, { freq: 860, q: 1.5, dur: 0.048, gain: 0.1 });
+        tone(c, { delay: 0.16, f0: 180, f1: 72, dur: 0.22, gain: 0.22, type: 'sine', cutoff: 680 });
+        burst(c, { delay: 0.16, freq: 1120, q: 1.6, dur: 0.045, gain: 0.095 });
+
+        [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.5].forEach((freq, i) => {
+          const d = 0.06 + i * 0.064;
+          burst(c, { delay: d, freq: 3800 + i * 280, q: 3.2, dur: 0.016, gain: 0.045 });
+          tone(c, { delay: d, f0: freq, dur: 0.28 + (i >= 5 ? 0.22 : 0), gain: 0.155, attack: 0.002, type: 'triangle', cutoff: 7600 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.16, gain: 0.06, attack: 0.002, type: 'sine', cutoff: 10400 });
+        });
+
+        // 3 staggered firework shimmer bursts
+        burst(c, { delay: 0.48, freq: 4400, q: 2.2, dur: 0.11, gain: 0.085 });
+        burst(c, { delay: 0.72, freq: 5600, q: 2.5, dur: 0.12, gain: 0.08 });
+        burst(c, { delay: 0.98, freq: 6200, q: 2.6, dur: 0.14, gain: 0.065 });
+
+        // Sustained triumphant chord (C6 + E6 + G6 + C7)
+        [1046.5, 1318.5, 1567.98, 2093.0].forEach((freq, idx) => {
+          tone(c, { delay: 0.62, f0: freq, dur: idx === 3 ? 1.1 : 1.24, gain: idx === 3 ? 0.065 : 0.12, attack: 0.01, type: 'sine', cutoff: 9600 });
+        });
+        [523.25, 783.99].forEach((freq) => {
+          tone(c, { delay: 0.62, f0: freq, dur: 1.05, gain: 0.075, attack: 0.014, type: 'sine', cutoff: 2600 });
         });
         break;
+      }
+
+      case 'exam_pass': {
+        // Build 41.0 — Gokaku Stamp (~2.1s): hanko stamp thud + dual taiko + ceremonial koto + temple bell
+        // Hanko ink-stamp thud at t=0
+        tone(c, { f0: 145, f1: 52, dur: 0.16, gain: 0.28, type: 'sine', cutoff: 520 });
+        burst(c, { freq: 2200, q: 1.8, dur: 0.032, gain: 0.12 });
+        // Dual taiko hits
+        tone(c, { delay: 0.18, f0: 132, f1: 56, dur: 0.22, gain: 0.23, type: 'sine', cutoff: 560 });
+        burst(c, { delay: 0.18, freq: 880, q: 1.5, dur: 0.045, gain: 0.095 });
+        tone(c, { delay: 0.34, f0: 168, f1: 68, dur: 0.24, gain: 0.24, type: 'sine', cutoff: 660 });
+        burst(c, { delay: 0.34, freq: 1140, q: 1.6, dur: 0.045, gain: 0.095 });
+        // Ceremonial ascending koto run
+        [392.0, 523.25, 587.33, 659.25, 783.99, 987.77, 1046.5, 1318.5].forEach((freq, i) => {
+          const d = 0.28 + i * 0.072;
+          burst(c, { delay: d, freq: 3400 + i * 240, q: 3.0, dur: 0.016, gain: 0.04 });
+          tone(c, { delay: d, f0: freq, dur: 0.32 + (i >= 6 ? 0.24 : 0), gain: 0.145, attack: 0.002, type: 'triangle', cutoff: 6800 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.16, gain: 0.05, attack: 0.002, type: 'sine', cutoff: 9800 });
+        });
+        // Resonant temple-bell chord cadence
+        [523.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((freq, idx) => {
+          tone(c, { delay: 0.92, f0: freq, dur: idx < 2 ? 1.15 : 1.05, gain: idx < 2 ? 0.085 : 0.11, attack: 0.018, type: 'sine', cutoff: 6200 });
+        });
+        burst(c, { delay: 1.05, freq: 5200, q: 2.5, dur: 0.12, gain: 0.065 });
+        break;
+      }
+
+      case 'result_retry': {
+        // Build 41.0 — Warm Dojo encouragement (~1.1s): gentle marimba resolution, zero harsh buzz
+        const notes = [
+          { f: 523.25, d: 0.0, dur: 0.26, g: 0.13 },
+          { f: 587.33, d: 0.14, dur: 0.26, g: 0.125 },
+          { f: 659.25, d: 0.28, dur: 0.28, g: 0.13 },
+          { f: 392.0, d: 0.44, dur: 0.34, g: 0.12 },
+          { f: 523.25, d: 0.60, dur: 0.50, g: 0.145 }
+        ];
+        notes.forEach(({ f, d, dur, g }) => {
+          tone(c, { delay: d, f0: f, dur, gain: g, attack: 0.006, type: 'triangle', cutoff: 3200 });
+          tone(c, { delay: d, f0: f * 0.5, dur: dur * 0.85, gain: g * 0.35, attack: 0.008, type: 'sine', cutoff: 1200 });
+        });
+        break;
+      }
 
       case 'graduate':
         // Tasteful script-graduation harmonic cadence

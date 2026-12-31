@@ -736,70 +736,92 @@
       if (round != null) stage.dataset.round = String(round);
       stage.className = 'ngr-stage ' + (modeClass || 'is-narrow');
       stage.inert = false;
+      // Keep invisible while DOM & SVG layout settle before starting compositor animation
+      stage.style.opacity = '0';
+      stage.getAnimations().forEach(a => a.cancel());
       renderFn(stage);
-      if (seq !== transitionSeq || !stage.animate) return;
-      if (isReducedMotion()) {
-        stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: 'ease-out' });
+      if (seq !== transitionSeq || !stage.animate) {
+        stage.style.opacity = '';
         return;
       }
 
-      // Build 40.0: Smooth GPU layered parallax on EVERY step (including writing studio!)
-      const writeStage = stage.querySelector('.ngr-write-stage');
-      let layers;
-      if (writeStage) {
-        const copy = writeStage.querySelector('.ngr-write-copy');
-        const panel = writeStage.querySelector('.ngr-board-panel');
-        const board = panel && (panel.querySelector('.ngr-board, .ink33') || panel);
-        const tools = panel && panel.querySelector('.ngr-tools');
-        layers = [copy, board, tools].filter(Boolean);
-      } else {
-        layers = Array.from(stage.children).flatMap(node => {
-          if (node.children.length < 2) return [node];
-          return Array.from(node.children).flatMap(child =>
-            child.matches('.v103-option-grid, .ngr-option-grid, .ngr-options, .v103-options, .answers33')
-              ? Array.from(child.children) : [child]);
-        }).filter(node => !node.hidden && !node.matches('#ngrPeekSlot, #v105AudioNote, .ngr-answer-zone')).slice(0, 8);
-      }
+      requestAnimationFrame(() => {
+        if (seq !== transitionSeq) return;
+        requestAnimationFrame(() => {
+          if (seq !== transitionSeq) return;
+          stage.style.opacity = '';
+          if (isReducedMotion()) {
+            stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
+            return;
+          }
 
-      const easeParallax = 'cubic-bezier(0.23, 1, 0.32, 1)';
-      if (layers.length) {
-        layers.forEach((layer, index) => {
-          const offsetX = writeStage
-            ? [20, 44, 60][Math.min(index, 2)]
-            : Math.min(68, 20 + index * 14);
-          const startScale = index === 1 ? 0.978 : 1;
-          layer.animate([
-            { opacity: 0, transform: `translate3d(${offsetX}px, 0, 0) scale(${startScale})` },
-            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
-          ], {
-            delay: index * 34,
-            duration: writeStage ? 280 : 265,
-            easing: easeParallax,
-            fill: 'backwards'
-          });
+          // Build 41.0: Calm, stutter-free GPU layered parallax on every step
+          const writeStage = stage.querySelector('.ngr-write-stage');
+          let layers;
+          if (writeStage) {
+            const copy = writeStage.querySelector('.ngr-write-copy');
+            const panel = writeStage.querySelector('.ngr-board-panel');
+            const board = panel && (panel.querySelector('.ngr-board, .ink33') || panel);
+            const tools = panel && panel.querySelector('.ngr-tools');
+            layers = [copy, board, tools].filter(Boolean);
+          } else {
+            layers = Array.from(stage.children).flatMap(node => {
+              if (node.children.length < 2) return [node];
+              return Array.from(node.children).flatMap(child =>
+                child.matches('.v103-option-grid, .ngr-option-grid, .ngr-options, .v103-options, .answers33')
+                  ? Array.from(child.children) : [child]);
+            }).filter(node => !node.hidden && !node.matches('#ngrPeekSlot, #v105AudioNote, .ngr-answer-zone')).slice(0, 8);
+          }
+
+          const easeParallax = 'cubic-bezier(0.22, 1, 0.36, 1)';
+          if (layers.length) {
+            layers.forEach((layer, index) => {
+              const offsetX = writeStage
+                ? [18, 30, 42][Math.min(index, 2)]
+                : Math.min(48, 16 + index * 10);
+              const startScale = writeStage && index === 1 ? 0.988 : 1;
+              layer.animate([
+                { opacity: 0, transform: `translate3d(${offsetX}px, 0, 0) scale(${startScale})` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+              ], {
+                delay: index * (writeStage ? 45 : 40),
+                duration: writeStage ? 380 : 360,
+                easing: easeParallax,
+                fill: 'backwards'
+              });
+            });
+          } else {
+            stage.animate([
+              { opacity: 0, transform: 'translate3d(18px, 0, 0) scale(0.99)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+            ], { duration: 340, easing: easeParallax });
+          }
         });
-      } else {
-        stage.animate([
-          { opacity: 0, transform: 'translate3d(24px, 0, 0) scale(0.985)' },
-          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
-        ], { duration: 240, easing: easeParallax });
-      }
+      });
     };
 
-    if (isReducedMotion() || !stage.firstChild) mount();
-    else {
+    if (isReducedMotion() || !stage.firstChild) {
+      mount();
+    } else {
       stage.inert = true;
       stage.classList.add('is-exiting');
-      if (stage.animate) {
-        stage.animate([
-          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-          { opacity: 0, transform: 'translate3d(-24px, 0, 0) scale(0.988)' }
-        ], { duration: 125, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
-      }
-      setTimeout(() => {
-        stage.getAnimations().forEach(a => a.cancel());
+      let finished = false;
+      const done = () => {
+        if (finished || seq !== transitionSeq) return;
+        finished = true;
+        stage.classList.remove('is-exiting');
         mount();
-      }, 125);
+      };
+      if (stage.animate) {
+        const exitAnim = stage.animate([
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          { opacity: 0, transform: 'translate3d(-14px, 0, 0)' }
+        ], { duration: 160, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+        exitAnim.finished.then(done, done);
+        setTimeout(done, 190);
+      } else {
+        setTimeout(done, 160);
+      }
     }
   }
 
@@ -2972,7 +2994,7 @@
   }
 
   // The scenery belongs to the current stage, so navigation also clears the effects.
-  function festivalScene(count, result = false) {
+  function festivalScene(count, result = false, showCrown = false) {
     const night = count >= 10;
     const still = isReducedMotion();
     const hidden = global.NGLearningEngineV103.getPrefs().hideKoro;
@@ -3010,7 +3032,7 @@
       ${!result ? `<span class="f40-speech" id="f40Speech">${night ? 'Gacor 10×!! 🔥' : 'Mantap! Ketuk aku ✨'}</span>` : ''}
       ${sparks}
       ${hidden ? '<span class="f30-star">★</span>' : `<button type="button" id="${result?'c27PetStage':'f30Pet'}" class="f30-pet" aria-label="Rayakan bersama temanmu">
-        ${night && !result ? crownSvg : ''}
+        ${night && (!result || showCrown) ? crownSvg : ''}
         <span id="${result?'ngrSumKoro':'ngrMsKoro'}"></span></button>`}
     </div>`;
   }
@@ -3181,13 +3203,15 @@
     const glyph=global.NGStrokesAll.getGlyph(q.item.ch);
     const vb=glyph.viewBox || [0,0,glyph.cells===2?1800:1000,1000];
     const w=vb[2],h=vb[3], strokes=[];
-    stage.innerHTML=`<section class="ngr-write-stage"><div class="ngr-write-copy">
-      <div class="c39-meta-row"><span class="c40-mode-pill">Tulis mandiri</span>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div><h2 class="ngr-prompt">Tulis bunyi ini</h2>
-      <div class="big33">${esc(q.prompt)}</div><p class="ngr-sub">Periksa bentuk dan urutan sebelum mengunci.</p></div>
-      <div class="ngr-board-panel"><svg aria-label="Papan tulis" class="ink33" viewBox="${vb.join(' ')}">
+    stage.innerHTML=`<section class="ngr-write-stage c41-write-exam"><div class="ngr-write-copy c41-editorial-copy">
+      <div class="c39-meta-row"><span class="c40-mode-pill">Tulis mandiri</span>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div>
+      <h2 class="ngr-prompt">Tulis bunyi ini</h2>
+      <div class="c41-specimen-box"><div class="big33">${esc(q.prompt)}</div></div>
+      <p class="ngr-sub">Periksa bentuk dan urutan sebelum mengunci.</p></div>
+      <div class="ngr-board-panel ${glyph.cells===2?'is-composite-panel':''}"><div class="ngr-board c41-exam-board ${glyph.cells===2?'is-composite-board':''}"><svg aria-label="Papan tulis" class="ink33" viewBox="${vb.join(' ')}">
         <path d="M0 ${h/2}H${w} M${w/2} 0V${h}" stroke="currentColor" opacity=".18" stroke-width="4" stroke-dasharray="14 12"/>
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"></g></svg>
-      <div class="ngr-tools"><button class="ngr-mini-btn" data-back>Urungkan</button><button class="ngr-mini-btn" data-clear>Hapus</button></div></div></section>`;
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"></g></svg></div>
+      <div class="ngr-tools c41-exam-tools"><button type="button" class="ngr-mini-btn" data-back>${ICO.undo}<span>Urungkan</span></button><button type="button" class="ngr-mini-btn" data-clear>${ICO.trash}<span>Hapus</span></button></div></div></section>`;
     const pad=stage.querySelector('svg'),ink=pad.querySelector('g');
     let pointer=null;
     let inkTransform;
@@ -3280,10 +3304,11 @@
   }
 
   // A result can be replayed without running settlement or awarding coins again.
-  function revealScore38(card, pct, passed, big) {
+  function revealScore38(card, pct, passed, big, modeInfo) {
     const number=card.querySelector('[data-score]');
     const pet=card.querySelector('#gradPet');
     const still=isReducedMotion();
+    const isOfficialExam = !!(modeInfo && !modeInfo.isRowReview && !modeInfo.practice);
     let start, tick=-1;
     const frame=now=>{
       if(!card.isConnected || !rootEl?.contains(card) || card.closest('[inert]'))return;
@@ -3299,9 +3324,25 @@
         return;
       }
       card.classList.add('settled38');
-      playSfx(passed?(big?'festival':'victory'):'score_encourage');
-      if(passed)bounceFestival(pet,big);
-      else if(!still)pet.animate?.([{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:520});
+      if(passed){
+        playSfx(isOfficialExam ? 'exam_pass' : big ? 'victory_perfect' : 'victory_clear');
+        if(pet) bounceFestival(pet,big);
+        if(!still && global.confetti){
+          try{
+            const colors = isOfficialExam
+              ? ['#dc2626','#f59e0b','#fef3c7','#2563eb']
+              : ['#2563eb','#ffc24a','#f78da5','#45bb99'];
+            for(const x of [0.18, 0.82]) global.confetti({
+              particleCount: big || isOfficialExam ? 34 : 18,
+              spread: 62, angle: x < .5 ? 64 : 116,
+              origin: { x, y: .46 }, ticks: 95, colors
+            });
+          }catch(_){}
+        }
+      } else {
+        playSfx('result_retry');
+        if(!still && pet) pet.animate?.([{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:520});
+      }
     };
     requestAnimationFrame(frame);
   }
@@ -3343,39 +3384,53 @@
       const angle=2*Math.PI*i/(big?24:14),r=i%2?99:83;
       return '<i style="--x:'+Math.round(r*Math.cos(angle))+'px;--y:'+Math.round(r*Math.sin(angle))+'px;--d:'+(i%5)*36+'ms"></i>';
     }).join(''):'';
-    stage.innerHTML=`<section class="exam33 score38 ${passed?'pass38':'retry38'} ${big?'gold38':''}">
-      <div class="podium38">
-        <svg class="sky38" aria-hidden="true" viewBox="0 0 300 160" fill="none">
-          <ellipse cx="155" cy="141" rx="130" ry="13" fill="currentColor" opacity=".09"/>
-          <path d="M182 39h40m-24-9h13M248 56h37m-14-8h15" stroke="currentColor" opacity=".22" stroke-width="5" stroke-linecap="round"/>
-          <path d="m240 8 3 10 9 3-9 3-3 10-3-10-9-3 9-3ZM14 28l3 8 7 3-7 2-3 8-2-8-7-2 7-3Z" fill="#efb642"/>
-          <circle cx="264" cy="29" r="4" fill="#69b79a"/><circle cx="21" cy="109" r="4" fill="#82abed"/>
-        </svg>
-        <div class="medal38 ${Number.isInteger(pct)?'':'decimal38'}" role="img" aria-label="Nilai ${pct}%, ${correct} dari ${total} tepat">
-          <div aria-hidden="true" class="burst38">${rays}</div>
-          <svg aria-hidden="true" viewBox="0 0 140 140" fill="none" stroke-width="9">
-            <circle cx="70" cy="70" r="62" stroke="var(--line)"/>
-            <circle class="arc38" cx="70" cy="70" r="62" transform="rotate(-90 70 70)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round"/>
+    const isOfficialExam = !s.isRowReview && !practice;
+    const stampHtml = passed
+      ? (isOfficialExam
+          ? '<span class="c41-hanko" aria-label="Lulus resmi"><b>合格</b><small>LULUS</small></span>'
+          : '<span class="c41-seal-clear" aria-label="Tuntas">✓ TUNTAS</span>')
+      : '<span class="c41-seal-retry" aria-label="Belum lulus">Target ' + s.passThreshold + '%</span>';
+    stage.innerHTML=`<section class="exam33 score38 c41-exam-stage ${passed?'pass38':'retry38'} ${big?'gold38':''} ${isOfficialExam && passed ? 'is-gokaku' : ''}">
+      <div class="c41-exam-left">
+        <div class="podium38">
+          <svg class="sky38" aria-hidden="true" viewBox="0 0 300 160" fill="none">
+            <ellipse cx="155" cy="141" rx="130" ry="13" fill="currentColor" opacity=".09"/>
+            <path d="M182 39h40m-24-9h13M248 56h37m-14-8h15" stroke="currentColor" opacity=".22" stroke-width="5" stroke-linecap="round"/>
+            <path d="m240 8 3 10 9 3-9 3-3 10-3-10-9-3 9-3ZM14 28l3 8 7 3-7 2-3 8-2-8-7-2 7-3Z" fill="#efb642"/>
+            <circle cx="264" cy="29" r="4" fill="#69b79a"/><circle cx="21" cy="109" r="4" fill="#82abed"/>
           </svg>
-          <div aria-hidden="true"><strong data-score>0</strong>%<small>${correct}/${total} tepat</small></div>
-          ${passed?'<svg class="star38" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 23 12 34 14 26 22 28 33 18 28 8 33 10 22 2 14 13 12Z" fill="#ffcf51" stroke="#b76114" stroke-width="2" stroke-linejoin="round"/></svg>':''}
+          <div class="medal38 ${Number.isInteger(pct)?'':'decimal38'}" role="img" aria-label="Nilai ${pct}%, ${correct} dari ${total} tepat">
+            <div aria-hidden="true" class="burst38">${rays}</div>
+            <svg aria-hidden="true" viewBox="0 0 140 140" fill="none" stroke-width="9">
+              <circle cx="70" cy="70" r="62" stroke="var(--line)"/>
+              <circle class="arc38" cx="70" cy="70" r="62" transform="rotate(-90 70 70)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round"/>
+            </svg>
+            <div aria-hidden="true"><strong data-score>0</strong>%<small>${correct}/${total} tepat</small></div>
+            ${passed?'<svg class="star38" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 23 12 34 14 26 22 28 33 18 28 8 33 10 22 2 14 13 12Z" fill="#ffcf51" stroke="#b76114" stroke-width="2" stroke-linejoin="round"/></svg>':''}
+          </div>
+          <button id="gradPet" aria-label="Sapa teman belajar"></button>
+          ${stampHtml}
         </div>
-        <button id="gradPet" aria-label="Sapa teman belajar"></button>
+        <div class="verdict38">
+          <b>${esc(s.title)} · ${passed?(s.mode==='simulation'||practice||s.isRowReview?'Tuntas':'Lulus'):'Belum lulus'}</b>
+          <h1>${title}</h1><p>${esc(tip)}</p>
+          ${!passed&&growth?'<strong>'+growth+'</strong>':''}
+          ${coins?'<strong class="is-koban">+'+coins+' Koban</strong>':''}
+        </div>
       </div>
-      <div class="verdict38">
-        <b>${esc(s.title)} · ${passed?(s.mode==='simulation'||practice||s.isRowReview?'Tuntas':'Lulus'):'Belum lulus'}</b>
-        <h1>${title}</h1><p>${esc(tip)}</p>
-        ${!passed&&growth?'<strong>'+growth+'</strong>':''}
-        ${coins?'<strong class="is-koban">+'+coins+' Koban</strong>':''}
-      </div>
-      <div class="stats38">
-        ${sections.map((m,i)=>`<div class="skill38 ${m.pct===100?'full38':m===weak?'focus38':''}">
-          <span>${m.name}</span><div><i style="--value:${m.pct}%;--wait:${i*75}ms"></i></div><b>${m.correct}/${m.total}</b></div>`).join('')}
-        <small>Target ${s.passThreshold}%${s.passThreshold===90?' · Minimal 80% tiap bagian':''}</small>
-        ${jump && !passed && !practice && !report.practiceRequired?'<button class="link33" id="practice36">Latih soal yang salah</button>':''}
-      ${wrong.length?`<details><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
-      ${s.isGraduationExam&&report.passed?'<button class="link33" id="cert33">Unduh sertifikat internal · PNG</button>':''}
-      <button class="link33" id="map33">Kembali ke peta</button></div></section>`;
+      <div class="stats38 c41-exam-right">
+        <div class="c41-skill-card">
+          ${sections.map((m,i)=>`<div class="skill38 ${m.pct===100?'full38':m===weak?'focus38':''}">
+            <span>${m.name}</span><div><i style="--value:${m.pct}%;--wait:${i*75}ms"></i></div><b>${m.correct}/${m.total}</b></div>`).join('')}
+          <small>Target ${s.passThreshold}%${s.passThreshold===90?' · Minimal 80% tiap bagian':''}</small>
+        </div>
+        ${jump && !passed && !practice && !report.practiceRequired?'<button class="c27-cel-cta c41-exam-cta" id="practice36">Latih soal yang salah</button>':''}
+        ${wrong.length?`<details class="c41-corrections"><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
+        <div class="c41-exam-actions">
+          ${s.isGraduationExam&&report.passed?'<button class="v103-btn v103-btn-primary" id="cert33">Unduh sertifikat · PNG</button>':''}
+          <button class="c27-cel-cta" id="map33">Kembali ke peta</button>
+        </div>
+      </div></section>`;
     mountKoro(stage.querySelector('#gradPet'),report.passed?'victory':'pet');
     const pet=stage.querySelector('#gradPet');
     pet.hidden=!pet.firstElementChild;
@@ -3386,7 +3441,7 @@
       playSfx('card');
       corrections.scrollIntoView({block:'nearest',behavior:isReducedMotion()?'instant':'smooth'});
     };
-    revealScore38(stage.querySelector('.score38'),pct,passed,big);
+    revealScore38(stage.querySelector('.score38'),pct,passed,big,{isRowReview:s.isRowReview,practice});
     stage.querySelectorAll('[data-repeat33]').forEach(b=>b.onclick=()=>{
       const q=wrong.find(x=>x.id===b.dataset.repeat33);if(q.word)playWordAudio(q.word);else playKanaAudio(q.item.rom,false,q.item.ch);
     });
@@ -4024,19 +4079,34 @@
     const MM = global.NGMemoryMagic;
     const canPracticeClue = !isGuided && !isStrict && !!(MM && MM.canShowMemoryHint(activeSession, step, { forPracticeRecall: true }));
 
+    const isDictation = !!(step.dictation35 && !isMuted());
+
     stage.innerHTML = `
-      <div class="ngr-write-stage">
-        <div class="ngr-write-copy">
+      <div class="ngr-write-stage ${isDictation ? 'c41-is-dictation' : ''}">
+        <div class="ngr-write-copy c41-editorial-copy">
           <div class="c40-write-head">
             <span class="c40-mode-pill">${isGuided ? 'Latihan goresan' : 'Tulis mandiri'}</span>
             <span class="c40-stroke-count" id="c40StrokeCount">1 / ${total} goresan</span>
           </div>
-          <div class="ngr-write-glyph ${isGuided ? '' : 'is-recall-only'}">
-            ${isGuided ? renderGlyphMarkup(it.ch, '') : ''}
-            <span class="reading" ${step.dictation35 && !isMuted() ? 'hidden' : ''}>${esc(it.rom)}</span>
-            ${step.dictation35 && !isMuted() ? '<button type="button" class="v103-btn v103-btn-soft" data-dictation>'+ICO.sound+' Dengarkan</button><button type="button" class="ngr-link-btn" data-romaji>Lihat romaji</button>' : ''}
-          </div>
-          <h2 class="ngr-prompt">${isGuided ? 'Ikuti goresannya' : step.dictation35 && !isMuted() ? 'Dengarkan, lalu tulis' : 'Tulis dari ingatan'}</h2>
+          ${isDictation ? `
+            <div class="c41-dictation-block">
+              <button type="button" class="c41-dictate-btn" data-dictation aria-label="Putar bunyi kana">
+                ${ICO.sound}
+                <span>Putar bunyi</span>
+                <span class="c41-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+              <div class="c41-romaji-row">
+                <button type="button" class="ngr-link-btn c41-romaji-toggle" data-romaji>Lihat romaji</button>
+                <span class="reading c41-reading-reveal" hidden>${esc(it.rom)}</span>
+              </div>
+            </div>
+          ` : `
+            <div class="ngr-write-glyph c41-specimen-box ${isGuided ? '' : 'is-recall-only'}">
+              ${isGuided ? renderGlyphMarkup(it.ch, '') : ''}
+              <span class="reading">${esc(it.rom)}</span>
+            </div>
+          `}
+          <h2 class="ngr-prompt">${isGuided ? 'Ikuti goresannya' : isDictation ? 'Dengarkan, lalu tulis' : 'Tulis dari ingatan'}</h2>
           <p class="ngr-sub" id="v103WriteSub">${isGuided ? 'Mulai dari titik hijau bertanda angka.' : (isStrict ? 'Uji mandiri · tanpa garis bantu.' : 'Tulis bebas dari ingatan, lalu ketuk Periksa.')}</p>
           <div class="ngr-stroke-dots" id="ngrStrokeDots">
             ${Array.from({ length: total }, (_, i) => `<span class="ngr-stroke-dot ${i === 0 ? 'is-active' : ''}"></span>`).join('')}
@@ -4050,7 +4120,7 @@
             ${allowHintBtn ? `<button type="button" class="ngr-mini-btn" id="v103DemoOrPeek" aria-label="${isGuided ? 'Lihat contoh' : 'Tampilkan petunjuk'}">${ICO.play}<span>${isGuided ? 'Contoh' : 'Petunjuk'}</span></button>` : ''}
             <button type="button" class="ngr-mini-btn" id="v103UndoStroke" aria-label="Batalkan goresan terakhir">${ICO.undo}</button>
             <button type="button" class="ngr-mini-btn" id="v103ClearStroke" aria-label="Hapus semua goresan">${ICO.trash}</button>
-            <button type="button" class="ngr-mini-btn" id="v103SoundStroke" aria-label="Dengar pengucapan">${ICO.sound}</button>
+            ${!isDictation ? `<button type="button" class="ngr-mini-btn" id="v103SoundStroke" aria-label="Dengar pengucapan">${ICO.sound}</button>` : ''}
           </div>
           <div class="ngr-write-msg" id="v103WriteMsg" role="status" aria-live="polite"></div>
           ${(allowSkip || allowKb) ? `
@@ -4072,11 +4142,20 @@
       </div>
     `;
 
+    let waveTimer = null;
     const dictate = stage.querySelector('[data-dictation]');
-    if (dictate) dictate.onclick = () => playKanaAudio(it.rom, false, it.ch);
+    if (dictate) dictate.onclick = () => {
+      playKanaAudio(it.rom, false, it.ch);
+      dictate.classList.remove('is-playing');
+      void dictate.offsetWidth;
+      dictate.classList.add('is-playing');
+      clearTimeout(waveTimer);
+      waveTimer = setTimeout(() => dictate.classList.remove('is-playing'), 700);
+    };
     const romaji = stage.querySelector('[data-romaji]');
     if (romaji) romaji.onclick = () => {
-      stage.querySelector('.reading').hidden = false;
+      const rEl = stage.querySelector('.reading');
+      if (rEl) rEl.hidden = false;
       romaji.hidden = true;
     };
 
@@ -4812,65 +4891,114 @@
       ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
       : `おつかれさま！ ${summary.firstAttemptCorrect}/${summary.firstAttemptTotal} tepat pertama · ${mm}:${ss}`;
 
+    const resTier = !summary.passed ? 'retry' : isGrad ? 'exam-pass' : summary.accuracy >= 95 ? 'perfect' : 'clear';
+    const showCrownRes = resTier === 'perfect' || resTier === 'exam-pass';
+
     function fireVictoryBurst() {
+      if (resTier === 'retry') {
+        playSfx('result_retry');
+        return;
+      }
       if (!celebrate) return;
-      playSfx(isGrad ? 'graduate' : finale >= 10 ? 'festival' : 'victory');
+      playSfx(resTier === 'exam-pass' ? 'exam_pass' : resTier === 'perfect' ? 'victory_perfect' : 'victory_clear');
       if (isReducedMotion() || !global.confetti) return;
       try {
+        const colors = resTier === 'exam-pass'
+          ? ['#dc2626', '#f59e0b', '#fef3c7', '#2563eb']
+          : ['#2563eb', '#ffc24a', '#f78da5', '#45bb99'];
+        const count = showCrownRes ? 36 : 20;
         for (const x of [0.16, 0.84]) global.confetti({
-          particleCount: best >= 10 ? 38 : 19, spread: 64, angle: x < .5 ? 63 : 117,
-          origin: {x,y:.46}, ticks:95, colors:['#2563eb','#ffc24a','#f78da5','#45bb99']
+          particleCount: count, spread: 64, angle: x < .5 ? 63 : 117,
+          origin: { x, y: .46 }, ticks: 95, colors
         });
+        if (showCrownRes) {
+          setTimeout(() => {
+            try {
+              global.confetti({ particleCount: 28, spread: 80, origin: { x: 0.5, y: 0.36 }, ticks: 90, colors });
+            } catch (_) {}
+          }, 240);
+        }
       } catch (_) {}
     }
 
     function renderCelScreen(screenIdx) {
       transitionStage((stage) => {
         refreshTopBar(summary.passed ? 'Selesai' : 'Hasil', 100);
+        if (screenIdx === 0) hideActionDock();
 
         if (screenIdx === 0) {
-          stage.innerHTML = `
-            <div class="c27-cel-wrap">
-              ${festivalScene(best,true)}
-              <div class="f30-record">${finale ? '★ ' + finale + '× di garis akhir' : 'Terbaik · ' + best + '× beruntun'}</div>
-              <h1 class="c27-cel-title">${esc(tierTitle)}</h1>
-              <p class="c27-cel-sub">${esc(tierSub)}</p>
-              ${guidedRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
+          const heroVisual = resTier === 'retry'
+            ? `<div class="c41-retry-scene ${isReducedMotion() ? 'still' : ''}">
+                <div class="c41-retry-halo" aria-hidden="true"></div>
+                <button type="button" id="c27PetStage" class="f30-pet" aria-label="Semangati bersama Koro">
+                  <span id="ngrSumKoro"></span>
+                </button>
+              </div>`
+            : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes);
 
-              ${activeSession.adaptive35 ? `<section class="ng35-evidence" aria-label="Hasil per huruf">
-                <strong>Hasil mandiri sesi ini</strong>
-                <ul>${activeSession.items.map(item => {
-                  const ev = activeSession.perKanaEvidence[item.ch] || {};
-                  const labels = [ev.readCorrect && 'Baca', ev.listenFormCorrect && 'Dengar', ev.writeIndependent && 'Tulis'].filter(Boolean);
-                  return '<li><b lang="ja">'+esc(item.ch)+'</b><span>'+esc(labels.join(' · ') || 'Perlu latihan')+'</span></li>';
-                }).join('')}</ul></section>` : ''}
-              ${guidedRow && activeSession.weak?.length ? '<p class="note33">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList(activeSession.script).find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
-              <div class="c27-stat-trio">
-                <div class="c27-stat-box is-acc">
-                  <small>Akurasi</small>
-                  <strong id="ngrResVal">${isReducedMotion() ? summary.accuracy + '%' : '0%'}</strong>
-                </div>
-                <div class="c27-stat-box is-exp">
-                  <small>EXP Didapat</small>
-                  <strong id="ngrResExp">+${isReducedMotion() ? summary.expEarned : 0}</strong>
-                </div>
-                <div class="c27-stat-box is-koban">
-                  <small>${summary.passed ? 'Koban' : 'Streak'}</small>
-                  <strong>${summary.passed ? esc(kobanNum) + ' 🪙' : summary.bestStreak + '×'}</strong>
-                </div>
+          const tierBadge = resTier === 'exam-pass'
+            ? `<span class="c41-hanko" aria-label="Lulus resmi"><b>合格</b><small>LULUS</small></span>`
+            : resTier === 'perfect'
+              ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${summary.accuracy}%</span>`
+              : resTier === 'clear'
+                ? `<div class="f30-record">${finale ? '★ ' + finale + '× di garis akhir' : 'Terbaik · ' + best + '× beruntun'}</div>`
+                : `<div class="c41-target-bar" aria-label="Skor ${summary.accuracy}% dari target 80%">
+                    <div class="c41-target-meta"><span>Skor ${summary.accuracy}%</span><b>Target 80%</b></div>
+                    <div class="c41-target-track"><i style="width:${Math.min(100, summary.accuracy)}%"></i><em style="left:80%" aria-hidden="true"></em></div>
+                  </div>`;
+
+          const evidenceItems = activeSession.adaptive35 ? activeSession.items.map((item, idx) => {
+            const ev = activeSession.perKanaEvidence[item.ch] || {};
+            const rOk = !!ev.readCorrect, lOk = !!ev.listenFormCorrect, wOk = !!ev.writeIndependent;
+            const full = rOk && lOk && wOk;
+            const weakItem = !rOk && !lOk && !wOk;
+            const dots = `<span class="c41-chip-tags"><em class="${rOk?'is-ok':''}" title="Baca">B</em><em class="${lOk?'is-ok':''}" title="Dengar">D</em><em class="${wOk?'is-ok':''}" title="Tulis">T</em></span>`;
+            return `<li class="${full ? 'is-full' : weakItem ? 'is-weak' : ''}" style="--ci:${idx}"><b lang="ja">${esc(item.ch)}</b>${full ? '<span class="c41-chip-ok">✓</span>' : dots}</li>`;
+          }).join('') : '';
+
+          stage.innerHTML = `
+            <div class="c27-cel-wrap c41-res-stage is-tier-${resTier}">
+              <div class="c41-res-hero">
+                ${heroVisual}
+                ${tierBadge}
+                <h1 class="c27-cel-title">${esc(tierTitle)}</h1>
+                <p class="c27-cel-sub">${esc(tierSub)}</p>
+                ${guidedRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
               </div>
 
-              ${(isGrad && summary.passed && global.NGCertificateV115) ? `
-                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
-                  <button type="button" class="v103-btn v103-btn-primary" id="ngrDlCertLand">🎓 Sertifikat A4</button>
-                  <button type="button" class="v103-btn v103-btn-soft" id="ngrDlCertPort">📱 Kartu Story</button>
-                </div>` : ''}
+              <div class="c41-res-panel">
+                <div class="c27-stat-trio">
+                  <div class="c27-stat-box is-acc">
+                    <small>Akurasi</small>
+                    <strong id="ngrResVal">${isReducedMotion() ? summary.accuracy + '%' : '0%'}</strong>
+                  </div>
+                  <div class="c27-stat-box is-exp">
+                    <small>EXP Didapat</small>
+                    <strong id="ngrResExp">+${isReducedMotion() ? summary.expEarned : 0}</strong>
+                  </div>
+                  <div class="c27-stat-box is-koban">
+                    <small>${summary.passed ? 'Koban' : 'Streak'}</small>
+                    <strong>${summary.passed ? esc(kobanNum) + ' 🪙' : summary.bestStreak + '×'}</strong>
+                  </div>
+                </div>
 
-              <div class="c27-cel-actions">
-                ${summary.passed
-                  ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
-                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${guidedRow ? 'UJI ULANG POS' : 'ULANGI SESI INI'}</button>
-                     <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
+                ${activeSession.adaptive35 ? `<section class="ng35-evidence c41-evidence-compact" aria-label="Hasil per huruf">
+                  <div class="c41-ev-head"><strong>Hasil mandiri sesi ini</strong><span>B Baca · D Dengar · T Tulis</span></div>
+                  <ul>${evidenceItems}</ul></section>` : ''}
+                ${guidedRow && activeSession.weak?.length ? '<p class="note33 c41-weak-pill">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList(activeSession.script).find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
+
+                ${(isGrad && summary.passed && global.NGCertificateV115) ? `
+                  <div class="c41-cert-row">
+                    <button type="button" class="v103-btn v103-btn-primary" id="ngrDlCertLand">🎓 Sertifikat A4</button>
+                    <button type="button" class="v103-btn v103-btn-soft" id="ngrDlCertPort">📱 Kartu Story</button>
+                  </div>` : ''}
+
+                <div class="c27-cel-actions">
+                  ${summary.passed
+                    ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
+                    : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${guidedRow ? 'UJI ULANG POS' : 'ULANGI SESI INI'}</button>
+                       <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
+                </div>
               </div>
             </div>
           `;
@@ -4879,10 +5007,10 @@
           const stageBox = stage.querySelector('#c27PetStage');
           mountKoro(kEl, summary.passed ? 'victory' : 'pet');
 
-          if (celebrate) bounceFestival(stageBox,best>=10);
+          if (celebrate && resTier !== 'retry') bounceFestival(stageBox, showCrownRes);
           const triggerPetAction = () => {
             playSfx('pet_happy');
-            bounceFestival(stageBox,best>=10);
+            bounceFestival(stageBox, showCrownRes);
             if (!isReducedMotion()) global.KoroMotion?.trigger(kEl, 'happy_jump', 1.15);
           };
           if (stageBox) stageBox.onclick = triggerPetAction;
@@ -4893,7 +5021,7 @@
             const t0 = performance.now();
             function animNums(ts) {
               if (!valEl || !document.body.contains(valEl)) return;
-              const p = Math.min(1, (ts - t0) / 720);
+              const p = Math.min(1, (ts - t0) / 760);
               const q = 1 - Math.pow(1 - p, 3);
               valEl.textContent = Math.round(summary.accuracy * q) + '%';
               if (expEl) expEl.textContent = '+' + Math.round(summary.expEarned * q);
@@ -5032,6 +5160,111 @@
       root.classList.add('is-open');
       if (!activeSession) activeSession = { script: 'hiragana', rowId: 'a', steps: [], currentIndex: 0, streak: st || 5 };
       renderMilestoneInterlude(st || 5, () => closeOverlay(false));
+    },
+    previewSummary: (variant) => {
+      const v = variant || 'clear';
+      const root = ensureRoot();
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('is-session-focus');
+      root.classList.add('is-open');
+      const items = [
+        { ch: 'か', rom: 'ka' }, { ch: 'き', rom: 'ki' }, { ch: 'く', rom: 'ku' },
+        { ch: 'け', rom: 'ke' }, { ch: 'こ', rom: 'ko' }
+      ];
+      if (v === 'exam_pass' || v === 'exam_retry') {
+        const passed = v === 'exam_pass';
+        const mockSession = {
+          sessionId: 'preview_exam_41',
+          script: 'hiragana',
+          mode: 'unit_review',
+          title: 'Ujian Unit 1 · あ〜こ',
+          passThreshold: 80,
+          isRowReview: false,
+          isGraduationExam: false,
+          steps: [],
+          examResponses: []
+        };
+        const mockReport = {
+          passed,
+          exactPct: passed ? 92 : 68,
+          correct: passed ? 11 : 8,
+          total: 12,
+          modalities: {
+            read: { correct: passed ? 4 : 3, total: 4, pct: passed ? 100 : 75 },
+            listen: { correct: passed ? 4 : 3, total: 4, pct: passed ? 100 : 75 },
+            write: { correct: passed ? 3 : 2, total: 4, pct: passed ? 75 : 50 }
+          },
+          reward: passed ? { kobanAdded: 12, alreadyAwarded: false } : { kobanAdded: 0, alreadyAwarded: true }
+        };
+        activeSession = mockSession;
+        transitionStage(stage => {
+          refreshTopBar(passed ? 'Lulus' : 'Hasil', 100);
+          report33(stage, mockSession, mockReport);
+        });
+        return;
+      }
+      const isRetry = v === 'retry';
+      const isPerf = v === 'perfect';
+      const acc = isPerf ? 100 : isRetry ? 68 : 87;
+      const resTier = isRetry ? 'retry' : isPerf ? 'perfect' : 'clear';
+      const showCrownRes = isPerf;
+      const evMap = {
+        'か': { readCorrect: true, listenFormCorrect: true, writeIndependent: true },
+        'き': { readCorrect: true, listenFormCorrect: true, writeIndependent: !isRetry },
+        'く': { readCorrect: true, listenFormCorrect: !isRetry, writeIndependent: isPerf },
+        'け': { readCorrect: !isRetry, listenFormCorrect: true, writeIndependent: isPerf },
+        'こ': { readCorrect: true, listenFormCorrect: isPerf || !isRetry, writeIndependent: isPerf }
+      };
+      activeSession = { script: 'hiragana', rowId: 'k', mode: 'row', adaptive35: true, items, perKanaEvidence: evMap, weak: isPerf ? [] : ['け', 'こ', 'き'], steps: [], currentIndex: 0 };
+      const title = isRetry ? 'Sedikit lagi berhasil!' : isPerf ? 'Sempurna 100%!' : 'Hebat! Kamu Lulus!';
+      const sub = isRetry
+        ? '17/25 tepat pertama. Target 80% tanpa melewati soal. Latih lagi け こ き.'
+        : isPerf
+          ? 'おつかれさま！ 24/24 tepat pertama · 03:42'
+          : 'おつかれさま！ 21/24 tepat pertama · 04:18';
+      transitionStage(stage => {
+        refreshTopBar(isRetry ? 'Hasil' : 'Selesai', 100);
+        hideActionDock();
+        const heroVisual = resTier === 'retry'
+          ? `<div class="c41-retry-scene"><div class="c41-retry-halo" aria-hidden="true"></div><button type="button" id="c27PetStage" class="f30-pet" aria-label="Semangati bersama Koro"><span id="ngrSumKoro"></span></button></div>`
+          : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes);
+        const tierBadge = resTier === 'perfect'
+          ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${acc}%</span>`
+          : resTier === 'clear'
+            ? `<div class="f30-record">Terbaik · 14× beruntun</div>`
+            : `<div class="c41-target-bar"><div class="c41-target-meta"><span>Skor ${acc}%</span><b>Target 80%</b></div><div class="c41-target-track"><i style="width:${acc}%"></i><em style="left:80%" aria-hidden="true"></em></div></div>`;
+        const evidenceItems = items.map((item, idx) => {
+          const ev = evMap[item.ch];
+          const rOk = !!ev.readCorrect, lOk = !!ev.listenFormCorrect, wOk = !!ev.writeIndependent;
+          const full = rOk && lOk && wOk;
+          const weakItem = !rOk && !lOk && !wOk;
+          const dots = `<span class="c41-chip-tags"><em class="${rOk?'is-ok':''}">B</em><em class="${lOk?'is-ok':''}">D</em><em class="${wOk?'is-ok':''}">T</em></span>`;
+          return `<li class="${full ? 'is-full' : weakItem ? 'is-weak' : ''}" style="--ci:${idx}"><b lang="ja">${esc(item.ch)}</b>${full ? '<span class="c41-chip-ok">✓</span>' : dots}</li>`;
+        }).join('');
+        stage.innerHTML = `<div class="c27-cel-wrap c41-res-stage is-tier-${resTier}">
+          <div class="c41-res-hero">${heroVisual}${tierBadge}<h1 class="c27-cel-title">${esc(title)}</h1><p class="c27-cel-sub">${esc(sub)}</p>${!isRetry ? '<small class="g31-reward">Lulus ulang juga dapat Koban · 10/15 Koban hari ini</small>' : ''}</div>
+          <div class="c41-res-panel">
+            <div class="c27-stat-trio">
+              <div class="c27-stat-box is-acc"><small>Akurasi</small><strong id="ngrResVal">${acc}%</strong></div>
+              <div class="c27-stat-box is-exp"><small>EXP Didapat</small><strong id="ngrResExp">+${isPerf?260:isRetry?95:218}</strong></div>
+              <div class="c27-stat-box is-koban"><small>${isRetry?'Streak':'Koban'}</small><strong>${isRetry?'6×':'+5 🪙'}</strong></div>
+            </div>
+            <section class="ng35-evidence c41-evidence-compact" aria-label="Hasil per huruf">
+              <div class="c41-ev-head"><strong>Hasil mandiri sesi ini</strong><span>B Baca · D Dengar · T Tulis</span></div>
+              <ul>${evidenceItems}</ul>
+            </section>
+            ${!isPerf ? '<p class="note33 c41-weak-pill">Ingat lagi · け ke　こ ko　き ki</p>' : ''}
+            <div class="c27-cel-actions">${isRetry
+              ? '<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">UJI ULANG POS</button><button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>'
+              : '<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>'}</div>
+          </div>
+        </div>`;
+        mountKoro(stage.querySelector('#ngrSumKoro'), isRetry ? 'pet' : 'victory');
+        const sb = stage.querySelector('#c27PetStage');
+        if (sb) sb.onclick = () => { playSfx('pet_happy'); bounceFestival(sb, showCrownRes); };
+        const closeBtn = stage.querySelector('#c27NextCelBtn, #v103DoneDashBtn, #v105RetryRowBtn');
+        if (closeBtn) closeBtn.onclick = () => closeOverlay(false);
+      });
     },
     getActiveSession: () => activeSession
   };

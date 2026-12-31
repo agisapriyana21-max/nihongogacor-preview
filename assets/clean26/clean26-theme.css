@@ -3371,4 +3371,671 @@ html[data-theme="dark"] .f30-combo.is-tier-10 b {
   }
 }
 
+/* ==========================================================================
+   BUILD 41.0 — EDITORIAL WRITING STUDIO + COMPACT TIERED RESULT STAGES
+   emil-design-eng · frontend-ui-engineering · ui-ux-pro-max
+   ========================================================================== */
+
+/* 1. Editorial Writing Studio Left Panel (Anti box-in-box, calm hierarchy) */
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-copy.c41-editorial-copy {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 4px !important;
+  gap: 14px !important;
+  border-radius: 0 !important;
+}
+html[data-theme="dark"] #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy.c41-editorial-copy {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#ngV103WorkshopOverlay .ngr-write-copy.c41-editorial-copy .c40-write-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#ngV103WorkshopOverlay .ngr-write-copy.c41-editorial-copy .ngr-prompt {
+  font-size: clamp(24px, 2.8vw, 30px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em;
+  margin: 2px 0 0 !important;
+}
+#ngV103WorkshopOverlay .ngr-write-copy.c41-editorial-copy .ngr-sub {
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  color: var(--ink-soft, var(--muted));
+}
+
+/* Dictation block: 1 prominent audio button + animated 3-bar wave + clean non-wrapping link */
+.c41-dictation-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 0 2px;
+}
+.c41-dictate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 20px 0 18px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(37, 99, 235, 0.28);
+  background: var(--surface, #fff);
+  color: var(--accent, #2563EB);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(37, 99, 235, 0.14);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, border-color 160ms ease;
+}
+.c41-dictate-btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .c41-dictate-btn:hover {
+    background: rgba(37, 99, 235, 0.06);
+    border-color: rgba(37, 99, 235, 0.48);
+  }
+}
+html[data-theme="dark"] .c41-dictate-btn {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.5);
+}
+.c41-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  margin-left: 2px;
+}
+.c41-wave i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: center;
+}
+.c41-wave i:nth-child(2) { height: 12px; }
+.c41-wave i:nth-child(3) { height: 8px; }
+.c41-dictate-btn.is-playing .c41-wave i {
+  opacity: 1;
+  animation: c41Wave 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.c41-dictate-btn.is-playing .c41-wave i:nth-child(2) { animation-delay: 80ms; }
+.c41-dictate-btn.is-playing .c41-wave i:nth-child(3) { animation-delay: 160ms; }
+@keyframes c41Wave {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.5; }
+  45% { transform: scaleY(1.35); opacity: 1; }
+}
+
+.c41-romaji-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+.c41-romaji-toggle {
+  white-space: nowrap !important;
+  flex-shrink: 0;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  padding: 4px 2px !important;
+  min-height: 32px !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+  opacity: 0.78;
+  transition: opacity 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .c41-romaji-toggle:hover { opacity: 1; }
+}
+.c41-reading-reveal {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent, #2563EB);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.c41-reading-reveal[hidden] { display: none !important; }
+
+/* Centered specimen box (guided + exam freehand writing) */
+#ngV103WorkshopOverlay .c41-specimen-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 112px;
+  min-height: 88px;
+  padding: 12px 24px;
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.05);
+}
+html[data-theme="dark"] #ngV103WorkshopOverlay .c41-specimen-box {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+#ngV103WorkshopOverlay .c41-specimen-box .big33 {
+  font-size: clamp(44px, 6vw, 64px) !important;
+  line-height: 1 !important;
+  font-weight: 800;
+  margin: 0 !important;
+  text-align: center;
+}
+
+/* Matching corner-registration frame on exam draw33 board */
+#ngV103WorkshopOverlay .c41-exam-board {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  width: min(100%, 368px);
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.14));
+  border-radius: 24px;
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+#ngV103WorkshopOverlay .c41-exam-board.is-composite-board {
+  aspect-ratio: 1.8 / 1;
+  width: min(100%, 520px);
+}
+#ngV103WorkshopOverlay .c41-exam-board svg.ink33 {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#ngV103WorkshopOverlay .c41-exam-tools {
+  width: auto !important;
+  display: inline-flex !important;
+  gap: 8px;
+  padding: 6px 10px !important;
+  margin-inline: auto;
+}
+#ngV103WorkshopOverlay .c41-exam-tools .ngr-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Mobile alignment for editorial copy */
+@media (max-width: 899px) {
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy.c41-editorial-copy {
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 4px !important;
+  }
+  .c41-dictation-block {
+    align-items: center;
+  }
+  #ngV103WorkshopOverlay .ngr-write-copy.c41-editorial-copy :is(.ngr-prompt, .ngr-sub) {
+    text-align: center !important;
+  }
+}
+
+/* 2. Compact 2-Column Result Stage (fits in 1 viewport on tablet landscape) */
+#ngV103WorkshopOverlay .ngr-stage:has(.c41-res-stage),
+#ngV103WorkshopOverlay .ngr-stage:has(.c41-exam-stage) {
+  max-width: 920px !important;
+  width: 100% !important;
+  margin: auto;
+}
+
+.c27-cel-wrap.c41-res-stage {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 0 14px;
+  text-align: center;
+}
+.c41-res-hero,
+.c41-res-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.c41-res-hero .f30-scene.result {
+  margin: 0 auto 10px !important;
+  transform: scale(0.92);
+}
+.c41-res-hero .c27-cel-title {
+  font-size: clamp(24px, 3vw, 32px) !important;
+  line-height: 1.15 !important;
+  margin: 8px 0 6px !important;
+  letter-spacing: -0.025em;
+}
+.c41-res-hero .c27-cel-sub {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  margin: 0 auto !important;
+  max-width: 340px;
+}
+.c41-res-hero .g31-reward {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.c41-res-panel {
+  gap: 14px;
+}
+.c41-res-panel .c27-stat-trio {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 !important;
+}
+.c41-res-panel .c27-cel-actions {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 2px !important;
+}
+.c41-cert-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Compact horizontal kana evidence chips (~76px tall instead of 320px!) */
+.ng35-evidence.c41-evidence-compact {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 !important;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.1));
+}
+html[data-theme="dark"] .ng35-evidence.c41-evidence-compact {
+  background: rgba(30, 41, 59, 0.58);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.c41-ev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.c41-ev-head strong {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+.c41-ev-head span {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ng35-evidence.c41-evidence-compact ul {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.ng35-evidence.c41-evidence-compact li {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 9px 4px 8px !important;
+  border-radius: 13px !important;
+  background: var(--surface-alt, rgba(15, 23, 42, 0.035));
+  border: 1.5px solid var(--line, rgba(15, 23, 42, 0.08)) !important;
+  text-align: center !important;
+  min-width: 0;
+}
+.ng35-evidence.c41-evidence-compact li b {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  font-weight: 800;
+}
+.ng35-evidence.c41-evidence-compact li.is-full {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+.ng35-evidence.c41-evidence-compact li.is-weak {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.42) !important;
+}
+.c41-chip-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #059669;
+}
+html[data-theme="dark"] .c41-chip-ok { color: #34D399; }
+.c41-chip-tags {
+  display: inline-flex;
+  gap: 3px;
+}
+.c41-chip-tags em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 3.5px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+}
+.c41-chip-tags em.is-ok {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--accent, #2563EB);
+}
+html[data-theme="dark"] .c41-chip-tags em.is-ok {
+  background: rgba(96, 165, 250, 0.24);
+  color: #93C5FD;
+}
+.c41-weak-pill {
+  margin: 0 !important;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #92400E !important;
+  font-size: 13px !important;
+  font-weight: 700;
+}
+html[data-theme="dark"] .c41-weak-pill {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FCD34D !important;
+}
+
+/* Tiered badges & authentic Japanese red hanko stamp (合格) */
+.c41-stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.c41-stamp-pill.is-gold {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  color: #92400E;
+  border: 1.5px solid #F59E0B;
+}
+.c41-hanko {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  border: 3.5px solid #DC2626;
+  color: #DC2626;
+  background: rgba(254, 242, 242, 0.88);
+  box-shadow: inset 0 0 0 2px rgba(220, 38, 38, 0.18), 0 4px 12px rgba(220, 38, 38, 0.16);
+  transform: rotate(-7deg);
+  flex-shrink: 0;
+  user-select: none;
+}
+.c41-hanko b {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.c41-hanko small {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+}
+html[data-theme="dark"] .c41-hanko {
+  background: rgba(127, 29, 29, 0.35);
+  border-color: #F87171;
+  color: #FCA5A5;
+}
+.c41-seal-clear {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  color: #047857;
+  font-size: 11.5px;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+}
+.c41-seal-retry {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* Dojo Semangat (Retry) calm warm visual */
+.c41-retry-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 158px;
+  margin: 0 auto 8px;
+}
+.c41-retry-halo {
+  position: absolute;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, rgba(254, 243, 199, 0.14) 62%, transparent 74%);
+  border: 1.5px dashed rgba(217, 119, 6, 0.34);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.16);
+}
+.c41-target-bar {
+  width: 100%;
+  max-width: 280px;
+  margin: 4px auto 2px;
+}
+.c41-target-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.c41-target-meta b { color: #B45309; }
+html[data-theme="dark"] .c41-target-meta b { color: #FCD34D; }
+.c41-target-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line, rgba(15, 23, 42, 0.08));
+  overflow: visible;
+}
+.c41-target-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F59E0B, #D97706);
+}
+.c41-target-track em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--ink, #111827);
+  opacity: 0.55;
+}
+
+/* 3. Compact 2-Column Exam Result Stage (report33) */
+.exam33.score38.c41-exam-stage {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 520px;
+  padding: clamp(18px, 3vw, 28px) !important;
+  align-items: center;
+  background: var(--surface, #fff) !important;
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.12)) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="dark"] .exam33.score38.c41-exam-stage {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.4) !important;
+}
+.exam33.score38.c41-exam-stage.is-gokaku {
+  border-color: rgba(220, 38, 38, 0.24) !important;
+  box-shadow: 0 5px 0 rgba(220, 38, 38, 0.09) !important;
+}
+.c41-exam-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.c41-exam-left .podium38 {
+  position: relative;
+  margin: 0 auto;
+}
+.c41-exam-left .c41-hanko,
+.c41-exam-left .c41-seal-clear,
+.c41-exam-left .c41-seal-retry {
+  position: absolute;
+  top: 4px;
+  right: -6px;
+  z-index: 3;
+}
+.c41-exam-left .verdict38 {
+  text-align: center !important;
+}
+.c41-exam-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.c41-skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-soft, rgba(15, 23, 42, 0.03));
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.08));
+}
+.c41-exam-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.c41-exam-actions .c27-cel-cta,
+.c41-exam-cta {
+  width: 100%;
+  min-height: 48px;
+}
+.c41-corrections {
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.08));
+  padding: 0 12px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* Desktop / Tablet Landscape 2-Column Split */
+@media (min-width: 900px) {
+  .c27-cel-wrap.c41-res-stage {
+    grid-template-columns: minmax(290px, 0.95fr) minmax(380px, 1.15fr);
+    max-width: 880px;
+    gap: 36px;
+    padding: 10px 12px;
+  }
+  .c41-res-hero .f30-scene.result {
+    transform: scale(1);
+    margin-bottom: 14px !important;
+  }
+  .exam33.score38.c41-exam-stage {
+    grid-template-columns: minmax(280px, 0.95fr) minmax(340px, 1.1fr);
+    max-width: 860px;
+    gap: 32px;
+    padding: 26px 32px !important;
+  }
+}
+
+/* GPU-only entrance & hanko slam animations */
+@media (prefers-reduced-motion: no-preference) {
+  .c41-hanko {
+    animation: c41StampSlam 460ms 220ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards;
+  }
+  .ng35-evidence.c41-evidence-compact li {
+    animation: c41ChipUp 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(140ms + var(--ci, 0) * 45ms);
+  }
+}
+@keyframes c41StampSlam {
+  0% { opacity: 0; transform: rotate(-16deg) scale(1.42); }
+  70% { opacity: 1; transform: rotate(-6deg) scale(0.96); }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+@keyframes c41ChipUp {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c41-hanko,
+  .ng35-evidence.c41-evidence-compact li,
+  .c41-dictate-btn.is-playing .c41-wave i {
+    animation: none !important;
+  }
+}
+
+
 
