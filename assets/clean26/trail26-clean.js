@@ -16,44 +16,16 @@
     try { global.NGSfxEngineV11 && global.NGSfxEngineV11.play(cue); } catch (_) {}
   }
 
-  const BANNER_ART = {
-    hiragana: `<svg viewBox="0 0 140 96" fill="none" aria-hidden="true">
-      <circle cx="104" cy="28" r="16" fill="#DBEAFE"/>
-      <path d="M8 88C28 66 56 64 82 76C104 62 122 66 136 88H8Z" fill="#EFF6FF"/>
-      <path d="M46 44H94M52 53H88M58 44V84M82 44V84" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
-      <path d="M42 40C54 45 86 45 98 40" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="30" cy="40" r="3" fill="#93C5FD"/><circle cx="114" cy="52" r="2.5" fill="#60A5FA"/>
-    </svg>`,
-    katakana: `<svg viewBox="0 0 140 96" fill="none" aria-hidden="true">
-      <circle cx="108" cy="26" r="14" fill="#E0F2FE"/>
-      <rect x="20" y="44" width="32" height="44" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-      <rect x="58" y="30" width="36" height="58" rx="5" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.5"/>
-      <rect x="100" y="50" width="26" height="38" rx="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
-      <path d="M66 42H86M66 52H86M66 62H86M28 56H44M28 66H44" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`,
-    kotoba: `<svg viewBox="0 0 140 96" fill="none" aria-hidden="true">
-      <path d="M12 24C44 36 96 36 128 24" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="28" y="32" width="24" height="34" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.6"/>
-      <rect x="60" y="36" width="24" height="36" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="2.6"/>
-      <rect x="92" y="32" width="24" height="34" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.6"/>
-      <path d="M40 66V76M72 72V82M104 66V76" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`,
-    kanji: `<svg viewBox="0 0 140 96" fill="none" aria-hidden="true">
-      <path d="M12 86L48 34L72 64L88 46L128 86H12Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="104" cy="26" r="13" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/>
-      <path d="M38 48L48 52L58 48" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
-    </svg>`,
-    n5: `<svg viewBox="0 0 140 96" fill="none" aria-hidden="true">
-      <circle cx="106" cy="26" r="14" fill="#E0E7FF"/>
-      <path d="M12 86H128" stroke="#4F46E5" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M32 86V48L46 38L60 48V86" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.6" stroke-linejoin="round"/>
-      <rect x="70" y="32" width="28" height="54" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.6"/>
-      <path d="M104 86L114 44L124 86" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M78 44H90M78 54H90M78 64H90" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/>
-    </svg>`
+  const STAGE_SCENES = {
+    hiragana: 'sakura',
+    katakana: 'harbor',
+    kotoba: 'home',
+    kanji: 'fuji',
+    n5: 'pagoda'
   };
 
   const ICO = {
+    placement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-10m-5 0h5v5"/><path d="M4 4v16h16"/></svg>',
     check: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`,
     lock: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
     chest: `<svg width="34" height="30" viewBox="0 0 44 36" fill="none"><rect x="3" y="5" width="38" height="28" rx="7" fill="#F59E0B" stroke="#92400E" stroke-width="2.4"/><path d="M3 16H41" stroke="#92400E" stroke-width="2.4"/><rect x="17" y="12" width="10" height="11" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/></svg>`,
@@ -127,6 +99,7 @@
 
   let running = false;
   let popoverWrap = null;
+  let popoverAnchor = null;
   let reqSeq = 0;
 
   function getStageProgress(stageId) {
@@ -149,8 +122,13 @@
     return { done: 0, total: 1, unit: 'pos', pct: 0 };
   }
 
-  function closePopover() {
+  function closePopover(restoreFocus = false) {
     reqSeq += 1;
+    if (restoreFocus === true && popoverAnchor?.isConnected) {
+      popoverAnchor.focus({ preventScroll: true });
+    }
+    popoverAnchor?.setAttribute('aria-expanded','false');
+    popoverAnchor = null;
     if (popoverWrap) {
       popoverWrap.remove();
       popoverWrap = null;
@@ -525,11 +503,47 @@
     return [];
   }
 
+  function positionPopover(pop) {
+    if (!popoverAnchor?.isConnected) return;
+    const viewport = global.visualViewport;
+    const leftEdge = viewport?.offsetLeft || 0;
+    const rightEdge = leftEdge + (viewport?.width || global.innerWidth);
+    const topEdge = (viewport?.offsetTop || 0) + 12;
+    const nav = $('ngMobileBottomNav');
+    const bottomEdge = Math.min(
+      (viewport?.offsetTop || 0) + (viewport?.height || global.innerHeight),
+      nav?.offsetHeight ? nav.getBoundingClientRect().top : global.innerHeight
+    ) - 12;
+    pop.classList.add('stage361-pop');
+    pop.style.setProperty('--pop-width', Math.min(360,rightEdge-leftEdge-24) + 'px');
+    pop.style.setProperty('--pop-height', Math.max(100,bottomEdge-topEdge-10) + 'px');
+    const rect = popoverAnchor.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const height = pop.offsetHeight;
+    const center = (rect.left+rect.right)/2;
+    const left = Math.max(leftEdge+12, Math.min(rightEdge-width-12, center-width/2));
+    const below = rect.bottom+12;
+    const above = rect.top-height-12;
+    const side = below+height<=bottomEdge ? 'below' : above>=topEdge ? 'above' : 'float';
+    pop.style.left = left+'px';
+    pop.style.setProperty('--pop-left',left+'px');
+    pop.style.top = (side==='below' ? below : side==='above' ? above : Math.max(topEdge,bottomEdge-height))+'px';
+    pop.style.setProperty('--c26-arrow-x',Math.max(23,Math.min(width-23,center-left))+'px');
+    pop.dataset.side = side;
+    if (pop.id === 'n5AnchoredPop') {
+      pop.tabIndex = -1;
+      pop.querySelector('[data-n5-close-pop]').onclick = () => closePopover(true);
+      pop.focus({ preventScroll: true });
+    }
+  }
+
   // Anchored Bubble Popover with Pointer Arrow + Instant Auto-Dismiss on Scroll
   function openNodePopover(nodeObj, anchorBtn) {
     closePopover();
     sfx('tap');
 
+    popoverAnchor = anchorBtn;
+    anchorBtn.setAttribute('aria-expanded','true');
     if (nodeObj.kind === 'n5_cp' && nodeObj.unlocked) {
       openN5Checkpoint(nodeObj.raw);
       return;
@@ -542,7 +556,7 @@
     const engine = global.NGLearningEngineV103;
     const plan = isLocked && ['lesson','graduation'].includes(nodeObj.kind) &&
       engine?.jumpPlan36(activeStage,nodeObj.raw.row?.id);
-    let ctaLabel = 'Mulai Belajar (+20 XP)';
+    let ctaLabel = 'Mulai belajar';
     let secBtn = '';
     if (isLocked) {
       ctaLabel = plan ? 'Tes lompat · ' + plan.count + ' soal' : 'Ke Pos Aktif';
@@ -556,25 +570,25 @@
     } else if (nodeObj.kind === 'graduation') {
       ctaLabel = 'Persiapan wisuda · 50 soal';
     } else if (nodeObj.done) {
-      ctaLabel = 'Latih Lagi (+10 XP)';
+      ctaLabel = 'Latih lagi';
     }
 
     if (nodeObj.pilot && !isLocked) ctaLabel = nodeObj.resume ? 'Lanjutkan latihan' : nodeObj.done ? 'Latih lagi' : 'Mulai belajar';
     if (!isLocked && nodeObj.kind === 'lesson' && nodeObj.done) {
-      secBtn = `<button type="button" class="c26-pop-sec" data-pop-act="mini">Latihan Cepat Huruf Ini</button>`;
+      secBtn = `<button type="button" class="c26-pop-sec" data-pop-act="mini">Latihan cepat</button>`;
     }
 
     wrap.innerHTML = `
       <div class="c26-popover-backdrop"></div>
-      <div class="c26-popover ${isLocked ? 'is-locked-pop' : ''}" role="dialog" aria-label="${safe(nodeObj.title)}">
+      <div tabindex="-1" class="c26-popover ${isLocked ? 'is-locked-pop' : ''}" role="dialog" aria-label="${safe(nodeObj.title)}">
         <span class="c26-pop-arrow" aria-hidden="true"></span>
         <button type="button" class="c26-pop-close" aria-label="Tutup">×</button>
-        <div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
+        <div class="c26-pop-content"><div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
         <h3 class="c26-pop-title">${safe(nodeObj.title)}</h3>
-        <div class="c26-pop-sub">${safe(plan ? 'Lulus dengan 90% total dan minimal 80% tiap bagian.' : isLocked ? 'Selesaikan pos sebelumnya untuk membuka pos ini.' : nodeObj.sub)}</div>
+        <div class="c26-pop-sub">${safe(plan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? 'Selesaikan pos sebelumnya untuk membuka pos ini.' : nodeObj.sub)}</div>
         ${nodeObj.chips && nodeObj.chips.length ? `<div class="c26-pop-chips">${nodeObj.chips.slice(0, 6).map((c) => `<span class="c26-pop-chip">${safe(c)}</span>`).join('')}</div>` : ''}
         <button type="button" class="c26-pop-cta" data-pop-act="primary" ${(nodeObj.isChest && nodeObj.done) ? 'disabled' : ''}>${safe(ctaLabel)}</button>
-        ${secBtn}
+        ${secBtn}</div>
       </div>
     `;
 
@@ -582,30 +596,11 @@
     popoverWrap = wrap;
 
     const pop = wrap.querySelector('.c26-popover');
-    const rect = anchorBtn.getBoundingClientRect();
-    const pw = pop.offsetWidth;
-    const ph = pop.offsetHeight;
-    const anchorCenterX = rect.left + rect.width / 2;
-    let left = anchorCenterX - pw / 2;
-    left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
-    const arrowX = Math.max(22, Math.min(pw - 22, anchorCenterX - left));
+    positionPopover(pop);
+    pop.focus({ preventScroll: true });
 
-    let top = rect.bottom + 14;
-    let isAbove = false;
-    if (top + ph > window.innerHeight - 16 && rect.top - ph - 14 > 12) {
-      top = rect.top - ph - 14;
-      isAbove = true;
-    } else if (top + ph > window.innerHeight - 12) {
-      top = Math.max(14, window.innerHeight - ph - 14);
-    }
-
-    pop.style.left = `${left}px`;
-    pop.style.top = `${top}px`;
-    pop.style.setProperty('--c26-arrow-x', `${arrowX}px`);
-    pop.classList.toggle('is-above', isAbove);
-
-    wrap.querySelector('.c26-popover-backdrop').onclick = closePopover;
-    wrap.querySelector('.c26-pop-close').onclick = closePopover;
+    wrap.querySelector('.c26-popover-backdrop').onclick = () => closePopover(true);
+    wrap.querySelector('.c26-pop-close').onclick = () => closePopover(true);
 
     const activeBtn = wrap.querySelector('[data-pop-act="active"]');
     if(activeBtn) activeBtn.onclick = () => jump('active', true);
@@ -698,6 +693,7 @@
       if (seq !== reqSeq) return;
       N.openCheckpointSheet(cp.id);
     } catch (err) {
+      closePopover(true);
       if (typeof global.showToast === 'function') global.showToast('Gagal memuat Bab 1 N5.');
     }
   }
@@ -772,7 +768,7 @@
             ${localIndex % 2 === 0 ? `<img loading="lazy" decoding="async" alt="" class="v29-scenery ${sceneSide}" src="./assets/clean26/scenes/${scene}.svg">` : ''}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
 
-              <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
+              <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
               <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
@@ -821,30 +817,29 @@
         </button>
       </div>
 
-      <div class="c26-banner" data-tone="${stageMeta.bannerTone}">
-        <div class="c26-banner-copy">
-          <div class="c26-banner-jp">${safe(stageMeta.jp)} · ${safe(stageMeta.kanji)}</div>
-          <div class="c26-banner-title-row">
+      <header class="c26-banner stage361" data-tone="${stageMeta.bannerTone}">
+        <div class="stage361-heading">
+          <div class="c26-banner-copy">
+            <span class="c26-banner-jp" lang="ja">${safe(stageMeta.jp)}</span>
             <h1 class="c26-banner-title">${safe(stageMeta.title)}</h1>
-            <span class="c26-banner-tag">${safe(stageMeta.tag)}</span>
           </div>
-          <p class="c26-banner-sub">${safe(stageMeta.subtitle)}</p>
-          <div class="c26-banner-prog">
-            <div class="c26-banner-bar"><i style="width:${prog.pct}%"></i></div>
-            <span class="c26-banner-pct">${prog.done}/${prog.total} ${prog.unit}</span>
+          <div class="stage361-landscape" aria-hidden="true">
+            <img src="./assets/clean26/scenes/${STAGE_SCENES[stageMeta.id]}.svg" width="220" height="150" alt="">
           </div>
         </div>
-        <div class="c26-banner-art">${BANNER_ART[stageMeta.id] || ''}</div>
-      </div>
+        <div class="c26-banner-prog">
+          <span class="c26-banner-pct">${prog.done}/${prog.total} ${prog.unit}</span>
+          <div class="c26-banner-bar" aria-hidden="true"><i style="width:${prog.pct}%"></i></div>
+        </div>
+      </header>
 
-      <div class="c26-action-row">
-        <button type="button" class="c26-pill-btn" id="c26SwitchStageBtn">${ICO.swap}<span>Ganti Tahap</span></button>
+      <div class="c26-action-row stage361-actions" role="group" aria-label="Alat belajar">
+        <button type="button" class="c26-pill-btn" id="c26SwitchStageBtn" aria-label="Ganti tahap" title="Ganti tahap">${ICO.swap}<span>Tahap</span></button>
         <button type="button" class="c26-pill-btn" id="c26QuickRevBtn">${ICO.review}<span>Ulasan</span></button>
         <button type="button" class="c26-pill-btn" id="c26NotebookBtn">${ICO.book}<span>Catatan</span></button>
+        ${['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true)
+          ? `<button type="button" class="c26-pill-btn" id="c26Place36" aria-label="Tes penempatan" title="Tes penempatan">${ICO.placement}<span>Penempatan</span></button>` : ''}
       </div>
-
-      ${['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true)
-        ? '<button type="button" class="c26-pill-btn c26-place36" id="c26Place36">Tes penempatan</button>' : ''}
       ${sectionsHtml}
       ${nextHtml}
     `;
@@ -966,15 +961,16 @@
   // Instant Auto-Dismiss Popover on Scroll (both center scroller & window) + Resize + Escape!
   const scrollerEl = $('ngJourneyScroller');
   if (scrollerEl) {
-    scrollerEl.addEventListener('scroll', () => { if (popoverWrap) closePopover(); }, { passive: true });
+    scrollerEl.addEventListener('scroll', () => { if (popoverWrap || $('n5AnchoredPop')) closePopover(); }, { passive: true });
   }
   // Android phone layout scrolls the body, while tablets scroll the center column.
   window.addEventListener('scroll', (event) => {
-    if (popoverWrap && (event.target === window || !popoverWrap.contains(event.target))) closePopover();
+    const open = popoverWrap || $('n5AnchoredPop');
+    if (open && (event.target === window || !open.contains(event.target))) closePopover();
   }, { passive: true, capture: true });
-  window.addEventListener('resize', () => { if (popoverWrap) closePopover(); }, { passive: true });
+  window.addEventListener('resize', () => { if (popoverWrap || $('n5AnchoredPop')) closePopover(); }, { passive: true });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePopover();
+    if (e.key === 'Escape' && (popoverWrap || $('n5AnchoredPop'))) closePopover(true);
   });
 
   global.NGTrail = {
@@ -984,6 +980,7 @@
     leave,
     returnFromRun,
     extras,
+    position: positionPopover,
     openStagePicker,
     openQuickReview,
     openStreakModal,
