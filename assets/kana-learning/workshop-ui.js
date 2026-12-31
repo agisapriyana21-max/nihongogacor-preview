@@ -192,7 +192,7 @@
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
     const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
-    const clip = new Audio('./assets/audio/words29/' + file + '?v=3700');
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3800');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -3176,24 +3176,114 @@
     },q.type==='free_writing'?'is-hero':'is-narrow');
   }
 
+  // A result can be replayed without running settlement or awarding coins again.
+  function revealScore38(card, pct, passed, big) {
+    const number=card.querySelector('[data-score]');
+    const pet=card.querySelector('#gradPet');
+    const still=isReducedMotion();
+    let start, tick=-1;
+    const frame=now=>{
+      if(!card.isConnected || !rootEl?.contains(card) || card.closest('[inert]'))return;
+      start ??= now;
+      const progress=still?1:Math.min(1,Math.max(0,(now-start)/830));
+      const count=1-Math.pow(1-progress,2);
+      number.textContent=progress===1?pct:Math.floor(count*pct);
+      card.querySelector('.arc38').style.strokeDashoffset=100-count*pct;
+      if(progress<1){
+        const n=Math.floor(progress*7);
+        if(n!==tick && pct>0){tick=n;playSfx('score_tick',{step:n})}
+        requestAnimationFrame(frame);
+        return;
+      }
+      card.classList.add('settled38');
+      playSfx(passed?(big?'festival':'victory'):'score_encourage');
+      if(passed)bounceFestival(pet,big);
+      else if(!still)pet.animate?.([{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:520});
+    };
+    requestAnimationFrame(frame);
+  }
+
+  function improvement38(s,pct){
+    try{
+      const key=['ng38',global.NGLearningEngineV103.getStorageScope(),s.script,s.mode,s.rowId,s.steps.length].join(':');
+      const previous=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.setItem(key,JSON.stringify({id:s.sessionId,pct}));
+      if(previous && previous.id!==s.sessionId && pct>previous.pct)
+        return 'Naik '+Number((pct-previous.pct).toFixed(2))+' poin dari percobaan sebelumnya';
+    }catch{}
+    return '';
+  }
+
   function report33(stage,s,report){
     const wrong=s.examResponses.flatMap((r,i)=>r.correct?[]:[{...s.steps[i],submitted:r.answer}]);
     const scriptTitle = s.script === 'katakana' ? 'Katakana' : 'Hiragana';
     const practice=s.mode==='jump_practice36';
     const jump=s.jump36;
-    const title=jump && report.passed && !s.isGraduationExam?(practice?'Penguatan selesai':'Pos baru terbuka'):s.isGraduationExam&&report.passed?'Lulus '+scriptTitle+'!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
-    stage.innerHTML=`<section class="exam33"><div class="hero33"><div><strong>${esc(s.title)}</strong>
-      <h1>${title}</h1><b>${report.correct}/${report.total} tepat · ${report.exactPct}%</b></div>
-      <div id="gradPet"></div></div>
-      ${mods33.map((k,i)=>{const m=report.modalities[k];return !m.total?'':`<div class="line33"><b>${names33[i]}</b><span>${s.passThreshold===90&&m.pct<80?'Latih lagi · ':''}${m.correct}/${m.total}</span></div>`}).join('')}
-      <p>${practice?'Target semua jawaban tepat.':s.passThreshold===90?'Target 90% total, minimal 80% tiap bagian.':'Target 85% dari seluruh soal.'}</p>
-      ${report.reward?.kobanAdded && !report.reward.alreadyAwarded?`<p>+${report.reward.kobanAdded} Koban</p>`:''}
-      ${report.practiceRequired?'<p>Selesaikan penguatan sebelum tes ulang.</p>':''}
-      ${jump && !report.passed && !practice && !report.practiceRequired?'<button class="link33" id="practice36">Latih soal yang salah</button>':''}
+    const {passed,exactPct:pct,correct,total}=report;
+    const perfect=passed && correct===total;
+    const big=passed && (perfect||s.isGraduationExam);
+    const sections=mods33.map((k,i)=>({...report.modalities[k],name:names33[i]})).filter(m=>m.total);
+    const weak=sections.reduce((a,b)=>a.pct<=b.pct?a:b);
+    const needed=Math.max(0,Math.ceil(total*s.passThreshold/100)-correct);
+    const title=!passed?(needed<=1 && pct>=70?'Hampir sampai!':'Yuk, latih lagi!'):
+      practice?'Penguatan tuntas!':s.mode==='simulation'?(perfect?'Simulasi sempurna!':'Target simulasi tercapai!'):
+      s.isGraduationExam?'Lulus '+scriptTitle+'!':jump?'Pos baru terbuka!':perfect?'Sempurna!':
+      s.isRowReview?'Ulasan tuntas!':pct>=95?'Hebat banget!':'Ujian tuntas!';
+    const growth=improvement38(s,pct);
+    const tip=missing33(s).length?'Lengkapi ujian unit dulu.':report.practiceRequired?'Tuntaskan penguatan sebelum tes ulang.':
+      !passed?(s.passThreshold===90&&weak.pct<80?weak.name+' perlu minimal 80%.':
+      needed?weak.name+' dulu, yuk. Kurang '+needed+' jawaban tepat lagi.':'Cek syarat kelulusan di bawah.'):
+      growth || (perfect?'Semua jawabanmu tepat.':weak.name+' bisa kamu asah lagi.');
+    const reward=report.reward||s.rewardResult;
+    const coins=reward&&!reward.alreadyAwarded?reward.kobanAdded:0;
+    const rays=passed?Array.from({length:big?24:14},(_,i)=>{
+      const angle=2*Math.PI*i/(big?24:14),r=i%2?99:83;
+      return '<i style="--x:'+Math.round(r*Math.cos(angle))+'px;--y:'+Math.round(r*Math.sin(angle))+'px;--d:'+(i%5)*36+'ms"></i>';
+    }).join(''):'';
+    stage.innerHTML=`<section class="exam33 score38 ${passed?'pass38':'retry38'} ${big?'gold38':''}">
+      <div class="podium38">
+        <svg class="sky38" aria-hidden="true" viewBox="0 0 300 160" fill="none">
+          <ellipse cx="155" cy="141" rx="130" ry="13" fill="currentColor" opacity=".09"/>
+          <path d="M182 39h40m-24-9h13M248 56h37m-14-8h15" stroke="currentColor" opacity=".22" stroke-width="5" stroke-linecap="round"/>
+          <path d="m240 8 3 10 9 3-9 3-3 10-3-10-9-3 9-3ZM14 28l3 8 7 3-7 2-3 8-2-8-7-2 7-3Z" fill="#efb642"/>
+          <circle cx="264" cy="29" r="4" fill="#69b79a"/><circle cx="21" cy="109" r="4" fill="#82abed"/>
+        </svg>
+        <div class="medal38 ${Number.isInteger(pct)?'':'decimal38'}" role="img" aria-label="Nilai ${pct}%, ${correct} dari ${total} tepat">
+          <div aria-hidden="true" class="burst38">${rays}</div>
+          <svg aria-hidden="true" viewBox="0 0 140 140" fill="none" stroke-width="9">
+            <circle cx="70" cy="70" r="62" stroke="var(--line)"/>
+            <circle class="arc38" cx="70" cy="70" r="62" transform="rotate(-90 70 70)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round"/>
+          </svg>
+          <div aria-hidden="true"><strong data-score>0</strong>%<small>${correct}/${total} tepat</small></div>
+          ${passed?'<svg class="star38" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 23 12 34 14 26 22 28 33 18 28 8 33 10 22 2 14 13 12Z" fill="#ffcf51" stroke="#b76114" stroke-width="2" stroke-linejoin="round"/></svg>':''}
+        </div>
+        <button id="gradPet" aria-label="Sapa teman belajar"></button>
+      </div>
+      <div class="verdict38">
+        <b>${esc(s.title)} · ${passed?(s.mode==='simulation'||practice||s.isRowReview?'Tuntas':'Lulus'):'Belum lulus'}</b>
+        <h1>${title}</h1><p>${esc(tip)}</p>
+        ${!passed&&growth?'<strong>'+growth+'</strong>':''}
+        ${coins?'<strong class="is-koban">+'+coins+' Koban</strong>':''}
+      </div>
+      <div class="stats38">
+        ${sections.map((m,i)=>`<div class="skill38 ${m.pct===100?'full38':m===weak?'focus38':''}">
+          <span>${m.name}</span><div><i style="--value:${m.pct}%;--wait:${i*75}ms"></i></div><b>${m.correct}/${m.total}</b></div>`).join('')}
+        <small>Target ${s.passThreshold}%${s.passThreshold===90?' · Minimal 80% tiap bagian':''}</small>
+        ${jump && !passed && !practice && !report.practiceRequired?'<button class="link33" id="practice36">Latih soal yang salah</button>':''}
       ${wrong.length?`<details><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
       ${s.isGraduationExam&&report.passed?'<button class="link33" id="cert33">Unduh sertifikat internal · PNG</button>':''}
-      <button class="link33" id="map33">Kembali ke peta</button></section>`;
+      <button class="link33" id="map33">Kembali ke peta</button></div></section>`;
     mountKoro(stage.querySelector('#gradPet'),report.passed?'victory':'pet');
+    const pet=stage.querySelector('#gradPet');
+    pet.hidden=!pet.firstElementChild;
+    pet.onclick=()=>{bounceFestival(pet,big);playSfx('pet_happy')};
+    const corrections=stage.querySelector('details');
+    if(corrections)corrections.ontoggle=()=>{
+      if(!corrections.open)return;
+      playSfx('card');
+      corrections.scrollIntoView({block:'nearest',behavior:isReducedMotion()?'instant':'smooth'});
+    };
+    revealScore38(stage.querySelector('.score38'),pct,passed,big);
     stage.querySelectorAll('[data-repeat33]').forEach(b=>b.onclick=()=>{
       const q=wrong.find(x=>x.id===b.dataset.repeat33);if(q.word)playWordAudio(q.word);else playKanaAudio(q.item.rom,false,q.item.ch);
     });
@@ -3242,7 +3332,8 @@
     }
     const g=global.NGLearningEngineV103.gates33(s.script).find(x=>x.id===s.chapterId);
     const unit=s.isRowReview&&report.passed&&g&&!g.missing.length&&!g.passed;
-    setActionDock(s.mode==='simulation'?'Ke persiapan wisuda':unit?'Mulai ujian unit':report.passed?'Selesai':'Uji ulang',()=>{
+    if(report.passed && !unit && s.mode!=='simulation')stage.querySelector('#map33').hidden=true;
+    setActionDock(s.mode==='simulation'?'Ke persiapan wisuda':unit?'Mulai ujian unit':report.passed?'Kembali ke peta':'Uji ulang',()=>{
       if(s.mode==='simulation')return open(s.script,'graduation');
       if(unit)return global.NGKanaWorkshop.startUnitReview(s.script,s.chapterId);
       if(report.passed)return closeOverlay(false);
@@ -4581,11 +4672,6 @@
       transitionStage(stage=>{
         refreshTopBar('Hasil',100);
         report33(stage,activeSession,report);
-        if(summary.passed) {
-          playSfx(isGrad?'graduate':'victory');
-          bounceFestival(stage.querySelector('#gradPet'),isGrad);
-          if(isGrad && !isReducedMotion())global.confetti?.({particleCount:70,spread:90});
-        }
         flyKoban33(stage,reward);
       });
       return;

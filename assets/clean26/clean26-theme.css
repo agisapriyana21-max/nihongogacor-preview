@@ -2750,3 +2750,83 @@ html[data-theme="dark"] .c26-node-btn.is-current + .c26-node-title {color:#94bff
   .trail-bank.with-friend {top:97px;width:17%}
   .c26-node-slot .c26-node-title {font-size:12px}
 }
+
+/* 38 · Kana assessment results */
+#ngV103WorkshopOverlay .ngr-stage:has(.score38){max-width:770px!important}
+.exam33.score38{
+ --tone:#188360; --track:#2ba779;
+ display:grid;grid-template-columns:42% 1fr;align-items:center;
+ gap:12px 36px;background:none;border:0;padding:12px 0;box-shadow:none;text-align:center
+}
+.score38.retry38{--tone:#245bcc;--track:#5587ea}
+.score38.gold38{--tone:#a9580a;--track:#eca32b}
+html[data-theme=dark] .score38{--tone:#70deb6}
+html[data-theme=dark] .retry38{--tone:#99bbff}
+html[data-theme=dark] .gold38{--tone:#ffce73}
+.score38 .podium38{display:flex;align-items:flex-end;justify-content:center;align-self:end;padding-top:18px}
+.score38 #gradPet{background:none;border:0;padding:0;width:108px;margin-left:-10px;z-index:1;transform-origin:bottom}
+.score38 #gradPet[hidden]{display:none}
+.medal38{position:relative;width:154px;aspect-ratio:1;display:grid;place-items:center;flex:none;font-weight:850;color:var(--tone);font-size:21px;background:var(--surface);border-radius:50%;box-shadow:0 5px var(--line)}
+.medal38>svg{position:absolute;width:100%;inset:0}
+.medal38 .arc38{stroke:var(--track)}
+.medal38 strong{font-size:43px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.medal38 strong:not(:empty){line-height:1.2}
+.medal38 small{display:block;color:var(--ink-soft);font-size:13px}
+.medal38 svg.star38{width:28%;top:-11%;left:36%;opacity:0}
+.settled38 .medal38 svg.star38{opacity:1}
+.burst38{position:absolute;top:50%;left:50%;pointer-events:none}
+.burst38 i{position:absolute;width:6px;height:10px;border-radius:3px;background:#f0ae38;opacity:0}
+.burst38 i:nth-child(3n){background:#5486e6;border-radius:50%;height:6px}
+.burst38 i:nth-child(3n+1){background:#49af98}
+.verdict38{grid-column:1;align-self:start}
+.verdict38 b{font-size:14px;color:var(--tone)}
+.score38 .verdict38 h1{font-size:clamp(25px,3vw,33px);line-height:1.15;margin:6px 0;letter-spacing:-.04em}
+.score38 .verdict38 p{margin:4px auto;color:var(--ink-soft);line-height:1.45}
+.verdict38 strong{display:inline-block;color:var(--tone);font-size:14px;margin-top:5px}
+.stats38{grid-column:2;grid-row:1/3;min-width:0;text-align:left;background:var(--surface);padding:18px 21px 5px;border:1px solid var(--line-strong);border-radius:22px;box-shadow:0 4px var(--line)}
+.skill38{display:grid;grid-template-columns: minmax(110px,1.6fr) 1fr 44px;align-items:center;font-size:14px;font-weight:700;gap:8px;min-height:37px}
+.skill38 b{text-align:right;font-variant-numeric:tabular-nums}
+.skill38>div,.skill38 i{display:block;height:8px;background:var(--line);border-radius:9px}
+.skill38 i{width:var(--value);background:#5385e4;transform-origin:left}
+.full38 i{background:#2da681}
+.focus38 i{background:#eda240}
+.stats38>small{display:block;font-size:13px;margin:8px 0 12px;color:var(--muted)}
+.stats38 details{border-top:1px solid var(--line)}
+.stats38 .line33{overflow-wrap:anywhere;flex-wrap:wrap}
+.stats38 .line33 span{flex:1;min-width:90px}
+.stats38 .line33 b{max-width:50%}
+.stats38 #map33{font-size:14px;color:var(--ink-soft)}
+@media(max-width:730px){
+ .exam33.score38{display:flex;flex-direction:column;gap:10px;max-width:430px}
+ .score38 .podium38,.score38 .verdict38{align-self:center}
+ .stats38{width:100%;padding:11px 15px 2px}
+ .skill38{min-height:31px;font-size:13px;grid-template-columns:110px 1fr 38px}
+ .medal38{width:130px}
+ .medal38 strong{font-size:36px}
+ .score38 #gradPet{width:90px}
+ .stats38>small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .skill38 i{animation:fill38 .48s .24s cubic-bezier(.22,.8,.26,1) backwards;animation-delay:calc(.24s + var(--wait))}
+ .score38 .verdict38{animation:rise38 .38s .45s ease-out backwards}
+ .settled38 .star38{animation:stamp38 .42s ease-out}
+ .settled38 .burst38 i{animation:scatter38 .78s var(--d) ease-out}
+}
+@keyframes fill38{from{transform:scaleX(0)}}
+@keyframes rise38{from{opacity:0;transform:translateY(10px)}}
+@keyframes stamp38{from{transform:scale(1.8) rotate(-18deg);opacity:0}60%{transform:scale(.86)}}
+@keyframes scatter38{0%{transform:translate(calc(var(--x)*.76),calc(var(--y)*.76));opacity:0}28%{opacity:1}100%{transform:translate(calc(var(--x)*1.42),calc(var(--y)*1.42 + 14px)) rotate(225deg);opacity:0}}
+.score38 .podium38{position:relative;width:min(100%,308px);isolation:isolate}
+.sky38{position:absolute;bottom:0;left:0;width:100%;height:100%;color:var(--track);z-index:-1}
+.score38 .verdict38 h1{font-weight:850}
+.score38 .decimal38 strong{font-size:26px}
+.score38 .stats38 button[hidden]{display:none}
+.score38 .stats38 summary{color:var(--tone)}
+@media(max-height:680px) and (max-width:730px){
+ .score38 .medal38{width:110px}
+ .score38 .medal38 strong{font-size:30px}
+ .score38 .decimal38 strong{font-size:22px}
+ .score38 .podium38{width:228px}
+ .score38 .skill38{min-height:27px}
+ .exam33.score38{gap:6px;padding:5px 0}
+}

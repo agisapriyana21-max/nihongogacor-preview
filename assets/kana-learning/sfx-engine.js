@@ -179,6 +179,14 @@
     const o = opts || {};
 
     switch (cue) {
+      case 'score_tick':
+        burst(c,{freq:1650,q:2,dur:.018,gain:.034});
+        tone(c,{f0:460+o.step*62,f1:360+o.step*60,dur:.053,gain:.065,type:'triangle',cutoff:2700});
+        break;
+      case 'score_encourage':
+        tone(c,{f0:320,f1:385,dur:.16,gain:.105,type:'sine',cutoff:2100});
+        tone(c,{delay:.135,f0:460,f1:520,dur:.26,gain:.095,type:'sine',cutoff:2300});
+        break;
       case 'tap':
       case 'click':
         // Crisp 40ms tactile bubble-wood pop
