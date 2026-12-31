@@ -496,6 +496,7 @@
 
     let acceptedCount = 0;
     let freeStrokes = [];
+    let shortRecallStroke = false;
     let activePointerId = null;
     let currentPts = [];
     let revealed = !isRecall;
@@ -781,9 +782,11 @@
 
       if (isRecall) {
         if (polylineLength(drawn) < 20) {
+          shortRecallStroke = true;
           fadeOutRejectedRaw();
           return;
         }
+        shortRecallStroke = false;
         freeStrokes.push(drawn);
         rawActivePath.setAttribute('d', '');
         repaintLayers();
@@ -906,6 +909,7 @@
         cancelShake();
         acceptedCount = 0;
         freeStrokes = [];
+        shortRecallStroke = false;
         strokeMisses = 0;
         rawActivePath.setAttribute('d', '');
         repaintLayers();
@@ -937,7 +941,9 @@
         if (completed) return { accepted: true, assisted, firstAttempt, smartInk: true };
         if (!freeStrokes.length) {
           triggerLocalizedRejectFeedback();
-          return { accepted: false, reason: 'empty', cue: 'Papan tulis masih kosong. Yuk tulis dulu!' };
+          return shortRecallStroke || activePointerId !== null
+            ? { accepted: false, reason: 'short', cue: 'Selesaikan goresannya, lalu angkat jari.' }
+            : { accepted: false, reason: 'empty', cue: 'Tulis hurufnya dulu, lalu tekan Periksa.' };
         }
         const strictNoReveal = !!(opts && opts.strictNoReveal);
         let res = null;

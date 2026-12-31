@@ -305,14 +305,15 @@
       case 'blossom':
       case 'festival': {
         const big = cue === 'festival';
-        const bells = big ? [440,660,880,1108.73,1318.51,1760] : [659.25,880,1174.66];
-        if (big) [0,.24].forEach(delay => tone(c,{delay,f0:156,f1:64,dur:.19,gain:.15,type:'sine',cutoff:500}));
-        bells.forEach((f0,i) => {
-          const delay = i * (big ? .095 : .1);
-          tone(c,{delay,f0,dur:.29,gain:.115,type:'sine',cutoff:4200});
-          tone(c,{delay,f0:f0*2.01,dur:.1,gain:.024,type:'sine',cutoff:5600});
+        burst(c, { freq: 1320, dur: .12, gain: .12 });
+        tone(c, { f0: 240, f1: 92, dur: .15, gain: .18, cutoff: 780 });
+        const impacts = big ? [.24, .56, .79] : [.24, .51];
+        impacts.forEach((delay, index) => {
+          const strength = index === impacts.length - 1 ? .22 : .14;
+          tone(c, { delay, f0: 175, f1: 72, dur: .17, gain: strength, cutoff: 580 });
+          tone(c, { delay, f0: 930 + index * 390, f1: 890 + index * 370, dur: .29, gain: .12, cutoff: 6500 });
+          burst(c, { delay, freq: 4100 + index * 330, dur: .09, gain: .09 });
         });
-        if (big) burst(c,{delay:.48,freq:4200,q:1.2,dur:.17,gain:.04});
         break;
       }
 

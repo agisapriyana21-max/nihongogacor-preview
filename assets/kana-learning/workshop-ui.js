@@ -192,7 +192,7 @@
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
     const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
-    const clip = new Audio('./assets/audio/words29/' + file + '?v=3400');
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3410');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -479,7 +479,7 @@
     const showKoro = !!(o.koroMood && !(E && E.getPrefs().hideKoro));
 
     portal.innerHTML = `
-      <div class="ngf-card is-${kind}" role="status">
+      <div class="ngf-card is-${kind}${o.secondaryLabel ? ' has-secondary' : ''}" role="status">
         ${showKoro
           ? `<div class="ngf-koro-slot" id="ngfKoroMount" aria-hidden="true"></div>`
           : `<div class="ngf-badge" aria-hidden="true">${ico}</div>`}
@@ -497,7 +497,6 @@
     if (showKoro) {
       const kSlot = portal.querySelector('#ngfKoroMount');
       mountKoro(kSlot, o.koroMood);
-      playSfx('koro_land');
     }
 
     const pBtn = portal.querySelector('#ngfPrimaryBtn');
@@ -735,18 +734,42 @@
     const mount = () => {
       if (seq !== transitionSeq) return;
       if (body) body.scrollTop = 0;
-      stage.className = 'ngr-stage ' + (modeClass || 'is-narrow') + ' is-entering';
+      const step = activeSession?.steps[activeSession.currentIndex];
+      const round = step?.subroundIndex ?? step?.part;
+      const previous = stage.dataset.round;
+      if (round != null) stage.dataset.round = String(round);
+      stage.className = 'ngr-stage ' + (modeClass || 'is-narrow');
+      stage.inert = false;
       renderFn(stage);
-      requestAnimationFrame(() => {
-        if (seq !== transitionSeq) return;
-        requestAnimationFrame(() => { stage.classList.remove('is-entering'); });
+      if (seq !== transitionSeq || isReducedMotion() || !stage.animate) return;
+      const changedRound = round != null && previous != null && previous !== String(round);
+      const hasBoard = !!stage.querySelector('.ngr-board-panel, #v105BoardMount');
+      if (!changedRound) {
+        stage.animate([{ opacity: .45, transform: hasBoard ? 'none' : 'translateX(14px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 175, easing: 'ease-out' });
+        return;
+      }
+      // The HUD and action dock stay put. The prompt leads and the choices follow.
+      const layers = Array.from(stage.children).flatMap(node => {
+        if (node.children.length < 2) return [node];
+        return Array.from(node.children).flatMap(child =>
+          child.matches('.v103-option-grid, .ngr-option-grid, .ngr-options, .v103-options')
+            ? Array.from(child.children) : [child]);
+      }).filter(node => !node.hidden && !node.matches('#ngrPeekSlot, #v105AudioNote, .ngr-answer-zone')).slice(0, 9);
+      layers.forEach((layer, index) => {
+        const staysPut = hasBoard && !!(layer.matches('.ngr-board-panel, #v105BoardMount') || layer.querySelector('.ngr-board-panel, #v105BoardMount'));
+        layer.animate([
+          { opacity: 0, transform: staysPut ? 'none' : 'translateX(' + Math.min(86, 20 + index * 15) + 'px)' },
+          { opacity: 1, transform: 'none' }
+        ], { delay: index * 33, duration: 270, easing: 'cubic-bezier(.2,.78,.22,1)', fill: 'backwards' });
       });
     };
 
     if (isReducedMotion() || !stage.firstChild) mount();
     else {
+      stage.inert = true;
       stage.classList.add('is-exiting');
-      setTimeout(mount, 95);
+      setTimeout(mount, 85);
     }
   }
 
@@ -2899,30 +2922,13 @@
     const night = count >= 10;
     const still = isReducedMotion();
     const hidden = global.NGLearningEngineV103.getPrefs().hideKoro;
-    const lanterns = [24,78,142,358,422,476].map((x,i) => {
-      const y = [25,42,56,56,42,25][i];
-      return `<g transform="translate(${x} ${y})"><g class="f30-lamp" style="animation-delay:-${i*.46}s">
-        <path stroke="#512d52" stroke-width="3" d="M0 0v35"/><rect x="-10" y="4" width="20" height="24" rx="9" fill="#ff7654"/>
-        <rect x="-6" y="5" width="12" height="22" rx="6" fill="#ffd27b"/><path stroke="#492e50" stroke-width="4" d="M-6 4h12M-6 28h12"/>
-        <path stroke="#ffb058" stroke-width="3" d="M0 32v6"/></g></g>`;
+    const sparks = Array.from({ length: night ? 12 : 6 }, (_, i) => {
+      const angle = i / (night ? 12 : 6) * 2 * Math.PI;
+      const x = Math.cos(angle), y = Math.sin(angle);
+      return `<i aria-hidden="true" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--delay:${240 + i * 22}ms"></i>`;
     }).join('');
-    const fireworks = [[92,106,1],[412,96,.85],[325,36,.55]].map(([x,y,size],i) =>
-      `<g transform="translate(${x} ${y}) scale(${size})"><g class="f30-fire" style="animation-delay:${.15+i*.32}s">
-        ${Array.from({length:16},(_,j)=>`<path transform="rotate(${j*22.5})" d="M0 12v14m0 7v3" stroke="${j%2?'#ffe196':'#ff9d9b'}" stroke-width="3" stroke-linecap="round"/>`).join('')}</g></g>`).join('');
     return `<div class="f30-scene ${night?'night':'day'} ${still?'still':''} ${result?'result':''}">
-      <svg aria-hidden="true" viewBox="0 0 500 224" preserveAspectRatio="none" class="f30-view">
-        <circle cx="249" cy="124" r="90" fill="${night?'#ffe7ac':'#fff5cf'}"/>
-        <path fill="${night?'#5358a1':'#91bfce'}" d="M0 128Q65 97 123 140L207 97 315 129Q423 94 500 130V224H0Z"/>
-        <path fill="${night?'#293771':'#66ac99'}" d="M0 150Q53 125 155 168T390 159Q456 137 500 147V224H0Z"/>
-        <path fill="${night?'#1d2858':'#aed68c'}" d="M0 195Q254 163 500 195V224H0Z"/>
-        ${night ? `<path fill="none" stroke="#151f49" stroke-width="3" d="M0 16Q250 118 500 16"/>${fireworks}${lanterns}` :
-          '<path stroke="#fff" opacity=".83" stroke-width="8" stroke-linecap="round" d="M33 51h72m-23 15h37m260-28h65m-38 15h57"/>'}
-        <ellipse cx="250" cy="197" rx="90" ry="12" fill="${night?'#101d47':'#82ba77'}"/>
-        <ellipse cx="250" cy="191" rx="80" ry="10" fill="${night?'#fcbd58':'#f6dfac'}"/>
-      </svg>
-      <img alt="" class="f30-left" src="./assets/clean26/scenes/${night?'pagoda':'sakura'}.svg">
-      <img alt="" class="f30-right" src="./assets/clean26/scenes/${night?'home':'bridge'}.svg">
-      ${Array.from({length:night?24:12},(_,i)=>`<i aria-hidden="true" style="left:${(i*37+5)%99}%;top:${(i*23+8)%77}%;animation-delay:-${i*.29}s"></i>`).join('')}
+      <div class="f341-halo" aria-hidden="true"></div>${sparks}
       ${hidden ? '<span class="f30-star">★</span>' : `<button type="button" id="${result?'c27PetStage':'f30Pet'}" class="f30-pet" aria-label="Rayakan bersama temanmu">
         <span id="${result?'ngrSumKoro':'ngrMsKoro'}"></span></button>`}
     </div>`;
@@ -2930,10 +2936,24 @@
 
   function bounceFestival(el, big) {
     if (!el || isReducedMotion() || !el.animate) return;
-    const moves = big
-      ? ['none','scale(1.12,.82)','translateY(-24%) rotate(-15deg)','translateY(-32%) rotate(160deg)','translateY(-18%) rotate(355deg)','scale(1.13,.84)','translateY(-10%) rotate(7deg)','none']
-      : ['none','scale(1.08,.9)','translateY(-20%) rotate(-9deg)','scale(1.06,.94)','translateY(-10%) rotate(8deg)','none'];
-    el.animate(moves.map(transform=>({transform})),{duration:big?1060:740,easing:'ease-in-out'});
+    const scene = el.closest('.f30-scene');
+    const duration = big ? 960 : 680;
+    const move = (node, poses, timing = {}) => {
+      if (!node?.animate) return;
+      node.getAnimations().filter(animation => animation.id === 'festival341').forEach(animation => animation.cancel());
+      const animation = node.animate(poses.map(transform => ({ transform })), {
+        duration, easing: 'ease-in-out', ...timing
+      });
+      animation.id = 'festival341';
+    };
+    move(el, big
+      ? ['none','scale(1.09,.87)','translateY(-27%) rotate(-12deg)','scale(1.07,.91)','translateY(-20%) rotate(10deg)','none']
+      : ['none','scale(1.08,.9)','translateY(-18%) rotate(-6deg)','scale(1.05,.94)','none']);
+    if (scene) global.KoroMotion?.trigger(el.firstElementChild, big ? 'victory' : 'wave', .78);
+    scene?.classList.remove('is-playing');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => scene?.isConnected && scene.classList.add('is-playing'));
+    });
   }
 
   function renderMilestoneInterlude(st, onContinue) {
@@ -2952,12 +2972,13 @@
         ${festivalScene(st)}
         <div class="f30-label" lang="ja">${st >= 10 ? 'すばらしい！' : 'よくできた！'}</div>
         <h1><b>${st}×</b> benar beruntun</h1>
-        <p>${st >= 10 ? 'Festival dimulai! Pertahankan fokusmu.' : 'Lima jawaban tepat pada percobaan pertama.'}</p>
+        <p>${st >= 10 ? 'Ritmemu makin mantap. Yuk lanjut!' : 'Lima jawaban tepat pada percobaan pertama.'}</p>
       </div>`;
       playSfx(st >= 10 ? 'festival' : 'blossom');
       const pet = stage.querySelector('#f30Pet');
+      if (!pet) stage.querySelector('.f30-scene').classList.add('is-playing');
       if (pet) {
-        mountKoro(pet.firstElementChild, st >= 10 ? 'victory' : 'happy_jump');
+        mountKoro(pet.firstElementChild);
         bounceFestival(pet, st >= 10);
         pet.onclick = () => { playSfx('pet_happy'); bounceFestival(pet, st >= 10); };
       }
@@ -3550,7 +3571,7 @@
         const isRepeatErr = currentStepState.wrongAttempts >= 2;
         showFeedback({
           kind: 'bad',
-          title: 'Belum tepat',
+          title: variant === 'sound' ? 'Dengarkan lagi' : variant === 'similar' ? 'Cek bentuknya' : 'Belum tepat',
           detail: isRepeatErr ? (variant === 'similar' ? 'Perhatikan tips pembeda di atas ya!' : pickLine(KORO_LINES.wrong)) : 'Pilih opsi lain lalu tekan Periksa.',
           primaryLabel: 'Coba Lagi',
           onPrimary: renderCheckButton,
@@ -3886,11 +3907,11 @@
             E.recordStepResult(activeSession, step, { correct: false, firstAttempt: true });
             refreshTopBar();
           }
-          const cue = res.cue || 'Belum sesuai, coba periksa kembali goresannya.';
-          setMsg(cue, true);
+          const cue = isStrict && !['empty', 'short'].includes(res.reason) ? 'Coba tulis lagi dari ingatan.' : (res.cue || 'Periksa kembali bentuk dan arah goresan.');
+          setMsg('', false);
           showFeedback({
             kind: 'bad',
-            title: 'Coba rapikan sedikit lagi',
+            title: res.reason === 'empty' ? 'Mulai menulis' : res.reason === 'count' ? 'Cek jumlah goresan' : 'Coba bentuknya lagi',
             detail: cue,
             primaryLabel: 'Coba lagi',
             onPrimary: () => {
