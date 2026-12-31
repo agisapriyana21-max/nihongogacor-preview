@@ -2858,3 +2858,517 @@ html[data-theme="dark"] .c39-recall-pill{
   border-color:rgba(245,158,11,0.38);
 }
 
+/* ==========================================================================
+   BUILD 40.0 — PREMIUM WRITING STUDIO DESK + TIERED 5x / 10x STREAK SPECTACLE
+   ========================================================================== */
+
+/* 1. Writing Studio Reference Plaque & Tactile Calligraphy Board */
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-stage {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  max-width: 520px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 6px 0 12px !important;
+}
+
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-copy {
+  background: var(--surface) !important;
+  border: 1.5px solid var(--line) !important;
+  border-top: 1.5px solid var(--line) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+  border-radius: 24px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 3px 0 var(--line), 0 10px 26px rgba(15, 23, 42, 0.045) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 390px !important;
+}
+html[data-theme="dark"] #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.24) !important;
+}
+
+.c40-write-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+.c40-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.c40-stroke-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.c40-stroke-count.is-done {
+  color: #166534;
+  background: #DCFCE7;
+  border-color: #86EFAC;
+}
+html[data-theme="dark"] .c40-stroke-count.is-done {
+  color: #86EFAC;
+  background: rgba(22, 163, 74, 0.2);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-glyph {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 10px 20px !important;
+  min-width: 132px;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-glyph.is-recall-only {
+  padding: 8px 18px !important;
+  min-width: 82px;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-glyph .reading {
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-copy .ngr-prompt {
+  font-size: clamp(20px, 2.5vw, 24px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-write-copy .ngr-sub {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  color: var(--muted) !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-stroke-dots {
+  gap: 7px !important;
+  margin-top: 2px !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-stroke-dot {
+  height: 7px !important;
+  border-radius: 999px !important;
+}
+
+/* Tactile Calligraphy Board Frame with subtle 「 」 corner registration */
+#ngV103WorkshopOverlay .ngr-stage .ngr-board-panel {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-board,
+#ngV103WorkshopOverlay .ngr-stage .ink33 {
+  position: relative;
+  border-radius: 26px !important;
+  border: 2px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 5px 0 var(--line), 0 16px 34px rgba(15, 23, 42, 0.065) !important;
+}
+html[data-theme="dark"] #ngV103WorkshopOverlay .ngr-stage .ngr-board,
+html[data-theme="dark"] #ngV103WorkshopOverlay .ngr-stage .ink33 {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.36), 0 16px 34px rgba(0, 0, 0, 0.28) !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-board::before,
+#ngV103WorkshopOverlay .ngr-stage .ngr-board::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border-color: var(--accent);
+  opacity: 0.28;
+  z-index: 2;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-board::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2.5px solid var(--accent);
+  border-left: 2.5px solid var(--accent);
+  border-top-left-radius: 7px;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-board::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2.5px solid var(--accent);
+  border-right: 2.5px solid var(--accent);
+  border-bottom-right-radius: 7px;
+}
+
+/* Cohesive Docked Toolbar Pill Bar */
+#ngV103WorkshopOverlay .ngr-stage .ngr-tools {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 6px !important;
+  border-radius: 18px !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--line) !important;
+  box-shadow: 0 2px 0 var(--line) !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-tools .ngr-mini-btn {
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink-soft) !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-tools .ngr-mini-btn:not(:disabled):active {
+  transform: scale(0.95) !important;
+}
+#ngV103WorkshopOverlay .ngr-stage .ngr-tools .ngr-mini-btn:disabled {
+  opacity: 0.34 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #ngV103WorkshopOverlay .ngr-stage .ngr-tools .ngr-mini-btn:not(:disabled):hover {
+    background: var(--bg) !important;
+    color: var(--accent) !important;
+  }
+}
+
+/* Quiet Pill Help Trigger */
+#ngV103WorkshopOverlay .ngf-help-details {
+  margin-top: 0 !important;
+  opacity: 1 !important;
+}
+#ngV103WorkshopOverlay .ngf-help-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+#ngV103WorkshopOverlay .ngf-help-summary::-webkit-details-marker { display: none; }
+#ngV103WorkshopOverlay .ngf-help-summary:active { transform: scale(0.97); }
+
+/* Balanced Landscape Tablet & Desktop Writing Studio */
+@media (min-width: 860px) and (orientation: landscape) {
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-stage {
+    display: grid !important;
+    grid-template-columns: 296px minmax(0, 1fr) !important;
+    align-items: center !important;
+    max-width: 816px !important;
+    gap: 36px !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy {
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 24px 22px !important;
+    max-width: none !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy :is(.ngr-prompt, .ngr-sub) {
+    text-align: left !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-glyph {
+    align-self: flex-start !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-stroke-dots {
+    justify-content: flex-start !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-board-panel {
+    max-width: 430px !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-board:not(.is-composite-board) {
+    width: min(46dvh, 36vw, 372px) !important;
+    height: min(46dvh, 36vw, 372px) !important;
+    max-width: 372px !important;
+    max-height: 372px !important;
+  }
+}
+
+/* Compact Mobile Writing Studio */
+@media (max-width: 600px) {
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-copy {
+    padding: 13px 15px !important;
+    gap: 7px !important;
+    border-radius: 20px !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-write-glyph {
+    padding: 6px 14px !important;
+    border-radius: 14px !important;
+  }
+  #ngV103WorkshopOverlay .ngr-stage .ngr-board-panel .ngr-board:not(.is-composite-board) {
+    width: min(78vw, 38dvh) !important;
+    height: min(78vw, 38dvh) !important;
+  }
+}
+
+/* 2. Tiered 5x Sakura Breeze & 10x Matsuri Gold Fireworks Streak Spectacle */
+.f40-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 850;
+  letter-spacing: 0.01em;
+  margin-bottom: 24px;
+}
+.f40-tier-pill.is-5 {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1.5px solid #BFDBFE;
+}
+.f40-tier-pill.is-10 {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 55%, #FEE2E2 100%);
+  color: #9A3412;
+  border: 1.5px solid #F59E0B;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.24);
+}
+html[data-theme="dark"] .f40-tier-pill.is-5 {
+  background: rgba(37, 99, 235, 0.2);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.38);
+}
+html[data-theme="dark"] .f40-tier-pill.is-10 {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.28) 0%, rgba(220, 38, 38, 0.24) 100%);
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.f30-scene.is-tier-5,
+.f30-scene.is-tier-10 {
+  height: clamp(192px, 31dvh, 246px) !important;
+  position: relative;
+  margin-top: 8px;
+}
+.f30-scene.is-tier-10 {
+  --halo: #FEF08A;
+  --orbit: #D97706;
+  --spark: #F59E0B;
+}
+html[data-theme="dark"] .f30-scene.is-tier-10 {
+  --halo: rgba(217, 119, 6, 0.36);
+  --orbit: #FBBF24;
+  --spark: #FDE047;
+}
+
+.f40-pulse-ring {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(150px, 26dvh, 206px);
+  height: clamp(150px, 26dvh, 206px);
+  border-radius: 999px;
+  border: 2.5px solid var(--orbit);
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.f30-scene.is-playing .f40-pulse-ring {
+  animation: f40PulseOut 780ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+@keyframes f40PulseOut {
+  0% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.76); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.36); }
+}
+
+.f40-rays {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(230px, 42dvh, 330px);
+  height: clamp(230px, 42dvh, 330px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(251, 191, 36, 0.28) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 24%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 24%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+.f30-scene.is-tier-10:not(.still) .f40-rays {
+  animation: f40RaySpin 18s linear infinite;
+}
+@keyframes f40RaySpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.f40-lantern {
+  position: absolute;
+  top: 2%;
+  width: clamp(34px, 4.6vw, 44px);
+  height: auto;
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(220, 38, 38, 0.22));
+}
+.f40-lantern.is-left { left: calc(50% - clamp(136px, 21vw, 174px)); }
+.f40-lantern.is-right { right: calc(50% - clamp(136px, 21vw, 174px)); }
+.f30-scene:not(.still) .f40-lantern.is-left {
+  animation: f40LanternSway 2.9s ease-in-out infinite;
+}
+.f30-scene:not(.still) .f40-lantern.is-right {
+  animation: f40LanternSway 3.3s ease-in-out infinite reverse;
+}
+@keyframes f40LanternSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+#ngV103WorkshopOverlay .f30-pet svg.f40-crown,
+.f40-crown {
+  position: absolute !important;
+  top: -10px !important;
+  left: 50% !important;
+  width: 50px !important;
+  height: 32px !important;
+  transform: translateX(-50%) !important;
+  filter: drop-shadow(0 3px 6px rgba(180, 83, 9, 0.35));
+  pointer-events: none;
+  z-index: 5;
+}
+.f30-scene:not(.still) .f40-crown {
+  animation: f40CrownFloat 2.1s ease-in-out infinite;
+}
+@keyframes f40CrownFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-4deg); }
+  50% { transform: translateX(-50%) translateY(-5px) rotate(4deg); }
+}
+
+.f40-speech {
+  position: absolute;
+  top: 2px;
+  left: calc(50% + 76px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1.5px solid var(--accent-border);
+  font-size: 12.5px;
+  font-weight: 850;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  z-index: 6;
+  pointer-events: none;
+}
+.f30-scene.is-tier-10 .f40-speech {
+  top: auto;
+  bottom: 16px;
+  left: calc(50% + 92px);
+  color: #9A3412;
+  border-color: #F59E0B;
+  background: #FFFBEB;
+}
+html[data-theme="dark"] .f30-scene.is-tier-10 .f40-speech {
+  color: #FDE68A;
+  background: #451A03;
+  border-color: #F59E0B;
+}
+@media (max-width: 560px) {
+  .f40-speech,
+  .f30-scene.is-tier-10 .f40-speech {
+    left: 50%;
+    top: auto;
+    bottom: -10px;
+    transform: translateX(-50%);
+  }
+}
+
+.f30-scene i.f40-petal {
+  width: 14px !important;
+  height: 10px !important;
+  background: #F472B6 !important;
+  clip-path: none !important;
+  border-radius: 100% 0 100% 0 !important;
+}
+.f30-scene i.f40-ribbon {
+  width: 8px !important;
+  height: 20px !important;
+  clip-path: none !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, #F59E0B 0%, #DC2626 100%) !important;
+}
+.f30-scene.is-playing i.f40-petal,
+.f30-scene.is-playing i.f40-ribbon,
+.f30-scene.is-playing i.f40-spark {
+  opacity: 0.92 !important;
+}
+
+.f30-combo.is-tier-10 b {
+  background: linear-gradient(135deg, #92400E 0%, #D97706 48%, #B91C1C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 3px 10px rgba(217, 119, 6, 0.28));
+}
+html[data-theme="dark"] .f30-combo.is-tier-10 b {
+  background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 55%, #F97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .f30-combo:not(.still) b {
+    animation: f40Slam 420ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
+  }
+}
+@keyframes f40Slam {
+  0% { opacity: 0; transform: scale(1.28) translateY(-6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f40-rays, .f40-lantern, .f40-crown, .f40-pulse-ring {
+    animation: none !important;
+  }
+}
+
+

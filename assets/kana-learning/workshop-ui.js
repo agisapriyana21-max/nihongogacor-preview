@@ -733,40 +733,73 @@
       if (body) body.scrollTop = 0;
       const step = activeSession?.steps[activeSession.currentIndex];
       const round = step?.subroundIndex ?? step?.part;
-      const previous = stage.dataset.round;
       if (round != null) stage.dataset.round = String(round);
       stage.className = 'ngr-stage ' + (modeClass || 'is-narrow');
       stage.inert = false;
       renderFn(stage);
-      if (seq !== transitionSeq || isReducedMotion() || !stage.animate) return;
-      const changedRound = round != null && previous != null && previous !== String(round);
-      const hasBoard = !!stage.querySelector('.ngr-board-panel, #v105BoardMount');
-      if (!changedRound) {
-        stage.animate([{ opacity: .45, transform: hasBoard ? 'none' : 'translateX(14px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 175, easing: 'ease-out' });
+      if (seq !== transitionSeq || !stage.animate) return;
+      if (isReducedMotion()) {
+        stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: 'ease-out' });
         return;
       }
-      // The HUD and action dock stay put. The prompt leads and the choices follow.
-      const layers = Array.from(stage.children).flatMap(node => {
-        if (node.children.length < 2) return [node];
-        return Array.from(node.children).flatMap(child =>
-          child.matches('.v103-option-grid, .ngr-option-grid, .ngr-options, .v103-options')
-            ? Array.from(child.children) : [child]);
-      }).filter(node => !node.hidden && !node.matches('#ngrPeekSlot, #v105AudioNote, .ngr-answer-zone')).slice(0, 9);
-      layers.forEach((layer, index) => {
-        const staysPut = hasBoard && !!(layer.matches('.ngr-board-panel, #v105BoardMount') || layer.querySelector('.ngr-board-panel, #v105BoardMount'));
-        layer.animate([
-          { opacity: 0, transform: staysPut ? 'none' : 'translateX(' + Math.min(86, 20 + index * 15) + 'px)' },
-          { opacity: 1, transform: 'none' }
-        ], { delay: index * 33, duration: 270, easing: 'cubic-bezier(.2,.78,.22,1)', fill: 'backwards' });
-      });
+
+      // Build 40.0: Smooth GPU layered parallax on EVERY step (including writing studio!)
+      const writeStage = stage.querySelector('.ngr-write-stage');
+      let layers;
+      if (writeStage) {
+        const copy = writeStage.querySelector('.ngr-write-copy');
+        const panel = writeStage.querySelector('.ngr-board-panel');
+        const board = panel && (panel.querySelector('.ngr-board, .ink33') || panel);
+        const tools = panel && panel.querySelector('.ngr-tools');
+        layers = [copy, board, tools].filter(Boolean);
+      } else {
+        layers = Array.from(stage.children).flatMap(node => {
+          if (node.children.length < 2) return [node];
+          return Array.from(node.children).flatMap(child =>
+            child.matches('.v103-option-grid, .ngr-option-grid, .ngr-options, .v103-options, .answers33')
+              ? Array.from(child.children) : [child]);
+        }).filter(node => !node.hidden && !node.matches('#ngrPeekSlot, #v105AudioNote, .ngr-answer-zone')).slice(0, 8);
+      }
+
+      const easeParallax = 'cubic-bezier(0.23, 1, 0.32, 1)';
+      if (layers.length) {
+        layers.forEach((layer, index) => {
+          const offsetX = writeStage
+            ? [20, 44, 60][Math.min(index, 2)]
+            : Math.min(68, 20 + index * 14);
+          const startScale = index === 1 ? 0.978 : 1;
+          layer.animate([
+            { opacity: 0, transform: `translate3d(${offsetX}px, 0, 0) scale(${startScale})` },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+          ], {
+            delay: index * 34,
+            duration: writeStage ? 280 : 265,
+            easing: easeParallax,
+            fill: 'backwards'
+          });
+        });
+      } else {
+        stage.animate([
+          { opacity: 0, transform: 'translate3d(24px, 0, 0) scale(0.985)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+        ], { duration: 240, easing: easeParallax });
+      }
     };
 
     if (isReducedMotion() || !stage.firstChild) mount();
     else {
       stage.inert = true;
       stage.classList.add('is-exiting');
-      setTimeout(mount, 85);
+      if (stage.animate) {
+        stage.animate([
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          { opacity: 0, transform: 'translate3d(-24px, 0, 0) scale(0.988)' }
+        ], { duration: 125, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+      }
+      setTimeout(() => {
+        stage.getAnimations().forEach(a => a.cancel());
+        mount();
+      }, 125);
     }
   }
 
@@ -2943,14 +2976,41 @@
     const night = count >= 10;
     const still = isReducedMotion();
     const hidden = global.NGLearningEngineV103.getPrefs().hideKoro;
-    const sparks = Array.from({ length: night ? 12 : 6 }, (_, i) => {
-      const angle = i / (night ? 12 : 6) * 2 * Math.PI;
-      const x = Math.cos(angle), y = Math.sin(angle);
-      return `<i aria-hidden="true" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--delay:${240 + i * 22}ms"></i>`;
+    const particleCount = night ? 18 : 10;
+    const sparks = Array.from({ length: particleCount }, (_, i) => {
+      const ring = night && i % 3 === 0 ? 1.24 : (night ? 0.96 : 1);
+      const angle = i / particleCount * 2 * Math.PI;
+      const x = Math.cos(angle) * ring, y = Math.sin(angle) * ring;
+      const cls = night
+        ? (i % 3 === 0 ? 'f40-ribbon' : 'f40-spark')
+        : (i % 2 === 0 ? 'f40-petal' : 'f40-spark');
+      return `<i aria-hidden="true" class="${cls}" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--rot:${(i * 47) % 360}deg;--delay:${160 + i * 24}ms"></i>`;
     }).join('');
-    return `<div class="f30-scene ${night?'night':'day'} ${still?'still':''} ${result?'result':''}">
-      <div class="f341-halo" aria-hidden="true"></div>${sparks}
+    const lanternSvg = (side) => `
+      <svg class="f40-lantern is-${side}" viewBox="0 0 42 74" fill="none" aria-hidden="true">
+        <line x1="21" y1="0" x2="21" y2="12" stroke="#92400E" stroke-width="2.4"/>
+        <rect x="12" y="11" width="18" height="6" rx="2.5" fill="#78350F"/>
+        <ellipse cx="21" cy="36" rx="16" ry="20" fill="${side === 'left' ? '#DC2626' : '#EA580C'}" stroke="#991B1B" stroke-width="1.8"/>
+        <path d="M9 28H33M7 36H35M9 44H33" stroke="#FDE68A" stroke-opacity=".75" stroke-width="1.6"/>
+        <ellipse cx="21" cy="36" rx="8" ry="15" fill="#FDE047" opacity=".32"/>
+        <rect x="12" y="54" width="18" height="5" rx="2" fill="#78350F"/>
+        <path d="M18 59L16 71M21 59V73M24 59L26 71" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    const crownSvg = `<svg class="f40-crown" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+      <path d="M6 29L3 10L17 19L28 4L39 19L53 10L50 29Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="28" cy="19" r="3.4" fill="#DC2626"/>
+      <circle cx="15" cy="23" r="2.2" fill="#FEF3C7"/>
+      <circle cx="41" cy="23" r="2.2" fill="#FEF3C7"/>
+    </svg>`;
+    return `<div class="f30-scene ${night?'night is-tier-10':'day is-tier-5'} ${still?'still':''} ${result?'result':''}">
+      ${night ? '<div class="f40-rays" aria-hidden="true"></div>' : ''}
+      <div class="f341-halo" aria-hidden="true"></div>
+      <div class="f40-pulse-ring" aria-hidden="true"></div>
+      ${night ? lanternSvg('left') + lanternSvg('right') : ''}
+      ${!result ? `<span class="f40-speech" id="f40Speech">${night ? 'Gacor 10×!! 🔥' : 'Mantap! Ketuk aku ✨'}</span>` : ''}
+      ${sparks}
       ${hidden ? '<span class="f30-star">★</span>' : `<button type="button" id="${result?'c27PetStage':'f30Pet'}" class="f30-pet" aria-label="Rayakan bersama temanmu">
+        ${night && !result ? crownSvg : ''}
         <span id="${result?'ngrSumKoro':'ngrMsKoro'}"></span></button>`}
     </div>`;
   }
@@ -2958,29 +3018,59 @@
   function bounceFestival(el, big) {
     if (!el || isReducedMotion() || !el.animate) return;
     const scene = el.closest('.f30-scene');
-    const duration = big ? 960 : 680;
+    const duration = big ? 980 : 700;
     const move = (node, poses, timing = {}) => {
       if (!node?.animate) return;
       node.getAnimations().filter(animation => animation.id === 'festival341').forEach(animation => animation.cancel());
       const animation = node.animate(poses.map(transform => ({ transform })), {
-        duration, easing: 'ease-in-out', ...timing
+        duration, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', ...timing
       });
       animation.id = 'festival341';
     };
     move(el, big
-      ? ['none','scale(1.09,.87)','translateY(-27%) rotate(-12deg)','scale(1.07,.91)','translateY(-20%) rotate(10deg)','none']
-      : ['none','scale(1.08,.9)','translateY(-18%) rotate(-6deg)','scale(1.05,.94)','none']);
-    if (scene) global.KoroMotion?.trigger(el.firstElementChild, big ? 'victory' : 'wave', .78);
+      ? ['none','scale(1.1,.85)','translateY(-30%) rotate(-14deg) scale(1.08)','scale(1.08,.9) translateY(-8%)','translateY(-22%) rotate(12deg) scale(1.05)','scale(1.04,.95)','none']
+      : ['none','scale(1.09,.89)','translateY(-20%) rotate(-7deg) scale(1.04)','scale(1.05,.94) translateY(-4%)','translateY(-10%) rotate(5deg)','none']);
+    const petSpan = el.querySelector('#ngrMsKoro, #ngrSumKoro') || el.firstElementChild;
+    if (scene) global.KoroMotion?.trigger(petSpan, big ? 'victory' : 'happy_jump', big ? 1.15 : 1.0);
     scene?.classList.remove('is-playing');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => scene?.isConnected && scene.classList.add('is-playing'));
     });
   }
 
+  function fireStreakConfetti(big) {
+    if (isReducedMotion() || typeof global.confetti !== 'function') return;
+    try {
+      if (!big) {
+        global.confetti({
+          particleCount: 28,
+          spread: 72,
+          startVelocity: 32,
+          origin: { x: 0.5, y: 0.56 },
+          colors: ['#2563EB', '#60A5FA', '#F472B6', '#F59E0B']
+        });
+        return;
+      }
+      const colors = ['#F59E0B', '#FBBF24', '#EF4444', '#2563EB', '#F472B6'];
+      global.confetti({ particleCount: 38, angle: 60, spread: 64, startVelocity: 42, origin: { x: 0.08, y: 0.65 }, colors });
+      global.confetti({ particleCount: 38, angle: 120, spread: 64, startVelocity: 42, origin: { x: 0.92, y: 0.65 }, colors });
+      setTimeout(() => {
+        if (typeof global.confetti !== 'function') return;
+        global.confetti({ particleCount: 28, angle: 68, spread: 70, startVelocity: 36, origin: { x: 0.16, y: 0.58 }, colors });
+        global.confetti({ particleCount: 28, angle: 112, spread: 70, startVelocity: 36, origin: { x: 0.84, y: 0.58 }, colors });
+      }, 260);
+    } catch (_) {}
+  }
+
   function renderMilestoneInterlude(st, onContinue) {
     cleanupStepResources();
     const session = activeSession;
+    const big = st >= 10;
     let fired = false;
+    let cheerIdx = 0;
+    const cheers = big
+      ? ['Yatta!! 🔥', 'Sugoi 10×! ✦', 'Matsuri mode! 🎉', 'Tak terhentikan! ★']
+      : ['Mantap! ✨', 'Yoshi! 🌸', 'Keren banget! ✦', 'Gas terus!'];
     const proceed = () => {
       if (fired || activeSession !== session) return;
       fired = true;
@@ -2989,19 +3079,32 @@
     };
     transitionStage(stage => {
       refreshTopBar();
-      stage.innerHTML = `<div class="f30-combo">
+      stage.innerHTML = `<div class="f30-combo ${big ? 'is-tier-10' : 'is-tier-5'}">
+        <span class="f40-tier-pill ${big ? 'is-10' : 'is-5'}">${big ? '★ Rekor Kombo 10× · Tak Terhentikan' : '✦ Kombo 5× · Percobaan Pertama'}</span>
         ${festivalScene(st)}
-        <div class="f30-label" lang="ja">${st >= 10 ? 'すばらしい！' : 'よくできた！'}</div>
+        <div class="f30-label" lang="ja">${big ? 'すばらしい！！' : 'よくできた！'}</div>
         <h1><b>${st}×</b> benar beruntun</h1>
-        <p>${st >= 10 ? 'Ritmemu makin mantap. Yuk lanjut!' : 'Lima jawaban tepat pada percobaan pertama.'}</p>
+        <p>${big ? 'Festival semangat! Lanjutkan laju belajarmu.' : 'Lima jawaban tepat di percobaan pertama.'}</p>
       </div>`;
-      playSfx(st >= 10 ? 'festival' : 'blossom');
+      playSfx(big ? 'festival' : 'blossom');
+      fireStreakConfetti(big);
       const pet = stage.querySelector('#f30Pet');
+      const koroSlot = stage.querySelector('#ngrMsKoro');
+      const speech = stage.querySelector('#f40Speech');
       if (!pet) stage.querySelector('.f30-scene').classList.add('is-playing');
-      if (pet) {
-        mountKoro(pet.firstElementChild);
-        bounceFestival(pet, st >= 10);
-        pet.onclick = () => { playSfx('pet_happy'); bounceFestival(pet, st >= 10); };
+      if (pet && koroSlot) {
+        mountKoro(koroSlot);
+        bounceFestival(pet, big);
+        pet.onclick = () => {
+          playSfx('pet_happy');
+          bounceFestival(pet, big);
+          if (speech) speech.textContent = cheers[cheerIdx++ % cheers.length];
+          if (!isReducedMotion() && typeof global.confetti === 'function') {
+            try {
+              global.confetti({ particleCount: big ? 18 : 12, spread: 58, startVelocity: 26, origin: { x: 0.5, y: 0.45 }, colors: big ? ['#F59E0B', '#EF4444', '#2563EB'] : ['#2563EB', '#F472B6', '#F59E0B'] });
+            } catch (_) {}
+          }
+        };
       }
       setActionDock('Lanjut belajar', proceed);
       bindKeyHandler(e => {
@@ -3079,7 +3182,7 @@
     const vb=glyph.viewBox || [0,0,glyph.cells===2?1800:1000,1000];
     const w=vb[2],h=vb[3], strokes=[];
     stage.innerHTML=`<section class="ngr-write-stage"><div class="ngr-write-copy">
-      <div class="c39-meta-row"><strong class="label33">TULIS MANDIRI</strong>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div><h2 class="ngr-prompt">Tulis bunyi ini</h2>
+      <div class="c39-meta-row"><span class="c40-mode-pill">Tulis mandiri</span>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div><h2 class="ngr-prompt">Tulis bunyi ini</h2>
       <div class="big33">${esc(q.prompt)}</div><p class="ngr-sub">Periksa bentuk dan urutan sebelum mengunci.</p></div>
       <div class="ngr-board-panel"><svg aria-label="Papan tulis" class="ink33" viewBox="${vb.join(' ')}">
         <path d="M0 ${h/2}H${w} M${w/2} 0V${h}" stroke="currentColor" opacity=".18" stroke-width="4" stroke-dasharray="14 12"/>
@@ -3924,7 +4027,10 @@
     stage.innerHTML = `
       <div class="ngr-write-stage">
         <div class="ngr-write-copy">
-          <strong class="label33">${isGuided?'LATIHAN GORESAN':'TULIS MANDIRI'}</strong>
+          <div class="c40-write-head">
+            <span class="c40-mode-pill">${isGuided ? 'Latihan goresan' : 'Tulis mandiri'}</span>
+            <span class="c40-stroke-count" id="c40StrokeCount">1 / ${total} goresan</span>
+          </div>
           <div class="ngr-write-glyph ${isGuided ? '' : 'is-recall-only'}">
             ${isGuided ? renderGlyphMarkup(it.ch, '') : ''}
             <span class="reading" ${step.dictation35 && !isMuted() ? 'hidden' : ''}>${esc(it.rom)}</span>
@@ -3949,7 +4055,7 @@
           <div class="ngr-write-msg" id="v103WriteMsg" role="status" aria-live="polite"></div>
           ${(allowSkip || allowKb) ? `
             <details class="ngf-help-details">
-              <summary class="ngf-help-summary">Bantuan latihan</summary>
+              <summary class="ngf-help-summary">Butuh bantuan?</summary>
               <div class="ngf-help-body">
                 <div class="ngf-help-actions">
                   ${allowSkip ? `<button type="button" class="ngr-link-btn" id="ngrSkipWrite">Lewati soal ini</button>` : ''}
@@ -3975,6 +4081,7 @@
     };
 
     const dotsEl = stage.querySelector('#ngrStrokeDots');
+    const countEl = stage.querySelector('#c40StrokeCount');
     const msgEl = stage.querySelector('#v103WriteMsg');
     const subEl = stage.querySelector('#v103WriteSub');
     const mountEl = stage.querySelector('#v105BoardMount');
@@ -3989,6 +4096,12 @@
         dotsEl.innerHTML = Array.from({ length: total }, (_, i) =>
           `<span class="ngr-stroke-dot ${done || i < count ? 'is-done' : (i === count ? 'is-active' : '')}"></span>`
         ).join('');
+      }
+      if (countEl) {
+        countEl.textContent = done
+          ? `${total} / ${total} selesai`
+          : `${Math.min(total, count + 1)} / ${total} goresan`;
+        countEl.classList.toggle('is-done', !!done);
       }
       if (undoBtn) undoBtn.disabled = count === 0 || currentStepState.resolved;
       if (clearBtn) clearBtn.disabled = count === 0 || currentStepState.resolved;
@@ -4912,6 +5025,14 @@
     startAdaptiveReview: (sc) => startSession(global.NGLearningEngineV103.buildAdaptiveReviewSession(sc || 'hiragana')),
     startLookalikes: (sc) => startSession(global.NGLearningEngineV103.buildLookalikeSession(sc || 'hiragana')),
     startUnitReview: (sc, chId) => { const s = global.NGLearningEngineV103.buildUnitReviewSession(sc || 'hiragana', chId); if (s) startSession(s); },
+    previewMilestone: (st) => {
+      const root = ensureRoot();
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('is-session-focus');
+      root.classList.add('is-open');
+      if (!activeSession) activeSession = { script: 'hiragana', rowId: 'a', steps: [], currentIndex: 0, streak: st || 5 };
+      renderMilestoneInterlude(st || 5, () => closeOverlay(false));
+    },
     getActiveSession: () => activeSession
   };
 })(typeof window !== 'undefined' ? window : globalThis);

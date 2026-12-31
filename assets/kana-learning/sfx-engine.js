@@ -310,17 +310,41 @@
         burst(c, { delay: 0.055, freq: 4200, q: 3.4, dur: 0.018, gain: 0.045 });
         break;
 
-      case 'blossom':
+      case 'blossom': {
+        // Build 40.0 — 5x Streak: Warm wooden knock + crisp pentatonic sakura bell cascade
+        burst(c, { freq: 1450, q: 2.0, dur: 0.032, gain: 0.08 });
+        tone(c, { f0: 210, f1: 110, dur: 0.085, gain: 0.14, type: 'triangle', cutoff: 980 });
+        [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((freq, i) => {
+          const d = 0.035 + i * 0.052;
+          burst(c, { delay: d, freq: 3600 + i * 320, q: 3.4, dur: 0.018, gain: 0.045 });
+          tone(c, { delay: d, f0: freq, dur: 0.24 + (i === 4 ? 0.18 : 0), gain: i === 4 ? 0.19 : 0.15, attack: 0.002, type: 'sine', cutoff: 8400 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.14, gain: 0.068, attack: 0.002, type: 'sine', cutoff: 10500 });
+        });
+        break;
+      }
+
       case 'festival': {
-        const big = cue === 'festival';
-        burst(c, { freq: 1320, dur: .12, gain: .12 });
-        tone(c, { f0: 240, f1: 92, dur: .15, gain: .18, cutoff: 780 });
-        const impacts = big ? [.24, .56, .79] : [.24, .51];
-        impacts.forEach((delay, index) => {
-          const strength = index === impacts.length - 1 ? .22 : .14;
-          tone(c, { delay, f0: 175, f1: 72, dur: .17, gain: strength, cutoff: 580 });
-          tone(c, { delay, f0: 930 + index * 390, f1: 890 + index * 370, dur: .29, gain: .12, cutoff: 6500 });
-          burst(c, { delay, freq: 4100 + index * 330, dur: .09, gain: .09 });
+        // Build 40.0 — 10x Streak: Dual Matsuri Taiko + 7-note koto cascade + firework crackle + grand chord
+        tone(c, { f0: 155, f1: 64, dur: 0.18, gain: 0.22, type: 'sine', cutoff: 620 });
+        burst(c, { freq: 920, q: 1.5, dur: 0.045, gain: 0.1 });
+        tone(c, { delay: 0.14, f0: 185, f1: 74, dur: 0.2, gain: 0.22, type: 'sine', cutoff: 700 });
+        burst(c, { delay: 0.14, freq: 1180, q: 1.6, dur: 0.048, gain: 0.095 });
+
+        [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.5].forEach((freq, i) => {
+          const d = 0.05 + i * 0.046;
+          burst(c, { delay: d, freq: 3900 + i * 280, q: 3.2, dur: 0.015, gain: 0.04 });
+          tone(c, { delay: d, f0: freq, dur: 0.22 + (i >= 5 ? 0.14 : 0), gain: 0.155, attack: 0.002, type: 'triangle', cutoff: 7200 });
+          tone(c, { delay: d, f0: freq * 2, dur: 0.13, gain: 0.06, attack: 0.002, type: 'sine', cutoff: 10200 });
+        });
+
+        // Staggered firework crackle shimmers
+        burst(c, { delay: 0.32, freq: 4600, q: 2.2, dur: 0.095, gain: 0.09 });
+        burst(c, { delay: 0.50, freq: 5800, q: 2.4, dur: 0.11, gain: 0.085 });
+
+        // Triumphant sustained chord (C6 + E6 + G6)
+        [1046.5, 1318.5, 1567.98].forEach((freq) => {
+          tone(c, { delay: 0.42, f0: freq, dur: 0.48, gain: 0.14, attack: 0.004, type: 'sine', cutoff: 9400 });
+          tone(c, { delay: 0.42, f0: freq * 0.5, dur: 0.32, gain: 0.05, attack: 0.006, type: 'sine', cutoff: 2600 });
         });
         break;
       }
