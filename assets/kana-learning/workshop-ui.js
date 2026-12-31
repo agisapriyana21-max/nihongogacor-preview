@@ -3079,7 +3079,7 @@
     const vb=glyph.viewBox || [0,0,glyph.cells===2?1800:1000,1000];
     const w=vb[2],h=vb[3], strokes=[];
     stage.innerHTML=`<section class="ngr-write-stage"><div class="ngr-write-copy">
-      <strong class="label33">TULIS MANDIRI</strong><h2 class="ngr-prompt">Tulis bunyi ini</h2>
+      <div class="c39-meta-row"><strong class="label33">TULIS MANDIRI</strong>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div><h2 class="ngr-prompt">Tulis bunyi ini</h2>
       <div class="big33">${esc(q.prompt)}</div><p class="ngr-sub">Periksa bentuk dan urutan sebelum mengunci.</p></div>
       <div class="ngr-board-panel"><svg aria-label="Papan tulis" class="ink33" viewBox="${vb.join(' ')}">
         <path d="M0 ${h/2}H${w} M${w/2} 0V${h}" stroke="currentColor" opacity=".18" stroke-width="4" stroke-dasharray="14 12"/>
@@ -3136,7 +3136,7 @@
       if(q.type==='free_writing')return draw33(stage,q,submit);
       const build=q.type==='word_builder',listen=q.type==='sound_recognition',typed=q.type==='typed_reading';
       const prompt=build?'Susun kata untuk arti ini':listen?'Pilih yang kamu dengar':q.type==='rule'?q.prompt:typed?'Ketik bacaannya dalam romaji':'Apa cara bacanya?';
-      stage.innerHTML=`<section class="task33"><strong class="label33">${esc(s.title)}</strong>
+      stage.innerHTML=`<section class="task33"><div class="c39-meta-row"><strong class="label33">${esc(s.title)}</strong>${q.isCumulativeRecall?'<span class="c39-recall-pill">↻ Campuran Bab Lalu</span>':''}</div>
         <h2>${esc(prompt)}</h2>
         ${build?`<div class="clue33">${wordPicture(q.word)}<b>${esc(q.word.meaning)}</b></div><div class="tiles33" id="slots33"></div><div class="tiles33" id="bank33"></div>`:
         `${listen?`<button id="hear33" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button><p role="status"></p>`:q.type==='rule'?'':`<div class="big33" lang="ja">${esc(q.prompt)}</div>`}

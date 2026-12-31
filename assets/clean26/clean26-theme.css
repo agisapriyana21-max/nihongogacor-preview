@@ -2830,3 +2830,31 @@ html[data-theme=dark] .gold38{--tone:#ffce73}
  .score38 .skill38{min-height:27px}
  .exam33.score38{gap:6px;padding:5px 0}
 }
+
+/* Build 39.0: Subtle cumulative spaced-repetition cue */
+.c39-meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.c39-recall-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.01em;
+  background:#FEF3C7;
+  color:#92400E;
+  border:1px solid #F59E0B55;
+  white-space:nowrap;
+}
+html[data-theme="dark"] .c39-recall-pill{
+  background:rgba(217,119,6,0.18);
+  color:#FCD34D;
+  border-color:rgba(245,158,11,0.38);
+}
+

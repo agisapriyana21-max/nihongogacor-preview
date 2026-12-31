@@ -585,7 +585,7 @@
         <button type="button" class="c26-pop-close" aria-label="Tutup">×</button>
         <div class="c26-pop-content"><div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
         <h3 class="c26-pop-title">${safe(nodeObj.title)}</h3>
-        <div class="c26-pop-sub">${safe(plan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? 'Selesaikan pos sebelumnya untuk membuka pos ini.' : nodeObj.sub)}</div>
+        <div class="c26-pop-sub">${safe(plan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? (nodeObj.raw && nodeObj.raw.prereqLabel ? 'Selesaikan ' + nodeObj.raw.prereqLabel + ' dulu untuk membuka.' : 'Selesaikan pos sebelumnya untuk membuka pos ini.') : nodeObj.sub)}</div>
         ${nodeObj.chips && nodeObj.chips.length ? `<div class="c26-pop-chips">${nodeObj.chips.slice(0, 6).map((c) => `<span class="c26-pop-chip">${safe(c)}</span>`).join('')}</div>` : ''}
         <button type="button" class="c26-pop-cta" data-pop-act="primary" ${(nodeObj.isChest && nodeObj.done) ? 'disabled' : ''}>${safe(ctaLabel)}</button>
         ${secBtn}</div>

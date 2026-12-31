@@ -1271,7 +1271,8 @@
       for (let gi = 0; gi < rawInfo.length; gi++) {
         const gInfo = rawInfo[gi];
         const gPrev = gi > 0 ? rawInfo[gi - 1] : null;
-        const wasLegacyUnlocked = gi === 0 || gInfo.isComplete || gInfo.done > 0 || gi <= highestEarnedIdx || (gPrev && gPrev.isComplete);
+        const gIsGrad = gInfo.row.category === 'graduation';
+        const wasLegacyUnlocked = gi === 0 || gInfo.isComplete || (!gIsGrad && (gInfo.done > 0 || gi <= highestEarnedIdx)) || (gPrev && gPrev.isComplete);
         if (wasLegacyUnlocked) grandfathered[gInfo.row.id] = 1;
       }
       legacyMap[sc] = grandfathered;
@@ -1284,13 +1285,15 @@
       const info = rawInfo[i];
       const prev = i > 0 ? rawInfo[i - 1] : null;
       const isLegacyUnlocked = !!legacySet[info.row.id];
+      const isGradRow = info.row.category === 'graduation';
       const prevReviewPassed = !prev || prev.row.category === 'graduation' || isRowReviewPassed(sc, prev.row.id);
+      const crossesChapter = !!(prev && prev.row.chapterId && info.row.chapterId && prev.row.chapterId !== info.row.chapterId);
+      const prevUnitPassed = !crossesChapter || isUnitReviewPassed(sc, prev.row.chapterId);
       const unlocked = i === 0
         || info.isComplete
-        || info.done > 0
-        || i <= highestEarnedIdx
+        || (!isGradRow && (info.done > 0 || i <= highestEarnedIdx))
         || isLegacyUnlocked
-        || (prev && prev.isComplete && prevReviewPassed);
+        || (prev && prev.isComplete && prevReviewPassed && prevUnitPassed);
       const isInSnap = !!(snap && snap.script === sc && snap.rowId === info.row.id && !snap.completed && snap.mode !== 'row_review' && snap.mode !== 'row_mini_review');
 
       let status = 'locked';
@@ -1312,9 +1315,20 @@
         ? 100
         : (info.total > 0 ? Math.round((info.done / info.total) * 100) : 0);
 
-      const prereqLabel = prev
-        ? (sc === 'katakana' ? prev.row.kLabel : prev.row.label)
-        : '';
+      let prereqLabel = '';
+      if (prev) {
+        const prevLbl = sc === 'katakana' ? prev.row.kLabel : prev.row.label;
+        if (!prev.isComplete) {
+          prereqLabel = prevLbl;
+        } else if (!prevReviewPassed) {
+          prereqLabel = 'Ulasan ' + prevLbl;
+        } else if (crossesChapter && !prevUnitPassed) {
+          const chNum = Number(String(prev.row.chapterId).replace(/\D+/g, '')) || '';
+          prereqLabel = 'Ujian Unit ' + chNum;
+        } else {
+          prereqLabel = prevLbl;
+        }
+      }
 
       out.push({
         row: info.row,
@@ -1442,7 +1456,9 @@
     const path = getPathState(sc);
     const reqNode = path.find(n => n.row.id === reqLessonId);
     const reqDone = !!(reqNode && !reqNode.placedOnly && (reqNode.status === 'completed' || reqNode.status === 'mastery'));
-    if (!reqDone) return { ok: false, locked: true, added: 0, prereqLabel: reqNode ? (sc === 'katakana' ? reqNode.row.kLabel : reqNode.row.label) : '' };
+    const reqLbl = reqNode ? (sc === 'katakana' ? reqNode.row.kLabel : reqNode.row.label) : '';
+    if (!reqDone) return { ok: false, locked: true, added: 0, prereqLabel: reqLbl };
+    if (!isRowReviewPassed(sc, reqLessonId)) return { ok: false, locked: true, added: 0, prereqLabel: 'Ulasan ' + reqLbl };
 
     const map = getClaimedChestsMap();
     if (!map[sc]) map[sc] = {};
@@ -1567,30 +1583,34 @@
         const special = JOURNEY_SPECIAL_ANCHORS[node.row.id];
         if (special) {
           const anchorDone = !node.placedOnly && (node.status === 'completed' || node.status === 'mastery');
+          const anchorReviewPassed = isRowReviewPassed(sc, node.row.id);
+          const jpLbl = sc === 'katakana' ? node.row.kLabel : node.row.label;
           if (special.type === 'chest') {
             const isClaimed = !!claimed[special.id];
+            const chestUnlocked = anchorDone && anchorReviewPassed;
             items.push({
               type: 'chest',
               id: special.id,
               title: special.title,
               subtitle: special.subtitle,
               koban: special.koban,
-              unlocked: anchorDone,
+              unlocked: chestUnlocked,
               claimed: isClaimed,
-              status: isClaimed ? 'claimed' : (anchorDone ? 'claimable' : 'locked'),
-              prereqLabel: sc === 'katakana' ? node.row.kLabel : node.row.label,
+              status: isClaimed ? 'claimed' : (chestUnlocked ? 'claimable' : 'locked'),
+              prereqLabel: anchorDone ? ('Ulasan ' + jpLbl) : jpLbl,
               chapterNum: ch.num
             });
           } else if (special.type === 'review') {
+            const revUnlocked = anchorDone && anchorReviewPassed;
             items.push({
               type: 'review',
               id: special.id,
               mode: special.mode,
               title: special.title,
               subtitle: special.subtitle,
-              unlocked: anchorDone,
-              status: anchorDone ? 'ready' : 'locked',
-              prereqLabel: sc === 'katakana' ? node.row.kLabel : node.row.label,
+              unlocked: revUnlocked,
+              status: revUnlocked ? 'ready' : 'locked',
+              prereqLabel: anchorDone ? ('Ulasan ' + jpLbl) : jpLbl,
               chapterNum: ch.num
             });
           }
@@ -1600,20 +1620,31 @@
       const hasRegularRows = ch.nodes.some(n => n.row && n.row.category !== 'graduation');
       if (hasRegularRows) {
         const uPassed = typeof isUnitReviewPassed === 'function' ? isUnitReviewPassed(sc, ch.id) : false;
+        const allRowReviewsPassed = regularNodes.length > 0 && regularNodes.every(n => isRowReviewPassed(sc, n.row.id));
+        const unitUnlocked = (!!ch.completed && allRowReviewsPassed) || uPassed;
         items.push({
           type: 'unit_review',
           id: 'urev_' + ch.id,
           chapterId: ch.id,
           chapterNum: ch.num,
           title: `Ulangan Gabungan Bab ${String(ch.num).padStart(2, '0')}`,
-          subtitle: uPassed ? 'Lulus ≥85% ★' : (ch.completed ? 'Uji ≥85% · Tanpa Hint' : `Selesaikan Bab ${ch.num}`),
-          unlocked: !!ch.completed,
+          subtitle: uPassed ? 'Lulus ≥85% ★' : (unitUnlocked ? 'Uji ≥85% · Tanpa Hint' : 'Selesaikan semua pos & ulasan unit ini'),
+          unlocked: unitUnlocked,
           passed: uPassed,
-          status: uPassed ? 'passed' : (ch.completed ? 'ready' : 'locked'),
-          prereqLabel: `Bab ${ch.num} (${ch.title})`
+          status: uPassed ? 'passed' : (unitUnlocked ? 'ready' : 'locked'),
+          prereqLabel: ch.completed ? `semua ulasan di Unit ${ch.num}` : `semua pos & ulasan Unit ${ch.num}`
         });
       }
     });
+
+    // Enforce a single active checkpoint progressing strictly 1-by-1 across the entire trail
+    items.forEach(it => { it.isCurrent = false; });
+    const firstActive = items.find(it =>
+      ((it.type === 'lesson' || it.type === 'graduation') && it.unlocked && it.status !== 'completed' && it.status !== 'mastery')
+      || (it.type === 'row_review' && it.unlocked && !it.passed)
+      || (it.type === 'unit_review' && it.unlocked && !it.passed)
+    );
+    if (firstActive) firstActive.isCurrent = true;
 
     return {
       script: sc,
@@ -1882,6 +1913,68 @@
     return item && item.rom && !['ヂ','ヅ','ヲ','ッ','ャ','ュ','ョ','ー','ファ','ティ','ヴァ','フォ','フィ','チェ','ディ','ウェ'].includes(item.ch);
   }
 
+  // Build 39.0: Smart cumulative spaced-repetition ranking for prior learned material.
+  // Prioritizes overdue SRS items, past lapses, active lookalike confusion traps, and older rows.
+  function rankCumulativePool(script, priorRows, knownItems, rng) {
+    const C = global.NGCurriculumV103;
+    if (!C || !Array.isArray(priorRows) || !priorRows.length) return [];
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    const srs = typeof getDueSrsV2 === 'function' ? getDueSrsV2(sc) : { due: [], weak: [] };
+    const dueIds = new Set((srs.due || []).map(r => r.formId));
+    const lapseMap = {};
+    const v2All = typeof loadSrsV2 === 'function' ? loadSrsV2() : {};
+    Object.values(v2All || {}).forEach(rec => {
+      if (rec && rec.script === sc && rec.formId) {
+        lapseMap[rec.formId] = Math.max(lapseMap[rec.formId] || 0, Number(rec.lapses) || 0);
+      }
+    });
+    const knownSet = new Set((knownItems || []).map(it => it.ch));
+    const lookalikeSet = new Set();
+    const sets = (C.LOOKALIKE_SETS && C.LOOKALIKE_SETS[sc]) || [];
+    sets.forEach(pair => {
+      const chars = (pair && pair.chars) || [];
+      const present = chars.filter(ch => knownSet.has(ch));
+      if (present.length >= 2) present.forEach(ch => lookalikeSet.add(ch));
+    });
+
+    const seen = new Set();
+    const scored = [];
+    priorRows.forEach((row, rowPos) => {
+      if (!row || row.category === 'special' || row.category === 'graduation') return;
+      C.getRowItems(sc, row).forEach(item => {
+        if (!item || seen.has(item.ch)) return;
+        seen.add(item.ch);
+        const lapses = lapseMap[item.ch] || 0;
+        const score = (dueIds.has(item.ch) ? 100 : 0)
+          + (40 * Math.min(3, lapses))
+          + (lookalikeSet.has(item.ch) ? 25 : 0)
+          + Math.max(0, 15 - rowPos)
+          + (rng() * 12);
+        scored.push({ item, score });
+      });
+    });
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map(x => x.item);
+  }
+
+  function pickCumulativeWord(script, priorRows, rankedChars, usedWordsSet, rng) {
+    const C = global.NGCurriculumV103;
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    if (!C || !Array.isArray(priorRows) || !priorRows.length) return null;
+    const mapWord = (r, w) => (sc === 'hiragana' && r.id === 'a' && w.kana === 'あおい')
+      ? { kana: 'あお', rom: 'ao', meaning: 'Biru', svg: 'blue' }
+      : w;
+    const allWords = [...new Map(priorRows.flatMap(r => C.getRowWords(sc, r).map(w => mapWord(r, w))).map(w => [w.kana, w])).values()];
+    if (!allWords.length) return null;
+    const hotChars = new Set((rankedChars || []).slice(0, 5).map(it => it.ch));
+    const unused = allWords.filter(w => !usedWordsSet || !usedWordsSet.has(w.kana));
+    const pool = unused.length ? unused : allWords;
+    const hotMatch = shuffle(pool, rng).find(w => [...w.kana].some(ch => hotChars.has(ch)));
+    const picked = hotMatch || shuffle(pool, rng)[0];
+    if (picked && usedWordsSet) usedWordsSet.add(picked.kana);
+    return picked;
+  }
+
   function paper33(mode,key,opts={},script='hiragana') {
     if (script === 'katakana') return katakanaPaper(mode,key,opts);
     const C=global.NGCurriculumV103, rng=createRng(opts.seed||Date.now());
@@ -1892,11 +1985,12 @@
     const last=focus[focus.length-1], prior=rows.slice(0,rows.indexOf(focus[0]));
     const items=rs=>rs.flatMap(r=>C.getRowItems('hiragana',r));
     const known=items(prior.concat(focus)), old=items(prior.filter(r=>r.category!=='special'));
+    const rankedOld=prior.length?rankCumulativePool('hiragana',prior,known,rng):[];
     const rowWords=r=>C.getRowWords('hiragana',r).map(w=>r.id==='a' && w.kana==='あおい'
       ? {kana:'あお',rom:'ao',meaning:'Biru',svg:'blue'} : w);
     const pool=items(focus), words=shuffle([...new Map(focus.flatMap(rowWords).map(w=>[w.kana,w])).values()],rng);
     const sizes=row?[3,2,2,2,1]:unit?[5,4,4,4,3]:Array(5).fill(sim?5:10);
-    const steps=[], seen=new Set();
+    const steps=[], seen=new Set(), usedWords=new Set();
     const rules=[
       ['Pilih ejaan “sekolah”.','がっこう','がこう','がっこ','がっこお'],
       ['Huruf apa yang menahan bunyi sebelum konsonan berikutnya?','っ','つ','ゃ','ん'],
@@ -1923,23 +2017,41 @@
       seen.add(item.ch);
       return item;
     }
+    function pickRanked(list) {
+      const item=list.find(x=>!seen.has(x.ch))||list[0];
+      if (item) seen.add(item.ch);
+      return item;
+    }
     parts33.forEach((modality,m)=>{
       for(let i=0;i<sizes[m];i++){
         const q={id:'a33_'+steps.length,scored:true,independent:true,modality,part:m,noGuide:true};
-        const past=unit && old.length && i===0 && m<4;
+        const pastRow=row && rankedOld.length>0 && m<3 && i===0;
+        const pastUnit=unit && rankedOld.length>0 && ((m===0 && i<2) || (m>0 && m<4 && i===0) || (m===4 && i===0 && !questions.length));
+        const past=pastRow || pastUnit;
+        if(past) q.isCumulativeRecall=true;
         if(m===4 && questions.length){
           const [prompt,answer,...others]=questions[i];
           Object.assign(q,{type:'rule',prompt,answer,choices:shuffle([answer,...others],rng)});
         } else if(m===3 || m===4) {
-          let word=words[(i+(m===4?sizes[3]:0))%words.length];
-          if(past) word=shuffle(prior.flatMap(rowWords),rng)[0];
-          if(m===3) Object.assign(q,{type:'word_builder',word,answer:word.kana,...buildWordTiles(word.kana,pool.map(x=>x.ch),rng)});
-          else {
+          let word=past ? pickCumulativeWord('hiragana',prior,rankedOld,usedWords,rng) : null;
+          if(!word) {
+            if(final) {
+              word=words[(i+(m===4?sizes[3]:0))%words.length];
+            } else {
+              const avail=words.filter(w=>!usedWords.has(w.kana));
+              word=(avail.length?avail:words)[0];
+            }
+            if(word) usedWords.add(word.kana);
+          }
+          if(m===3) {
+            const tileSource=past ? known.map(x=>x.ch) : pool.map(x=>x.ch);
+            Object.assign(q,{type:'word_builder',word,answer:word.kana,...buildWordTiles(word.kana,tileSource,rng)});
+          } else {
             const alt=shuffle([...new Set(prior.concat(focus).flatMap(rowWords).map(w=>w.meaning))].filter(t=>t!==word.meaning),rng);
             Object.assign(q,{type:'rule',word,prompt:'Apa arti '+word.kana+'?',answer:word.meaning,choices:shuffle([word.meaning,...alt.slice(0,3)],rng)});
           }
         } else {
-          let set=past?old:final?items([grouped[cursor++%grouped.length]]):pool;
+          let set=past?rankedOld:final?items([grouped[cursor++%grouped.length]]):pool;
           if(m===1&&specials&&!past){
             const w=listening[i%listening.length];
             Object.assign(q,{type:'sound_recognition',word:w,answer:w.kana,choices:shuffle(listening.map(v=>v.kana).filter(x=>x!==w.kana),rng).slice(0,3)});
@@ -1949,7 +2061,8 @@
             if(m===2&&specials&&!final&&!past) set=writing;
             if(m===2) set=set.filter(x=>x.hasStrokes && !['ぢ','づ','っ','ゃ','ゅ','ょ','おう','えい'].includes(x.ch) && !x.rom.includes('('));
             if(!set.length) set=old.filter(x=>x.hasStrokes && !['ぢ','づ','を'].includes(x.ch));
-            const item=pick(set);
+            if(!set.length) set=pool.filter(x=>m!==2||x.hasStrokes);
+            const item=past?pickRanked(set):pick(set);
             q.item=item;
             if(m===2) Object.assign(q,{type:'free_writing',prompt:item.rom,answer:item.ch});
             else {
@@ -1984,6 +2097,7 @@
     const items = rs => rs.flatMap(row => C.getRowItems('katakana', row));
     const words = rs => [...new Map(rs.flatMap(row => C.getRowWords('katakana', row)).map(word => [word.kana,word])).values()];
     const pool = items(rows), known = items(prior).concat(pool);
+    const rankedOld = prior.length ? rankCumulativePool('katakana', prior, known, rng) : [];
     const focusWords = words(rows);
     const sizes = isRow ? [3,2,2,2,1] : isUnit ? [5,4,4,4,3] : Array(5).fill(sim ? 5 : 10);
     const seen = new Set(), usedWords = new Set(), steps = [];
@@ -1999,8 +2113,8 @@
       ['Pilih ejaan “web”.','ウェブ','ウエブ','ウェプ','ウォブ'],
       ['Pilih ejaan “pesta”.','パーティー','パーテイー','パティ','パ一ティー']
     ];
-    function pickItem(source, backup, filter) {
-      let list = shuffle(source.filter(filter),rng);
+    function pickItem(source, backup, filter, preserveOrder) {
+      let list = preserveOrder ? source.filter(filter) : shuffle(source.filter(filter),rng);
       if (!list.length) list = shuffle(backup.filter(filter),rng);
       const item = list.find(it => !seen.has(it.ch)) || list[0];
       seen.add(item.ch);
@@ -2014,36 +2128,46 @@
     }
     for (const [part,modality] of parts33.entries()) {
       const groups = sectionChapters();
+      const specialRules = last.id === 'special-small' ? ruleBank.slice(1,3) : [ruleBank[0],...ruleBank.slice(4)];
+      const bank = final ? ruleBank : last.category==='special' ? specialRules : [];
       for (let i=0; i<sizes[part]; i++) {
-        const spaced = isUnit && prior.length > 0 && i===0 && part<4;
+        const spacedRow = isRow && rankedOld.length > 0 && part < 3 && i === 0;
+        const spacedUnit = isUnit && rankedOld.length > 0 && ((part === 0 && i < 2) || (part > 0 && part < 4 && i === 0) || (part === 4 && i === 0 && !bank.length));
+        const spaced = spacedRow || spacedUnit;
         const selected = final ? groups[i%groups.length] : spaced ? prior : rows;
-        const source = items(selected), selectedWords = words(selected);
+        const source = spaced ? rankedOld : items(selected);
+        const selectedWords = words(selected);
         const q = {id:'k34_'+steps.length, part, modality, scored:true, independent:true, noGuide:true};
+        if (spaced) q.isCumulativeRecall = true;
         if (modality === 'listen') {
-          const word = pickWord(selectedWords,spaced ? words(prior) : focusWords);
+          const word = spaced
+            ? (pickCumulativeWord('katakana', prior, rankedOld, usedWords, rng) || pickWord(selectedWords, focusWords))
+            : pickWord(selectedWords, focusWords);
           const distractors = shuffle(words(prior.concat(rows)).filter(w => w.kana!==word.kana),rng).slice(0,3);
           Object.assign(q,{type:'sound_recognition',word,answer:word.kana,choices:shuffle([word.kana,...distractors.map(w=>w.kana)],rng)});
         } else if (modality === 'spelling') {
-          const word = pickWord(selectedWords,spaced ? words(prior) : focusWords);
+          const word = spaced
+            ? (pickCumulativeWord('katakana', prior, rankedOld, usedWords, rng) || pickWord(selectedWords, focusWords))
+            : pickWord(selectedWords, focusWords);
           Object.assign(q,{type:'word_builder',word,answer:word.kana,...buildWordTiles(word.kana,known.map(it=>it.ch),rng)});
         } else if (modality === 'vocab') {
-          const specialRules = last.id === 'special-small' ? ruleBank.slice(1,3) : [ruleBank[0],...ruleBank.slice(4)];
-          const bank = final ? ruleBank : last.category==='special' ? specialRules : [];
           if (i < Math.min(bank.length, final ? Math.ceil(sizes[part]/2) : sizes[part])) {
             const [prompt,answer,...alternatives] = bank[i];
             Object.assign(q,{type:'rule',prompt,answer,choices:shuffle([answer,...alternatives],rng)});
           } else {
-            const word = pickWord(selectedWords,focusWords);
+            const word = spaced
+              ? (pickCumulativeWord('katakana', prior, rankedOld, usedWords, rng) || pickWord(selectedWords, focusWords))
+              : pickWord(selectedWords, focusWords);
             const alternatives = [...new Set(words(prior.concat(rows)).map(w=>w.meaning))].filter(m=>m!==word.meaning);
             Object.assign(q,{type:'rule',word,prompt:'Apa arti '+word.kana+'?',answer:word.meaning,
               choices:shuffle([word.meaning,...shuffle(alternatives,rng).slice(0,3)],rng)});
           }
         } else if (modality === 'write') {
           // Romaji alone cannot disambiguate ヂ・ヅ・ヲ or specify small sign size.
-          const item = pickItem(source,known,it => it.hasStrokes && canListenKatakana(it));
+          const item = pickItem(source,known,it => it.hasStrokes && canListenKatakana(it), spaced);
           Object.assign(q,{type:'free_writing',item,prompt:item.rom,answer:item.ch});
         } else {
-          const item = pickItem(source,known,()=>true);
+          const item = pickItem(source,known,()=>true, spaced);
           const label = it => ({'ヂ':'ji','ヅ':'zu','ヲ':'o (wo)'}[it.ch] || it.rom);
           const answer = label(item);
           const alternatives = [...new Set(shuffle(known,rng).map(label))].filter(value=>value!==answer);
@@ -2438,8 +2562,20 @@
   }
 
   function isUnitReviewPassed(script, chapterId) {
+    const sc = script === 'katakana' ? 'katakana' : 'hiragana';
     const m = getUnitReviewsMap();
-    return !!(m[getUnitReviewKey(script, chapterId)] && m[getUnitReviewKey(script, chapterId)].passed);
+    const k = getUnitReviewKey(sc, chapterId);
+    if (m[k] && m[k].passed) return true;
+    const C = global.NGCurriculumV103;
+    const ch = C && Array.isArray(C.CHAPTERS_V11) ? C.CHAPTERS_V11.find(c => c.id === chapterId) : null;
+    if (ch && Array.isArray(ch.lessonIds)) {
+      const regIds = ch.lessonIds.filter(id => id !== 'graduation');
+      const passedMap = getPassedRowsMap()[sc] || {};
+      if (regIds.length > 0 && regIds.every(id => !!(passedMap[id] && passedMap[id].jump36))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   function recordUnitReviewPassed(script, chapterId, summary) {
@@ -2589,7 +2725,15 @@
     if (getPassedRowsMap()[sc]?.[rowId]?.jump36) return true;
     const map = loadRowReviews();
     const rec = map[sc] && map[sc][rowId];
-    return !!(rec && rec.passed);
+    if (rec && rec.passed) return true;
+    // Existing-user reconciliation: if a learner already passed this row's Unit Exam
+    // in an earlier build before strict gating, treat this completed row's review as satisfied.
+    const C = global.NGCurriculumV103;
+    const row = C && Array.isArray(C.ADVENTURE_LESSONS) ? C.ADVENTURE_LESSONS.find(r => r.id === rowId) : null;
+    if (row && row.chapterId && isUnitReviewPassed(sc, row.chapterId) && getPassedRowsMap()[sc]?.[rowId]) {
+      return true;
+    }
+    return false;
   }
 
   function recordRowReviewPassed(script, rowId, summary) {
