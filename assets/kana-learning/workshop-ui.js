@@ -192,7 +192,7 @@
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
     const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
-    const clip = new Audio('./assets/audio/words29/' + file + '?v=3410');
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3500');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -697,7 +697,9 @@
     if (titleEl) {
       const step = activeSession.steps[activeSession.currentIndex];
       const part = step?.subroundIndex;
-      titleEl.textContent = step?.id === 'recap31' ? 'Penguatan tanpa nilai' : activeSession.pilot28 && step
+      titleEl.textContent = step?.id === 'recap31' ? 'Penguatan tanpa nilai' : activeSession.adaptive35 && step
+        ? (part + 1) + '/4 · ' + step.subroundLabel
+        : activeSession.pilot28 && step
         ? (activeSession.retry ? 'Uji ulang' : (part + 1) + '/3') + ' · ' + ['Kenali & tulis','Tebak & dengar','Susun & ingat'][part]
         : activeSession.title;
       titleEl.title = activeSession.title;
@@ -2440,7 +2442,7 @@
     });
     if (snap) {
       root.querySelector('#v103ResumeBtn').onclick = () => { playSfx('tap'); snap.entrySeen = true; startSession(snap); };
-      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(!!snap.pilot28); if(snap.katakana34) E.clearKatakanaRow(snap.rowId); openHub(sc); };
+      root.querySelector('#v103DiscardBtn').onclick = () => { playSfx('tap'); E.clearSnapshot(!!snap.pilot28); E.clearAdaptiveRow(snap.script,snap.rowId); if(snap.katakana34) E.clearKatakanaRow(snap.rowId); openHub(sc); };
     }
     root.querySelector('#v103PrefLeft').onchange = (e) => { E.savePrefs({ leftHanded: e.target.checked }); applyPrefsClasses(); };
     root.querySelector('#v103PrefKoro').onchange = (e) => { E.savePrefs({ hideKoro: e.target.checked }); };
@@ -2466,6 +2468,7 @@
     const saved=E.loadSnapshot();
     const session = (fresh.pilot28 && E.loadPilot()) ||
       (fresh.katakana34 && E.loadKatakanaRow(fresh.rowId)) ||
+      (fresh.adaptive35 && E.loadAdaptiveRow(sc, fresh.rowId)) ||
       (sc==='hiragana' && fresh.mode==='row' && saved?.mode==='row' && saved.script===sc && saved.rowId===fresh.rowId ? saved : fresh);
     startSession(session);
     return true;
@@ -2479,7 +2482,7 @@
     }
     if(session?.assessment33) session=global.NGLearningEngineV103.resume33(session);
     activeSession = session;
-    if (session.pilot28 || session.katakana34) global.NGLearningEngineV103.saveSnapshot(session);
+    if (session.pilot28 || session.katakana34 || session.adaptive35) global.NGLearningEngineV103.saveSnapshot(session);
     if (!activeSession.milestonesShown) activeSession.milestonesShown = {};
     const root = ensureRoot();
     shellActive = false;
@@ -2747,7 +2750,9 @@
     const check = setActionDock('Periksa', () => {
       if (!selected || currentStepState.resolved) return;
       const correct = step.options[selected.dataset.heard].kana === step.word.kana;
-      E.recordStepResult(activeSession, step, { correct, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
+      const visual = stage.querySelector('#v28Visual')?.disabled;
+      E.recordStepResult(activeSession, visual ? {...step, modality:'vocab'} : step,
+        { correct, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
       selected.disabled = true;
       selected.classList.remove('is-selected');
       selected.classList.add(correct ? 'is-correct' : 'is-wrong');
@@ -3229,7 +3234,9 @@
     const isHero = step.type === 'stroke_animation' || step.type === 'guided_tracing' || step.type === 'free_writing';
     transitionStage((stage) => {
       refreshTopBar();
-      if (activeSession.mode === 'row' && (step.type === 'word_listening' || step.type === 'word_builder')) {
+      if (activeSession.adaptive35 && !activeSession.retry && step.type === 'word_builder' && step.id === 'mix_build_0') {
+        if (!(activeSession.practiceIndex > 0)) return rehearseWords(stage, step, [step.word]);
+      } else if (!activeSession.adaptive35 && activeSession.mode === 'row' && (step.type === 'word_listening' || step.type === 'word_builder')) {
         const words = activeSession.pilot28
           ? activeSession.steps.filter(x => x.type === 'word_listening' || x.type === 'word_builder').map(x => x.word)
           : [step.word];
@@ -3237,6 +3244,7 @@
       }
       switch (step.type) {
         case 'concept_intro': renderConceptIntro(stage, step); break;
+        case 'typed_reading': renderTypedReading(stage, step); break;
         case 'discovery': renderDiscovery(stage, step); break;
         case 'sound_recognition': renderSelectCheckChoice(stage, step, 'sound'); break;
         case 'kana_recognition': renderSelectCheckChoice(stage, step, 'kana'); break;
@@ -3260,6 +3268,38 @@
   }
 
   // ==================== 1. DISCOVERY (Build 12.3 — Clean Kana-First + Voluntary Retained Hint) ====================
+  function renderTypedReading(stage, step) {
+    const item = step.item;
+    const aliases = {shi:['si'], chi:['ti'], tsu:['tu'], fu:['hu'], sha:['sya'], shu:['syu'],
+      sho:['syo'], cha:['tya'], chu:['tyu'], cho:['tyo'], ji:['zi'], ja:['zya'], ju:['zyu'], jo:['zyo']};
+    const expected = item.rom.toLowerCase();
+    stage.innerHTML = `<form class="ngr-center" id="ng35Reading">
+      <h2 class="ngr-prompt">Ketik bunyinya dalam romaji</h2>
+      <div class="ngr-prompt-card" lang="ja">${renderGlyphMarkup(item.ch, '')}</div>
+      <input class="ng35-input" aria-label="Jawaban romaji" maxlength="12"
+        autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+    </form>`;
+    const form = stage.querySelector('form');
+    const input = form.querySelector('input');
+    const check = () => {
+      const answer = input.value.trim().toLowerCase();
+      if (!answer || currentStepState.resolved) return;
+      const correct = answer === expected || (aliases[expected] || []).includes(answer);
+      global.NGLearningEngineV103.recordStepResult(activeSession, step, {correct, firstAttempt:currentStepState.firstAttempt});
+      currentStepState.firstAttempt = false;
+      currentStepState.resolved = true;
+      input.disabled = true;
+      dock.disabled = true;
+      refreshTopBar();
+      playSfx(correct ? 'ok' : 'bad');
+      showFeedback({kind:correct?'ok':'bad', title:correct?'Tepat!':'Ingat bunyinya',
+        detail:item.ch+' · '+item.rom, primaryLabel:'Lanjut', onPrimary:nextStep});
+    };
+    const dock = setActionDock('Periksa', check, {disabled:true});
+    input.oninput = () => { dock.disabled = !input.value.trim(); };
+    form.onsubmit = event => { event.preventDefault(); check(); };
+  }
+
   function renderDiscovery(stage, step) {
     const it = step.item;
     const MM = global.NGMemoryMagic;
@@ -3460,7 +3500,7 @@
         stage.querySelector('.ngr-prompt').textContent = 'Pilih huruf yang tepat';
         visFallback.remove();
       };
-      if (activeSession.pilot28 && isMuted()) visFallback.click();
+      if ((activeSession.pilot28 || activeSession.adaptive35) && isMuted()) visFallback.click();
     }
 
     let selectedIdx = null;
@@ -3535,7 +3575,7 @@
         else if (it) playKanaAudio(it.rom, false, it.ch);
 
         const kanaChars = variant === 'visual' ? E.splitKanaWord(step.word.kana) : undefined;
-        E.recordStepResult(activeSession, step, { correct: true, firstAttempt: currentStepState.firstAttempt, kanaChars });
+        E.recordStepResult(activeSession, visFallback && !visFallback.isConnected ? {...step, modality:'read'} : step, { correct: true, firstAttempt: currentStepState.firstAttempt, kanaChars });
         refreshTopBar();
 
         if (listenKoroEl && global.KoroMotion && !isReducedMotion()) {
@@ -3608,7 +3648,8 @@
         <div class="ngr-write-copy">
           <div class="ngr-write-glyph">
             ${renderGlyphMarkup(it.ch, '')}
-            <span class="reading">${esc(it.rom)}</span>
+            <span class="reading" ${step.dictation35 && !isMuted() ? 'hidden' : ''}>${esc(it.rom)}</span>
+            ${step.dictation35 && !isMuted() ? '<button type="button" class="v103-btn v103-btn-soft" data-dictation>'+ICO.sound+' Dengarkan</button><button type="button" class="ngr-link-btn" data-romaji>Lihat romaji</button>' : ''}
           </div>
           <h2 class="ngr-prompt">Perhatikan urutan goresannya</h2>
           <p class="ngr-sub" id="v105DemoCounter">Goresan 1 dari ${total}</p>
@@ -3731,9 +3772,10 @@
           <strong class="label33">${isGuided?'LATIHAN GORESAN':'TULIS MANDIRI'}</strong>
           <div class="ngr-write-glyph ${isGuided ? '' : 'is-recall-only'}">
             ${isGuided ? renderGlyphMarkup(it.ch, '') : ''}
-            <span class="reading">${esc(it.rom)}</span>
+            <span class="reading" ${step.dictation35 && !isMuted() ? 'hidden' : ''}>${esc(it.rom)}</span>
+            ${step.dictation35 && !isMuted() ? '<button type="button" class="v103-btn v103-btn-soft" data-dictation>'+ICO.sound+' Dengarkan</button><button type="button" class="ngr-link-btn" data-romaji>Lihat romaji</button>' : ''}
           </div>
-          <h2 class="ngr-prompt">${isGuided ? 'Ikuti goresannya' : 'Tulis dari ingatan'}</h2>
+          <h2 class="ngr-prompt">${isGuided ? 'Ikuti goresannya' : step.dictation35 && !isMuted() ? 'Dengarkan, lalu tulis' : 'Tulis dari ingatan'}</h2>
           <p class="ngr-sub" id="v103WriteSub">${isGuided ? 'Mulai dari titik hijau bertanda angka.' : (isStrict ? 'Uji mandiri · tanpa garis bantu.' : 'Tulis bebas dari ingatan, lalu ketuk Periksa.')}</p>
           <div class="ngr-stroke-dots" id="ngrStrokeDots">
             ${Array.from({ length: total }, (_, i) => `<span class="ngr-stroke-dot ${i === 0 ? 'is-active' : ''}"></span>`).join('')}
@@ -3768,6 +3810,14 @@
         </div>
       </div>
     `;
+
+    const dictate = stage.querySelector('[data-dictation]');
+    if (dictate) dictate.onclick = () => playKanaAudio(it.rom, false, it.ch);
+    const romaji = stage.querySelector('[data-romaji]');
+    if (romaji) romaji.onclick = () => {
+      stage.querySelector('.reading').hidden = false;
+      romaji.hidden = true;
+    };
 
     const dotsEl = stage.querySelector('#ngrStrokeDots');
     const msgEl = stage.querySelector('#v103WriteMsg');
@@ -4136,7 +4186,7 @@
 
     function renderWB() {
       const ready = chosen.length === step.targetTokens.length;
-      const pilot = activeSession.pilot28 || activeSession.katakana34;
+      const pilot = activeSession.adaptive35 || activeSession.pilot28 || activeSession.katakana34;
       const BC = global.NGBridgeContent;
       const iconHtml = step.word && (illustrationUrl(step.word.kana) || step.word.svg)
         ? `<div class="c26-wb-icon-hero" aria-hidden="true">${wordPicture(step.word)}</div>`
@@ -4516,6 +4566,13 @@
               <p class="c27-cel-sub">${esc(tierSub)}</p>
               ${guidedRow && summary.passed ? `<small class="g31-reward">${reward.capped ? 'Batas harian tercapai' : 'Lulus ulang juga dapat Koban'} · ${reward.daily}/${reward.cap} Koban hari ini</small>` : ''}
 
+              ${activeSession.adaptive35 ? `<section class="ng35-evidence" aria-label="Hasil per huruf">
+                <strong>Hasil mandiri sesi ini</strong>
+                <ul>${activeSession.items.map(item => {
+                  const ev = activeSession.perKanaEvidence[item.ch] || {};
+                  const labels = [ev.readCorrect && 'Baca', ev.listenFormCorrect && 'Dengar', ev.writeIndependent && 'Tulis'].filter(Boolean);
+                  return '<li><b lang="ja">'+esc(item.ch)+'</b><span>'+esc(labels.join(' · ') || 'Perlu latihan')+'</span></li>';
+                }).join('')}</ul></section>` : ''}
               ${guidedRow && activeSession.weak?.length ? '<p class="note33">Ingat lagi · '+activeSession.weak.slice(0,3).map(ch=>esc(ch+' '+(C.getAllKanaList(activeSession.script).find(i=>i.ch===ch)?.rom||''))).join('　')+'</p>':''}
               <div class="c27-stat-trio">
                 <div class="c27-stat-box is-acc">
@@ -4541,7 +4598,7 @@
               <div class="c27-cel-actions">
                 ${summary.passed
                   ? `<button type="button" class="c27-cel-cta" id="c27NextCelBtn">LANJUTKAN</button>`
-                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${guidedRow ? 'UJI ULANG · 10 SOAL' : 'ULANGI SESI INI'}</button>
+                  : `<button type="button" class="c27-cel-cta" id="v105RetryRowBtn">${guidedRow ? 'UJI ULANG POS' : 'ULANGI SESI INI'}</button>
                      <button type="button" class="c27-cel-ghost" id="v103DoneDashBtn">Kembali ke Peta</button>`}
               </div>
             </div>

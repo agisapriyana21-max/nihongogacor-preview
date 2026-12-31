@@ -380,7 +380,7 @@
         const saved = pilot && E.loadPilot();
         const part = saved ? saved.steps[saved.currentIndex].subroundIndex : 0;
         if (pilot) sub = saved ? 'Langkah ' + (saved.currentIndex + 1) + ' dari ' + saved.steps.length
-          : '3 bagian · 16 langkah · 4–7 menit';
+          : '4 ronde · Baca, dengar & tulis';
         const done = !!(it.claimed || it.passed || it.status === 'mastery' || it.status === 'completed');
         curSec.nodes.push({
           raw: it, pilot, part, resume: !!saved,

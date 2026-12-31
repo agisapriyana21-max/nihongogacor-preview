@@ -382,87 +382,106 @@
       }
     }
 
-    // Build 28 pilot. All five vowels are independently tested, even before
-    // counting the matching board and the four vocabulary tasks.
-    if (sc === 'hiragana' && row.id === 'a' && (!options.mode || options.mode === 'row')) {
-      const vocab = [
-        { kana: 'あい', rom: 'ai', meaning: 'Cinta', svg: 'heart' },
-        { kana: 'いえ', rom: 'ie', meaning: 'Rumah', svg: 'house' },
-        { kana: 'うえ', rom: 'ue', meaning: 'Atas', svg: 'up' },
-        { kana: 'あお', rom: 'ao', meaning: 'Biru', svg: 'blue' }
-      ];
+    if (!options.mode || options.mode === 'row') {
       const retry = Array.isArray(options.weak);
       const weak = new Set(options.weak || []);
-      const order = shuffle(focusItems, rng).sort((a,b) => Number(weak.has(b.ch)) - Number(weak.has(a.ch)));
-      if (retry) steps.length = 0;
-      else {
-        steps[0].words = vocab;
-        focusItems.forEach((it,i) => pushTrace(it, 'vowel_' + i, 0, 'Kenali & tulis'));
-      }
-      pushKanaQuiz(order[0], 'read', 1, 'Kenali bunyi', 'kana_to_romaji');
-      pushKanaQuiz(order[1], 'pick', 1, 'Kenali bunyi', 'romaji_to_kana');
-      pushSoundQuiz(order[2], 'hear', 1, 'Kenali bunyi');
-      const task = { scored: true, independent: true, subroundTotal: 3 };
-      steps.push({ ...task, id: 'pairs', type: 'match_pairs', modality: 'read',
-        subroundIndex: 1, items: focusItems });
-      const [heard, picture, audio, meaning] = shuffle(vocab, rng);
-      steps.push({ ...task, id: 'hear_word', type: 'word_listening', modality: 'listen',
-        subroundIndex: 1, word: heard, options: shuffle(vocab, rng), targetTokens: [...heard.kana] });
-      [picture, audio, meaning].forEach((word,i) => {
-        steps.push({ ...task, id: 'build_' + i, type: 'word_builder', modality: 'spelling',
-          subroundIndex: 2, cue: ['picture','audio','meaning'][i], word,
-          ...buildWordTiles(word.kana, focusItems.map(it => it.ch), rng) });
-      });
-      order.slice(3).forEach((item,i) => steps.push({ ...task, id: 'recall_' + i,
-        type: 'free_writing', modality: 'write', subroundIndex: 2, item }));
-      const session = makeSessionBase({ script: sc, mode: 'row', rowIdx: row.idx,
-        rowId: row.id, title: 'あ〜お · Vokal dasar', items: focusItems, steps });
-      return { ...session, pilot28: true, retry, entrySeen: retry };
-    }
+      const priority = new Set(getDueSrsV2(sc).combined.map(entry => entry.formId));
+      const order = shuffle(focusItems, rng).sort((left, right) =>
+        Number(weak.has(right.ch)) - Number(weak.has(left.ch)));
+      const flavors = ['Kata pertama', 'Rangkai kata', 'Tangkap bunyi', 'Detektif huruf', 'Ingat bentuk', 'Campur kana'];
+      const focusByRow = { a:0, k:1, s:2, t:3, n:4, h:2, m:3, y:1, r:3, w:5,
+        g:2, z:3, d:3, b:4, p:5, 'special-small':3, 'special-long':2 };
+      const flavor = focusByRow[row.id] ?? (lookalikes.length ? 3 : (maxRowPos % 2 ? 1 : 5));
+      const labels = [flavors[flavor], 'Bentuk & bunyi', 'Kana dalam kata', 'Uji ingatan'];
+      const rounds = [[], [], [], []];
+      const intro = steps.pop();
+      intro.words = words;
+      if (!retry) rounds[0].push(intro);
+      const take = (round, build) => {
+        build();
+        rounds[round].push(steps.pop());
+      };
+      const task = { scored: true, independent: true };
+      const listenable = item => item.hasStrokes && row.category !== 'special' &&
+        (sc === 'katakana' ? canListenKatakana(item) : !['ぢ','づ','を','じ','ず'].includes(item.ch));
+      const similar = lookalikes.find(pair => pair.chars.length >= 2 &&
+        pair.chars.every(ch => seenTaught.has(ch)) &&
+        new Set(pair.roms).size === pair.chars.length &&
+        pair.chars.some(ch => focusItems.some(item => item.ch === ch)));
 
-    if (sc === 'katakana' && (!options.mode || options.mode === 'row')) {
-      const retry = Array.isArray(options.weak);
-      const weak = new Set(options.weak || []);
-      const order = shuffle(focusItems, rng).sort((a, b) => Number(weak.has(b.ch)) - Number(weak.has(a.ch)));
-      const special = row.category === 'special';
-      const long = row.id === 'special-long';
+      order.forEach((item, i) => {
+        const round = i < Math.ceil(order.length / 2) ? 0 : 1;
+        const trace = () => { if (!retry) take(round, () => pushTrace(item, i, round, labels[round])); };
+        const read = () => take(round, () => pushKanaQuiz(item, 'read_' + i, round, labels[round],
+          (i + flavor) % 2 ? 'kana_to_romaji' : 'romaji_to_kana'));
+        if (flavor === 2 || flavor === 3) { read(); trace(); }
+        else { trace(); read(); }
+        if (listenable(item)) {
+          const targetRound = round === 0 ? 1 : 2;
+          take(targetRound, () => pushSoundQuiz(item, 'hear_' + i, targetRound, labels[targetRound]));
+        }
+      });
+
+      if (similar) {
+        const choices = similar.chars.map(ch => taughtPool.find(item => item.ch === ch));
+        const item = choices.find(candidate => focusItems.some(form => form.ch === candidate.ch));
+        rounds[1].push({ ...task, id:'mix_contrast', type:'similar_kana', modality:'read',
+          item, options:shuffle(choices, rng), tip:similar.tip });
+      }
+      const match = focusItems.filter((item, _, list) => list.filter(other => other.rom === item.rom).length === 1).slice(0,5);
+      if (match.length >= 2) {
+        rounds[flavor === 5 ? 3 : 2].push({ ...task, id:'mix_pairs', type:'match_pairs', modality:'read', items:match });
+      }
+
       const vocab = shuffle(words, rng);
-      const task = {scored: true, independent: true, subroundTotal: 3};
-      if (retry) steps.length = 0;
-      else {
-        steps[0].words = words;
-        focusItems.forEach((item, i) => pushTrace(item, 'kata_' + i, 0, 'Kenali & tulis'));
+      if (vocab.length > 1) {
+        const word = vocab[0];
+        rounds[2].push({ ...task, id:'mix_word_audio', type:'word_listening', modality:'listen',
+          word, options:shuffle(vocab.slice(0,4), rng), targetTokens:splitKanaWord(word.kana) });
       }
-      const pair = ({k:['ク','ケ'],t:['シ','ツ'],w:['ソ','ン']})[row.id];
-      const otherForm = pair && pair[1];
-      const writer = order.find(it=>canListenKatakana(it) && it.ch!==otherForm);
-      order.forEach((it, i) => {
-        if (it === writer) return;
-        if (it.ch === otherForm) {
-          steps.push({...task,id:'kata_contrast',type:'similar_kana',item:it,modality:'read',subroundIndex:1,
-            options:shuffle(taughtPool.filter(candidate=>pair.includes(candidate.ch)),rng),
-            tip:'Perhatikan titik awal dan arah sapuan pada '+pair.join(' dan ')+'.'});
-        } else if (!special && i % 3 === 1) pushSoundQuiz(it, 'kata_' + i, 1, 'Tebak & dengar');
-        else pushKanaQuiz(it, 'kata_' + i, 1, 'Tebak & dengar',
-          special || ['ヂ','ヅ','ヲ'].includes(it.ch) || i % 2 === 0 ? 'kana_to_romaji' : 'romaji_to_kana');
+      vocab.slice(1,4).forEach((word, i) => {
+        rounds[i === 0 && flavor !== 2 ? 2 : 3].push({ ...task, id:'mix_build_'+i,
+          type:'word_builder', modality:'spelling', word, cue:['image_meaning','audio','meaning'][i],
+          ...buildWordTiles(word.kana, taughtPool.map(item => item.ch), rng) });
       });
-      if (!long) {
-        steps.push({...task, id:'kata_pairs', type:'match_pairs', items:focusItems, modality:'read', subroundIndex:1});
-        steps.push({...task, id:'kata_hear', type:'word_listening', word:vocab[0], options:vocab, targetTokens:splitKanaWord(vocab[0].kana),
-          modality:'listen', subroundIndex:2});
+      const writable = order.filter(item => item.hasStrokes);
+      const known = new Set(getEffectiveMastered());
+      const passedRows = getPassedRowsMap()[sc] || {};
+      for (const previous of lessons.slice(0,maxRowPos)) {
+        if (passedRows[previous.id]) C.getRowItems(sc,previous).forEach(item => known.add(item.ch));
       }
-      (long ? [vocab[0]] : vocab.slice(1, 3)).forEach((word, i) => {
-        steps.push({...task, id:'kata_word_'+i, type:'word_builder', word, cue:i ? 'meaning' : 'image_meaning',
-          modality:'spelling', subroundIndex:2, ...buildWordTiles(word.kana, taughtPool.map(item=>item.ch), rng)});
+      const earlier = taughtPool.filter(item => known.has(item.ch) &&
+        !focusItems.some(current => current.ch === item.ch));
+      const review = shuffle(earlier, rng).sort((left,right) =>
+        Number(priority.has(right.ch)) - Number(priority.has(left.ch))).slice(0,2);
+      review.forEach((item,i) => take(i + 2, () => pushKanaQuiz(item,'review_'+i,i+2,labels[i+2], 'kana_to_romaji')));
+
+      writable.forEach((item,i) => {
+        const round = i < Math.ceil(writable.length / 2) ? 2 : 3;
+        const list = rounds[round];
+        const insert = Math.max(1, list.length - (i % 2));
+        list.splice(insert,0,{ ...task, id:'mix_write_'+i, type:'free_writing', modality:'write',
+          item, dictation35: i % 2 === flavor % 2 && listenable(item) });
       });
-      const recall = writer ? 1 : 0;
-      for (let i = 0; steps.filter(q => q.scored).length + recall < 10; i++) {
-        pushKanaQuiz(order[i % order.length], 'kata_extra_'+i, 2, 'Susun & ingat', 'kana_to_romaji');
-      }
-      if (writer) steps.push({...task, id:'kata_write', type:'free_writing', item:writer, modality:'write', subroundIndex:2});
+      const typed = order.filter(item => listenable(item)).slice(0,2);
+      typed.forEach((item,i) => rounds[3].splice(i * 2,0,{ ...task, id:'mix_type_'+i,
+        type:'typed_reading', modality:'read', item }));
+
+      const planned = rounds.flatMap((round,i) => {
+        const ordered = [];
+        while (round.length) {
+          const last = ordered.at(-1);
+          const firstAlternative = last && round.findIndex(step => step.type !== last.type);
+          const index = last && round[0].type === last.type && firstAlternative >= 0 ? firstAlternative : 0;
+          ordered.push(round.splice(index,1)[0]);
+        }
+        return ordered.map(step => ({
+          ...step, subroundIndex:i, subroundTotal:rounds.length, subroundLabel:labels[i]
+        }));
+      });
       const session = makeSessionBase({script:sc, mode:'row', rowIdx:row.idx, rowId:row.id,
-        title:row.kLabel+' · '+row.title, items:focusItems, steps, entrySeen:retry});
-      return {...session, katakana34:true, retry};
+        title:(sc === 'katakana' ? row.kLabel : row.label)+' · '+row.title, items:focusItems, steps:planned, entrySeen:retry});
+      return {...session, adaptive35:true, pilot28:sc==='hiragana' && row.id==='a', katakana34:sc==='katakana', retry};
     }
 
     if (pattern === 0) {
@@ -643,6 +662,9 @@
 
     const allPool = C.getAllKanaList(sc);
     const mastered = getEffectiveMastered();
+    for (const row of C.ADVENTURE_LESSONS) {
+      if (getPassedRowsMap()[sc]?.[row.id]) C.getRowItems(sc,row).forEach(item => mastered.add(item.ch));
+    }
     const learnedPool = allPool.filter(x => mastered.has(x.ch));
     const srsV2 = getDueSrsV2(sc);
 
@@ -791,6 +813,7 @@
       writeIndependent: num(ev && ev.writeIndependent),
       readCorrect: num(ev && ev.readCorrect),
       listenCorrect: num(ev && ev.listenCorrect),
+      listenFormCorrect: num(ev && ev.listenFormCorrect),
       spellingCorrect: num(ev && ev.spellingCorrect),
       vocabCorrect: num(ev && ev.vocabCorrect)
     };
@@ -882,6 +905,7 @@
             ev.writeIndependent += 1;
           } else if (modality === 'listen') {
             ev.listenCorrect += 1;
+            if (step.type === 'sound_recognition') ev.listenFormCorrect += 1;
           } else if (modality === 'spelling') {
             ev.spellingCorrect += 1;
           } else if (modality === 'vocab') {
@@ -961,7 +985,11 @@
     const needsPracticeChars = [];
     for (const it of session.items) {
       const ev = session.perKanaEvidence[it.ch];
-      if (ev && ev.independentCorrect >= 1 && ev.skipped === 0 && ev.independentCorrect >= ev.wrong) {
+      const qualified = session.adaptive35
+        ? ev && ev.readCorrect > 0 && (!it.hasStrokes || ev.writeIndependent > 0) &&
+          (!session.steps.some(step => step.type === 'sound_recognition' && step.item.ch === it.ch) || ev.listenFormCorrect > 0)
+        : ev && ev.independentCorrect >= 1 && ev.independentCorrect >= ev.wrong;
+      if (qualified && ev.skipped === 0) {
         masteredChars.push(it.ch);
       } else {
         needsPracticeChars.push(it.ch);
@@ -984,7 +1012,7 @@
       ? (exactRatioPass && skippedCount === 0 && assistedCount === 0)
       : (exactRatioPass && skippedCount === 0);
     // On passing a streamlined row lesson, credit all target chars in this row as practiced/mastered
-    if (passed && !isMastery && !isUnitReview && !isRowReview && !isRowMiniReview) {
+    if (passed && !session.adaptive35 && !isMastery && !isUnitReview && !isRowReview && !isRowMiniReview) {
       for (const it of session.items || []) {
         if (it && it.ch && !masteredChars.includes(it.ch)) masteredChars.push(it.ch);
       }
@@ -1052,7 +1080,15 @@
   }
   function clearKatakanaRow(rowId) { lsDel(kataSnapshotKey(rowId)); }
 
+  const adaptiveRowKey = (script,rowId) => scopedKey('ng35_row_'+script+'_'+rowId);
+  function loadAdaptiveRow(script,rowId) {
+    const saved = lsGet(adaptiveRowKey(script,rowId),null);
+    return saved?.adaptive35 && !saved.completed && saved.steps?.[saved.currentIndex] ? saved : null;
+  }
+  function clearAdaptiveRow(script,rowId) { lsDel(adaptiveRowKey(script,rowId)); }
+
   function saveSnapshot(session) {
+    if (session?.adaptive35 && !session.completed) lsSet(adaptiveRowKey(session.script,session.rowId),session);
     if (session?.katakana34 && !session.completed) lsSet(kataSnapshotKey(session.rowId),session);
     if (session?.pilot28 && !session.completed) lsSet(pilotKey(), session);
     if (!session || session.completed) { clearSnapshot(); return; }
@@ -1124,6 +1160,7 @@
     };
     if (session.pilot28) lsDel(pilotKey());
     if (session.katakana34) clearKatakanaRow(session.rowId);
+    if (session.adaptive35) clearAdaptiveRow(session.script,session.rowId);
     if (summary?.passed) dailySessions(sid);
     markAwarded(sid, result);
     if (!session.assessment33) clearSnapshot();
@@ -1806,6 +1843,15 @@
     const sc = script === 'katakana' ? 'katakana' : (script === 'all' ? 'all' : 'hiragana');
     const now = typeof nowMs === 'number' ? nowMs : Date.now();
     const mastered = getEffectiveMastered();
+    const passed = getPassedRowsMap();
+    const curriculum = global.NGCurriculumV103;
+    if (curriculum) {
+      for (const script of sc === 'all' ? ['hiragana','katakana'] : [sc]) {
+        for (const row of curriculum.ADVENTURE_LESSONS) {
+          if (passed[script]?.[row.id]) curriculum.getRowItems(script,row).forEach(item => mastered.add(item.ch));
+        }
+      }
+    }
     const map = loadSrsV2();
     const due = [];
     const weak = [];
@@ -2464,7 +2510,7 @@
     buildMistakeRetrySession,
     recordStepResult,
     computeSessionSummary,
-    loadPilot,
+    loadPilot, loadAdaptiveRow, clearAdaptiveRow,
     loadKatakanaRow,
     clearKatakanaRow, dailySessions, saveSnapshot,
     loadSnapshot,
