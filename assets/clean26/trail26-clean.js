@@ -362,7 +362,7 @@
         if (it.placedOnly) sub = 'Lulus tes lompat · bisa dilatih';
         const done = !!(it.claimed || it.passed || it.status === 'mastery' || it.status === 'completed');
         curSec.nodes.push({
-          raw: it, pilot, part, resume: !!saved,
+          raw: it, pilot, part, rounds: saved?.steps?.[saved.currentIndex]?.subroundTotal || 4, resume: !!saved,
           kind,
           glyph,
           title,
@@ -699,7 +699,76 @@
   }
 
   const OFFSETS = [0, -58, -24, 52, 32, -38, -56, 10, 56];
-  const SCENES = ['sakura','bridge','fuji','home','pagoda','harbor'];
+  const REGIONS = {
+    hiragana: ['bridge','sakura','home','pagoda','fuji'],
+    katakana: ['harbor','bridge','fuji','home'],
+    kotoba: ['home','bridge','sakura'],
+    kanji: ['pagoda','fuji','sakura'],
+    n5: ['home','pagoda','harbor','bridge']
+  };
+
+  const checkpointMarks = ['dialogue','academy','pencil','info','friends','world','book'];
+  const marks = {
+    academy: '<path d="M3 12 16 4l13 8ZM6 15v10m7-10v10m6-10v10m7-10v10M3 28h26"/>',
+    pencil: '<path d="m5 21 16-16q2-2 4 0l2 2q2 2 0 4L11 27l-7 1ZM18 8l6 6M5 21l6 6M18 28h10"/>',
+    info: '<circle cx="16" cy="16" r="13"/><path d="M16 9v1m-3 5h3v8m-3 0h6"/>',
+    friends: '<circle cx="12" cy="11" r="5"/><path d="M3 26v-2a9 7 0 0 1 18 0v2ZM21 7a5 5 0 0 1 0 9m3 2q6 1 5 8h-4"/>',
+    world: '<circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26"/>',
+    book: '<path d="M3 7q7-3 13 1 6-4 13-1v19q-7-3-13 1-6-4-13-1ZM16 8v19"/>',
+    review: '<path d="M26 13a11 11 0 1 0 0 7M26 6v8h-8"/><path d="m11 16 4 4 6-7"/>',
+    exam: '<path d="M9 5h14v7q0 9-7 9t-7-9ZM9 8H4q0 8 6 8m13-8h5q0 8-6 8M16 21v6m-6 0h12"/><path d="M14 12h4m-2-2v4"/>',
+    graduation: '<path d="m2 12 14-7 14 7-14 7Zm6 4v7q8 5 16 0v-7m5-3v10"/>',
+    dialogue: '<path d="M10 5h12q7 0 7 7v4q0 7-7 7h-7l-7 5v-5q-5-1-5-7v-4q0-7 7-7Z"/><path d="M10 12h12m-12 5h7"/>',
+    placed: '<path d="m5 25 20-20M9 5h16v16"/>'
+  };
+
+  function trailFace(node) {
+    const exam = node.kind === 'graduation' ? 'graduation' : 'exam';
+    const role = node.raw.placedOnly ? 'placed' : node.isExam ? exam :
+      ['row_review','review'].includes(node.kind) ? 'review' : node.kind === 'n5_cp' ? checkpointMarks[node.raw.id - 1] || 'dialogue' : '';
+    const mark = role ? `<svg viewBox="0 0 32 32" class="trail-mark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${marks[role]}</svg>` : safe(node.glyph);
+    const status = !node.unlocked ? ICO.lock : node.done && !node.raw.placedOnly ? ICO.check : '';
+    return `<span aria-hidden="true" class="trail-face">${node.isChest ? ICO.chest : mark}</span>
+      ${status ? `<span class="trail-status" aria-hidden="true">${status}</span>` : ''}`;
+  }
+
+  // Each small vignette occupies the outside margin opposite a landmark.
+  const VIGNETTES = {
+    shore: `<path d="M4 56q13-9 27-6t33-2q37-9 59 7t-17 15H28Q3 69 4 56" fill="#95cedd"/>
+      <path d="M15 58h16m60 5h13M40 67h25m19-15h9" stroke="#f7fbfb" stroke-width="3"/>
+      <g class="trail-boat"><path d="M34 49h50l-10 9H44Z" fill="#395b83"/><path d="M59 49V13" stroke="#815c49" stroke-width="2.5"/><path d="M56 16 35 45h21" fill="#fff9e6"/><path d="M62 24v21h17" fill="#ef9955"/></g>`,
+    grove: `<ellipse cx="66" cy="63" rx="56" ry="6" fill="#94cbab"/><path d="M49 64V35m35 27V26" stroke="#846451" stroke-width="5"/>
+      <path d="M19 54 36 28h-8L49 5l19 23h-7l17 26" fill="#4b9b86"/><path d="m57 48 15-22h-6L84 4l20 22h-7l16 22" fill="#74b897"/>
+      <path d="m36 23 13-18 14 18-13-5ZM72 19 84 4l12 15-12-4Z" fill="#bedeba"/>
+      <path d="M16 59q9-11 17 0m61-2q11-13 21 1" stroke="#9bc27c" stroke-width="6"/>`,
+    garden: `<ellipse cx="63" cy="62" rx="53" ry="6" fill="#a6d4b0"/>
+      <path d="M28 58q8-10 22-3t25 0q14-7 24 2" stroke="#70b297" fill="none" stroke-width="9"/>
+      <g stroke="#557961" stroke-width="3"><path d="M39 60V32m27 26V20m20 39V39"/><path d="m39 46-7-4m34 0 9-8m11 17 7-6"/></g>
+      ${[[39,29],[66,17],[86,35]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="trail-bloom" fill="${i===1?'#f39998':'#f5c566'}">${[0,72,144,216,288].map(angle=>`<ellipse cy="-7" rx="5" ry="7" transform="rotate(${angle})"/>`).join('')}<circle r="4" fill="#fff3c7"/></g></g>`).join('')}`,
+    lanterns: `<ellipse cx="62" cy="65" rx="56" ry="5" fill="#97cbb3"/>
+      <path d="M31 63V9m66 54V9" stroke="#89644c" stroke-width="5"/><path d="M24 10q38 21 80 0" fill="none" stroke="#79523d" stroke-width="2"/>
+      ${[45,65,85].map((x,i)=>`<g transform="translate(${x} ${i===1?22:19})"><g class="trail-light"><rect x="-8" width="16" height="21" rx="8" fill="${i===1?'#ffc362':'#df6957'}"/><path d="M-4 0h8m-8 21h8" stroke="#63505a" stroke-width="3"/><path d="M0 23v5" stroke="#e49044" stroke-width="2"/></g></g>`).join('')}`
+  };
+  const details = {
+    hiragana:['garden','lanterns','grove'], katakana:['shore','grove','shore','garden'],
+    kotoba:['lanterns','garden'], kanji:['grove','garden'], n5:['lanterns','shore','grove']
+  };
+
+  function trailScenery(stage, section, index, dx, hasPet) {
+    const region = REGIONS[stage];
+    const motifs = details[stage];
+    const sequence = section + Math.floor(index / 2);
+    const side = dx > 0 ? 'left' : dx < 0 ? 'right' : sequence % 2 ? 'right' : 'left';
+    const art = index % 2 === 0
+      ? `<img class="trail-landmark" loading="lazy" decoding="async" src="./assets/clean26/scenes/${region[sequence%region.length]}.svg" alt="">`
+      : `<svg class="trail-detail" viewBox="0 0 130 78" stroke-linecap="round">${VIGNETTES[motifs[sequence%motifs.length]]}</svg>`;
+    return `<div aria-hidden="true" class="trail-bank ${side} ${hasPet?'with-friend':''}">${art}</div>
+      <svg class="trail-sprig ${side==='left'?'right':'left'}" viewBox="0 0 90 38" aria-hidden="true" fill="none" stroke-linecap="round">
+        <path d="M6 28h20m26-7h23M35 34h12" stroke="currentColor" stroke-width="3" opacity=".4"/>
+        <path d="m26 19-4-6m9 5 4-9m25 4-2-4m7 5 4-6" stroke="currentColor" stroke-width="3"/>
+        <circle cx="43" cy="12" r="3" fill="#e9b16c"/>
+      </svg>`;
+  }
 
   function render() {
     const listHost = $('homeSessionRows');
@@ -723,6 +792,7 @@
     renderCompactRightRail(prog);
 
     listHost.className = 'c26-stage-shell';
+    listHost.dataset.region = activeStage;
     const flatNodes = [];
 
     let sectionsHtml = '';
@@ -738,41 +808,33 @@
 
         const cls = [
           'c26-node-btn',
+          'trail-' + nd.kind,
           nd.isCurrent ? 'is-current' : nd.done ? 'is-done' : nd.unlocked ? 'is-ready' : 'is-locked',
           nd.raw.placedOnly ? 'is-placed36' : '',
           nd.isChest ? 'is-chest' : '',
           nd.isExam ? 'is-exam' : ''
         ].filter(Boolean).join(' ');
 
-        const faceHtml = nd.raw.placedOnly ? '↗' : nd.done && !nd.isChest
-          ? ICO.check
-          : nd.isChest
-            ? ICO.chest
-            : !nd.unlocked
-              ? ICO.lock
-              : safe(nd.glyph);
-
+        const faceHtml = trailFace(nd);
         const showPet = nd.isCurrent && !companionShown;
         if (showPet) companionShown = true;
         const nextDx = OFFSETS[globalIdx % OFFSETS.length];
-        const scene = SCENES[(sectionIndex + Math.floor(localIndex/2) + (activeStage === 'katakana' ? 5 : 0)) % SCENES.length];
-        const sceneSide = localIndex % 4 === 0 ? 'left' : 'right';
         const road = localIndex + 1 < sec.nodes.length
           ? `<svg class="v29-road ${nd.done ? 'passed' : ''}" viewBox="0 0 240 156" aria-hidden="true">
-             <path d="M${120+dx} 0 C${120+dx} 90 ${120+nextDx} 66 ${120+nextDx} 156"/></svg>` : '';
+             <path class="trail-lane" d="M${120+dx} 0 C${120+dx} 90 ${120+nextDx} 66 ${120+nextDx} 156"/><path d="M${120+dx} 0 C${120+dx} 90 ${120+nextDx} 66 ${120+nextDx} 156"/></svg>` : '';
         const petSide = dx >= 0 ? 'is-left' : 'is-right';
 
         sectionsHtml += `
           <div class="c26-node-row">
             ${road}
-            ${localIndex % 2 === 0 ? `<img loading="lazy" decoding="async" alt="" class="v29-scenery ${sceneSide}" src="./assets/clean26/scenes/${scene}.svg">` : ''}
+            ${trailScenery(activeStage, sectionIndex, localIndex, dx, showPet)}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
 
               <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
               <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
-                ${nd.pilot ? `<span class="v28-parts" aria-label="Bagian ${nd.part+1} dari 3">${[0,1,2].map(i =>
+                ${nd.pilot ? `<span class="v28-parts" aria-label="Bagian ${nd.part+1} dari ${nd.rounds}">${Array.from({length:nd.rounds}, (_,i) =>
                   `<i class="${(nd.done && !nd.resume) || i < nd.part ? 'done' : i === nd.part ? 'now' : ''}"></i>`).join('')}</span>` : ''}
               </div>
               ${showPet ? `<div class="c26-path-pet ${petSide}" data-c26-pet="1" title="Sapa teman belajarmu!">${getActivePetSVG('c27_' + myIdx)}</div>` : ''}

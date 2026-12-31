@@ -456,7 +456,7 @@ html[data-theme="dark"] body #homeRightRail .btn-ghost {
   font-weight: 800;
   color: var(--muted);
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  max-width: 82%; text-align: center; text-wrap: balance; white-space: normal;
 }
 
 .c26-path {
@@ -2123,13 +2123,8 @@ body.is-session-focus #homeRightRail * {
 .v29-road path { fill:none; stroke:var(--line-strong); stroke-width:6; stroke-linecap:round; stroke-dasharray:2 12 }
 .v29-road.passed path { stroke:#79cdaa }
 .v29-room { width:112px; height:72px; margin:auto }
-.v29-scenery { position:absolute; width:29%; max-width:180px; top:55px; pointer-events:none; user-select:none }
-.v29-scenery.left { left:0 }
-.v29-scenery.right { right:0 }
-.c26-node-row:has(.c26-path-pet) .v29-scenery { top:94px; width:24% }
 .c26-path-pet { top:42px }
 @container (max-width:480px) {
-  .v29-scenery { width:25%; top:101px }
   .c26-path-pet { width:70px; height:70px }
   .c26-path-pet.is-right { left:calc(100% + 4px) }
   .c26-path-pet.is-left { right:calc(100% + 4px) }
@@ -2684,4 +2679,74 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
 #n5MapStage #n5AnchoredPop.stage361-pop .n5-pop-sub { color: var(--ink-soft) !important; }
 @media (prefers-reduced-motion: reduce) {
   .stage361-landscape img, .c26-popover-backdrop, .c26-popover.stage361-pop, #n5MapStage #n5AnchoredPop.stage361-pop { animation: none !important; }
+}
+
+/* 37 · Illustrated paths */
+.c26-stage-shell { --trail-tint:#83bc96 }
+[data-region="katakana"] { --trail-tint:#60abc8 }
+[data-region="kotoba"] { --trail-tint:#e5a85a }
+[data-region="kanji"] { --trail-tint:#7fa796 }
+[data-region="n5"] { --trail-tint:#899ad9 }
+.v29-road path.trail-lane {
+  stroke:var(--trail-tint); stroke-opacity:.16; stroke-width:20; stroke-dasharray:none
+}
+.v29-road.passed path.trail-lane { stroke:#62c49e; stroke-opacity:.22 }
+.trail-bank,.trail-sprig {
+  position:absolute; pointer-events:none; user-select:none;
+  width:min(30%,176px); top:18px;
+}
+.trail-bank.left { left:1% }
+.trail-bank.right { right:1% }
+.trail-bank.with-friend { top:78px; width:min(23%,120px) }
+.trail-landmark,.trail-detail { display:block; width:100%; margin:auto }
+.trail-detail { width:66% }
+.trail-bank::before {
+  content:""; position:absolute; inset:36% -2% 2%; z-index:-1;
+  background:var(--trail-tint); opacity:.12; border-radius:64% 36% 53% 47% / 79% 68% 32% 21%;
+}
+.trail-bank.right::before { transform:scaleX(-1) }
+.trail-sprig { width:min(12%,66px); top:103px; color:var(--trail-tint); opacity:.74 }
+.trail-sprig.left { left:5% }
+.trail-sprig.right { right:5% }
+.c26-node-slot {width:80px}
+.c26-node-slot .c26-node-title {
+  flex:none; width:max-content; max-width:min(224px,calc(100cqw - 122px));
+  white-space:normal; overflow-wrap:anywhere; text-wrap:balance
+}
+.c26-node-btn.is-current::after {border-radius:inherit}
+.trail-face {display:grid; place-items:center; line-height:1}
+.trail-face svg {width:35px; height:35px}
+.trail-face .trail-mark {width:37px;height:37px}
+.trail-status {
+  display:grid; place-items:center; position:absolute; right:-5px; bottom:-3px;
+  width:25px; height:25px; border-radius:50%; color:white;
+  background:#14764c; border:2px solid var(--bg)
+}
+.trail-status svg {width:14px; height:14px}
+.is-locked .trail-status {background:var(--muted); color:var(--surface)}
+.is-locked .trail-face {opacity:.84}
+.is-locked .trail-face svg:not(.trail-mark) {filter:grayscale(.7)}
+.c26-node-btn.trail-row_review,.c26-node-btn.trail-review {border-radius:38% 38% 50% 50%}
+.c26-node-btn.is-chest {border-radius:38px 38px 21px 21px}
+.c26-node-btn.is-exam {border-radius:22px 22px 46% 46%}
+.c26-node-btn.trail-kotoba_unit,.c26-node-btn.trail-n5_cp {border-radius:29px 29px 29px 9px}
+.c26-node-btn.trail-kanji_unit {border-radius:18px; outline:2px solid currentColor; outline-offset:-8px}
+.c26-node-btn.trail-graduation {border-radius:50%; outline:2px dashed currentColor; outline-offset:-8px}
+@container (max-width:420px) {
+  .trail-bank {top:22px; width:26%}
+  .trail-bank.with-friend {top:82px;width:20%}
+  .trail-sprig {top:128px}
+  .trail-detail {width:84%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.is-session-focus) .trail-boat {animation:trailTide 3.8s ease-in-out infinite}
+  body:not(.is-session-focus) :is(.trail-bloom,.trail-light) {animation:trailBreeze 4s ease-in-out infinite alternate}
+  .trail-detail > g:nth-child(odd) .trail-light {animation-delay:-1.3s}
+}
+@keyframes trailTide {50%{transform:translate(1px,-3px)}}
+@keyframes trailBreeze {from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+html[data-theme="dark"] .c26-node-btn.is-current + .c26-node-title {color:#94bfff}
+@container (max-width:360px) {
+  .trail-bank.with-friend {top:97px;width:17%}
+  .c26-node-slot .c26-node-title {font-size:12px}
 }
