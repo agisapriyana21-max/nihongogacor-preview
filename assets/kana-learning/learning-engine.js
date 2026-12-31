@@ -1211,7 +1211,7 @@
     if (!rowId) return;
     const m = getPassedRowsMap();
     if (!m[sc]) m[sc] = {};
-    m[sc][rowId] = { passedAt: Date.now() };
+    m[sc][rowId] = { ...m[sc][rowId], passedAt: Date.now(), placedOnly:false };
     lsSet(scopedKey(PASSED_ROWS_KEY), m);
   }
 
@@ -1324,6 +1324,7 @@
         done: info.done,
         total: info.total,
         progressPct,
+        placedOnly: !!rawPassed[info.row.id]?.placedOnly,
         prereqLabel
       });
     }
@@ -1440,7 +1441,7 @@
 
     const path = getPathState(sc);
     const reqNode = path.find(n => n.row.id === reqLessonId);
-    const reqDone = !!(reqNode && (reqNode.status === 'completed' || reqNode.status === 'mastery'));
+    const reqDone = !!(reqNode && !reqNode.placedOnly && (reqNode.status === 'completed' || reqNode.status === 'mastery'));
     if (!reqDone) return { ok: false, locked: true, added: 0, prereqLabel: reqNode ? (sc === 'katakana' ? reqNode.row.kLabel : reqNode.row.label) : '' };
 
     const map = getClaimedChestsMap();
@@ -1532,6 +1533,7 @@
           done: node.done,
           total: node.total,
           progressPct: node.progressPct,
+          placedOnly: node.placedOnly,
           subroundCount,
           subroundDone,
           prereqLabel: node.prereqLabel,
@@ -1564,7 +1566,7 @@
 
         const special = JOURNEY_SPECIAL_ANCHORS[node.row.id];
         if (special) {
-          const anchorDone = node.status === 'completed' || node.status === 'mastery';
+          const anchorDone = !node.placedOnly && (node.status === 'completed' || node.status === 'mastery');
           if (special.type === 'chest') {
             const isClaimed = !!claimed[special.id];
             items.push({
@@ -2057,13 +2059,178 @@
       examType:'katakana',passThreshold:final?90:85,allowHints:false,allowSkip:false,noFeedbackDuringExam:true,examResponses:[],sizes};
   }
 
+  // Placement is stored with the existing row progress, scoped to the current account.
+  function jumpPlan36(script, targetId, placement = false) {
+    if (!['hiragana', 'katakana'].includes(script)) return null;
+    const path = getPathState(script);
+    const target = path.find(node => node.row.id === targetId);
+    if (!target || (target.unlocked && target.row.category !== 'graduation') ||
+        target.status === 'completed') return null;
+    const full = target.row.category === 'graduation';
+    const rows = path.slice(0, target.idx).filter(node =>
+      !['mastery', 'completed'].includes(node.status) || !isRowReviewPassed(script, node.row.id)
+    ).map(node => node.row);
+    if (!full && !rows.length) return null;
+    const distance = rows.length;
+    const count = full ? 50 : placement ? 15 : distance <= 2 ? 10 : distance <= 5 ? 20 : distance <= 10 ? 30 : 40;
+    return { target, rows, count, full };
+  }
+
+  function placementTarget36(script) {
+    const path = getPathState(script);
+    const next = path.find(node => node.row.category !== 'graduation' &&
+      (!['mastery', 'completed'].includes(node.status) || !isRowReviewPassed(script, node.row.id)));
+    if (!next) return null;
+    return path[Math.min(next.idx + 3, path.length - 2)]?.row.id;
+  }
+
+  function jumpPracticeKey36(script, target, placement) {
+    return scopedKey('ng36_retry_' + script + '_' + target + (placement ? '_placement' : ''));
+  }
+
+  function startJump36(script, targetId, options = {}) {
+    const placement = !!options.placement;
+    const plan = jumpPlan36(script, targetId, placement);
+    if (!plan) return null;
+    const C = global.NGCurriculumV103;
+    const rng = createRng(options.seed || Date.now());
+    const mode = placement ? 'placement36' : 'jump36';
+    const jump = { targetId, skipped: plan.rows.map(row => row.id), full: plan.full,
+      placement, round: options.round || 1, scope: getStorageScope() };
+    const retry = lsGet(jumpPracticeKey36(script, targetId, placement), {});
+    if (retry.steps?.length && (options.practice || retry.failures >= 2)) {
+      return {...makeSessionBase({script, mode:'jump_practice36', rowId:targetId, rowIdx:plan.target.idx,
+        items:[], steps:retry.steps, title:'Latihan penguatan', entrySeen:true}),
+        assessment33:true, examResponses:[], jump36:jump, passThreshold:100, sizes:parts33.map(k=>retry.steps.filter(q=>q.modality===k).length)};
+    }
+
+    const title = plan.full ? 'Uji kemampuan ' + (script === 'katakana' ? 'Katakana' : 'Hiragana') :
+      placement ? 'Tes penempatan' : 'Lompat ke ' + (script === 'katakana' ? plan.target.row.kLabel : plan.target.row.label);
+    if (plan.full) {
+      const paper = paper33('graduation', null, options, script);
+      return {...paper, rowId:targetId, mode, title, jump36:jump};
+    }
+
+    const earlier = C.ADVENTURE_LESSONS.slice(0, plan.target.idx);
+    const items = rows => rows.flatMap(row => C.getRowItems(script, row));
+    const words = rows => [...new Map(rows.flatMap(row => C.getRowWords(script, row)).map(w => [w.kana,w])).values()];
+    const known = items(earlier);
+    const allWords = words(earlier);
+    const writable = it => it.hasStrokes && canListenKatakana(it) &&
+      !['ぢ','づ','を','っ','ゃ','ゅ','ょ','おう','えい','は'].includes(it.ch) && /^[a-z]+$/.test(it.rom);
+    const label = it => ({'ぢ':'ji','づ':'zu','ヂ':'ji','ヅ':'zu'}[it.ch] || it.rom);
+    const rows = shuffle(plan.rows, rng);
+    let rowCursor = 0;
+    const steps = [];
+    const used = new Set();
+    function pick(pool, key) {
+      const candidates = shuffle(pool, rng);
+      const value = candidates.find(entry => !used.has(key(entry))) || candidates[0];
+      used.add(key(value));
+      return value;
+    }
+    function choices(answer, values) {
+      return shuffle([answer, ...shuffle([...new Set(values)].filter(value=>value!==answer),rng).slice(0,3)],rng);
+    }
+    const sizes = Array(5).fill(plan.count / 5);
+    parts33.forEach((modality, part) => {
+      for (let i = 0; i < sizes[part]; i++) {
+        const row = rows[rowCursor++ % rows.length];
+        const source = items([row]);
+        const rowWords = words([row]);
+        const q = {id:'jump_'+steps.length, scored:true, independent:true, noGuide:true, modality, part};
+        if (modality === 'read') {
+          const item = pick(source, it=>'read:'+it.ch);
+          const answer = label(item);
+          const typed = i % 2 === 1 && /^[a-z]+$/.test(answer);
+          const similar = [...new Set(pickDistractors(item,known,3,rng).map(label))].filter(value=>value!==answer);
+          Object.assign(q,{type:typed?'typed_reading':'kana_recognition', prompt:item.ch, item, answer,
+            choices:typed?[]:choices(answer,similar.length===3?similar:known.map(label))});
+        } else if (modality === 'write') {
+          const set = source.filter(writable);
+          const item = pick(set.length ? set : known.filter(writable), it=>'write:'+it.ch);
+          Object.assign(q,{type:'free_writing', item, prompt:item.rom, answer:item.ch});
+        } else {
+          const word = pick(rowWords.length ? rowWords : allWords, entry=>modality+':'+entry.kana);
+          if (modality === 'listen') {
+            Object.assign(q,{type:'sound_recognition', word, answer:word.kana,
+              choices:choices(word.kana,allWords.filter(w=>w.rom!==word.rom).map(w=>w.kana))});
+          } else if (modality === 'spelling') {
+            Object.assign(q,{type:'word_builder', word, answer:word.kana, ...buildWordTiles(word.kana,known.map(it=>it.ch),rng)});
+          } else {
+            Object.assign(q,{type:'rule', word, prompt:'Apa arti '+word.kana+'?', answer:word.meaning,
+              choices:choices(word.meaning,allWords.map(w=>w.meaning))});
+          }
+        }
+        steps.push(q);
+      }
+    });
+    return {...makeSessionBase({script, mode, rowId:targetId, rowIdx:plan.target.idx,
+      items:items(plan.rows), steps, title, entrySeen:true}),
+      assessment33:true, passThreshold:90, examResponses:[], sizes, jump36:jump};
+  }
+
+  function settleJump36(session) {
+    const jump = session.jump36;
+    if (!jump || jump.scope !== getStorageScope()) return null;
+    const report = grade33(session);
+    const key = jumpPracticeKey36(session.script, jump.targetId, jump.placement);
+    if (session.mode === 'jump_practice36') {
+      if (report.passed) lsDel(key);
+      return report;
+    }
+    const retry = lsGet(key, {});
+    if (!report.passed) {
+      if (session.examResponses.length === session.steps.length && retry.lastSession !== session.sessionId) {
+        const steps = session.steps.filter((_,i)=>!session.examResponses[i].correct);
+        retry.failures = (retry.failures || 0) + 1;
+        lsSet(key,{failures:retry.failures, lastSession:session.sessionId, steps});
+      }
+      report.practiceRequired = retry.failures >= 2;
+      return report;
+    }
+
+    const sc = session.script;
+    const map = getPassedRowsMap();
+    const entries = map[sc] ||= {};
+    const now = Date.now();
+    const completed = new Set(getPathState(sc).filter(node=>['completed','mastery'].includes(node.status)).map(node=>node.row.id));
+    const placed = new Set();
+    for (const rowId of jump.skipped) {
+      if (entries[rowId]?.jump36) continue;
+      entries[rowId] = {...entries[rowId], passedAt:entries[rowId]?.passedAt || now, jump36:true,
+        placedOnly:!completed.has(rowId)};
+      placed.add(rowId);
+    }
+    if (jump.full) entries.graduation ||= {passedAt:now, jump36:true};
+    lsSet(scopedKey(PASSED_ROWS_KEY), map);
+    if (placed.size) {
+      const C = global.NGCurriculumV103;
+      const srs = loadSrsV2();
+      for (const row of C.ADVENTURE_LESSONS.filter(row=>placed.has(row.id))) {
+        for (const item of C.getRowItems(sc,row)) {
+          const srsKey = sc+'::'+item.ch+'::read';
+          srs[srsKey] ||= {script:sc, formId:item.ch, modality:'read', stage:1, lapses:0,
+            dueAt:now+86400000, lastReviewedAt:0, lastSessionId:''};
+        }
+      }
+      saveSrsV2(srs);
+      if (!jump.placement) {
+        const rewardId = 'jump36_'+sc+'_'+jump.targetId;
+        report.reward = awardSessionOnce({...session,sessionId:rewardId},{expEarned:0,masteredChars:[]},5);
+      }
+    }
+    lsDel(key);
+    return report;
+  }
+
   function mark33(s,answer,accepted) {
     const q=s.steps[s.currentIndex];
     if(!q || s.completed || s.examResponses.length!==s.currentIndex) return false;
     const correct=q.type==='free_writing'?accepted===true:q.answer===answer;
     s.examResponses.push({id:q.id,script:s.script,modality:q.modality,answer,correct});
     const kanaChars=q.targetTokens || (q.item?[q.item.ch]:q.word?splitKanaWord(q.word.kana):[]);
-    recordStepResult(s,q,{correct,kanaChars});
+    if (!s.jump36) recordStepResult(s,q,{correct,kanaChars});
     s.currentIndex++;
     savePaper33(s);
     return true;
@@ -2079,7 +2246,7 @@
     const complete=s.examResponses.length===s.steps.length && s.steps.every((q,i)=>q.id===s.examResponses[i]?.id);
     const result=computeExamSummary(s);
     const enough=parts33.every(k=>result.modalities[k].total>0 && result.modalities[k].pct>=80);
-    result.passed=complete && result.exactPct>=s.passThreshold && (s.passThreshold===85 || enough);
+    result.passed=complete && result.exactPct>=s.passThreshold && (s.mode==='jump_practice36' || s.passThreshold===85 || enough);
     return result;
   }
 
@@ -2419,6 +2586,7 @@
 
   function isRowReviewPassed(script, rowId) {
     const sc = script === 'katakana' ? 'katakana' : 'hiragana';
+    if (getPassedRowsMap()[sc]?.[rowId]?.jump36) return true;
     const map = loadRowReviews();
     const rec = map[sc] && map[sc][rowId];
     return !!(rec && rec.passed);
@@ -2539,6 +2707,7 @@
     getDueSrsV2,
     buildGraduationExamSession, paper33, grade33, mark33, gates33, savePaper33, resume33,
     computeExamSummary,
+    jumpPlan36, placementTarget36, startJump36, settleJump36,
     migrateSrsV1Once,
     isUnitReviewPassed,
     recordUnitReviewPassed,

@@ -2515,3 +2515,15 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
  #ngV103WorkshopOverlay .ngf-card{grid-template-columns:auto minmax(0,1fr) auto}
  #ngV103WorkshopOverlay .ngf-actions{grid-column:auto}
 }
+
+/* A placement pass has its own trail marker. */
+.c26-node-btn.is-done.is-placed36 {
+  background:#555597;
+  border-color:#393969;
+  box-shadow:0 4px #393969;
+  color:#fff;
+}
+.c26-place36 {
+  display:block;
+  margin:8px auto 18px;
+}

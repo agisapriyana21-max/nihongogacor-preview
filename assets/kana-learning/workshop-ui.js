@@ -192,7 +192,7 @@
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
     const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
-    const clip = new Audio('./assets/audio/words29/' + file + '?v=3510');
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3600');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -3036,7 +3036,7 @@
   const names33=['Membaca','Menyimak','Menulis mandiri','Menyusun kata','Makna & aturan'];
   const mods33=['read','listen','write','spelling','vocab'];
   function missing33(s) {
-    if (!s.isGraduationExam) return [];
+    if (!s.isGraduationExam || s.jump36) return [];
     return global.NGLearningEngineV103.gates33(s.script).filter(g=>!g.passed||g.missing.length);
   }
   function overview33() {
@@ -3045,6 +3045,7 @@
     transitionStage(stage=>{
       const n=s.currentIndex, missing=missing33(s), sim=s.mode==='simulation';
       const final=s.isGraduationExam||sim;
+      const practice=s.mode==='jump_practice36';
       refreshTopBar(n ? n+' / '+s.steps.length : 'Persiapan');
       const label = rootEl.querySelector('.prep351');
       label.hidden = false;
@@ -3053,11 +3054,11 @@
       stage.innerHTML=`<section class="exam33">
         <div class="hero33"><div><strong>${final?'卒業試験':'確認テスト'}　/　${s.steps.length} SOAL</strong>
         <h1>${esc(s.title)}</h1></div><img src="./assets/clean26/scenes/${s.script==='katakana'?'harbor':final?'fuji':'bridge'}.svg" alt=""></div>
-        <p>${n?'Tersimpan · '+n+' jawaban terkunci. Lanjutkan saat kamu siap.':sim?'Latihan tanpa hadiah dan tanpa sertifikat.':final?'Lima bagian. Kamu bisa jeda dan melanjutkan dari peta.':'Jawab mandiri. Koreksi muncul setelah semua soal selesai.'}</p>
+        <p>${!n && s.jump36?.placement && !practice ? (s.jump36.round===1?'Mulai dengan 15 soal. Kalau lulus, kamu bisa lanjut 15 soal lagi.':'Lulus 15 soal ini untuk membuka pos yang lebih jauh.') : n?'Tersimpan · '+n+' jawaban terkunci. Lanjutkan saat kamu siap.':sim?'Latihan tanpa hadiah dan tanpa sertifikat.':final?'Lima bagian. Kamu bisa jeda dan melanjutkan dari peta.':'Jawab mandiri. Koreksi muncul setelah semua soal selesai.'}</p>
         ${missing.length?`<h3>Selesaikan dulu</h3>${missing.map(g=>`<button class="line33" data-gate="${g.id}"><b>Unit ${g.num}</b><span>${g.missing.length?g.missing.length+' ulasan tersisa':'Ujian unit'} →</span></button>`).join('')}`:
-        names33.map((label,i)=>`<div class="line33"><em>0${i+1}</em><b>${label}</b><span>${n>=s.sizes.slice(0,i+1).reduce((a,b)=>a+b)?'Selesai':s.sizes[i]+' soal'}</span></div>`).join('')}
-        <p class="note33">${final?'Target '+Math.ceil(s.steps.length*.9)+'/'+s.steps.length+' dan minimal '+Math.ceil(size*.8)+'/'+size+' tiap bagian.':'Target 85% · minimal '+Math.ceil(s.steps.length*.85)+'/'+s.steps.length+' tepat.'} Aktifkan audio perangkat.</p>
-        ${s.isGraduationExam&&!missing.length?'<button class="link33" id="trial33">Coba simulasi · 25 soal</button>':''}
+        names33.map((label,i)=>!s.sizes[i]?'':`<div class="line33"><em>0${i+1}</em><b>${label}</b><span>${n>=s.sizes.slice(0,i+1).reduce((a,b)=>a+b)?'Selesai':s.sizes[i]+' soal'}</span></div>`).join('')}
+        <p class="note33">${practice?'Jawab semua koreksi dengan tepat.':s.jump36?'Target 90% total dan minimal 80% tiap bagian.':final?'Target '+Math.ceil(s.steps.length*.9)+'/'+s.steps.length+' dan minimal '+Math.ceil(size*.8)+'/'+size+' tiap bagian.':'Target 85% · minimal '+Math.ceil(s.steps.length*.85)+'/'+s.steps.length+' tepat.'} Aktifkan audio perangkat.</p>
+        ${s.isGraduationExam&&!s.jump36&&!missing.length?'<button class="link33" id="trial33">Coba simulasi · 25 soal</button>':''}
         </section>`;
       stage.querySelectorAll('[data-gate]').forEach(btn=>btn.onclick=()=>{
         const g=missing.find(x=>x.id===btn.dataset.gate);
@@ -3133,13 +3134,13 @@
         else question33();
       };
       if(q.type==='free_writing')return draw33(stage,q,submit);
-      const build=q.type==='word_builder',listen=q.type==='sound_recognition';
-      const prompt=build?'Susun kata untuk arti ini':listen?'Pilih yang kamu dengar':q.type==='rule'?q.prompt:'Apa cara bacanya?';
+      const build=q.type==='word_builder',listen=q.type==='sound_recognition',typed=q.type==='typed_reading';
+      const prompt=build?'Susun kata untuk arti ini':listen?'Pilih yang kamu dengar':q.type==='rule'?q.prompt:typed?'Ketik bacaannya dalam romaji':'Apa cara bacanya?';
       stage.innerHTML=`<section class="task33"><strong class="label33">${esc(s.title)}</strong>
         <h2>${esc(prompt)}</h2>
         ${build?`<div class="clue33">${wordPicture(q.word)}<b>${esc(q.word.meaning)}</b></div><div class="tiles33" id="slots33"></div><div class="tiles33" id="bank33"></div>`:
         `${listen?`<button id="hear33" class="v103-btn v103-btn-primary">${ICO.sound} Dengarkan</button><p role="status"></p>`:q.type==='rule'?'':`<div class="big33" lang="ja">${esc(q.prompt)}</div>`}
-        <div class="answers33">${q.choices.map((a,i)=>`<button data-choice="${i}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`}</section>`;
+        <div class="answers33">${typed?'<input class="ng35-input" aria-label="Jawaban romaji" autocomplete="off" autocapitalize="none" spellcheck="false">':''}${q.choices.map((a,i)=>`<button data-choice="${i}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>`}</section>`;
       let answer;
       const dock=setActionDock(s.currentIndex===s.steps.length-1?'Kunci & lihat hasil':'Kunci jawaban',()=>submit(answer),{disabled:true});
       if(build){
@@ -3153,6 +3154,12 @@
         bank.onclick=e=>{if(e.target.hasAttribute('data-t')&&chosen.length<q.targetTokens.length){chosen.push(+e.target.dataset.t);update()}};
         slots.onclick=e=>{if(e.target.hasAttribute('data-s')){chosen.splice(+e.target.dataset.s,1);update()}};
         update();
+      }else if(typed){
+        const input=stage.querySelector('.ng35-input');
+        input.oninput=()=>{answer=input.value.trim().toLowerCase();dock.disabled=!answer};
+        input.onkeydown=(event)=>{
+          if(event.key==='Enter' && !event.isComposing && answer){event.preventDefault();submit(answer)}
+        };
       }else{
         stage.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{
           answer=q.choices[+btn.dataset.choice];
@@ -3161,7 +3168,7 @@
         });
         if(listen) stage.querySelector('#hear33').onclick=()=>{
           const msg=stage.querySelector('[role=status]');
-          msg.textContent=isMuted()?'Aktifkan suara di atas, lalu ketuk lagi.':'';
+          msg.textContent=isMuted()?'Suara sedang bisu. Aktifkan suara dari peta belajar.':'';
           if(isMuted())return;
           if(q.word)playWordAudio(q.word);else playKanaAudio(q.item.rom,false,q.item.ch);
         };
@@ -3172,12 +3179,17 @@
   function report33(stage,s,report){
     const wrong=s.examResponses.flatMap((r,i)=>r.correct?[]:[{...s.steps[i],submitted:r.answer}]);
     const scriptTitle = s.script === 'katakana' ? 'Katakana' : 'Hiragana';
-    const title=s.isGraduationExam&&report.passed?'Lulus '+scriptTitle+'!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
+    const practice=s.mode==='jump_practice36';
+    const jump=s.jump36;
+    const title=jump && report.passed && !s.isGraduationExam?(practice?'Penguatan selesai':'Pos baru terbuka'):s.isGraduationExam&&report.passed?'Lulus '+scriptTitle+'!':s.mode==='simulation'?'Hasil simulasi':report.passed?'Ujian tuntas!':'Yuk, coba lagi';
     stage.innerHTML=`<section class="exam33"><div class="hero33"><div><strong>${esc(s.title)}</strong>
       <h1>${title}</h1><b>${report.correct}/${report.total} tepat · ${report.exactPct}%</b></div>
       <div id="gradPet"></div></div>
-      ${mods33.map((k,i)=>{const m=report.modalities[k];return `<div class="line33"><b>${names33[i]}</b><span>${s.passThreshold===90&&m.pct<80?'Latih lagi · ':''}${m.correct}/${m.total}</span></div>`}).join('')}
-      <p>${s.passThreshold===90?'Target 90% total, minimal 80% tiap bagian.':'Target 85% dari seluruh soal.'}</p>
+      ${mods33.map((k,i)=>{const m=report.modalities[k];return !m.total?'':`<div class="line33"><b>${names33[i]}</b><span>${s.passThreshold===90&&m.pct<80?'Latih lagi · ':''}${m.correct}/${m.total}</span></div>`}).join('')}
+      <p>${practice?'Target semua jawaban tepat.':s.passThreshold===90?'Target 90% total, minimal 80% tiap bagian.':'Target 85% dari seluruh soal.'}</p>
+      ${report.reward?.kobanAdded && !report.reward.alreadyAwarded?`<p>+${report.reward.kobanAdded} Koban</p>`:''}
+      ${report.practiceRequired?'<p>Selesaikan penguatan sebelum tes ulang.</p>':''}
+      ${jump && !report.passed && !practice && !report.practiceRequired?'<button class="link33" id="practice36">Latih soal yang salah</button>':''}
       ${wrong.length?`<details><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
       ${s.isGraduationExam&&report.passed?'<button class="link33" id="cert33">Unduh sertifikat internal · PNG</button>':''}
       <button class="link33" id="map33">Kembali ke peta</button></section>`;
@@ -3195,6 +3207,39 @@
       }catch{cert.textContent='Unduhan gagal · coba lagi'}finally{cert.disabled=false}
     };
     stage.querySelector('#map33').onclick=()=>closeOverlay(false);
+    if (jump) {
+      const E=global.NGLearningEngineV103;
+      const next = !practice && report.passed && jump.placement && jump.round===1 &&
+        E.placementTarget36(s.script);
+      const retry = (options={}) => {
+        const session=E.startJump36(s.script,jump.targetId,{placement:jump.placement,round:jump.round,...options});
+        if(session)startSession(session);else closeOverlay(false);
+      };
+      const reinforce=stage.querySelector('#practice36');
+      if(reinforce) reinforce.onclick=()=>retry({practice:true});
+      const finish=()=>{
+        closeOverlay(false);
+        const trail=global.NGTrail;
+        if(!trail)return;
+        if(jump.full)trail.jump(s.script==='hiragana'?'katakana':'kotoba',!isReducedMotion());
+        else trail.jump('active',!isReducedMotion());
+        const pet=document.querySelector('[data-c26-pet]');
+        if(pet&&!isReducedMotion())global.KoroMotion?.trigger(pet,'jump',1);
+      };
+      if(next) stage.querySelector('#map33').textContent='Mulai dari pos yang terbuka';
+      if(report.passed && !practice) stage.querySelector('#map33').onclick=finish;
+      setActionDock(next?'Lanjut tes penempatan':!report.passed?(report.practiceRequired?'Mulai penguatan':'Coba lagi'):practice?'Uji kembali':jump.full?'Lanjut tahap berikutnya':'Ke pos baru',()=>{
+        if(next){
+          const session=E.startJump36(s.script,next,{placement:true,round:2});
+          if(session)return startSession(session);
+          return finish();
+        }
+        if(practice && !report.passed)return retry({practice:true});
+        if(practice || !report.passed)return retry();
+        finish();
+      });
+      return;
+    }
     const g=global.NGLearningEngineV103.gates33(s.script).find(x=>x.id===s.chapterId);
     const unit=s.isRowReview&&report.passed&&g&&!g.missing.length&&!g.passed;
     setActionDock(s.mode==='simulation'?'Ke persiapan wisuda':unit?'Mulai ujian unit':report.passed?'Selesai':'Uji ulang',()=>{
@@ -4427,6 +4472,14 @@
     const C = global.NGCurriculumV103;
     activeSession.completed = true;
     const summary = E.computeSessionSummary(activeSession);
+    if(activeSession.jump36) {
+      const session=activeSession;
+      const result=E.settleJump36(session);
+      E.savePaper33(session);
+      if(result)transitionStage(stage=>{refreshTopBar('Hasil',100);report33(stage,session,result)});
+      else closeOverlay(false);
+      return;
+    }
     const report=activeSession.assessment33?E.grade33(activeSession):null;
     if(report){
       E.savePaper33(activeSession);
@@ -4751,6 +4804,14 @@
       const session = fn && E[fn](sc,key);
       if (!session || session.script !== sc) return false;
       if (kind === 'resume') session.entrySeen = true;
+      startSession(session);
+      return true;
+    },
+    startJump36(script, target, placement = false) {
+      const E = global.NGLearningEngineV103;
+      const destination = target || E.placementTarget36(script);
+      const session = E.startJump36(script, destination, {placement});
+      if (!session) return false;
       startSession(session);
       return true;
     },

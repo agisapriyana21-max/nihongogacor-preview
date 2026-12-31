@@ -381,6 +381,7 @@
         const part = saved ? saved.steps[saved.currentIndex].subroundIndex : 0;
         if (pilot) sub = saved ? 'Langkah ' + (saved.currentIndex + 1) + ' dari ' + saved.steps.length
           : '4 ronde · Baca, dengar & tulis';
+        if (it.placedOnly) sub = 'Lulus tes lompat · bisa dilatih';
         const done = !!(it.claimed || it.passed || it.status === 'mastery' || it.status === 'completed');
         curSec.nodes.push({
           raw: it, pilot, part, resume: !!saved,
@@ -538,10 +539,14 @@
     wrap.className = 'c26-popover-wrap';
     const isLocked = !nodeObj.unlocked;
 
+    const engine = global.NGLearningEngineV103;
+    const plan = isLocked && ['lesson','graduation'].includes(nodeObj.kind) &&
+      engine?.jumpPlan36(activeStage,nodeObj.raw.row?.id);
     let ctaLabel = 'Mulai Belajar (+20 XP)';
     let secBtn = '';
     if (isLocked) {
-      ctaLabel = 'Ke Pos Aktif';
+      ctaLabel = plan ? 'Tes lompat · ' + plan.count + ' soal' : 'Ke Pos Aktif';
+      if(plan)secBtn = '<button type="button" class="c26-pop-sec" data-pop-act="active">Ke pos aktif</button>';
     } else if (nodeObj.kind === 'chest' || nodeObj.kind === 'bridge_chest') {
       ctaLabel = nodeObj.done ? 'Sudah Diklaim' : `Ambil ${nodeObj.raw.koban || 15} Koban`;
     } else if (nodeObj.kind === 'n5_exam') {
@@ -554,7 +559,7 @@
       ctaLabel = 'Latih Lagi (+10 XP)';
     }
 
-    if (nodeObj.pilot) ctaLabel = nodeObj.resume ? 'Lanjutkan latihan' : nodeObj.done ? 'Latih lagi' : 'Mulai belajar';
+    if (nodeObj.pilot && !isLocked) ctaLabel = nodeObj.resume ? 'Lanjutkan latihan' : nodeObj.done ? 'Latih lagi' : 'Mulai belajar';
     if (!isLocked && nodeObj.kind === 'lesson' && nodeObj.done) {
       secBtn = `<button type="button" class="c26-pop-sec" data-pop-act="mini">Latihan Cepat Huruf Ini</button>`;
     }
@@ -566,7 +571,7 @@
         <button type="button" class="c26-pop-close" aria-label="Tutup">×</button>
         <div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
         <h3 class="c26-pop-title">${safe(nodeObj.title)}</h3>
-        <div class="c26-pop-sub">${safe(isLocked ? 'Selesaikan pos sebelumnya untuk membuka pos ini.' : nodeObj.sub)}</div>
+        <div class="c26-pop-sub">${safe(plan ? 'Lulus dengan 90% total dan minimal 80% tiap bagian.' : isLocked ? 'Selesaikan pos sebelumnya untuk membuka pos ini.' : nodeObj.sub)}</div>
         ${nodeObj.chips && nodeObj.chips.length ? `<div class="c26-pop-chips">${nodeObj.chips.slice(0, 6).map((c) => `<span class="c26-pop-chip">${safe(c)}</span>`).join('')}</div>` : ''}
         <button type="button" class="c26-pop-cta" data-pop-act="primary" ${(nodeObj.isChest && nodeObj.done) ? 'disabled' : ''}>${safe(ctaLabel)}</button>
         ${secBtn}
@@ -602,10 +607,13 @@
     wrap.querySelector('.c26-popover-backdrop').onclick = closePopover;
     wrap.querySelector('.c26-pop-close').onclick = closePopover;
 
+    const activeBtn = wrap.querySelector('[data-pop-act="active"]');
+    if(activeBtn) activeBtn.onclick = () => jump('active', true);
     wrap.querySelector('[data-pop-act="primary"]').onclick = () => {
       sfx('tap');
       closePopover();
       if (isLocked) {
+        if(plan && global.NGKanaWorkshop?.startJump36(activeStage,nodeObj.raw.row.id))return;
         jump('active', true);
         return;
       }
@@ -735,11 +743,12 @@
         const cls = [
           'c26-node-btn',
           nd.isCurrent ? 'is-current' : nd.done ? 'is-done' : nd.unlocked ? 'is-ready' : 'is-locked',
+          nd.raw.placedOnly ? 'is-placed36' : '',
           nd.isChest ? 'is-chest' : '',
           nd.isExam ? 'is-exam' : ''
         ].filter(Boolean).join(' ');
 
-        const faceHtml = nd.done && !nd.isChest
+        const faceHtml = nd.raw.placedOnly ? '↗' : nd.done && !nd.isChest
           ? ICO.check
           : nd.isChest
             ? ICO.chest
@@ -763,7 +772,7 @@
             ${localIndex % 2 === 0 ? `<img loading="lazy" decoding="async" alt="" class="v29-scenery ${sceneSide}" src="./assets/clean26/scenes/${scene}.svg">` : ''}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
 
-              <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-label="${safe(nd.title)}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
+              <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
               <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
@@ -834,6 +843,8 @@
         <button type="button" class="c26-pill-btn" id="c26NotebookBtn">${ICO.book}<span>Catatan</span></button>
       </div>
 
+      ${['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true)
+        ? '<button type="button" class="c26-pill-btn c26-place36" id="c26Place36">Tes penempatan</button>' : ''}
       ${sectionsHtml}
       ${nextHtml}
     `;
@@ -862,6 +873,8 @@
     const qrBtn = listHost.querySelector('#c26QuickRevBtn');
     const nbBtn = listHost.querySelector('#c26NotebookBtn');
     const nxBtn = listHost.querySelector('#c26NextStageBtn');
+    const placementBtn=listHost.querySelector('#c26Place36');
+    if(placementBtn) placementBtn.onclick=()=>global.NGKanaWorkshop?.startJump36(activeStage,null,true);
     if (swBtn) swBtn.onclick = openStagePicker;
     if (qrBtn) qrBtn.onclick = openQuickReview;
     if (nbBtn) nbBtn.onclick = () => global.NGBridgePlayer && global.NGBridgePlayer.openNotebook(activeStage);
