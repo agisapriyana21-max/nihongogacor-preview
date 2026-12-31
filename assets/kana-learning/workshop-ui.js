@@ -192,7 +192,7 @@
     global.speechSynthesis?.cancel();
     const key = [...kana].map(c => c.codePointAt(0).toString(16)).join('');
     const file = global.NGCurriculumV103?.getKatakanaWord(kana)?.audio || key+'.mp3';
-    const clip = new Audio('./assets/audio/words29/' + file + '?v=3500');
+    const clip = new Audio('./assets/audio/words29/' + file + '?v=3510');
     activeAudio = clip;
     clip.playbackRate = slow ? 0.8 : 1;
     clip.onplay = () => { if (activeAudio === clip) duckSfx(true); };
@@ -476,7 +476,7 @@
     const ico = kind === 'ok' ? ICO.check : ICO.alert;
     const primaryCls = kind === 'bad' ? 'v103-btn-danger' : 'v103-btn-primary';
     const E = global.NGLearningEngineV103;
-    const showKoro = !!(o.koroMood && !(E && E.getPrefs().hideKoro));
+    const showKoro = !(E && E.getPrefs().hideKoro);
 
     portal.innerHTML = `
       <div class="ngf-card is-${kind}${o.secondaryLabel ? ' has-secondary' : ''}" role="status">
@@ -489,14 +489,14 @@
         </div>
         <div class="ngf-actions">
           ${o.secondaryLabel ? `<button type="button" class="v103-btn v103-btn-soft" id="ngfSecondaryBtn">${esc(o.secondaryLabel)}</button>` : ''}
-          ${o.primaryLabel ? `<button type="button" class="v103-btn ${primaryCls}" id="ngfPrimaryBtn">${esc(o.primaryLabel)}</button>` : ''}
+          ${o.primaryLabel ? `<button type="button" class="v103-btn ${primaryCls}" id="ngfPrimaryBtn">${esc(o.primaryLabel.replace(/\s*→$/, ''))}</button>` : ''}
         </div>
       </div>
     `;
 
     if (showKoro) {
       const kSlot = portal.querySelector('#ngfKoroMount');
-      mountKoro(kSlot, o.koroMood);
+      mountKoro(kSlot, o.koroMood || (kind === 'ok' ? 'jump' : 'greet'));
     }
 
     const pBtn = portal.querySelector('#ngfPrimaryBtn');
@@ -660,7 +660,8 @@
           </div>
         </div>
         <div class="v103-streak-pill is-zero" id="v105StreakPill" aria-label="Rangkaian jawaban benar" data-streak="0">0×</div>
-        <button type="button" class="v103-icon-btn" id="v105MuteBtn" aria-label="Bisu atau nyalakan suara">${isMuted() ? ICO.mute : ICO.sound}</button>
+        <button class="v103-icon-btn" data-prev aria-label="Halaman sebelumnya" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <span class="prep351" hidden></span>
       </header>
       <main class="ngr-body" id="ngrBody">
         <div class="ngr-main">
@@ -671,22 +672,15 @@
       <div id="ngFeedbackPortal" class="ngf-portal" aria-live="polite" aria-atomic="true"></div>
     `;
     root.querySelector('#v103ExitBtn').onclick = () => closeOverlay(activeSession && !activeSession.completed);
-    root.querySelector('#v105MuteBtn').onclick = () => {
-      const E = global.NGLearningEngineV103;
-      const nextMuted = !isMuted();
-      E.savePrefs({ muteSfx: nextMuted });
-      if (global.state) global.state.soundOn = !nextMuted;
-      if (nextMuted) stopClip();
-      if (nextMuted && global.speechSynthesis) try { global.speechSynthesis.cancel(); } catch (_) {}
-      else playSfx('tap');
-      const mb = root.querySelector('#v105MuteBtn');
-      if (mb) mb.innerHTML = nextMuted ? ICO.mute : ICO.sound;
-    };
     refreshTopBar();
   }
 
   function refreshTopBar(overrideRightLabel, overridePct) {
     if (!rootEl || !activeSession) return;
+    const back = rootEl.querySelector('[data-prev]');
+    back.hidden = true;
+    back.onclick = null;
+    rootEl.querySelector('.prep351').hidden = true;
     const titleEl = rootEl.querySelector('#v105TopTitle');
     const countEl = rootEl.querySelector('#v105StepCount');
     const fillEl = rootEl.querySelector('#v105ProgressFill');
@@ -704,14 +698,15 @@
         : activeSession.title;
       titleEl.title = activeSession.title;
     }
+    const offset = activeSession.steps[0]?.type === 'concept_intro' && activeSession.currentIndex > 0 ? 1 : 0;
     if (countEl) {
       countEl.textContent = overrideRightLabel != null
         ? overrideRightLabel
-        : `${Math.min(activeSession.currentIndex + 1, activeSession.steps.length)} / ${activeSession.steps.length}`;
+        : `${Math.min(activeSession.currentIndex + 1, activeSession.steps.length)-offset} / ${activeSession.steps.length-offset}`;
     }
     const pct = overridePct !== undefined
       ? overridePct
-      : Math.round((activeSession.currentIndex / Math.max(1, activeSession.steps.length)) * 100);
+      : Math.round(((activeSession.currentIndex-offset) / Math.max(1, activeSession.steps.length-offset)) * 100);
     const st = activeSession.streak || 0;
     if (fillEl) {
       fillEl.style.width = Math.max(2, Math.min(100, pct)) + '%';
@@ -2577,7 +2572,7 @@
   }
 
   const rowNotes = {
-    a: 'Baca dari kiri ke kanan. Bunyi え seperti e pada “sate”, bukan e pada “besar”.',
+    a: 'Bunyi え seperti “e” pada kata “sate”.',
     k: 'Tambahkan bunyi k di depan tiap vokal. Coba dengarkan か dan こ, lalu perhatikan bedanya.',
     s: 'Di tengah baris ini ada し. Bunyinya shi, mirip “syi”, bukan si.',
     t: 'Perhatikan dua bunyi khas di sini. ち dibaca chi dan つ dibaca tsu.',
@@ -2596,6 +2591,31 @@
     'special-long': 'おう dan えい sering dibaca panjang, dua ketukan. ん juga punya satu ketukan. Saat menjadi partikel topik, は dibaca wa.'
   };
 
+  function revealGuide(stage, direction) {
+    stage.querySelector('h2').focus({preventScroll:true});
+    const pane = stage.querySelector('.guide31');
+    if (!isReducedMotion() && pane.animate) pane.animate([
+      {opacity:.55, transform:'translateX(' + direction * 14 + 'px)'},
+      {opacity:1, transform:'none'}
+    ], {duration:180, easing:'ease-out'});
+  }
+
+  function guideHeader(stage, i, total, move) {
+    const label = rootEl.querySelector('.prep351');
+    label.hidden = false;
+    label.textContent = `Persiapan · ${i+1} dari ${total}`;
+    const back = rootEl.querySelector('[data-prev]');
+    back.hidden = !i;
+    back.onclick = i ? () => move(i-1) : null;
+    rootEl.querySelector('#ngrBody').scrollTop = 0;
+    const grid = stage.querySelector('.v28-vowels');
+    if (grid) {
+      const count = grid.children.length;
+      const wide = [...grid.children].some(b => b.querySelector('b').textContent.length > 1);
+      grid.style.setProperty('--compact', count > (wide ? 3 : 5) ? Math.ceil(count/2) : count);
+    }
+  }
+
   function renderHiraGuide(stage, step) {
     const s = activeSession, items = step.items, words = step.words;
     const first = s.rowId === 'a';
@@ -2603,37 +2623,34 @@
     const i = Math.min(count-1, Math.max(0, Number(s.guidePage) || 0));
     const welcome = first && i === 0, vocab = i === count-1;
     const sample = items[0];
-    const title = welcome ? 'Kenalan dengan Hiragana' : vocab ? (first ? 'Dua huruf, satu kata' : 'Coba baca kata ini') :
+    const title = welcome ? 'Kenalan dengan Hiragana' : vocab ? (first ? 'Kata dari vokal' : 'Coba baca kata ini') :
       first ? 'Lima vokal pertama' : step.row.title;
     const note = rowNotes[s.rowId] || ('Gabungkan ' + sample.ch[0] + ' dengan ゃ, ゅ, atau ょ kecil. Baca ' + sample.ch + ' (' + sample.rom + ') dalam satu ketukan, tanpa jeda.');
-    const explanation = welcome ? 'Bahasa Jepang memakai tiga jenis tulisan. Kita mulai dari Hiragana, 46 huruf dasar untuk menuliskan bunyi bahasa Jepang.' :
-      vocab ? (first ? 'あ dibaca a dan い dibaca i. Kalau digabung, あい berarti cinta. Ketuk kartu untuk mendengar kata utuh.' : 'Ketuk kartu untuk mendengar kata utuh. Cari bunyi yang baru kamu pelajari di dalamnya.') : note;
+    const explanation = welcome ? 'Hiragana punya 46 huruf dasar. Kita mulai dari lima vokal.' :
+      vocab ? (first ? 'あ + い jadi あい (cinta). Ketuk untuk mendengar.' : 'Ketuk kata dan dengarkan bunyi barunya.') : note;
     const move = page => {
       stopClip();
       s.guidePage = page;
       global.NGLearningEngineV103.saveSnapshot(s);
       renderHiraGuide(stage,step);
-      stage.querySelector('h2').focus({preventScroll:true});
+      revealGuide(stage, Math.sign(page-i));
     };
     stage.innerHTML = `<section class="v28-intro guide31">
-      <div class="g31-nav">${i ? '<button data-prev>← Kembali</button>' : '<strong>HIRAGANA</strong>'}
-        <span>Persiapan ${i+1} / ${count}</span></div>
       <div class="v28-head"><h2 tabindex="-1">${esc(title)}</h2><div id="v28Pet" aria-hidden="true"></div></div>
       <p>${esc(explanation)}</p>
       ${welcome ? `<div class="g31-scripts">
         <div><b lang="ja">さくら</b>Hiragana</div>
         <div><b lang="ja">サクラ</b>Katakana</div>
         <div><b lang="ja">桜</b>Kanji</div>
-      </div><p>Ketiganya bisa dibaca <em>sakura</em>, bunga sakura. Di pos ini, cukup kenali lima vokal dulu.</p>` :
+      </div><p>Ketiganya dibaca <em>sakura</em> (bunga sakura).</p>` :
       vocab ? `<div class="v28-words">${words.map((w,j) =>
-        `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>
-        <p class="v28-meta">Latihan terpandu bebas nilai · Lulus dengan 8 dari 10 tepat pada percobaan pertama, tanpa melewati soal.</p>` :
+        `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>` :
       `<div class="v28-vowels" style="--cols:${items.length}">${items.map((it,j) =>
         `<button data-vowel="${j}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
-        <p class="v28-meta">${step.row.category==='special' ? 'Ketuk untuk mendengar contoh dalam kata atau frasa.' : 'Ketuk tiap huruf untuk mendengar bunyinya.'}</p>`}
+        <p class="v28-meta">${step.row.category==='special' ? 'Ketuk untuk mendengar contoh dalam kata atau frasa.' : 'Ketuk huruf untuk mendengar.'}</p>`}
     </section>`;
     mountKoro(stage.querySelector('#v28Pet'), 'greet');
-    stage.querySelector('[data-prev]')?.addEventListener('click',()=>move(i-1));
+    guideHeader(stage, i, count, move);
     stage.querySelectorAll('[data-vowel]').forEach((b,j) => b.onclick = () => {
       const it = items[j];
       const example = {'っ':'きって','ゃ':'きゃく','ゅ':'ぎゅうにゅう','ょ':'りょこう','おう':'がっこう','えい':'せんせい','ん':'ほん'};
@@ -2644,12 +2661,12 @@
       playKanaAudio(it.rom,false,it.ch);
     });
     stage.querySelectorAll('[data-word]').forEach((b,j) => b.onclick = () => playWordAudio(words[j]));
-    setActionDock(vocab ? (first ? 'Mulai menulis' : 'Mulai latihan') : welcome ? 'Kenali lima vokal' : 'Dengarkan contoh kata',
+    setActionDock(vocab ? 'Mulai latihan' : welcome ? 'Kenali lima vokal' : 'Lihat contoh kata',
       vocab ? nextStep : () => move(i+1));
   }
 
   const kataNotes = {
-    a:'ア・イ・ウ・エ・オ berbunyi a, i, u, e, o. Bentuknya berbeda dari Hiragana, bunyinya tetap sama.',
+    a:'Bunyinya sama dengan vokal Hiragana. Ketuk untuk mendengar.',
     k:'Di ケーキ dan キー, tanda ー menambah satu ketukan pada vokal sebelumnya. ク punya sapuan turun ke kiri. ケ punya goresan mendatar tambahan.',
     s:'Mulai dua goresan pendek シ dari sebelah kiri. Selesaikan dengan menyapu dari bawah ke atas.',
     t:'Bandingkan シ dan ツ. Pada ツ, dua goresan pendek ada di atas dan sapuan terakhir turun. ッ pada カット memberi jeda sebelum t.',
@@ -2672,7 +2689,7 @@
     const s = activeSession;
     const first = s.rowId === 'a', extended = s.rowId === 'special-long';
     const pages = [];
-    if (first) pages.push({title:'Kenalan dengan Katakana', text:'Katakana sering dipakai untuk kata serapan dan nama asing. コーヒー berarti kopi. Di Pelabuhan Aozora, mulai dari lima vokal.'});
+    if (first) pages.push({title:'Kenalan dengan Katakana', text:'Katakana sering dipakai untuk kata serapan seperti コーヒー (kopi).'});
     const sample = step.items[0];
     const note = kataNotes[s.rowId] || ('Baca '+sample.ch+' ('+sample.rom+') dalam satu ketukan. Ukuran ャ・ュ・ョ mengubah cara bacanya.');
     const itemGroups = extended ? [step.items.slice(0,2),step.items.slice(2,6),step.items.slice(6)] : [step.items];
@@ -2681,8 +2698,8 @@
         text:i===0?note:'Ketuk kombinasinya untuk mendengar bunyi itu dalam satu kata utuh.',items});
     }
     for (let i=0; i<step.words.length; i+=4) {
-      pages.push({title:'Coba baca kata ini',text:first?'アオ dan アオイ adalah contoh alih aksara untuk melatih bunyi. Ketuk untuk mendengar kata utuh.':
-        'Lihat kana, arti dan gambar. Ketuk kartu untuk mendengar kata utuh.',words:step.words.slice(i,i+4)});
+      pages.push({title:'Coba baca kata ini',text:first?'Ketuk untuk mendengar contoh alih aksara.':
+        'Ketuk kata untuk mendengar.',words:step.words.slice(i,i+4)});
     }
     const i = Math.min(pages.length-1, Math.max(0, Number(s.guidePage)||0));
     const page = pages[i];
@@ -2691,10 +2708,9 @@
       s.guidePage = index;
       global.NGLearningEngineV103.saveSnapshot(s);
       renderKatakanaGuide(stage,step);
-      stage.querySelector('h2').focus({preventScroll:true});
+      revealGuide(stage, Math.sign(index-i));
     }
     stage.innerHTML = `<section class="v28-intro guide31">
-      <div class="g31-nav">${i?'<button data-prev>← Kembali</button>':'<strong>PELABUHAN AOZORA</strong>'}<span>Persiapan ${i+1} / ${pages.length}</span></div>
       <div class="v28-head"><h2 tabindex="-1">${esc(page.title)}</h2><div id="v28Pet" aria-hidden="true"></div></div>
       <p>${esc(page.text)}</p>
       ${page.items?`<div class="v28-vowels" style="--cols:${page.items.length}">${page.items.map((it,j)=>
@@ -2704,7 +2720,7 @@
       ${first&&i===0?'<img class="kata34-harbor" src="./assets/clean26/scenes/harbor.svg" alt="">':''}
     </section>`;
     mountKoro(stage.querySelector('#v28Pet'),'greet');
-    stage.querySelector('[data-prev]')?.addEventListener('click',()=>move(i-1));
+    guideHeader(stage, i, pages.length, move);
     stage.querySelectorAll('[data-kata-form]').forEach((btn,j)=>btn.onclick=()=>{
       const it = page.items[j];
       playKanaAudio(it.rom,false,it.ch);
@@ -3030,6 +3046,9 @@
       const n=s.currentIndex, missing=missing33(s), sim=s.mode==='simulation';
       const final=s.isGraduationExam||sim;
       refreshTopBar(n ? n+' / '+s.steps.length : 'Persiapan');
+      const label = rootEl.querySelector('.prep351');
+      label.hidden = false;
+      label.textContent = n ? 'Lanjutkan ujian' : 'Persiapan';
       const size=s.sizes[0];
       stage.innerHTML=`<section class="exam33">
         <div class="hero33"><div><strong>${final?'卒業試験':'確認テスト'}　/　${s.steps.length} SOAL</strong>
@@ -3037,7 +3056,7 @@
         <p>${n?'Tersimpan · '+n+' jawaban terkunci. Lanjutkan saat kamu siap.':sim?'Latihan tanpa hadiah dan tanpa sertifikat.':final?'Lima bagian. Kamu bisa jeda dan melanjutkan dari peta.':'Jawab mandiri. Koreksi muncul setelah semua soal selesai.'}</p>
         ${missing.length?`<h3>Selesaikan dulu</h3>${missing.map(g=>`<button class="line33" data-gate="${g.id}"><b>Unit ${g.num}</b><span>${g.missing.length?g.missing.length+' ulasan tersisa':'Ujian unit'} →</span></button>`).join('')}`:
         names33.map((label,i)=>`<div class="line33"><em>0${i+1}</em><b>${label}</b><span>${n>=s.sizes.slice(0,i+1).reduce((a,b)=>a+b)?'Selesai':s.sizes[i]+' soal'}</span></div>`).join('')}
-        <p class="note33">${final?'Target '+Math.ceil(s.steps.length*.9)+'/'+s.steps.length+' dan minimal '+Math.ceil(size*.8)+'/'+size+' tiap bagian.':'Target 85% · minimal '+Math.ceil(s.steps.length*.85)+'/'+s.steps.length+' tepat.'} Tanpa petunjuk. Siapkan suara dan area menulis.</p>
+        <p class="note33">${final?'Target '+Math.ceil(s.steps.length*.9)+'/'+s.steps.length+' dan minimal '+Math.ceil(size*.8)+'/'+size+' tiap bagian.':'Target 85% · minimal '+Math.ceil(s.steps.length*.85)+'/'+s.steps.length+' tepat.'} Aktifkan audio perangkat.</p>
         ${s.isGraduationExam&&!missing.length?'<button class="link33" id="trial33">Coba simulasi · 25 soal</button>':''}
         </section>`;
       stage.querySelectorAll('[data-gate]').forEach(btn=>btn.onclick=()=>{
