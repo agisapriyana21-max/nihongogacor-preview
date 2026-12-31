@@ -2671,6 +2671,176 @@
     }
   }
 
+  // Build 42.0 — Visual Memory Magic direction badges & interactive A/B audio contrast cards
+  const C42_DIR_BADGES = {
+    'シ': '↗ naik dari kiri',
+    'ツ': '↘ turun dari atas',
+    'ソ': '↘ turun dari atas',
+    'ン': '↗ naik dari kiri',
+    'ク': '↙ 2 goresan',
+    'ケ': '⊢ 3 goresan',
+    'タ': '◫ 3 goresan',
+    'ワ': '⌒ polos',
+    'ウ': '⊤ bertopi',
+    'ぬ': ' loops + ekor',
+    'め': ' polos tanpa ekor',
+    'れ': '↗ menyapu luar',
+    'ね': '● simpul di dalam',
+    'わ': '⌒ lengkung polos',
+    'さ': '↙ menghadap kiri',
+    'ち': '↘ menghadap kanan'
+  };
+
+  const C42_CONTRAST_TIPS = {
+    'hiragana:t': {
+      title: 'Beda tipis: つ vs す',
+      tip: 'つ (tsu) diucapkan tajam dengan lidah di gigi depan. す (su) mengalir lembut seperti “s”.',
+      a: { ch: 'つ', rom: 'tsu', label: 'つ · tsu', kind: 'kana' },
+      b: { ch: 'す', rom: 'su', label: 'す · su', kind: 'kana' }
+    },
+    'hiragana:h': {
+      title: 'Beda bunyi: ふ vs は',
+      tip: 'ふ (fu) ditiup ringan di antara dua bibir (bukan f keras). は (ha) terbuka dari tenggorokan.',
+      a: { ch: 'ふ', rom: 'fu', label: 'ふ · fu', kind: 'kana' },
+      b: { ch: 'は', rom: 'ha', label: 'は · ha', kind: 'kana' }
+    },
+    'hiragana:r': {
+      title: 'Beda sentuhan: ら vs だ',
+      tip: 'ら (ra) ketuk lidah sekali di langit-langit (mirip campuran r/l). だ (da) lebih berat.',
+      a: { ch: 'ら', rom: 'ra', label: 'ら · ra', kind: 'kana' },
+      b: { ch: 'だ', rom: 'da', label: 'だ · da', kind: 'kana' }
+    },
+    'hiragana:special-small': {
+      title: 'Konsonan ganda: っ kecil',
+      tip: 'っ kecil menahan jeda 1 ketukan sebelum konsonan berikutnya — maknanya ikut berubah!',
+      a: { word: 'かき', label: 'かき · kaki (kesemek)', kind: 'word' },
+      b: { word: 'かっき', label: 'かっき · kakki (semangat)', kind: 'word' }
+    },
+    'hiragana:special-long': {
+      title: 'Vokal panjang: beda 1 ketukan',
+      tip: 'Tarik vokal ekstra 1 ketukan penuh supaya tidak tertukar antara “bibi” dan “nenek”.',
+      a: { word: 'おばさん', label: 'おばさん · bibi', kind: 'word' },
+      b: { word: 'おばあさん', label: 'おばあさん · nenek', kind: 'word' }
+    },
+    'katakana:s': {
+      title: 'Pasangan rawan: シ vs ツ',
+      tip: 'シ (shi): dua titik berdiri tegak, sapuan utama ↗ naik dari kiri bawah.',
+      a: { ch: 'シ', rom: 'shi', label: 'シ · shi ↗', kind: 'kana' },
+      b: { ch: 'ツ', rom: 'tsu', label: 'ツ · tsu ↘', kind: 'kana' }
+    },
+    'katakana:t': {
+      title: 'Pasangan rawan: ツ vs シ',
+      tip: 'ツ (tsu): dua titik di atas sejajar, sapuan utama ↘ turun dari kanan atas.',
+      a: { ch: 'ツ', rom: 'tsu', label: 'ツ · tsu ↘', kind: 'kana' },
+      b: { ch: 'シ', rom: 'shi', label: 'シ · shi ↗', kind: 'kana' }
+    },
+    'katakana:w': {
+      title: 'Pasangan rawan: ン vs ソ',
+      tip: 'ン (n): sapuan ↗ naik dari bawah. ソ (so): sapuan ↘ turun dari atas.',
+      a: { ch: 'ン', rom: 'n', label: 'ン · n ↗', kind: 'kana' },
+      b: { ch: 'ソ', rom: 'so', label: 'ソ · so ↘', kind: 'kana' }
+    },
+    'katakana:special-small': {
+      title: 'Konsonan ganda: ッ kecil',
+      tip: 'ッ kecil menahan napas 1 ketukan sebelum t, p, k, atau s.',
+      a: { word: 'カト', label: 'カト · kato (2 ketuk)', kind: 'word' },
+      b: { word: 'カット', label: 'カット · katto (3 ketuk)', kind: 'word' }
+    },
+    'katakana:special-long': {
+      title: 'Bunyi panjang: tanda ー',
+      tip: 'Tanda ー memperpanjang vokal sebelumnya 1 ketukan — sangat sering membedakan arti!',
+      a: { word: 'ビル', label: 'ビル · biru (gedung)', kind: 'word' },
+      b: { word: 'ビール', label: 'ビール · biiru (bir)', kind: 'word' }
+    }
+  };
+
+  function c42StrokeSvg(ch) {
+    const g = global.NGStrokesAll && global.NGStrokesAll.getGlyph(ch);
+    if (!g || !Array.isArray(g.strokes) || !g.strokes.length) {
+      return `<div class="c42-mm-fallback" lang="ja">${esc(ch)}</div>`;
+    }
+    const vb = g.viewBox || [0, 0, g.cells === 2 ? 1800 : 1000, 1000];
+    const lastIdx = g.strokes.length - 1;
+    const paths = g.strokes.map((st, idx) => {
+      const accent = idx === lastIdx;
+      return `<path d="${st.path}" fill="none" stroke="${accent ? 'var(--accent, #2563EB)' : 'currentColor'}" stroke-opacity="${accent ? 0.95 : 0.38}" stroke-width="${accent ? 68 : 54}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }).join('');
+    const dots = g.strokes.map((st, idx) => {
+      if (!st.start) return '';
+      const [sx, sy] = st.start;
+      const accent = idx === 0;
+      return `<circle cx="${sx}" cy="${sy}" r="${accent ? 64 : 46}" fill="${accent ? '#059669' : '#64748B'}"/><text x="${sx}" y="${sy + 24}" text-anchor="middle" font-size="68" font-weight="800" fill="#fff">${idx + 1}</text>`;
+    }).join('');
+    return `<svg class="c42-mm-svg" viewBox="${vb.join(' ')}" aria-hidden="true">${paths}${dots}</svg>`;
+  }
+
+  function c42FindTwin(script, item) {
+    if (script !== 'katakana' || !item || !item.rom) return null;
+    const C = global.NGCurriculumV103;
+    if (!C || !C.getAllKanaList) return null;
+    return C.getAllKanaList('hiragana').find(h => h.rom === item.rom) || null;
+  }
+
+  function renderGuideMnemonicStrip(script, item) {
+    if (!item) return '';
+    const D = global.NGMemoryMagicData;
+    const res = D && typeof D.resolveEntry === 'function' ? D.resolveEntry(script, item.ch) : null;
+    const entry = res && res.entry;
+    const hook = entry ? (entry.object || '') : '';
+    const caption = entry ? (entry.captionId || '') : (res && res.compositionCue) || 'Perhatikan arah goresan bernomor dan bunyinya.';
+    const anchor = entry ? (entry.shapeAnchor || '') : '';
+    const dir = C42_DIR_BADGES[item.ch] || '';
+    const twin = c42FindTwin(script, item);
+    return `<div class="c42-mnemonic-card" role="region" aria-label="Jembatan visual ${esc(item.ch)}">
+      <div class="c42-mm-visual">${c42StrokeSvg(item.ch)}</div>
+      <div class="c42-mm-body">
+        <div class="c42-mm-head">
+          <span class="c42-mm-kana" lang="ja">${esc(item.ch)}</span>
+          <span class="c42-mm-rom">${esc(item.rom)}</span>
+          ${hook ? `<span class="c42-mm-hook">💡 ${esc(hook)}</span>` : ''}
+          ${dir ? `<span class="c42-mm-dir">${esc(dir.trim())}</span>` : ''}
+          ${twin ? `<span class="c42-mm-twin">Hiragana: <b lang="ja">${esc(twin.ch)}</b></span>` : ''}
+        </div>
+        <p class="c42-mm-cap">${esc(caption)}</p>
+        ${anchor ? `<small class="c42-mm-anchor">${esc(anchor)}</small>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderContrastCard(script, rowId) {
+    const c = C42_CONTRAST_TIPS[script + ':' + rowId];
+    if (!c) return '';
+    return `<div class="c42-contrast-card" role="region" aria-label="${esc(c.title)}">
+      <div class="c42-contrast-head">
+        <strong>🎧 ${esc(c.title)}</strong>
+        <p>${esc(c.tip)}</p>
+      </div>
+      <div class="c42-contrast-btns">
+        <button type="button" class="c42-contrast-btn" data-contrast-side="a">${ICO.sound}<span>${esc(c.a.label)}</span></button>
+        <button type="button" class="c42-contrast-btn" data-contrast-side="b">${ICO.sound}<span>${esc(c.b.label)}</span></button>
+      </div>
+    </div>`;
+  }
+
+  function bindContrastCard(stage, script, rowId) {
+    const c = C42_CONTRAST_TIPS[script + ':' + rowId];
+    if (!c) return;
+    const btns = stage.querySelectorAll('[data-contrast-side]');
+    btns.forEach(btn => {
+      btn.onclick = () => {
+        const side = btn.dataset.contrastSide === 'a' ? c.a : c.b;
+        btns.forEach(b => b.classList.toggle('is-active', b === btn));
+        playSfx('select');
+        if (side.kind === 'word') {
+          if (typeof speakJaKana === 'function') speakJaKana(side.word);
+          else playWordAudio(side.word);
+        } else {
+          playKanaAudio(side.rom, false, side.ch);
+        }
+      };
+    });
+  }
+
   function renderHiraGuide(stage, step) {
     const s = activeSession, items = step.items, words = step.words;
     const first = s.rowId === 'a';
@@ -2701,13 +2871,19 @@
       vocab ? `<div class="v28-words">${words.map((w,j) =>
         `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>` :
       `<div class="v28-vowels" style="--cols:${items.length}">${items.map((it,j) =>
-        `<button data-vowel="${j}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
-        <p class="v28-meta">${step.row.category==='special' ? 'Ketuk untuk mendengar contoh dalam kata atau frasa.' : 'Ketuk huruf untuk mendengar.'}</p>`}
+        `<button data-vowel="${j}" class="${j===0?'is-selected':''}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
+        <div id="c42MnemonicMount">${renderGuideMnemonicStrip('hiragana', items[0])}</div>
+        ${renderContrastCard('hiragana', s.rowId)}
+        <p class="v28-meta">${step.row.category==='special' ? 'Ketuk huruf untuk mendengar contoh dan lihat jembatan visualnya.' : 'Ketuk huruf untuk mendengar dan melihat trik mengingatnya.'}</p>`}
     </section>`;
     mountKoro(stage.querySelector('#v28Pet'), 'greet');
     guideHeader(stage, i, count, move);
-    stage.querySelectorAll('[data-vowel]').forEach((b,j) => b.onclick = () => {
+    const vowelBtns = stage.querySelectorAll('[data-vowel]');
+    const mmMount = stage.querySelector('#c42MnemonicMount');
+    vowelBtns.forEach((b,j) => b.onclick = () => {
       const it = items[j];
+      vowelBtns.forEach(x => x.classList.toggle('is-selected', x === b));
+      if (mmMount) mmMount.innerHTML = renderGuideMnemonicStrip('hiragana', it);
       const example = {'っ':'きって','ゃ':'きゃく','ゅ':'ぎゅうにゅう','ょ':'りょこう','おう':'がっこう','えい':'せんせい','ん':'ほん'};
       if (step.row.category === 'special') {
         if (it.ch === 'は') return speakJaKana('わたしは');
@@ -2715,6 +2891,7 @@
       }
       playKanaAudio(it.rom,false,it.ch);
     });
+    if (!welcome && !vocab) bindContrastCard(stage, 'hiragana', s.rowId);
     stage.querySelectorAll('[data-word]').forEach((b,j) => b.onclick = () => playWordAudio(words[j]));
     setActionDock(vocab ? 'Mulai latihan' : welcome ? 'Kenali lima vokal' : 'Lihat contoh kata',
       vocab ? nextStep : () => move(i+1));
@@ -2769,17 +2946,24 @@
       <div class="v28-head"><h2 tabindex="-1">${esc(page.title)}</h2><div id="v28Pet" aria-hidden="true"></div></div>
       <p>${esc(page.text)}</p>
       ${page.items?`<div class="v28-vowels" style="--cols:${page.items.length}">${page.items.map((it,j)=>
-        `<button data-kata-form="${j}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>`:''}
+        `<button data-kata-form="${j}" class="${j===0?'is-selected':''}"><b lang="ja">${esc(it.ch)}</b>${esc(it.rom)}</button>`).join('')}</div>
+        <div id="c42MnemonicMount">${renderGuideMnemonicStrip('katakana', page.items[0])}</div>
+        ${renderContrastCard('katakana', s.rowId)}`:''}
       ${page.words?`<div class="v28-words">${page.words.map((w,j)=>
         `<button data-word="${j}">${wordPicture(w)}<span><b lang="ja">${esc(w.kana)}</b><small>${esc(w.rom)} · ${esc(w.meaning)}</small></span>${ICO.sound}</button>`).join('')}</div>`:''}
       ${first&&i===0?'<img class="kata34-harbor" src="./assets/clean26/scenes/harbor.svg" alt="">':''}
     </section>`;
     mountKoro(stage.querySelector('#v28Pet'),'greet');
     guideHeader(stage, i, pages.length, move);
-    stage.querySelectorAll('[data-kata-form]').forEach((btn,j)=>btn.onclick=()=>{
+    const kataBtns = stage.querySelectorAll('[data-kata-form]');
+    const mmMount = stage.querySelector('#c42MnemonicMount');
+    kataBtns.forEach((btn,j)=>btn.onclick=()=>{
       const it = page.items[j];
+      kataBtns.forEach(x => x.classList.toggle('is-selected', x === btn));
+      if (mmMount) mmMount.innerHTML = renderGuideMnemonicStrip('katakana', it);
       playKanaAudio(it.rom,false,it.ch);
     });
+    if (page.items) bindContrastCard(stage, 'katakana', s.rowId);
     stage.querySelectorAll('[data-word]').forEach((btn,j)=>btn.onclick=()=>playWordAudio(page.words[j]));
     setActionDock(i===pages.length-1?'Mulai latihan':'Lanjut',i===pages.length-1?nextStep:()=>move(i+1));
   }
@@ -3570,6 +3754,7 @@
         case 'vocab_intro': renderVocabIntro(stage, step); break;
         case 'word_builder': renderWordBuilder(stage, step); break;
         case 'similar_kana': renderSelectCheckChoice(stage, step, 'similar'); break;
+        case 'cross_script_match': renderCrossScriptMatch(stage, step); break;
         case 'missing_kana': renderSelectCheckChoice(stage, step, 'missing'); break;
         case 'visual_vocab': renderSelectCheckChoice(stage, step, 'visual'); break;
         case 'speed_challenge': renderSpeedChallenge(stage, step); break;
@@ -3578,6 +3763,101 @@
         default: advanceToNextStep();
       }
     }, isHero ? 'is-hero' : 'is-narrow');
+  }
+
+  // Build 42.0 — Cross-script bridge: match Katakana target with its Hiragana twin
+  function renderCrossScriptMatch(stage, step) {
+    const it = step.item;
+    const twin = step.hiraganaTwin;
+    const opts = Array.isArray(step.options) ? step.options : [];
+    let selectedIdx = null;
+
+    stage.innerHTML = `
+      <div class="ngr-center c42-cross-stage">
+        <span class="c42-cross-badge">Jembatan Aksara · Katakana → Hiragana</span>
+        <h2 class="ngr-prompt">Pilih pasangan Hiragana-nya</h2>
+        <div class="c42-cross-specimen">
+          <div class="c42-cross-kana" lang="ja">${esc(it.ch)}</div>
+          <button type="button" class="c41-dictate-btn c42-cross-audio" id="c42CrossAudio" aria-label="Putar bunyi ${esc(it.rom)}">
+            ${ICO.sound}<span>Putar bunyi</span>
+          </button>
+        </div>
+        <div class="ngr-options c42-cross-grid" role="group" aria-label="Pilihan Hiragana">
+          ${opts.map((o, i) => `<button type="button" class="ngr-option c42-cross-opt" data-opt="${i}" aria-pressed="false"><span lang="ja" class="jp">${esc(o.ch)}</span></button>`).join('')}
+        </div>
+      </div>
+    `;
+
+    const audioBtn = stage.querySelector('#c42CrossAudio');
+    if (audioBtn) audioBtn.onclick = () => {
+      playSfx('tap');
+      playKanaAudio(it.rom, false, it.ch);
+    };
+
+    const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
+    const checkBtn = setActionDock('Periksa', () => handleCheck(), { disabled: true });
+
+    optBtns.forEach((btn, idx) => {
+      btn.onclick = () => {
+        if (currentStepState.resolved) return;
+        selectedIdx = idx;
+        optBtns.forEach((b, j) => {
+          const active = j === idx;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        checkBtn.disabled = false;
+        playSfx('select');
+      };
+    });
+
+    function handleCheck() {
+      if (currentStepState.resolved || selectedIdx === null) return;
+      const chosen = opts[selectedIdx];
+      const isRight = !!(chosen && twin && chosen.ch === twin.ch);
+      const isFirst = currentStepState.firstAttempt;
+      currentStepState.resolved = true;
+      currentStepState.firstAttempt = false;
+      optBtns.forEach((b, j) => {
+        const isTwin = twin && opts[j].ch === twin.ch;
+        b.disabled = true;
+        if (j === selectedIdx) b.classList.add(isRight ? 'is-correct' : 'is-wrong');
+        if (!isRight && isTwin) b.classList.add('is-correct');
+      });
+      global.NGLearningEngineV103.recordStepResult(activeSession, step, {
+        correct: isRight,
+        firstAttempt: isFirst,
+        kanaChars: [it.ch]
+      });
+      playSfx(isRight ? 'ok' : 'bad');
+      showFeedback(
+        isRight ? 'ok' : 'bad',
+        isRight ? `Tepat! ${it.ch} ↔ ${twin.ch} (${it.rom})` : 'Belum tepat',
+        isRight ? 'Dua aksara itu saling terhubung di memorimu.' : `Pasangan yang tepat: ${it.ch} ↔ ${twin.ch} (${it.rom})`,
+        () => advanceToNextStep(),
+        { nextLabel: 'Lanjut' }
+      );
+      if (isRight) {
+        updateStreakPill();
+        if (activeSession.streak === 5 || activeSession.streak === 10) {
+          renderMilestoneInterlude(activeSession.streak, () => advanceToNextStep());
+        }
+      } else {
+        updateStreakPill();
+      }
+    }
+
+    bindKeyHandler((e) => {
+      if (e.repeat) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= opts.length && !currentStepState.resolved) {
+        optBtns[n - 1]?.click();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentStepState.resolved) advanceToNextStep();
+        else if (selectedIdx !== null) handleCheck();
+      }
+    });
   }
 
   // ==================== 1. DISCOVERY (Build 12.3 — Clean Kana-First + Voluntary Retained Hint) ====================

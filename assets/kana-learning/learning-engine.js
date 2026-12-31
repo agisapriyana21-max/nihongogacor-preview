@@ -409,6 +409,7 @@
         new Set(pair.roms).size === pair.chars.length &&
         pair.chars.some(ch => focusItems.some(item => item.ch === ch)));
 
+      const soundCandidates = new Set(order.filter(listenable).slice(0, 3).map(item => item.ch));
       order.forEach((item, i) => {
         const round = i < Math.ceil(order.length / 2) ? 0 : 1;
         const trace = () => { if (!retry) take(round, () => pushTrace(item, i, round, labels[round])); };
@@ -416,11 +417,47 @@
           (i + flavor) % 2 ? 'kana_to_romaji' : 'romaji_to_kana'));
         if (flavor === 2 || flavor === 3) { read(); trace(); }
         else { trace(); read(); }
-        if (listenable(item)) {
+        if (soundCandidates.has(item.ch)) {
           const targetRound = round === 0 ? 1 : 2;
           take(targetRound, () => pushSoundQuiz(item, 'hear_' + i, targetRound, labels[targetRound]));
         }
       });
+
+      // Build 42.0 — Cross-script bridge (Katakana -> Hiragana twin)
+      if (sc === 'katakana' && row.category !== 'special') {
+        const hiraAll = C.getAllKanaList('hiragana');
+        const hiraByRom = new Map();
+        for (const h of hiraAll) {
+          if (!hiraByRom.has(h.rom)) hiraByRom.set(h.rom, h);
+        }
+        const targetKata = order.find(it => hiraByRom.has(it.rom));
+        if (targetKata) {
+          const hiraganaTwin = hiraByRom.get(targetKata.rom);
+          const sameRowRoms = new Set(order.map(it => it.rom));
+          const sameRowTwins = hiraAll.filter(h => sameRowRoms.has(h.rom) && h.rom !== targetKata.rom);
+          const otherTwins = hiraAll.filter(h => !sameRowRoms.has(h.rom) && h.rom !== targetKata.rom);
+          const seenRoms = new Set([hiraganaTwin.rom]);
+          const distractors = [];
+          for (const cand of [...shuffle(sameRowTwins, rng), ...shuffle(otherTwins, rng)]) {
+            if (distractors.length >= 3) break;
+            if (seenRoms.has(cand.rom)) continue;
+            seenRoms.add(cand.rom);
+            distractors.push(cand);
+          }
+          if (distractors.length === 3) {
+            rounds[1].push({
+              ...task,
+              id: 'mix_cross_script',
+              type: 'cross_script_match',
+              modality: 'read',
+              item: targetKata,
+              hiraganaTwin,
+              options: shuffle([hiraganaTwin, ...distractors], rng),
+              badge: 'Jembatan Aksara'
+            });
+          }
+        }
+      }
 
       if (similar) {
         const choices = similar.chars.map(ch => taughtPool.find(item => item.ch === ch));
@@ -439,9 +476,9 @@
         rounds[2].push({ ...task, id:'mix_word_audio', type:'word_listening', modality:'listen',
           word, options:shuffle(vocab.slice(0,4), rng), targetTokens:splitKanaWord(word.kana) });
       }
-      vocab.slice(1,4).forEach((word, i) => {
+      vocab.slice(1,3).forEach((word, i) => {
         rounds[i === 0 && flavor !== 2 ? 2 : 3].push({ ...task, id:'mix_build_'+i,
-          type:'word_builder', modality:'spelling', word, cue:['image_meaning','audio','meaning'][i],
+          type:'word_builder', modality:'spelling', word, cue:['image_meaning','audio'][i],
           ...buildWordTiles(word.kana, taughtPool.map(item => item.ch), rng) });
       });
       const writable = order.filter(item => item.hasStrokes);
@@ -453,7 +490,7 @@
       const earlier = taughtPool.filter(item => known.has(item.ch) &&
         !focusItems.some(current => current.ch === item.ch));
       const review = shuffle(earlier, rng).sort((left,right) =>
-        Number(priority.has(right.ch)) - Number(priority.has(left.ch))).slice(0,2);
+        Number(priority.has(right.ch)) - Number(priority.has(left.ch))).slice(0,1);
       review.forEach((item,i) => take(i + 2, () => pushKanaQuiz(item,'review_'+i,i+2,labels[i+2], 'kana_to_romaji')));
 
       writable.forEach((item,i) => {
@@ -463,7 +500,7 @@
         list.splice(insert,0,{ ...task, id:'mix_write_'+i, type:'free_writing', modality:'write',
           item, dictation35: i % 2 === flavor % 2 && listenable(item) });
       });
-      const typed = order.filter(item => listenable(item)).slice(0,2);
+      const typed = order.filter(item => listenable(item)).slice(0,1);
       typed.forEach((item,i) => rounds[3].splice(i * 2,0,{ ...task, id:'mix_type_'+i,
         type:'typed_reading', modality:'read', item }));
 

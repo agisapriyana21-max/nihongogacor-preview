@@ -4037,5 +4037,307 @@ html[data-theme="dark"] .exam33.score38.c41-exam-stage {
   }
 }
 
+/* ==========================================================================
+   BUILD 42.0 — 10/10 HIRAGANA & KATAKANA MASTERY
+   Inline Visual Memory Magic · Interactive A/B Contrast · Cross-Script Bridge
+   ========================================================================== */
+
+/* Active tile highlight on letter guide pages */
+#ngV103WorkshopOverlay .v28-vowels button.is-selected {
+  border-color: var(--accent, #2563EB) !important;
+  background: rgba(37, 99, 235, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), 0 3px 0 rgba(37, 99, 235, 0.22) !important;
+  color: var(--accent, #2563EB) !important;
+}
+html[data-theme="dark"] #ngV103WorkshopOverlay .v28-vowels button.is-selected {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: #60A5FA !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22) !important;
+  color: #BFDBFE !important;
+}
+
+/* Compact inline visual Memory Magic card */
+.c42-mnemonic-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.05);
+  text-align: left;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .c42-mnemonic-card {
+  background: rgba(30, 41, 59, 0.68);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.c42-mm-visual {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-alt, rgba(37, 99, 235, 0.05));
+  border: 1.5px solid var(--line, rgba(15, 23, 42, 0.08));
+  padding: 6px;
+}
+html[data-theme="dark"] .c42-mm-visual {
+  background: rgba(15, 23, 42, 0.52);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.c42-mm-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--ink, #1E293B);
+}
+.c42-mm-fallback {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent, #2563EB);
+}
+.c42-mm-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.c42-mm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.c42-mm-kana {
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1;
+  color: var(--ink);
+}
+.c42-mm-rom {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+.c42-mm-hook {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+html[data-theme="dark"] .c42-mm-hook {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
+}
+.c42-mm-dir {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent, #2563EB);
+  font-size: 11px;
+  font-weight: 800;
+}
+html[data-theme="dark"] .c42-mm-dir {
+  background: rgba(96, 165, 250, 0.2);
+  color: #93C5FD;
+}
+.c42-mm-twin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  font-size: 11px;
+  font-weight: 750;
+}
+.c42-mm-twin b {
+  font-size: 13px;
+  font-weight: 850;
+}
+html[data-theme="dark"] .c42-mm-twin {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+}
+.c42-mm-cap {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.4 !important;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+.c42-mm-anchor {
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+/* Interactive A/B Audio Contrast Card */
+.c42-contrast-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(37, 99, 235, 0.045);
+  border: 1.5px solid rgba(37, 99, 235, 0.18);
+  text-align: left;
+}
+html[data-theme="dark"] .c42-contrast-card {
+  background: rgba(30, 58, 138, 0.22);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.c42-contrast-head strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.c42-contrast-head p {
+  margin: 0 0 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.42 !important;
+  color: var(--ink-soft, var(--muted)) !important;
+}
+.c42-contrast-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.c42-contrast-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.14));
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease, background-color 150ms ease;
+}
+.c42-contrast-btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .c42-contrast-btn:hover {
+    border-color: var(--accent, #2563EB);
+  }
+}
+.c42-contrast-btn.is-active {
+  border-color: var(--accent, #2563EB);
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent, #2563EB);
+}
+html[data-theme="dark"] .c42-contrast-btn {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .c42-contrast-btn.is-active {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: #60A5FA;
+  color: #BFDBFE;
+}
+
+/* Cross-Script Bridge Step (Katakana -> Hiragana) */
+.c42-cross-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.c42-cross-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+html[data-theme="dark"] .c42-cross-badge {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+}
+.c42-cross-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  min-width: 196px;
+  border-radius: 24px;
+  background: var(--surface, #fff);
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.06);
+}
+html[data-theme="dark"] .c42-cross-specimen {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.c42-cross-kana {
+  font-size: clamp(56px, 9vw, 76px);
+  line-height: 1.05;
+  font-weight: 850;
+  color: var(--ink);
+}
+.c42-cross-audio {
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+}
+.c42-cross-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+  max-width: 380px;
+}
+.c42-cross-opt {
+  min-height: 76px !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 480px) {
+  .c42-mnemonic-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .c42-mm-visual {
+    width: 58px;
+    height: 58px;
+  }
+  .c42-contrast-btns {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
