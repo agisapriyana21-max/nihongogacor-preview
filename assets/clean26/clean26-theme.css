@@ -7027,6 +7027,272 @@ html[data-theme="dark"] .r46-hud-delta.is-cobalt {
   }
 }
 
+/* === BUILD 47.0: FLOATING WASHI-GLASS SHELL (iPadOS × JAPANESE EDITORIAL) === */
+
+/* 1. Shared 3-Layer Glass Material Tokens */
+:root,
+html[data-theme="light"],
+html[data-theme="warm"] {
+  --ng-glass-bg: rgba(255, 252, 246, 0.82);
+  --ng-glass-card: rgba(255, 255, 255, 0.90);
+  --ng-glass-bd: rgba(15, 23, 42, 0.08);
+  --ng-glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --ng-glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --ng-glass-pill-active: rgba(37, 99, 235, 0.12);
+  --ng-glass-hover: rgba(15, 23, 42, 0.045);
+  --ng-glass-seg-bg: rgba(15, 23, 42, 0.045);
+}
+html[data-theme="dark"] {
+  --ng-glass-bg: rgba(15, 23, 42, 0.80);
+  --ng-glass-card: rgba(30, 41, 59, 0.86);
+  --ng-glass-bd: rgba(148, 163, 184, 0.18);
+  --ng-glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ng-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --ng-glass-pill-active: rgba(59, 130, 246, 0.22);
+  --ng-glass-hover: rgba(255, 255, 255, 0.06);
+  --ng-glass-seg-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* 2. Floating Glass Sidebar (Tablet & Desktop >= 768px) */
+@media (min-width: 768px) {
+  html[data-theme] body #appSidebar,
+  html[data-theme] body.trail-open #appSidebar {
+    top: 12px !important;
+    left: 12px !important;
+    bottom: 12px !important;
+    height: auto !important;
+    width: 228px;
+    border-radius: 26px !important;
+    background: var(--ng-glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    border: 1.5px solid var(--ng-glass-bd) !important;
+    border-right: 1.5px solid var(--ng-glass-bd) !important;
+    box-shadow: var(--ng-glass-shadow), var(--ng-glass-spec) !important;
+    overflow: hidden;
+    transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      box-shadow 220ms ease !important;
+  }
+  html[data-theme] body.trail-open #appSidebar.collapsed,
+  html[data-theme] body #appSidebar.collapsed {
+    width: 76px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  html[data-theme] body #appMainShell,
+  html[data-theme] body.trail-open #appMainShell {
+    margin-left: 252px !important;
+    transition: margin-left 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html[data-theme] body.sb-collapsed #appMainShell,
+  html[data-theme] body.trail-open.sb-collapsed #appMainShell {
+    margin-left: 100px !important;
+  }
+  html[data-theme] body #appSidebar .sb-item,
+  html[data-theme] body #appSidebar button.nav-btn {
+    border-radius: 14px !important;
+    border: 1.5px solid transparent !important;
+    border-bottom-width: 1.5px !important;
+    box-shadow: none !important;
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease !important;
+  }
+  html[data-theme] body #appSidebar .sb-item.is-active,
+  html[data-theme] body #appSidebar button.nav-btn.is-active {
+    background: var(--ng-glass-pill-active) !important;
+    color: var(--accent) !important;
+    border-color: rgba(37, 99, 235, 0.24) !important;
+    border-bottom: 1.5px solid rgba(37, 99, 235, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+  html[data-theme="dark"] body #appSidebar .sb-item.is-active,
+  html[data-theme="dark"] body #appSidebar button.nav-btn.is-active {
+    border-color: rgba(96, 165, 250, 0.34) !important;
+    border-bottom-color: rgba(96, 165, 250, 0.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-theme] body #appSidebar .sb-item:not(.is-active):hover,
+  html[data-theme] body #appSidebar button.nav-btn:not(.is-active):hover {
+    background: var(--ng-glass-hover) !important;
+  }
+  html[data-theme] body #appSidebar .sb-item:active,
+  html[data-theme] body #appSidebar button.nav-btn:active {
+    transform: scale(0.97) !important;
+  }
+  html[data-theme] body #appSidebar .sb-toggle-btn {
+    border-radius: 12px !important;
+    background: var(--ng-glass-seg-bg) !important;
+    border: 1px solid var(--ng-glass-bd) !important;
+  }
+  html[data-theme] body #appSidebar .sb-theme-row {
+    border-radius: 16px !important;
+    background: var(--ng-glass-seg-bg) !important;
+    padding: 4px !important;
+    border: 1px solid var(--ng-glass-bd) !important;
+  }
+  html[data-theme] body #appSidebar .sb-theme-row .theme-pill {
+    border-radius: 12px !important;
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 140ms ease !important;
+  }
+  html[data-theme] body #appSidebar .sb-theme-row .theme-pill.is-active {
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), var(--ng-glass-spec) !important;
+  }
+  html[data-theme] body #appSidebar > div:last-child,
+  html[data-theme] body #appSidebar .sb-user-card,
+  html[data-theme] body #appSidebar #sbUserCard {
+    border-radius: 16px !important;
+  }
+}
+
+/* 3. Floating Pill Bottom Dock (Mobile < 768px) */
+@media (max-width: 767px) {
+  html[data-theme] body #ngMobileBottomNav,
+  html[data-theme] body.trail-open #ngMobileBottomNav {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 26px !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    background: var(--ng-glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    border: 1.5px solid var(--ng-glass-bd) !important;
+    border-top: 1.5px solid var(--ng-glass-bd) !important;
+    box-shadow: var(--ng-glass-shadow), var(--ng-glass-spec) !important;
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    border-radius: 18px !important;
+    padding: 5px 4px !important;
+    gap: 2px;
+    border: 1.5px solid transparent !important;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease !important;
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn.is-active {
+    background: var(--ng-glass-pill-active) !important;
+    color: var(--accent) !important;
+    border-color: rgba(37, 99, 235, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  html[data-theme="dark"] body #ngMobileBottomNav .mobile-nav-btn.is-active {
+    border-color: rgba(96, 165, 250, 0.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn.is-active > span:first-child {
+    transform: translateY(-1.5px);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn:active {
+    transform: scale(0.95);
+  }
+  html[data-theme] body.trail-open #appMainShell > main {
+    padding-bottom: 108px !important;
+  }
+}
+
+/* 4. Harmonize Top HUD Pill, Right Rail Cards & Action Pills */
+.c27-stat-strip.is-scrolled {
+  background: var(--ng-glass-bg);
+  border-color: var(--ng-glass-bd);
+  box-shadow: var(--ng-glass-shadow), var(--ng-glass-spec);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+html[data-theme] body.trail-open #homeRightRail .ed-card,
+html[data-theme] body.trail-open .c27-rail-card {
+  border-radius: 22px !important;
+  background: var(--ng-glass-card) !important;
+  border: 1.5px solid var(--ng-glass-bd) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05), var(--ng-glass-spec) !important;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 180ms ease !important;
+}
+html[data-theme="dark"] body.trail-open #homeRightRail .ed-card,
+html[data-theme="dark"] body.trail-open .c27-rail-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), var(--ng-glass-spec) !important;
+}
+@media (hover: hover) {
+  html[data-theme] body.trail-open #homeRightRail .ed-card:hover,
+  html[data-theme] body.trail-open .c27-rail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08), var(--ng-glass-spec) !important;
+  }
+}
+.c26-pill-btn {
+  border-radius: 16px !important;
+  background: var(--ng-glass-card) !important;
+  border: 1.5px solid var(--ng-glass-bd) !important;
+  border-bottom-width: 2.5px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04), var(--ng-glass-spec);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease !important;
+}
+.c26-pill-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* 5. iOS Spring Frosted Modals & Popovers */
+.c26-modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.c26-modal {
+  background: var(--ng-glass-card) !important;
+  border: 1.5px solid var(--ng-glass-bd) !important;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.24), var(--ng-glass-spec) !important;
+  animation: r47SpringIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.c26-popover {
+  background: var(--ng-glass-card) !important;
+  border: 1.5px solid var(--ng-glass-bd) !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16), var(--ng-glass-spec) !important;
+}
+html[data-theme="dark"] .c26-modal,
+html[data-theme="dark"] .c26-popover {
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5), var(--ng-glass-spec) !important;
+}
+@keyframes r47SpringIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 6. Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .c26-modal,
+  html[data-theme] body #appSidebar,
+  html[data-theme] body #appMainShell,
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn,
+  html[data-theme] body.trail-open #homeRightRail .ed-card,
+  html[data-theme] body.trail-open .c27-rail-card,
+  .c26-pill-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-theme] body.trail-open #homeRightRail .ed-card:hover,
+  html[data-theme] body.trail-open .c27-rail-card:hover,
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn:active,
+  html[data-theme] body #appSidebar .sb-item:active {
+    transform: none !important;
+  }
+}
+
 
 
 
