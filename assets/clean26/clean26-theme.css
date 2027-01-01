@@ -7293,6 +7293,196 @@ html[data-theme="dark"] .c26-popover {
   }
 }
 
+/* === BUILD 48.0: MOBILE-FIRST COMFORT & ZERO-CLIP OVERHAUL === */
+
+/* 1. Zero-Clip Player Stage Across ALL Curricula (Kotoba, Kanji, Hiragana, Katakana) */
+.c26-player-overlay,
+.c43-player-overlay,
+#ngV103WorkshopOverlay.ng-v103-overlay {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.c26-player-body,
+.c43-player-body {
+  justify-content: flex-start !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.c26-player-body > .c26-player-inner,
+.c43-player-body > .c43-player-inner {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+#ngV103WorkshopOverlay .ngr-body {
+  justify-content: flex-start !important;
+  overscroll-behavior-y: contain;
+}
+#ngV103WorkshopOverlay .ngr-main {
+  justify-content: flex-start !important;
+}
+#ngV103WorkshopOverlay .ngr-stage {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+@media (max-width: 767px) {
+  /* Compact mobile lesson header so options get maximum screen breathing room */
+  .c26-player-top,
+  .c43-player-top {
+    padding: max(10px, env(safe-area-inset-top, 10px)) 12px 8px !important;
+    gap: 8px !important;
+  }
+  .c26-player-close,
+  .c43-close-btn {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+  }
+  .c43-top-meta {
+    gap: 6px !important;
+  }
+  .c43-romaji-btn {
+    height: 28px !important;
+    padding: 0 9px !important;
+    font-size: 11px !important;
+  }
+  .c43-streak-pill {
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+  }
+  .c26-player-step-txt {
+    font-size: 11.5px !important;
+  }
+  .c43-player-body {
+    padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .c43-player-overlay.is-result-view .c43-player-body {
+    padding: 14px 14px calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #ngV103WorkshopOverlay .ngr-body {
+    padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 559px) {
+  .c43-intro-title {
+    font-size: clamp(20px, 5.8vw, 24px) !important;
+    line-height: 1.25 !important;
+  }
+  .c41-res-stage {
+    gap: 14px !important;
+  }
+  .f30-scene {
+    width: 124px !important;
+    height: 124px !important;
+  }
+}
+
+/* 2. Rock-Solid Fixed Floating Top HUD Pill on Mobile (Anti-Disappear on Chrome Android) */
+@media (max-width: 767px) {
+  html[data-theme] body.trail-open #homeSessionRows .c27-stat-strip {
+    position: fixed !important;
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+    z-index: 45 !important;
+    padding: 4px 8px !important;
+    border-radius: 999px !important;
+    background: var(--ng-glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    border: 1.5px solid var(--ng-glass-bd) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08), var(--ng-glass-spec) !important;
+  }
+  html[data-theme="dark"] body.trail-open #homeSessionRows .c27-stat-strip {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), var(--ng-glass-spec) !important;
+  }
+  html[data-theme] body.trail-open #homeSessionRows.c26-stage-shell {
+    padding-top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
+
+/* 3. Slim Compact Floating Bottom Dock (~56px) + Global Safe Bottom Clearance */
+@media (max-width: 767px) {
+  html[data-theme] body #ngMobileBottomNav,
+  html[data-theme] body.trail-open #ngMobileBottomNav {
+    left: 14px !important;
+    right: 14px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 22px !important;
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn {
+    min-height: 44px !important;
+    height: 46px !important;
+    padding: 3px 4px !important;
+    border-radius: 16px !important;
+    font-size: 10.5px !important;
+    line-height: 1.1 !important;
+    gap: 1.5px !important;
+  }
+  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  html[data-theme] body.trail-open #homeSessionRows {
+    padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme] body #appMainShell > main,
+  html[data-theme] body.trail-open #appMainShell > main {
+    padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme] body .tab-view {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* 4. Mobile Next-Stage Card & Zig-Zag Path Comfort */
+#homeSessionRows #c26NextStageBtn {
+  background: var(--accent, #2563EB) !important;
+  color: #FFFFFF !important;
+  border-color: var(--c26-cobalt-lip, #1D4ED8) !important;
+  border-bottom: 3px solid var(--c26-cobalt-lip, #1D4ED8) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+#homeSessionRows #c26NextStageBtn:hover {
+  filter: brightness(1.05);
+}
+
+@media (max-width: 559px) {
+  #homeSessionRows > .ed-card:has(#c26NextStageBtn) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+  #homeSessionRows > .ed-card:has(#c26NextStageBtn) #c26NextStageBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  #homeSessionRows .c26-banner-title {
+    font-size: clamp(21px, 6vw, 26px) !important;
+    line-height: 1.15 !important;
+  }
+  #homeSessionRows .stage361-landscape img {
+    max-width: 138px !important;
+  }
+  #homeSessionRows .c26-node-slot {
+    transform: translateX(calc(var(--c26-dx, 0px) * 0.72));
+  }
+  #homeSessionRows .c26-node-title {
+    max-width: calc(100vw - 36px);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+
 
 
 

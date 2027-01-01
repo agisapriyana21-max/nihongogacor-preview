@@ -696,6 +696,8 @@
       stageEl.getAnimations && stageEl.getAnimations().forEach((a) => a.cancel());
       renderFn(stageEl);
       bindArtFallbacks(stageEl);
+      const bodyEl = overlayEl && overlayEl.querySelector('.c26-player-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
       if (seq !== transSeq || !stageEl.animate) {
         stageEl.style.opacity = '';
         return;
