@@ -16,6 +16,34 @@
     try { global.NGSfxEngineV11 && global.NGSfxEngineV11.play(cue); } catch (_) {}
   }
 
+  let hudScrollBound = false;
+  let hudScrollerEl = null;
+  function syncHudScrollState() {
+    const strip = document.querySelector('#homeSessionRows .c27-stat-strip');
+    if (!strip) return;
+    const sc = $('ngJourneyScroller');
+    const y = Math.max(
+      sc ? sc.scrollTop : 0,
+      document.body ? document.body.scrollTop : 0,
+      document.documentElement ? document.documentElement.scrollTop : 0,
+      window.scrollY || 0
+    );
+    strip.classList.toggle('is-scrolled', y > 20);
+  }
+  function bindHudScrollState() {
+    if (!hudScrollBound) {
+      window.addEventListener('scroll', syncHudScrollState, { passive: true });
+      if (document.body) document.body.addEventListener('scroll', syncHudScrollState, { passive: true });
+      hudScrollBound = true;
+    }
+    const sc = $('ngJourneyScroller');
+    if (sc && sc !== hudScrollerEl) {
+      sc.addEventListener('scroll', syncHudScrollState, { passive: true });
+      hudScrollerEl = sc;
+    }
+    syncHudScrollState();
+  }
+
   const STAGE_SCENES = {
     hiragana: 'sakura',
     katakana: 'harbor',
@@ -963,6 +991,8 @@
       ${sectionsHtml}
       ${nextHtml}
     `;
+
+    bindHudScrollState();
 
     // Bind Top Stat Strip actions
     const streakBtn = listHost.querySelector('#c27StreakBtn');

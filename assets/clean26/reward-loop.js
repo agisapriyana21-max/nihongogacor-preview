@@ -449,7 +449,8 @@
     if (!layer || isReducedMotion()) return;
     const g = global.document.createElement('span');
     g.className = 'r45-glint';
-    g.style.transform = `translate3d(${x - 18}px, ${y - 18}px, 0)`;
+    g.style.left = `${x - 18}px`;
+    g.style.top = `${y - 18}px`;
     if (color) g.style.setProperty('--r45-glint-c', color);
     layer.appendChild(g);
     setTimeout(() => g.remove(), 460);
@@ -475,33 +476,90 @@
     global.requestAnimationFrame(step);
   }
 
+  function spawnNodeRipple(layer, x, y, tone) {
+    if (!layer || isReducedMotion()) return;
+    const r = global.document.createElement('span');
+    r.className = `r46-node-ripple ${tone ? 'is-' + tone : ''}`;
+    r.style.left = `${x - 38}px`;
+    r.style.top = `${y - 38}px`;
+    layer.appendChild(r);
+    setTimeout(() => r.remove(), 740);
+  }
+
+  function spawnHudSparks(layer, x, y, color) {
+    if (!layer || isReducedMotion()) return;
+    const doc = global.document;
+    for (let i = 0; i < 4; i++) {
+      const ang = (Math.PI / 4) + i * (Math.PI / 2);
+      const sp = doc.createElement('span');
+      sp.className = 'r46-spark';
+      sp.style.background = color || '#F59E0B';
+      sp.style.left = `${x - 3}px`;
+      sp.style.top = `${y - 3}px`;
+      layer.appendChild(sp);
+      const dx = Math.cos(ang) * 26;
+      const dy = Math.sin(ang) * 26;
+      if (sp.animate) {
+        const a = sp.animate([
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.35)`, opacity: 0 }
+        ], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        a.onfinish = () => sp.remove();
+      }
+      setTimeout(() => sp.remove(), 440);
+    }
+  }
+
+  function spawnHudDelta(layer, anchorRect, text, tone) {
+    if (!layer || !anchorRect || isReducedMotion()) return;
+    const el = global.document.createElement('span');
+    el.className = `r46-hud-delta is-${tone || 'cobalt'}`;
+    el.textContent = text;
+    const cx = Math.max(44, Math.min(global.innerWidth - 44, anchorRect.left + (anchorRect.width || 0) / 2));
+    const top = Math.max(48, anchorRect.bottom + 6);
+    el.style.left = `${cx}px`;
+    el.style.top = `${top}px`;
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 1020);
+  }
+
   function flyParticleArc(layer, el, start, end, opts) {
     const o = opts || {};
     const side = o.arcOffsetX || 0;
-    const lift = o.arcOffsetY != null ? o.arcOffsetY : -72;
-    const mid = {
-      x: (start.x + end.x) / 2 + side,
-      y: Math.min(start.y, end.y) + lift
-    };
+    const lift = o.arcOffsetY != null ? o.arcOffsetY : -84;
     const popX = o.popX || 0;
     const popY = o.popY || 0;
     const burst = { x: start.x + popX, y: start.y + popY };
+    const hang = { x: burst.x, y: burst.y - 7 };
+    const mid = {
+      x: (hang.x + end.x) / 2 + side,
+      y: Math.min(hang.y, end.y) + lift
+    };
 
-    // Build sampled quadratic Bezier WAAPI keyframes using GPU transform only
+    // 3-phase WAAPI keyframes (GPU transform/opacity only):
+    // Phase A (0->0.24): Fountain burst outward
+    // Phase B (0.24->0.38): Airy hang-time hover so eyes catch the glow
+    // Phase C (0.38->1.0): Magnetic quadratic Bezier arc into Floating HUD
     const frames = [];
     const steps = 12;
-    // Brief anticipation pop
-    frames.push({ transform: `translate3d(${start.x}px, ${start.y}px, 0) scale(0.55) rotate(-8deg)`, opacity: 0, offset: 0 });
-    frames.push({ transform: `translate3d(${burst.x}px, ${burst.y}px, 0) scale(1.08) rotate(6deg)`, opacity: 1, offset: 0.22 });
+    const rot0 = o.rot0 || 0;
+    const makeTransform = (x, y, sc, ry, rz) => o.spin
+      ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(2)}) perspective(260px) rotateY(${ry.toFixed(0)}deg) rotateZ(${rz.toFixed(0)}deg)`
+      : `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(2)}) rotate(${rz.toFixed(0)}deg)`;
+
+    frames.push({ transform: makeTransform(start.x, start.y, 0.55, 0, -10), opacity: 0, offset: 0 });
+    frames.push({ transform: makeTransform(burst.x, burst.y, 1.12, 90, 8), opacity: 1, offset: 0.24 });
+    frames.push({ transform: makeTransform(hang.x, hang.y, 1.06, 180, -4), opacity: 1, offset: 0.38 });
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
-      const pt = quadPoint(burst, mid, end, t);
-      const sc = 1.0 - t * 0.28;
-      const rot = (o.spin ? (t * 280) : (t * 36)) + (o.rot0 || 0);
+      const pt = quadPoint(hang, mid, end, t);
+      const sc = 1.06 - t * 0.34;
+      const ry = 180 + t * 360;
+      const rz = o.spin ? ((t * 48) + rot0 * 0.3) : (t * 28 + rot0 * 0.2);
       frames.push({
-        transform: `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) scale(${sc.toFixed(2)}) rotate(${rot.toFixed(0)}deg)`,
-        opacity: t > 0.9 ? 0.35 : 1,
-        offset: 0.22 + t * 0.78
+        transform: makeTransform(pt.x, pt.y, sc, ry, rz),
+        opacity: t > 0.9 ? 0.3 : 1,
+        offset: 0.38 + t * 0.62
       });
     }
 
@@ -512,10 +570,11 @@
       return;
     }
 
+    const dur = o.duration || 860;
     const anim = el.animate(frames, {
-      duration: o.duration || 680,
+      duration: dur,
       delay: o.delay || 0,
-      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       fill: 'both'
     });
     let done = false;
@@ -526,7 +585,7 @@
       if (o.onLand) o.onLand();
     };
     anim.onfinish = finish;
-    setTimeout(finish, (o.duration || 680) + (o.delay || 0) + 180);
+    setTimeout(finish, dur + (o.delay || 0) + 220);
   }
 
   function flyKobanBurst(originRectOrEl, amount, opts) {
@@ -551,11 +610,14 @@
       : (originRectOrEl && typeof originRectOrEl.left === 'number'
         ? originRectOrEl
         : { left: global.innerWidth / 2, top: global.innerHeight * 0.56, width: 0, height: 0 });
-    const tRect = targetIco.getBoundingClientRect();
+    const rawTRect = targetIco.getBoundingClientRect();
+    const targetTop = Math.max(14, rawTRect.top);
+    const endX = rawTRect.left + rawTRect.width / 2;
+    const endY = targetTop + rawTRect.height / 2;
 
     const start = { x: rect.left + (rect.width || 0) / 2 - 12, y: rect.top + (rect.height || 0) / 2 - 16 };
-    const end = { x: tRect.left + tRect.width / 2 - 12, y: tRect.top + tRect.height / 2 - 16 };
-    const count = Math.max(4, Math.min(10, o.count || (Number(amount) >= 15 ? 8 : 6)));
+    const end = { x: endX - 12, y: endY - 16 };
+    const count = Math.max(6, Math.min(12, o.count || (Number(amount) >= 15 ? 10 : 8)));
 
     if (numEl) numEl.textContent = String(kBefore);
     let landed = 0;
@@ -564,21 +626,27 @@
       const coin = doc.createElement('span');
       coin.className = 'r45-koban-coin';
       coin.innerHTML = KOBAN_SVG;
-      const spread = (i - (count - 1) / 2) * 18;
+      const spread = (i - (count - 1) / 2) * 19;
       flyParticleArc(layer, coin, start, end, {
-        popX: spread + (i % 2 === 0 ? -8 : 8),
-        popY: -18 - (i % 3) * 16,
-        arcOffsetX: (i % 2 === 0 ? -38 : 38) + spread * 0.6,
-        arcOffsetY: -64 - (i % 3) * 18,
-        duration: 660,
-        delay: (o.delay || 0) + i * 48,
+        popX: spread + (i % 2 === 0 ? -10 : 10),
+        popY: -28 - (i % 3) * 18,
+        arcOffsetX: (i % 2 === 0 ? -46 : 46) + spread * 0.55,
+        arcOffsetY: -78 - (i % 3) * 18,
+        duration: 840,
+        delay: (o.delay || 0) + i * 44,
         spin: true,
         rot0: (i * 25) % 90,
         onLand: () => {
           landed += 1;
           sfx('coin_tick', { step: landed - 1 });
           pulseHud(targetBtn);
-          spawnGlint(layer, tRect.left + tRect.width / 2, tRect.top + tRect.height / 2, '#F59E0B');
+          spawnGlint(layer, endX, endY, '#F59E0B');
+          if (landed === 1) {
+            spawnHudDelta(layer, targetBtn.getBoundingClientRect(), `+${amount} 🪙`, 'gold');
+          }
+          if (landed === 1 || landed === count || landed % 2 === 0) {
+            spawnHudSparks(layer, endX, endY, '#F59E0B');
+          }
           if (numEl) {
             const val = Math.round(kBefore + (kAfter - kBefore) * (landed / count));
             numEl.textContent = String(landed >= count ? kAfter : val);
@@ -616,9 +684,6 @@
       originEl = doc.querySelector(`[data-node-id="${CSS && CSS.escape ? CSS.escape(payload.nodeId) : payload.nodeId}"]`);
     }
     if (!originEl) originEl = doc.querySelector('.c26-node-btn.is-done:last-of-type') || doc.querySelector('.c26-node-btn.is-current');
-    const oRect = originEl
-      ? originEl.getBoundingClientRect()
-      : { left: global.innerWidth / 2, top: global.innerHeight * 0.52, width: 0, height: 0 };
 
     if (isReducedMotion()) {
       if (expNum) expNum.textContent = String(expAfter);
@@ -637,91 +702,120 @@
     if (expRing && expAdded > 0) expRing.style.strokeDashoffset = String(ringCirc * (1 - infoBefore.pct / 100));
     if (wardNum && kobanAdded > 0) wardNum.textContent = String(kobanBefore);
 
-    const layer = ensureFxLayer();
-    const ox = oRect.left + (oRect.width || 0) / 2;
-    const oy = oRect.top + (oRect.height || 0) / 2;
-
-    // Beat 1: Pop "+XX EXP" pill from completed node
-    if (expAdded > 0) {
-      const pop = doc.createElement('div');
-      pop.className = 'r45-pop-pill';
-      pop.textContent = `+${expAdded} EXP`;
-      pop.style.left = `${Math.max(48, Math.min(global.innerWidth - 48, ox))}px`;
-      pop.style.top = `${Math.max(68, oy - 16)}px`;
-      layer.appendChild(pop);
-      setTimeout(() => pop.remove(), 1100);
+    // Act 0 — Auto-Frame Camera so deep nodes & new unlocks sit comfortably in center
+    let frameDelay = 20;
+    if (originEl && typeof originEl.getBoundingClientRect === 'function') {
+      const checkRect = originEl.getBoundingClientRect();
+      if (checkRect.top < 110 || checkRect.bottom > global.innerHeight - 90) {
+        try { originEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+        frameDelay = 240;
+      }
     }
 
-    // Beat 2A: Curved Bezier EXP sparks -> #c27ExpBtn
-    if (expAdded > 0 && expBtn) {
-      const tRect = expBtn.getBoundingClientRect();
-      const targetPt = { x: tRect.left + tRect.width / 2 - 7, y: tRect.top + tRect.height / 2 - 7 };
-      const orbCount = 4;
-      let orbsLanded = 0;
-      setTimeout(() => sfx('exp_whoosh'), 120);
-      for (let i = 0; i < orbCount; i++) {
-        const orb = doc.createElement('span');
-        orb.className = 'r45-exp-orb';
-        flyParticleArc(layer, orb, { x: ox - 7, y: oy - 7 }, targetPt, {
-          popX: (i - 1.5) * 20,
-          popY: -28 - (i % 2) * 14,
-          arcOffsetX: (i % 2 === 0 ? -48 : 30),
-          arcOffsetY: -80,
-          duration: 620,
-          delay: 110 + i * 55,
-          spin: false,
-          onLand: () => {
-            orbsLanded += 1;
-            pulseHud(expBtn);
-            spawnGlint(layer, tRect.left + tRect.width / 2, tRect.top + tRect.height / 2, '#3B82F6');
-            if (orbsLanded === 1) {
-              animateCounterRoll(expNum, expBefore, expAfter, 480);
-              if (expRing) {
-                expRing.style.strokeDashoffset = String(ringCirc * (1 - infoAfter.pct / 100));
+    setTimeout(() => {
+      const freshORect = originEl
+        ? originEl.getBoundingClientRect()
+        : { left: global.innerWidth / 2, top: global.innerHeight * 0.52, width: 0, height: 0 };
+      const layer = ensureFxLayer();
+      const ox = freshORect.left + (freshORect.width || 0) / 2;
+      const oy = freshORect.top + (freshORect.height || 0) / 2;
+
+      // Act 1 — Node Ink Ripple + Fountain Pop Pill
+      spawnNodeRipple(layer, ox, oy, kobanAdded > 0 ? 'gold' : 'cobalt');
+      if (expAdded > 0 || kobanAdded > 0) {
+        const pop = doc.createElement('div');
+        pop.className = 'r45-pop-pill';
+        pop.textContent = (expAdded > 0 && kobanAdded > 0)
+          ? `+${expAdded} EXP · +${kobanAdded} 🪙`
+          : (expAdded > 0 ? `+${expAdded} EXP` : `+${kobanAdded} 🪙`);
+        pop.style.left = `${Math.max(64, Math.min(global.innerWidth - 64, ox))}px`;
+        pop.style.top = `${Math.max(72, oy - 24)}px`;
+        layer.appendChild(pop);
+        setTimeout(() => pop.remove(), 1180);
+      }
+
+      // Act 2A — Magnetic Arc EXP Orbs -> Floating #c27ExpBtn
+      if (expAdded > 0 && expBtn) {
+        const rawTRect = expBtn.getBoundingClientRect();
+        const tx = rawTRect.left + rawTRect.width / 2;
+        const ty = Math.max(14, rawTRect.top) + rawTRect.height / 2;
+        const targetPt = { x: tx - 7, y: ty - 7 };
+        const orbCount = 5;
+        let orbsLanded = 0;
+        setTimeout(() => sfx('exp_whoosh'), 120);
+        for (let i = 0; i < orbCount; i++) {
+          const orb = doc.createElement('span');
+          orb.className = 'r45-exp-orb';
+          flyParticleArc(layer, orb, { x: ox - 7, y: oy - 7 }, targetPt, {
+            popX: (i - 2) * 20,
+            popY: -34 - (i % 2) * 16,
+            arcOffsetX: (i % 2 === 0 ? -52 : 36),
+            arcOffsetY: -92,
+            duration: 780,
+            delay: 110 + i * 52,
+            spin: false,
+            onLand: () => {
+              orbsLanded += 1;
+              pulseHud(expBtn);
+              spawnGlint(layer, tx, ty, '#3B82F6');
+              if (orbsLanded === 1) {
+                animateCounterRoll(expNum, expBefore, expAfter, 520);
+                if (expRing) {
+                  expRing.style.strokeDashoffset = String(ringCirc * (1 - infoAfter.pct / 100));
+                }
+                spawnHudDelta(layer, expBtn.getBoundingClientRect(), `+${expAdded} EXP`, 'cobalt');
+                spawnHudSparks(layer, tx, ty, '#3B82F6');
+              }
+              if (orbsLanded >= orbCount && expLv) {
+                expLv.textContent = `Lv.${infoAfter.level}`;
               }
             }
-            if (orbsLanded >= orbCount && expLv) {
-              expLv.textContent = `Lv.${infoAfter.level}`;
-            }
-          }
+          });
+        }
+      }
+
+      // Act 2B — 3D Spinning Koban Oval Coins -> Floating #c27WardrobeBtn
+      if (kobanAdded > 0) {
+        flyKobanBurst(freshORect, kobanAdded, {
+          kobanBefore,
+          kobanAfter,
+          delay: 150,
+          count: kobanAdded >= 15 ? 10 : Math.max(7, Math.min(10, kobanAdded))
         });
       }
-    }
 
-    // Beat 2B: Curved Bezier Koban oval coins -> #c27WardrobeBtn
-    if (kobanAdded > 0) {
-      flyKobanBurst(oRect, kobanAdded, {
-        kobanBefore,
-        kobanAfter,
-        delay: 160,
-        count: kobanAdded >= 15 ? 8 : Math.max(5, Math.min(8, kobanAdded))
-      });
-    }
+      // Act 3 — Trail Awakening: road flow ignite + next node ripple pop + pet hop
+      setTimeout(() => {
+        const road = (originEl && originEl.closest('.c26-node-row')?.querySelector('.v29-road.passed'))
+          || Array.from(doc.querySelectorAll('.v29-road.passed')).pop();
+        if (road) {
+          road.classList.add('r45-road-ignite');
+          road.classList.add('r46-road-flow');
+        }
 
-    // Beat 3: Road ignite + next node unlock pop + pet hop (non-blocking!)
-    setTimeout(() => {
-      const road = doc.querySelector('.c26-node-row .v29-road.passed:last-of-type') ||
-        Array.from(doc.querySelectorAll('.v29-road.passed')).pop();
-      if (road) road.classList.add('r45-road-ignite');
+        const curNode = doc.querySelector('.c26-node-btn.is-current');
+        if (curNode) {
+          curNode.classList.add('r45-node-unlock');
+          const cRect = curNode.getBoundingClientRect();
+          spawnNodeRipple(layer, cRect.left + cRect.width / 2, cRect.top + cRect.height / 2, 'cobalt');
+        }
 
-      const curNode = doc.querySelector('.c26-node-btn.is-current');
-      if (curNode) curNode.classList.add('r45-node-unlock');
+        const pet = doc.querySelector('[data-c26-pet]');
+        if (pet) {
+          pet.classList.add('r45-pet-hop');
+          try {
+            if (global.KoroMotion && typeof global.KoroMotion.trigger === 'function') {
+              global.KoroMotion.trigger(pet, 'happy_jump', 1.2);
+            }
+          } catch (_) {}
+        }
+      }, 980);
 
-      const pet = doc.querySelector('[data-c26-pet]');
-      if (pet) {
-        pet.classList.add('r45-pet-hop');
-        try {
-          if (global.KoroMotion && typeof global.KoroMotion.trigger === 'function') {
-            global.KoroMotion.trigger(pet, 'happy_jump', 1.15);
-          }
-        } catch (_) {}
+      // Optional Level-Up Celebration Modal right after counters finish rolling
+      if (payload.leveledUp && payload.levelUpInfo && payload.levelUpInfo.kobanBonus > 0) {
+        setTimeout(() => openLevelUpModal(payload.levelUpInfo), 1350);
       }
-    }, 820);
-
-    // Optional Level-Up Celebration Modal right after counters finish rolling
-    if (payload.leveledUp && payload.levelUpInfo && payload.levelUpInfo.kobanBonus > 0) {
-      setTimeout(() => openLevelUpModal(payload.levelUpInfo), 1180);
-    }
+    }, frameDelay);
   }
 
   function renderPetSVG(seed) {
