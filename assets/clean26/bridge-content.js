@@ -325,165 +325,719 @@
     };
   }
 
-  // ==================== 2. STAGE 3: KOTOBA DASAR (6 UNITS, 36 ESSENTIAL WORDS) ====================
-  const KOTOBA_UNITS = [
+  // ==================== 2. STAGE 3: KOTOBA DASAR (4 TAHAP, 12 POS, 96 KATA & UNGKAPAN) ====================
+  function kanaToHex(str) {
+    return Array.from(String(str || ''))
+      .map((ch) => ch.charCodeAt(0).toString(16).padStart(4, '0'))
+      .join('');
+  }
+
+  // Verified existing Hiragana/Katakana watercolor WebP + Leda MP3 assets (19 words reused, zero wasted quota)
+  const REUSED_KOTOBA_ASSETS = {
+    'ひゃく': { img: './assets/kana-learning/illustrations/h-066.webp', audio: './assets/audio/words29/30723083304f.mp3' },
+    'きょう': { img: './assets/kana-learning/illustrations/h-054.webp', audio: './assets/audio/words29/304d30873046.mp3' },
+    'あさ': { img: './assets/kana-learning/illustrations/h-011.webp', audio: './assets/audio/words29/30423055.mp3' },
+    'よる': { img: './assets/kana-learning/illustrations/h-035.webp', audio: './assets/audio/words29/3088308b.mp3' },
+    'せんせい': { img: './assets/kana-learning/illustrations/h-091.webp', audio: './assets/audio/words29/305b3093305b3044.mp3' },
+    'みず': { img: './assets/kana-learning/illustrations/h-042.webp', audio: './assets/audio/words29/307f305a.mp3' },
+    'おちゃ': { img: './assets/kana-learning/illustrations/h-060.webp', audio: './assets/audio/words29/304a30613083.mp3' },
+    'たまご': { img: './assets/kana-learning/illustrations/h-041.webp', audio: './assets/audio/words29/305f307e3054.mp3' },
+    'ほん': { img: './assets/kana-learning/illustrations/h-037.webp', audio: './assets/audio/words29/307b3093.mp3' },
+    'かばん': { img: './assets/kana-learning/illustrations/h-048.webp', audio: './assets/audio/words29/304b30703093.mp3' },
+    'かさ': { img: './assets/kana-learning/illustrations/h-010.webp', audio: './assets/audio/words29/304b3055.mp3' },
+    'とけい': { img: './assets/kana-learning/illustrations/h-014.webp', audio: './assets/audio/words29/306830513044.mp3' },
+    'でんわ': { img: './assets/kana-learning/illustrations/h-046.webp', audio: './assets/audio/words29/30673093308f.mp3' },
+    'いえ': { img: './assets/kana-learning/illustrations/h-002.webp', audio: './assets/audio/words29/30443048.mp3' },
+    'がっこう': { img: './assets/kana-learning/illustrations/h-087.webp', audio: './assets/audio/words29/304c306330533046.mp3' },
+    'びょういん': { img: './assets/kana-learning/illustrations/h-081.webp', audio: './assets/audio/words29/30733087304630443093.mp3' },
+    'パン': { img: './assets/kana-learning/illustrations/kata-040.webp', audio: './assets/audio/words29/30d130f3.mp3' },
+    'ノート': { img: './assets/kana-learning/illustrations/kata-010.webp', audio: './assets/audio/words29/30ce30fc30c8.mp3' },
+    'ペン': { img: './assets/kana-learning/illustrations/kata-041.webp', audio: './assets/audio/words29/30da30f3.mp3' }
+  };
+
+  const KOTOBA_GROUPS = [
     {
-      id: 'kt_salam',
+      id: 't1',
+      num: 1,
+      title: 'Tahap 1 · Salam & Etika Harian',
+      shortTitle: 'Salam & Etika',
+      unitIds: ['kt_salam_waktu', 'kt_sopan_respon', 'kt_rumah_kenal'],
+      reviewId: 'kt_rev_t1',
+      reviewTitle: 'Ulasan Tahap 1',
+      reviewSub: '12 soal gabungan salam waktu, etika sopan & ungkapan rumah',
+      chestId: 'kt_chest_t1',
+      chestKoban: 15,
+      examId: 'kt_exam_t1',
+      examTitle: 'Ujian Unit 1',
+      examSub: '12 soal tanpa romaji · Target lulus ≥ 80%',
+      examQuestionCount: 12,
+      passScore: 80
+    },
+    {
+      id: 't2',
+      num: 2,
+      title: 'Tahap 2 · Angka, Harga & Waktu',
+      shortTitle: 'Angka & Waktu',
+      unitIds: ['kt_angka_dasar', 'kt_angka_harga', 'kt_hari_waktu'],
+      reviewId: 'kt_rev_t2',
+      reviewTitle: 'Ulasan Tahap 2',
+      reviewSub: '70% angka & waktu + 30% review salam Tahap 1',
+      chestId: 'kt_chest_t2',
+      chestKoban: 15,
+      examId: 'kt_exam_t2',
+      examTitle: 'Ujian Unit 2',
+      examSub: '12 soal tanpa romaji · Target lulus ≥ 80%',
+      examQuestionCount: 12,
+      passScore: 80
+    },
+    {
+      id: 't3',
+      num: 3,
+      title: 'Tahap 3 · Diri, Orang & Keseharian',
+      shortTitle: 'Orang & Harian',
+      unitIds: ['kt_orang_keluarga', 'kt_makan_minum', 'kt_benda_kelas'],
+      reviewId: 'kt_rev_t3',
+      reviewTitle: 'Ulasan Tahap 3',
+      reviewSub: '70% orang & benda harian + 30% review tahap sebelumnya',
+      chestId: 'kt_chest_t3',
+      chestKoban: 15,
+      examId: 'kt_exam_t3',
+      examTitle: 'Ujian Unit 3',
+      examSub: '12 soal tanpa romaji · Target lulus ≥ 80%',
+      examQuestionCount: 12,
+      passScore: 80
+    },
+    {
+      id: 't4',
+      num: 4,
+      title: 'Tahap 4 · Tempat, Aksi & Survival N5',
+      shortTitle: 'Tempat & Survival',
+      unitIds: ['kt_tempat_arah', 'kt_aksi_sifat', 'kt_survival_kelas'],
+      reviewId: 'kt_rev_t4',
+      reviewTitle: 'Ulasan Tahap 4',
+      reviewSub: '70% tempat, aksi & survival + 30% review gabungan',
+      chestId: 'kt_chest_t4',
+      chestKoban: 15,
+      examId: 'kt_exam_t4',
+      examTitle: 'Ujian Unit 4',
+      examSub: '12 soal tanpa romaji · Target lulus ≥ 80%',
+      examQuestionCount: 12,
+      passScore: 80
+    }
+  ];
+
+  const KOTOBA_FINAL_EXAM = {
+    id: 'kt_final_exam',
+    title: 'Ujian Akhir Kotoba Dasar',
+    subtitle: '20 soal campuran 4 tahap · Tanpa romaji · Syarat lulus ≥ 80%',
+    questionCount: 20,
+    passScore: 80,
+    koban: 35
+  };
+
+  const RAW_KOTOBA_UNITS = [
+    // ---------- TAHAP 1: SALAM & ETIKA HARIAN ----------
+    {
+      id: 'kt_salam_waktu',
+      groupId: 't1',
       unitNum: 1,
-      group: 'Tahap 1 · Komunikasi Inti',
-      icon: 'あい',
-      badge: 'Salam',
-      title: 'Salam & Sapaan',
-      subtitle: 'Ungkapan sopan yang dipakai setiap hari di Jepang',
+      group: 'Tahap 1 · Salam & Etika Harian',
+      category: 'salam_waktu',
+      icon: 'あさ',
+      badge: 'Salam Waktu',
+      title: 'Salam Waktu',
+      subtitle: 'Sapaan pagi, siang, malam hingga perpisahan yang natural',
       concept: {
-        tag: 'Kotoba Dasar · Unit 1',
-        title: 'Mulai Berbicara dengan Sapaan Harian',
+        tag: 'Kotoba Dasar · Pos 1',
+        title: 'Salam Jepang Berubah Mengikuti Waktu',
         paragraphs: [
-          'Setelah bisa membaca <strong>Hiragana</strong> dan <strong>Katakana</strong>, sekarang saatnya merangkainya menjadi <strong>kosakata nyata</strong>!',
-          'Di Jepang, salam berubah sesuai waktu dan situasi — mulai dari pagi (<em>ohayou</em>), siang (<em>konnichiwa</em>), hingga rasa terima kasih (<em>arigatou</em>).'
+          'Setelah mahir membaca <strong>Hiragana</strong> dan <strong>Katakana</strong>, kini saatnya menguasai <strong>96 kosakata & ungkapan wajib</strong> tanpa Kanji dulu!',
+          'Di Jepang, sapaan harian punya bentuk <strong>santai</strong> untuk teman dekat dan <strong>sopan</strong> untuk guru atau orang yang baru dikenal.'
         ],
-        tip: 'Ucapkan pelan-pelan setelah menekan tombol audio supaya lidah ikut terbiasa!'
+        tip: 'Perhatikan huruf は di akhir こんにちは dan こんばんは selalu dibaca "wa"!'
       },
       words: [
-        { kana: 'おはよう', rom: 'ohayou', meaning: 'Selamat pagi', svg: 'sun', note: 'Dipakai di pagi hari (sopan: ohayou gozaimasu).' },
-        { kana: 'こんにちは', rom: 'konnichiwa', meaning: 'Halo / Selamat siang', svg: 'greeting', note: 'Huruf は di akhir dibaca "wa".' },
-        { kana: 'ありがとう', rom: 'arigatou', meaning: 'Terima kasih', svg: 'heart', note: 'Tambahkan gozaimasu untuk bentuk lebih sopan.' },
-        { kana: 'すみません', rom: 'sumimasen', meaning: 'Permisi / Maaf', svg: 'smile', note: 'Sangat serbaguna: minta maaf, memanggil pelayan, atau terima kasih.' },
-        { kana: 'はい', rom: 'hai', meaning: 'Ya / Baik', svg: 'star', note: 'Digunakan untuk menyetujui atau merespons panggilan.' },
-        { kana: 'いいえ', rom: 'iie', meaning: 'Tidak / Bukan', svg: 'cloud', note: 'Perhatikan dua huruf い (ii) dibaca panjang.' }
+        { kana: 'おはよう', rom: 'ohayou', meaning: 'Selamat pagi', svg: 'sun', register: 'santai', politeForm: 'おはようございます', note: 'Ke teman cukup ohayou; ke guru/atasan tambah gozaimasu.' },
+        { kana: 'こんにちは', rom: 'konnichiwa', meaning: 'Halo / Selamat siang', svg: 'greeting', register: 'sopan', note: 'Dipakai sekitar pukul 10 pagi hingga menjelang sore.' },
+        { kana: 'こんばんは', rom: 'konbanwa', meaning: 'Selamat malam', svg: 'moon', register: 'sopan', note: 'Dipakai saat bertemu di malam hari, bukan untuk pamit tidur.' },
+        { kana: 'おやすみ', rom: 'oyasumi', meaning: 'Selamat tidur', svg: 'moon', register: 'santai', politeForm: 'おやすみなさい', note: 'Diucapkan sebelum tidur atau berpisah larut malam.' },
+        { kana: 'さようなら', rom: 'sayounara', meaning: 'Selamat tinggal', svg: 'wave', register: 'sopan', note: 'Terdengar formal atau untuk perpisahan yang cukup lama.' },
+        { kana: 'じゃあね', rom: 'jaane', meaning: 'Dadah! / Sampai nanti', svg: 'hand', register: 'santai', note: 'Paling sering dipakai saat berpisah santai dengan teman.' },
+        { kana: 'またね', rom: 'matane', meaning: 'Sampai jumpa lagi', svg: 'smile', register: 'santai', note: 'Dipakai kalau kalian bakal bertemu lagi dalam waktu dekat.' },
+        { kana: 'おつかれさま', rom: 'otsukaresama', meaning: 'Terima kasih atas kerja kerasnya', svg: 'star', register: 'netral', politeForm: 'おつかれさまです', note: 'Salam hangat setelah belajar, kerja, atau latihan bersama.' }
+      ],
+      situations: [
+        {
+          context: 'Pagi di Gerbang Sekolah',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-01.mp3',
+          dialogueJp: 'あ、おはよう！きょうも いい てんきだね。',
+          dialogueId: 'Eh, selamat pagi! Hari ini cuacanya cerah ya.',
+          promptId: 'Kamu berpapasan dengan teman sekelas jam 7 pagi. Balas dengan salam apa?',
+          answerKana: 'おはよう',
+          distractorKanas: ['こんばんは', 'おやすみ', 'さようなら']
+        },
+        {
+          context: 'Selesai Kerja Kelompok',
+          promptId: 'Jam 5 sore setelah belajar bareng selesai, temanmu membereskan tas. Apa yang sopan & hangat kamu ucapkan?',
+          answerKana: 'おつかれさま',
+          distractorKanas: ['おはよう', 'こんにちは', 'おやすみ']
+        }
       ]
     },
     {
-      id: 'kt_angka1',
+      id: 'kt_sopan_respon',
+      groupId: 't1',
       unitNum: 2,
-      group: 'Tahap 1 · Komunikasi Inti',
-      icon: 'いち',
-      badge: 'Angka 1–6',
-      title: 'Angka Dasar 1–6',
-      subtitle: 'Menghitung angka pertama untuk harga, jam & jumlah',
+      group: 'Tahap 1 · Salam & Etika Harian',
+      category: 'sopan_respon',
+      icon: 'れい',
+      badge: 'Sopan Santun',
+      title: 'Sopan Santun & Respon',
+      subtitle: 'Terima kasih, maaf, permisi, iya, tidak & menenangkan teman',
       concept: {
-        tag: 'Kotoba Dasar · Unit 2',
-        title: 'Angka adalah Fondasi Belanja & Jam',
+        tag: 'Kotoba Dasar · Pos 2',
+        title: 'Kata Ajaib yang Paling Sering Dipakai di Jepang',
         paragraphs: [
-          'Angka 1 sampai 6 sangat mudah diingat dan akan langsung terpakai saat kamu masuk materi <strong>Kanji Dasar</strong> dan <strong>JLPT N5</strong> nanti.',
-          'Khusus angka 4 punya dua bacaan: <strong>よん (yon)</strong> dan <em>shi</em>. Di percakapan sehari-hari, <strong>よん</strong> paling aman dan sering dipakai!'
+          '<strong>すみません (sumimasen)</strong> adalah kata paling serbaguna: bisa berarti <em>permisi</em> saat memanggil staf toko, <em>maaf</em> kecil, atau <em>terima kasih telah merepotkan</em>.',
+          'Bedakan dengan <strong>ごめんなさい</strong> yang dipakai untuk meminta maaf dengan tulus saat berbuat salah.'
         ],
-        tip: 'Hafalkan berirama: ichi - ni - san - yon - go - roku!'
+        tip: 'Di Jepang, bilang すみません dulu sebelum bertanya bikin lawan bicara langsung ramah!'
       },
       words: [
-        { kana: 'いち', rom: 'ichi', meaning: 'Satu (1)', svg: 'numbers', note: 'Angka 1 dalam bahasa Jepang.' },
-        { kana: 'に', rom: 'ni', meaning: 'Dua (2)', svg: 'numbers', note: 'Sangat singkat: cukup satu huruf に!' },
-        { kana: 'さん', rom: 'san', meaning: 'Tiga (3)', svg: 'numbers', note: 'Jangan tertukar dengan akhiran nama "-san".' },
-        { kana: 'よん', rom: 'yon', meaning: 'Empat (4)', svg: 'numbers', note: 'Lebih umum dipakai daripada "shi".' },
-        { kana: 'ご', rom: 'go', meaning: 'Lima (5)', svg: 'numbers', note: 'Gampang diingat seperti kata "go"!' },
-        { kana: 'ろく', rom: 'roku', meaning: 'Enam (6)', svg: 'numbers', note: 'Angka 6.' }
+        { kana: 'ありがとう', rom: 'arigatou', meaning: 'Terima kasih', svg: 'heart', register: 'santai', politeForm: 'ありがとうございます', note: 'Tambahkan gozaimasu untuk bentuk sopan penuh.' },
+        { kana: 'すみません', rom: 'sumimasen', meaning: 'Permisi / Maaf', svg: 'greeting', register: 'sopan', note: 'Dipakai memanggil pelayan, lewat keramaian, atau minta maaf ringan.' },
+        { kana: 'ごめんなさい', rom: 'gomennasai', meaning: 'Maaf (tulus)', svg: 'smile', register: 'netral', note: 'Untuk kesalahan nyata kepada teman, keluarga, atau orang sekitar.' },
+        { kana: 'おねがいします', rom: 'onegaishimasu', meaning: 'Mohon bantuannya / Tolong', svg: 'hand', register: 'sopan', note: 'Dipakai saat memesan makanan, minta tolong, atau mulai perkenalan.' },
+        { kana: 'どういたしまして', rom: 'douitashimashite', meaning: 'Sama-sama', svg: 'smile', register: 'sopan', note: 'Jawaban sopan saat seseorang mengucapkan terima kasih.' },
+        { kana: 'はい', rom: 'hai', meaning: 'Ya / Baik', svg: 'star', register: 'netral', note: 'Untuk menyetujui, menjawab hadir, atau mengonfirmasi.' },
+        { kana: 'いいえ', rom: 'iie', meaning: 'Tidak / Bukan', svg: 'cloud', register: 'netral', note: 'Dua huruf い dibaca panjang: i-i-e.' },
+        { kana: 'だいじょうぶ', rom: 'daijoubu', meaning: 'Tidak apa-apa / Aman', svg: 'heart', register: 'netral', politeForm: 'だいじょうぶです', note: 'Dipakai untuk memastikan atau menenangkan seseorang.' }
+      ],
+      situations: [
+        {
+          context: 'Di Kedai Ramen',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-02.mp3',
+          dialogueJp: 'すみません、おみずを おねがいします。',
+          dialogueId: 'Permisi, tolong minta air minum.',
+          promptId: 'Staf kedai sedang sibuk di dapur dan kamu mau memesan air. Mulai kalimat dengan kata apa?',
+          answerKana: 'すみません',
+          distractorKanas: ['どういたしまして', 'ごめんなさい', 'いいえ']
+        },
+        {
+          context: 'Buku Teman Terjatuh',
+          promptId: 'Tidak sengaja menyenggol buku teman sampai jatuh ke lantai. Ungkapan mana yang paling tepat?',
+          answerKana: 'ごめんなさい',
+          distractorKanas: ['ありがとう', 'どういたしまして', 'おねがいします']
+        }
       ]
     },
     {
-      id: 'kt_angka2',
+      id: 'kt_rumah_kenal',
+      groupId: 't1',
       unitNum: 3,
-      group: 'Tahap 1 · Komunikasi Inti',
-      icon: 'なな',
-      badge: 'Angka 7–10',
-      title: 'Angka 7–10 & Ratusan',
-      subtitle: 'Lengkapi hitungan dasar hingga seratus',
+      group: 'Tahap 1 · Salam & Etika Harian',
+      category: 'rumah_kenal',
+      icon: 'あい',
+      badge: 'Rumah & Kenal',
+      title: 'Ungkapan Rumah & Perkenalan',
+      subtitle: 'Etika makan, berangkat-pulang rumah & kenalan pertama kali',
       concept: {
-        tag: 'Kotoba Dasar · Unit 3',
-        title: 'Melengkapi Hitungan 7 sampai 100',
+        tag: 'Kotoba Dasar · Pos 3',
+        title: 'Pasangan Ungkapan Rumah Khas Jepang',
         paragraphs: [
-          'Sama seperti angka 4, angka 7 lebih sering dibaca <strong>なな (nana)</strong> agar terdengar jelas dan tidak tertukar dengan angka lain.',
-          'Begitu kamu tahu <strong>じゅう (10)</strong>, kamu sudah bisa bikin angka belasan: 11 = <em>juu-ichi</em>, 12 = <em>juu-ni</em>!'
+          'Budaya Jepang punya pasangan ungkapan yang selalu dibalas: berangkat (<strong>いってきます</strong>) dibalas (<strong>いってらっしゃい</strong>), pulang (<strong>ただいま</strong>) dibalas (<strong>おかえり</strong>)!',
+          'Begitu juga saat makan: <strong>いただきます</strong> sebelum suapan pertama, dan <strong>ごちそうさま</strong> setelah piring kosong.'
         ],
-        tip: 'Coba gabungkan sendiri: 20 itu "ni-juu" (2 × 10)!'
+        tip: 'Dua ungkapan terakhir — はじめまして & よろしく — langsung terpakai di Bab 1 JLPT N5!'
       },
       words: [
-        { kana: 'なな', rom: 'nana', meaning: 'Tujuh (7)', svg: 'numbers', note: 'Lebih umum daripada "shichi".' },
-        { kana: 'はち', rom: 'hachi', meaning: 'Delapan (8)', svg: 'numbers', note: 'Ingat anjing setia Hachiko dari Shibuya!' },
-        { kana: 'きゅう', rom: 'kyuu', meaning: 'Sembilan (9)', svg: 'numbers', note: 'Memakai bunyi gabungan きゅ + う panjang.' },
-        { kana: 'じゅう', rom: 'juu', meaning: 'Sepuluh (10)', svg: 'numbers', note: 'Dasar untuk angka 11–99.' },
-        { kana: 'ぜろ', rom: 'zero', meaning: 'Nol (0)', svg: 'numbers', note: 'Sering juga ditulis Katakana ゼロ.' },
-        { kana: 'ひゃく', rom: 'hyaku', meaning: 'Seratus (100)', svg: 'gold', note: 'Dipakai untuk toko 100 yen (hyaku-en)!' }
+        { kana: 'いただきます', rom: 'itadakimasu', meaning: 'Selamat makan (sebelum makan)', svg: 'bowl', register: 'sopan', note: 'Wujud rasa syukur sebelum mulai makan atau minum.' },
+        { kana: 'ごちそうさま', rom: 'gochisousama', meaning: 'Terima kasih atas makanannya', svg: 'sushi', register: 'netral', politeForm: 'ごちそうさまでした', note: 'Diucapkan selesai makan, terutama kepada yang memasak.' },
+        { kana: 'いってきます', rom: 'ittekimasu', meaning: 'Saya berangkat dulu', svg: 'house', register: 'netral', note: 'Arti harfiah: saya pergi dan akan kembali lagi.' },
+        { kana: 'いってらっしゃい', rom: 'itterasshai', meaning: 'Hati-hati di jalan', svg: 'wave', register: 'netral', note: 'Balasan hangat untuk orang yang sedang pamit berangkat.' },
+        { kana: 'ただいま', rom: 'tadaima', meaning: 'Saya pulang!', svg: 'house', register: 'netral', note: 'Diucapkan saat membuka pintu masuk rumah.' },
+        { kana: 'おかえり', rom: 'okaeri', meaning: 'Selamat datang pulang', svg: 'heart', register: 'santai', politeForm: 'おかえりなさい', note: 'Balasan ramah saat anggota keluarga atau teman pulang.' },
+        { kana: 'はじめまして', rom: 'hajimemashite', meaning: 'Salam kenal (pertama kali)', svg: 'greeting', register: 'sopan', note: 'Hanya dipakai sekali saat pertama kali bertemu seseorang.' },
+        { kana: 'よろしく', rom: 'yoroshiku', meaning: 'Mohon kerja samanya / Senang berkenalan', svg: 'smile', register: 'santai', politeForm: 'よろしくお願いします', note: 'Penutup wajib saat memperkenalkan diri.' }
+      ],
+      situations: [
+        {
+          context: 'Pulang ke Rumah Sore Hari',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-03.mp3',
+          dialogueJp: 'ただいま！きょうは あつかったね。',
+          dialogueId: 'Saya pulang! Hari ini panas banget ya.',
+          promptId: 'Baru membuka pintu rumah dan disambut keluarga di ruang tengah. Apa yang kamu ucapkan?',
+          answerKana: 'ただいま',
+          distractorKanas: ['いってきます', 'いただきます', 'はじめまして']
+        },
+        {
+          context: 'Sebelum Menyantap Bento',
+          promptId: 'Makanan sudah tersaji rapi di depanmu. Kamu menangkupkan tangan lalu mengucapkan...',
+          answerKana: 'いただきます',
+          distractorKanas: ['ごちそうさま', 'おかえり', 'いってらっしゃい']
+        }
+      ]
+    },
+
+    // ---------- TAHAP 2: ANGKA, HARGA & WAKTU ----------
+    {
+      id: 'kt_angka_dasar',
+      groupId: 't2',
+      unitNum: 4,
+      group: 'Tahap 2 · Angka, Harga & Waktu',
+      category: 'angka_dasar',
+      icon: 'いち',
+      badge: 'Angka 1–8',
+      title: 'Angka Dasar 1–8',
+      subtitle: 'Hafalan berirama angka inti untuk belanja, jam & nomor antrean',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 4',
+        title: 'Hafal Angka 1–8 dengan Irama Cepat',
+        paragraphs: [
+          'Angka 1–8 adalah fondasi wajib sebelum membaca harga yen, jam, tanggal, dan nomor telepon di Jepang.',
+          'Khusus angka <strong>4 (よん)</strong> dan <strong>7 (なな)</strong> paling aman dipakai dalam percakapan karena bunyinya jelas dan tidak rancu.'
+        ],
+        tip: 'Ucapkan berirama: ichi-ni-san-yon, go-roku-nana-hachi!'
+      },
+      words: [
+        { kana: 'いち', rom: 'ichi', meaning: 'Satu (1)', svg: 'numbers', register: 'netral', note: 'Angka dasar pertama.' },
+        { kana: 'に', rom: 'ni', meaning: 'Dua (2)', svg: 'numbers', register: 'netral', note: 'Sangat singkat: hanya satu huruf に.' },
+        { kana: 'さん', rom: 'san', meaning: 'Tiga (3)', svg: 'numbers', register: 'netral', note: 'Jangan tertukar dengan akhiran sopan nama "-san".' },
+        { kana: 'よん', rom: 'yon', meaning: 'Empat (4)', svg: 'numbers', register: 'netral', note: 'Lebih sering dipakai daripada "shi".' },
+        { kana: 'ご', rom: 'go', meaning: 'Lima (5)', svg: 'numbers', register: 'netral', note: 'Gampang diingat seperti kata Inggris "go"!' },
+        { kana: 'ろく', rom: 'roku', meaning: 'Enam (6)', svg: 'numbers', register: 'netral', note: 'Angka enam.' },
+        { kana: 'なな', rom: 'nana', meaning: 'Tujuh (7)', svg: 'numbers', register: 'netral', note: 'Lebih umum & jelas daripada "shichi".' },
+        { kana: 'はち', rom: 'hachi', meaning: 'Delapan (8)', svg: 'numbers', register: 'netral', note: 'Ingat anjing setia Hachiko dari Shibuya!' }
+      ],
+      situations: [
+        {
+          context: 'Menghitung Pesanan Onigiri',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-04.mp3',
+          dialogueJp: 'おにぎりは よん ですね。はい、わかりました。',
+          dialogueId: 'Onigirinya empat ya. Baik, mengerti.',
+          promptId: 'Penjual menyebut jumlah "empat" untuk memastikan pesananmu. Kata mana yang ia sebut?',
+          answerKana: 'よん',
+          distractorKanas: ['さん', 'なな', 'はち']
+        },
+        {
+          context: 'Nomor Kursi Kereta',
+          promptId: 'Tiketmu tertulis nomor kursi 7. Bacaan yang paling umum dipakai di percakapan adalah...',
+          answerKana: 'なな',
+          distractorKanas: ['ろく', 'ご', 'に']
+        }
       ]
     },
     {
-      id: 'kt_orang',
-      unitNum: 4,
-      group: 'Tahap 2 · Kehidupan Sehari-hari',
-      icon: 'ひと',
-      badge: 'Orang',
-      title: 'Diri, Teman & Keluarga',
-      subtitle: 'Kosakata wajib sebelum masuk perkenalan Bab 1 N5',
+      id: 'kt_angka_harga',
+      groupId: 't2',
+      unitNum: 5,
+      group: 'Tahap 2 · Angka, Harga & Waktu',
+      category: 'angka_harga',
+      icon: 'えん',
+      badge: 'Harga & Ribuan',
+      title: 'Angka Besar & Harga',
+      subtitle: 'Nol, sembilan, sepuluh, ratusan, ribuan, puluh ribu & yen',
       concept: {
-        tag: 'Kotoba Dasar · Unit 4',
-        title: 'Mengenal Kata Orang & Keluarga',
+        tag: 'Kotoba Dasar · Pos 5',
+        title: 'Cara Membaca Harga Yen di Jepang',
         paragraphs: [
-          'Di Bab 1 JLPT N5 nanti kamu akan mulai memperkenalkan diri dan menanyakan pekerjaan atau asal orang lain.',
-          'Kuasai 6 kosakata inti ini dulu: <strong>わたし (saya)</strong>, <strong>ともだち (teman)</strong>, <strong>せんせい (guru)</strong>, dan sebutan keluarga!'
+          'Berbeda dari bahasa Indonesia yang berhenti di ribu, Jepang punya satuan khusus <strong>まん (man = 10.000)</strong>!',
+          'Dengan menggabungkan <strong>ひゃく (100)</strong>, <strong>せん (1.000)</strong>, dan <strong>えん (yen)</strong>, kamu langsung bisa menawar atau mengecek harga di konbini!'
+        ],
+        tip: 'Toko serba 100 yen di Jepang disebut "hyaku-en shoppu"!'
+      },
+      words: [
+        { kana: 'ぜろ', rom: 'zero', meaning: 'Nol (0)', svg: 'numbers', register: 'netral', note: 'Sering juga ditulis dalam Katakana ゼロ.' },
+        { kana: 'きゅう', rom: 'kyuu', meaning: 'Sembilan (9)', svg: 'numbers', register: 'netral', note: 'Memakai gabungan きゅ + vokal panjang う.' },
+        { kana: 'じゅう', rom: 'juu', meaning: 'Sepuluh (10)', svg: 'numbers', register: 'netral', note: '11 = juu-ichi, 20 = ni-juu.' },
+        { kana: 'ひゃく', rom: 'hyaku', meaning: 'Seratus (100)', svg: 'gold', register: 'netral', note: 'Dipakai sehari-hari untuk harga 100 yen!' },
+        { kana: 'せん', rom: 'sen', meaning: 'Seribu (1.000)', svg: 'gold', register: 'netral', note: 'Satuan uang kertas 1.000 yen Jepang.' },
+        { kana: 'まん', rom: 'man', meaning: 'Sepuluh ribu (10.000)', svg: 'gold', register: 'netral', note: 'Satuan khas Jepang untuk harga besar (ichi-man = 10.000).' },
+        { kana: 'えん', rom: 'en', meaning: 'Yen (mata uang)', svg: 'gold', register: 'netral', note: 'Taruh tepat di belakang angka: hyaku-en = 100 yen.' },
+        { kana: 'いくら', rom: 'ikura', meaning: 'Berapa (harga)?', svg: 'scale', register: 'netral', politeForm: 'いくらですか', note: 'Kata tanya wajib saat belanja di toko atau pasar.' }
+      ],
+      situations: [
+        {
+          context: 'Membeli Matcha di Konbini',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-05.mp3',
+          dialogueJp: 'すみません、これは いくら ですか？',
+          dialogueId: 'Permisi, ini harganya berapa ya?',
+          promptId: 'Kamu mau menanyakan harga gantungan kunci di kasir. Kata kunci untuk "berapa harga?" adalah...',
+          answerKana: 'いくら',
+          distractorKanas: ['ひゃく', 'えん', 'ぜろ']
+        },
+        {
+          context: 'Membaca Label Harga Besar',
+          promptId: 'Harga tas di etalase adalah 10.000 yen (一万円). Satuan untuk sepuluh ribu dalam bahasa Jepang adalah...',
+          answerKana: 'まん',
+          distractorKanas: ['せん', 'ひゃく', 'じゅう']
+        }
+      ]
+    },
+    {
+      id: 'kt_hari_waktu',
+      groupId: 't2',
+      unitNum: 6,
+      group: 'Tahap 2 · Angka, Harga & Waktu',
+      category: 'hari_waktu',
+      icon: 'いま',
+      badge: 'Waktu',
+      title: 'Hari & Bagian Waktu',
+      subtitle: 'Kemarin, hari ini, besok, pagi, siang, malam & sekarang',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 6',
+        title: 'Mengatur Jadwal & Janji Tanpa Bingung',
+        paragraphs: [
+          'Tiga kata inti penanda hari — <strong>きのう (kemarin)</strong>, <strong>きょう (hari ini)</strong>, dan <strong>あした (besok)</strong> — muncul di hampir setiap percakapan N5.',
+          'Padukan dengan <strong>あさ (pagi)</strong>, <strong>ひる (siang)</strong>, dan <strong>よる (malam)</strong> untuk membuat jadwal sederhana!'
+        ],
+        tip: 'まいにち (setiap hari) = belajar sedikit tapi konsisten jauh lebih efektif!'
+      },
+      words: [
+        { kana: 'きょう', rom: 'kyou', meaning: 'Hari ini', svg: 'sun', register: 'netral', note: 'Gabungan きょ + vokal panjang う.' },
+        { kana: 'あした', rom: 'ashita', meaning: 'Besok', svg: 'clock', register: 'netral', note: 'Wajib untuk bikin janji bertemu esok hari.' },
+        { kana: 'きのう', rom: 'kinou', meaning: 'Kemarin', svg: 'clock', register: 'netral', note: 'Dipakai saat bercerita tentang kejadian kemarin.' },
+        { kana: 'まいにち', rom: 'mainichi', meaning: 'Setiap hari', svg: 'star', register: 'netral', note: 'Contoh: mainichi benkyou = belajar setiap hari.' },
+        { kana: 'あさ', rom: 'asa', meaning: 'Pagi', svg: 'sun', register: 'netral', note: 'Asa-gohan = sarapan pagi.' },
+        { kana: 'ひる', rom: 'hiru', meaning: 'Siang', svg: 'sun', register: 'netral', note: 'Hiru-gohan = makan siang.' },
+        { kana: 'よる', rom: 'yoru', meaning: 'Malam', svg: 'moon', register: 'netral', note: 'Waktu langit gelap hingga menjelang tidur.' },
+        { kana: 'いま', rom: 'ima', meaning: 'Sekarang', svg: 'clock', register: 'netral', note: 'Ima nanji? = Sekarang jam berapa?' }
+      ],
+      situations: [
+        {
+          context: 'Janjian Nonton Anime',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-06.mp3',
+          dialogueJp: 'あしたの よる、えいがを みようよ！',
+          dialogueId: 'Besok malam, ayo nonton film!',
+          promptId: 'Temanmu mengajak nonton untuk hari sesudah hari ini. Kata untuk "besok" adalah...',
+          answerKana: 'あした',
+          distractorKanas: ['きのう', 'きょう', 'いま']
+        },
+        {
+          context: 'Waktu Makan Siang',
+          promptId: 'Pukul 12.00 matahari tepat di atas kepala. Bagian waktu "siang" dalam bahasa Jepang adalah...',
+          answerKana: 'ひる',
+          distractorKanas: ['あさ', 'よる', 'まいにち']
+        }
+      ]
+    },
+
+    // ---------- TAHAP 3: DIRI, ORANG & KESEHARIAN ----------
+    {
+      id: 'kt_orang_keluarga',
+      groupId: 't3',
+      unitNum: 7,
+      group: 'Tahap 3 · Diri, Orang & Keseharian',
+      category: 'orang_keluarga',
+      icon: 'ひと',
+      badge: 'Orang & Keluarga',
+      title: 'Diri, Teman & Keluarga',
+      subtitle: 'Kosakata orang paling penting untuk perkenalan Bab 1 N5',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 7',
+        title: 'Menyebut Diri, Lawan Bicara & Keluarga',
+        paragraphs: [
+          'Di Jepang, kata <strong>あなた (kamu)</strong> jarang dipakai kalau sudah tahu nama orangnya — lebih sopan memanggil langsung namanya + <em>-san</em>!',
+          'Enam kata lainnya — <strong>わたし, ともだち, せんせい, がくせい, かぞく, おかあさん, おとうさん</strong> — adalah inti percakapan Bab 1 JLPT N5.'
         ],
         tip: 'Perhatikan vokal panjang di おかあさん (ibu) dan おとうさん (ayah)!'
       },
       words: [
-        { kana: 'わたし', rom: 'watashi', meaning: 'Saya / Aku', svg: 'person', note: 'Kata ganti sopan standar untuk semua gender.' },
-        { kana: 'ともだち', rom: 'tomodachi', meaning: 'Teman', svg: 'family', note: 'Kosakata favorit di anime & percakapan!' },
-        { kana: 'せんせい', rom: 'sensei', meaning: 'Guru / Dokter', svg: 'school', note: 'Bentuk hormat untuk pengajar & tenaga ahli.' },
-        { kana: 'かぞく', rom: 'kazoku', meaning: 'Keluarga', svg: 'family', note: 'Dipakai saat bercerita tentang keluarga sendiri.' },
-        { kana: 'おかあさん', rom: 'okaasan', meaning: 'Ibu', svg: 'heart', note: 'Sebutan sopan untuk ibu.' },
-        { kana: 'おとうさん', rom: 'otousan', meaning: 'Ayah', svg: 'person', note: 'Sebutan sopan untuk ayah.' }
+        { kana: 'わたし', rom: 'watashi', meaning: 'Saya / Aku', svg: 'person', register: 'netral', note: 'Kata ganti sopan standar untuk semua situasi.' },
+        { kana: 'あなた', rom: 'anata', meaning: 'Kamu / Anda', svg: 'person', register: 'netral', note: 'Jika tahu namanya, lebih sopan panggil Nama + san.' },
+        { kana: 'ともだち', rom: 'tomodachi', meaning: 'Teman', svg: 'family', register: 'netral', note: 'Kosakata paling akrab di sekolah & anime.' },
+        { kana: 'せんせい', rom: 'sensei', meaning: 'Guru / Dokter', svg: 'school', register: 'sopan', note: 'Dipakai juga sebagai panggilan hormat untuk pengajar.' },
+        { kana: 'がくせい', rom: 'gakusei', meaning: 'Pelajar / Mahasiswa', svg: 'book', register: 'netral', note: 'Sangat sering muncul di kalimat "watashi wa gakusei desu".' },
+        { kana: 'かぞく', rom: 'kazoku', meaning: 'Keluarga', svg: 'family', register: 'netral', note: 'Menyebut seluruh anggota keluarga inti.' },
+        { kana: 'おかあさん', rom: 'okaasan', meaning: 'Ibu', svg: 'heart', register: 'sopan', note: 'Sebutan sopan & hangat untuk ibu.' },
+        { kana: 'おとうさん', rom: 'otousan', meaning: 'Ayah', svg: 'person', register: 'sopan', note: 'Sebutan sopan & hangat untuk ayah.' }
+      ],
+      situations: [
+        {
+          context: 'Perkenalan di Kelas Bahasa',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-07.mp3',
+          dialogueJp: 'わたしは がくせいです。よろしく おねがいします。',
+          dialogueId: 'Saya adalah seorang pelajar. Mohon kerja samanya.',
+          promptId: 'Saat guru menanyakan statusmu di kelas baru, kata bahasa Jepang untuk "pelajar / mahasiswa" adalah...',
+          answerKana: 'がくせい',
+          distractorKanas: ['せんせい', 'ともだち', 'かぞく']
+        },
+        {
+          context: 'Menyapa Pengajar',
+          promptId: 'Orang yang mengajarimu bahasa Jepang dan menulis di papan tulis disebut...',
+          answerKana: 'せんせい',
+          distractorKanas: ['がくせい', 'おかあさん', 'あなた']
+        }
       ]
     },
     {
-      id: 'kt_benda',
-      unitNum: 5,
-      group: 'Tahap 2 · Kehidupan Sehari-hari',
+      id: 'kt_makan_minum',
+      groupId: 't3',
+      unitNum: 8,
+      group: 'Tahap 3 · Diri, Orang & Keseharian',
+      category: 'makan_minum',
       icon: 'みず',
-      badge: 'Benda',
-      title: 'Makanan & Benda Harian',
-      subtitle: 'Benda yang paling sering kamu temui setiap hari',
+      badge: 'Makan & Minum',
+      title: 'Makanan & Minuman Harian',
+      subtitle: 'Air, teh, nasi, roti, telur, daging, ikan & kata enak!',
       concept: {
-        tag: 'Kotoba Dasar · Unit 5',
-        title: 'Kosakata Benda & Kuliner Dasar',
+        tag: 'Kotoba Dasar · Pos 8',
+        title: 'Memesan & Memuji Makanan dengan Percaya Diri',
         paragraphs: [
-          'Kata benda dalam bahasa Jepang tidak berubah untuk tunggal maupun jamak — <strong>ほん (hon)</strong> bisa berarti satu buku atau banyak buku!',
-          'Enam kata ini muncul terus-menerus di soal ujian N5 dan percakapan harian di Jepang.'
+          'Satu kata ini wajib kamu hafal sebelum wisata kuliner ke Jepang: <strong>おいしい (enak!)</strong>.',
+          'Semua nama makanan dasar tidak punya bentuk jamak — <strong>たまご</strong> bisa berarti satu telur atau sekotak telur.'
         ],
-        tip: 'ごはん (gohan) berarti nasi matang, sekaligus bisa berarti "makan" secara umum!'
+        tip: 'ごはん bisa berarti "nasi matang" sekaligus "makanan/waktu makan"!'
       },
       words: [
-        { kana: 'みず', rom: 'mizu', meaning: 'Air (dingin)', svg: 'wave', note: 'Bisa minta di restoran: "o-mizu kudasai".' },
-        { kana: 'ごはん', rom: 'gohan', meaning: 'Nasi / Makanan', svg: 'bowl', note: 'Asa-gohan = sarapan, ban-gohan = makan malam.' },
-        { kana: 'ほん', rom: 'hon', meaning: 'Buku', svg: 'book', note: 'Dua huruf saja: ほ + ん!' },
-        { kana: 'かさ', rom: 'kasa', meaning: 'Payung', svg: 'umbrella', note: 'Sangat sering terdengar saat musim hujan Jepang.' },
-        { kana: 'とけい', rom: 'tokei', meaning: 'Jam / Arloji', svg: 'clock', note: 'Untuk jam dinding maupun jam tangan.' },
-        { kana: 'でんわ', rom: 'denwa', meaning: 'Telepon', svg: 'phone', note: 'Secara harfiah: listrik (den) + bicara (wa).' }
+        { kana: 'みず', rom: 'mizu', meaning: 'Air (minum)', svg: 'wave', register: 'netral', note: 'Di restoran cukup bilang "o-mizu kudasai".' },
+        { kana: 'おちゃ', rom: 'ocha', meaning: 'Teh (Jepang)', svg: 'cup', register: 'netral', note: 'Biasanya merujuk pada teh hijau hangat atau dingin.' },
+        { kana: 'ごはん', rom: 'gohan', meaning: 'Nasi / Makanan', svg: 'bowl', register: 'netral', note: 'Asa-gohan = sarapan, ban-gohan = makan malam.' },
+        { kana: 'パン', rom: 'pan', meaning: 'Roti', svg: 'cake', register: 'netral', note: 'Kata serapan Katakana dari bahasa Portugis "pão".' },
+        { kana: 'たまご', rom: 'tamago', meaning: 'Telur', svg: 'bowl', register: 'netral', note: 'Sangat sering jadi topping ramen atau bento.' },
+        { kana: 'にく', rom: 'niku', meaning: 'Daging', svg: 'sushi', register: 'netral', note: 'Yakiniku = daging panggang khas Jepang.' },
+        { kana: 'さかな', rom: 'sakana', meaning: 'Ikan', svg: 'wave', register: 'netral', note: 'Bahan utama sushi & ikan bakar Jepang.' },
+        { kana: 'おいしい', rom: 'oishii', meaning: 'Enak / Lezat', svg: 'smile', register: 'netral', politeForm: 'おいしいです', note: 'Reaksi wajib saat mencicipi makanan lezat!' }
+      ],
+      situations: [
+        {
+          context: 'Mencicipi Ramen Pertama Kali',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-08.mp3',
+          dialogueJp: 'わあ、この ラーメン、とても おいしいですね！',
+          dialogueId: 'Wah, ramen ini enak sekali ya!',
+          promptId: 'Kuah ramen hangatnya gurih dan bikin senang. Kata sifat yang kamu ucapkan untuk "enak" adalah...',
+          answerKana: 'おいしい',
+          distractorKanas: ['ごはん', 'おちゃ', 'さかな']
+        },
+        {
+          context: 'Minta Minuman Gratis di Restoran',
+          promptId: 'Cuaca panas dan kamu cuma ingin segelas air putih dingin. Bahasa Jepangnya adalah...',
+          answerKana: 'みず',
+          distractorKanas: ['にく', 'たまご', 'パン']
+        }
       ]
     },
     {
-      id: 'kt_tempat',
-      unitNum: 6,
-      group: 'Tahap 2 · Kehidupan Sehari-hari',
-      icon: 'えき',
-      badge: 'Tempat',
-      title: 'Tempat & Waktu Penting',
-      subtitle: 'Rumah, sekolah, stasiun, hari ini & besok',
+      id: 'kt_benda_kelas',
+      groupId: 't3',
+      unitNum: 9,
+      group: 'Tahap 3 · Diri, Orang & Keseharian',
+      category: 'benda_kelas',
+      icon: 'ほん',
+      badge: 'Benda Harian',
+      title: 'Benda Harian & Kelas',
+      subtitle: 'Perlengkapan belajar & barang yang selalu kamu bawa tiap hari',
       concept: {
-        tag: 'Kotoba Dasar · Unit 6',
-        title: 'Navigasi Tempat & Waktu Sehari-hari',
+        tag: 'Kotoba Dasar · Pos 9',
+        title: 'Campuran Hiragana & Katakana dalam Kehidupan Nyata',
         paragraphs: [
-          'Unit penutup Kotoba Dasar ini menggabungkan <strong>tempat utama</strong> (rumah, sekolah, stasiun) dan <strong>kata waktu</strong> (hari ini, besok, setiap hari).',
-          'Perhatikan <strong>がっこう (gakkou = sekolah)</strong> yang memakai っ kecil sebagai jeda konsonan ganda!'
+          'Di meja belajar Jepang, Hiragana dan Katakana hidup berdampingan! Contohnya <strong>ほん (buku)</strong> dan <strong>つくえ (meja)</strong> pakai Hiragana, sementara <strong>ノート (buku catatan)</strong> dan <strong>ペン (pena)</strong> pakai Katakana.',
+          'Kosakata ini juga langsung menjadi materi utama <strong>Bab 2 JLPT N5</strong> nanti.'
         ],
-        tip: 'Setelah lulus unit ini, kamu siap kenalan dengan Kanji Dasar!'
+        tip: 'Perhatikan ノート memakai tanda panjang ー (nooto), jangan dibaca pendek!'
       },
       words: [
-        { kana: 'いえ', rom: 'ie', meaning: 'Rumah', svg: 'house', note: 'Kata pertama yang sudah kamu kenal dari Hiragana!' },
-        { kana: 'がっこう', rom: 'gakkou', meaning: 'Sekolah', svg: 'school', note: 'Ada っ kecil (jeda sebelum k) + う panjang.' },
-        { kana: 'えき', rom: 'eki', meaning: 'Stasiun kereta', svg: 'train', note: 'Kata wajib saat jalan-jalan di Jepang.' },
-        { kana: 'きょう', rom: 'kyou', meaning: 'Hari ini', svg: 'sun', note: 'Yoon きょ + う panjang.' },
-        { kana: 'あした', rom: 'ashita', meaning: 'Besok', svg: 'clock', note: 'Sangat sering dipakai buat bikin janji!' },
-        { kana: 'まいにち', rom: 'mainichi', meaning: 'Setiap hari', svg: 'star', note: 'Belajar 10 menit まいにち bikin cepat lancar!' }
+        { kana: 'ほん', rom: 'hon', meaning: 'Buku', svg: 'book', register: 'netral', note: 'Dua huruf saja: ほ + ん!' },
+        { kana: 'ノート', rom: 'nooto', meaning: 'Buku catatan', svg: 'book', register: 'netral', note: 'Kata serapan Katakana dengan vokal panjang ー.' },
+        { kana: 'ペン', rom: 'pen', meaning: 'Pena / Pulpen', svg: 'key', register: 'netral', note: 'Singkat dan tegas dalam Katakana.' },
+        { kana: 'かばん', rom: 'kaban', meaning: 'Tas', svg: 'car', register: 'netral', note: 'Bisa untuk tas sekolah, ransel, atau tas kerja.' },
+        { kana: 'かさ', rom: 'kasa', meaning: 'Payung', svg: 'umbrella', register: 'netral', note: 'Wajib diingat saat musim hujan di Jepang.' },
+        { kana: 'とけい', rom: 'tokei', meaning: 'Jam / Arloji', svg: 'clock', register: 'netral', note: 'Dipakai untuk jam dinding maupun jam tangan.' },
+        { kana: 'でんわ', rom: 'denwa', meaning: 'Telepon', svg: 'phone', register: 'netral', note: 'Secara harfiah: listrik (den) + bicara (wa).' },
+        { kana: 'つくえ', rom: 'tsukue', meaning: 'Meja (belajar/kerja)', svg: 'school', register: 'netral', note: 'Meja khusus belajar atau bekerja.' }
+      ],
+      situations: [
+        {
+          context: 'Persiapan Sebelum Hujan',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-09.mp3',
+          dialogueJp: 'あめが ふるから、かさを かばんに いれてね。',
+          dialogueId: 'Karena mau hujan, masukkan payung ke dalam tas ya.',
+          promptId: 'Di luar mulai mendung dan rintik hujan. Benda apa yang kamu masukkan ke dalam tas?',
+          answerKana: 'かさ',
+          distractorKanas: ['ほん', 'とけい', 'つくえ']
+        },
+        {
+          context: 'Mencatat Pelajaran di Kelas',
+          promptId: 'Guru menyuruhmu menulis kalimat baru di buku catatan (bukan buku cetak). Pilih kata Katakana yang tepat:',
+          answerKana: 'ノート',
+          distractorKanas: ['ペン', 'でんわ', 'かさ']
+        }
+      ]
+    },
+
+    // ---------- TAHAP 4: TEMPAT, AKSI & SURVIVAL N5 ----------
+    {
+      id: 'kt_tempat_arah',
+      groupId: 't4',
+      unitNum: 10,
+      group: 'Tahap 4 · Tempat, Aksi & Survival N5',
+      category: 'tempat_arah',
+      icon: 'えき',
+      badge: 'Tempat & Arah',
+      title: 'Tempat & Arah Penting',
+      subtitle: 'Rumah, sekolah, stasiun, toko, toilet, rumah sakit, sini & situ',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 10',
+        title: 'Navigasi Kota Jepang Tanpa Tersesat',
+        paragraphs: [
+          'Kuasai 6 tempat utama ini plus penunjuk lokasi <strong>ここ (di sini)</strong> dan <strong>そこ (di situ)</strong> — modal dasar untuk bertanya jalan di Jepang!',
+          'Perhatikan <strong>がっこう (sekolah)</strong> memakai っ kecil (jeda ganda) sebelum huruf こ.'
+        ],
+        tip: 'Tinggal tambah "wa doko desu ka?" di belakang nama tempat untuk bertanya lokasi!'
+      },
+      words: [
+        { kana: 'いえ', rom: 'ie', meaning: 'Rumah', svg: 'house', register: 'netral', note: 'Kata pertama yang sudah kamu kenal dari Hiragana!' },
+        { kana: 'がっこう', rom: 'gakkou', meaning: 'Sekolah', svg: 'school', register: 'netral', note: 'Ada っ kecil sebagai jeda konsonan + う panjang.' },
+        { kana: 'えき', rom: 'eki', meaning: 'Stasiun kereta', svg: 'train', register: 'netral', note: 'Tempat paling vital saat berkeliling Jepang.' },
+        { kana: 'みせ', rom: 'mise', meaning: 'Toko / Kedai', svg: 'house', register: 'netral', note: 'Sebutan umum untuk toko, kedai makan, atau butik.' },
+        { kana: 'トイレ', rom: 'toire', meaning: 'Toilet / Kamar kecil', svg: 'key', register: 'netral', note: 'Ditulis Katakana di hampir semua papan petunjuk Jepang.' },
+        { kana: 'びょういん', rom: 'byouin', meaning: 'Rumah sakit', svg: 'heart', register: 'netral', note: 'Perhatikan gabungan びょ + う panjang.' },
+        { kana: 'ここ', rom: 'koko', meaning: 'Di sini', svg: 'star', register: 'netral', note: 'Menunjuk tempat tepat di dekat dirimu.' },
+        { kana: 'そこ', rom: 'soko', meaning: 'Di situ', svg: 'star', register: 'netral', note: 'Menunjuk tempat di dekat lawan bicara.' }
+      ],
+      situations: [
+        {
+          context: 'Bertanya Lokasi di Stasiun',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-10.mp3',
+          dialogueJp: 'すみません、トイレは どこですか。— そこですよ。',
+          dialogueId: 'Permisi, toiletnya di mana ya? — Di situ lho.',
+          promptId: 'Kamu butuh segera ke kamar kecil di pusat perbelanjaan. Papan bertuliskan kata apa yang kamu cari?',
+          answerKana: 'トイレ',
+          distractorKanas: ['びょういん', 'がっこう', 'いえ']
+        },
+        {
+          context: 'Mengejar Kereta Pagi',
+          promptId: 'Tempat naik dan turun kereta komuter di Jepang disebut...',
+          answerKana: 'えき',
+          distractorKanas: ['みせ', 'ここ', 'そこ']
+        }
+      ]
+    },
+    {
+      id: 'kt_aksi_sifat',
+      groupId: 't4',
+      unitNum: 11,
+      group: 'Tahap 4 · Tempat, Aksi & Survival N5',
+      category: 'aksi_sifat',
+      icon: 'いく',
+      badge: 'Aksi & Sifat',
+      title: 'Kata Kerja & Sifat Dasar',
+      subtitle: 'Makan, minum, pergi, datang, lihat, dengar, besar & kecil',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 11',
+        title: 'Mulai Membuat Kalimat dengan Aksi & Ciri',
+        paragraphs: [
+          'Enam kata kerja harian ini (<strong>たべる, のむ, いく, くる, みる, きく</strong>) ditampilkan dalam bentuk dasar kamus — nanti di N5 kamu akan belajar mengubahnya menjadi bentuk sopan <em>-masu</em>.',
+          'Tambahan dua sifat berlawanan <strong>おおきい (besar)</strong> dan <strong>ちいさい (kecil)</strong> langsung membantumu mendeskripsikan benda!'
+        ],
+        tip: 'Pasangan mudah diingat: いく (pergi) ↔ くる (datang), おおきい (besar) ↔ ちいさい (kecil)!'
+      },
+      words: [
+        { kana: 'たべる', rom: 'taberu', meaning: 'Makan', svg: 'bowl', register: 'santai', politeForm: 'たべます', note: 'Bentuk sopan: tabemasu.' },
+        { kana: 'のむ', rom: 'nomu', meaning: 'Minum', svg: 'cup', register: 'santai', politeForm: 'のみます', note: 'Bentuk sopan: nomimasu.' },
+        { kana: 'いく', rom: 'iku', meaning: 'Pergi', svg: 'train', register: 'santai', politeForm: 'いきます', note: 'Arah bergerak menjauh dari posisi sekarang.' },
+        { kana: 'くる', rom: 'kuru', meaning: 'Datang', svg: 'house', register: 'santai', politeForm: 'きます', note: 'Arah bergerak menuju tempat pembicara.' },
+        { kana: 'みる', rom: 'miru', meaning: 'Melihat / Menonton', svg: 'eye', register: 'santai', politeForm: 'みます', note: 'Dipakai untuk melihat benda, TV, maupun anime!' },
+        { kana: 'きく', rom: 'kiku', meaning: 'Mendengar / Bertanya', svg: 'sound', register: 'santai', politeForm: 'ききます', note: 'Bisa berarti mendengarkan musik atau bertanya.' },
+        { kana: 'おおきい', rom: 'ookii', meaning: 'Besar', svg: 'scale', register: 'netral', politeForm: 'おおきいです', note: 'Ada dua お di awal (dibaca panjang).' },
+        { kana: 'ちいさい', rom: 'chiisai', meaning: 'Kecil', svg: 'scale', register: 'netral', politeForm: 'ちいさいです', note: 'Lawan kata dari おおきい.' }
+      ],
+      situations: [
+        {
+          context: 'Istirahat Bersama Teman',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-11.mp3',
+          dialogueJp: 'いっしょに カフェで おちゃを のむ？',
+          dialogueId: 'Mau minum teh bareng di kafe?',
+          promptId: 'Temanmu mengajak minum teh di kafe sepulang kelas. Kata kerja untuk "minum" adalah...',
+          answerKana: 'のむ',
+          distractorKanas: ['たべる', 'みる', 'いく']
+        },
+        {
+          context: 'Melihat Kucing Kecil',
+          promptId: 'Di depan pintu ada anak kucing yang mungil banget. Kata sifat untuk "kecil" adalah...',
+          answerKana: 'ちいさい',
+          distractorKanas: ['おおきい', 'きく', 'くる']
+        }
+      ]
+    },
+    {
+      id: 'kt_survival_kelas',
+      groupId: 't4',
+      unitNum: 12,
+      group: 'Tahap 4 · Tempat, Aksi & Survival N5',
+      category: 'survival_kelas',
+      icon: 'すき',
+      badge: 'Survival N5',
+      title: 'Survival & Ungkapan Kelas',
+      subtitle: 'Kalimat penyelamat saat belajar & ngobrol langsung di Jepang!',
+      concept: {
+        tag: 'Kotoba Dasar · Pos 12 (Penutup!)',
+        title: '8 Kalimat Penyelamat Sebelum Masuk Kanji & N5',
+        paragraphs: [
+          'Takut macet saat ngobrol langsung? Hafalkan <strong>わかりません (belum mengerti)</strong>, <strong>もういちど (sekali lagi)</strong>, dan <strong>ちょっとまって (tunggu sebentar)</strong> — orang Jepang akan langsung membantu dengan sabar!',
+          'Lulus pos ini berarti kamu siap menghadapi <strong>Ulasan Tahap 4</strong>, <strong>Ujian Unit 4</strong>, dan <strong>Ujian Akhir Kotoba Dasar</strong>!'
+        ],
+        tip: 'Berani bilang もういちど (sekali lagi) bikin kemampuan dengarmu melesat jauh lebih cepat!'
+      },
+      words: [
+        { kana: 'わかりました', rom: 'wakarimashita', meaning: 'Saya mengerti / Paham', svg: 'star', register: 'sopan', note: 'Respons positif saat penjelasan guru sudah jelas.' },
+        { kana: 'わかりません', rom: 'wakarimasen', meaning: 'Saya tidak mengerti', svg: 'cloud', register: 'sopan', note: 'Jangan malu mengucapkannya saat belajar!' },
+        { kana: 'もういちど', rom: 'mouichido', meaning: 'Sekali lagi', svg: 'sound', register: 'netral', politeForm: 'もういちど おねがいします', note: 'Minta lawan bicara mengulang ucapannya.' },
+        { kana: 'ちょっとまって', rom: 'chottomatte', meaning: 'Tunggu sebentar', svg: 'clock', register: 'santai', politeForm: 'ちょっと まってください', note: 'Kalimat penyelamat saat masih mikir atau mencari barang.' },
+        { kana: 'これはなんですか', rom: 'korewa nandesuka', meaning: 'Ini apa?', svg: 'greeting', register: 'sopan', note: 'Menunjuk benda asing di menu, toko, atau kelas.' },
+        { kana: 'いくらですか', rom: 'ikura desuka', meaning: 'Berapa harganya?', svg: 'gold', register: 'sopan', note: 'Kalimat lengkap sopan saat berbelanja di Jepang.' },
+        { kana: 'すき', rom: 'suki', meaning: 'Suka', svg: 'heart', register: 'netral', politeForm: 'すきです', note: 'Contoh: sushi ga suki desu (saya suka sushi).' },
+        { kana: 'すごい', rom: 'sugoi', meaning: 'Hebat / Keren banget!', svg: 'star', register: 'santai', politeForm: 'すごいですね', note: 'Ekspresi kagum paling populer dalam bahasa Jepang.' }
+      ],
+      situations: [
+        {
+          context: 'Lawan Bicara Terlalu Cepat',
+          dialogueAudio: './assets/audio/kotoba/kt-dlg-12.mp3',
+          dialogueJp: 'すみません、わかりません。もういちど おねがいします。',
+          dialogueId: 'Maaf, saya kurang mengerti. Tolong ulangi sekali lagi.',
+          promptId: 'Sensei baru menjelaskan cepat dan kamu mau minta kalimatnya diulang. Pilih ungkapan "sekali lagi":',
+          answerKana: 'もういちど',
+          distractorKanas: ['わかりました', 'すごい', 'すき']
+        },
+        {
+          context: 'Menunjuk Makanan Baru di Menu',
+          promptId: 'Kamu melihat menu unik tanpa gambar dan ingin bertanya "Ini apa?" dengan sopan:',
+          answerKana: 'これはなんですか',
+          distractorKanas: ['いくらですか', 'ちょっとまって', 'わかりません']
+        }
       ]
     }
   ];
+
+  // Attach deterministic reused or new kotoba-001..077 image & UTF-16 hex Leda MP3 audio paths
+  let _ktNewIdx = 0;
+  const KOTOBA_UNITS = RAW_KOTOBA_UNITS.map((unit) => ({
+    ...unit,
+    words: unit.words.map((w) => {
+      const reused = REUSED_KOTOBA_ASSETS[w.kana];
+      if (reused) {
+        return {
+          ...w,
+          category: unit.category,
+          groupId: unit.groupId,
+          img: reused.img,
+          audio: reused.audio,
+          assetMode: 'reused'
+        };
+      }
+      _ktNewIdx += 1;
+      const num = String(_ktNewIdx).padStart(3, '0');
+      return {
+        ...w,
+        category: unit.category,
+        groupId: unit.groupId,
+        img: `./assets/kotoba/illustrations/kotoba-${num}.webp`,
+        audio: `./assets/audio/kotoba/${kanaToHex(w.kana)}.mp3`,
+        assetMode: 'kotoba_new'
+      };
+    })
+  }));
+
 
   // ==================== 3. STAGE 4: KANJI DASAR (5 PICTOGRAPH UNITS, 26 CORE KANJI) ====================
   // Authentic simplified KanjiVG 0..109 stroke paths so users can trace every Kanji on canvas!
@@ -729,7 +1283,7 @@
       kanji: '基本言葉',
       title: 'Kotoba Dasar',
       tag: 'Tahap 3 · Kosakata Pemula',
-      subtitle: '36 kosakata harian wajib: salam, angka, keluarga, benda & waktu',
+      subtitle: '4 tahap · 96 salam, angka, kosakata harian & ujian kelulusan sebelum Kanji',
       glyph: '言',
       accent: '#D97706',
       bannerTone: 'amber',
@@ -765,6 +1319,13 @@
 
   // Progress store for Stage 3 (Kotoba) & Stage 4 (Kanji)
   const STORAGE_KEY = 'ng_clean26_bridge_v1';
+  const LEGACY_KOTOBA_MAP = {
+    kt_salam: 'kt_salam_waktu',
+    kt_angka1: 'kt_angka_dasar',
+    kt_orang: 'kt_orang_keluarga',
+    kt_benda: 'kt_makan_minum',
+    kt_tempat: 'kt_tempat_arah'
+  };
 
   function loadBridgeProgress() {
     try {
@@ -772,7 +1333,20 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          return Object.assign({ kotoba: {}, kanji: {}, chests: {}, streakDays: 1, lastStudyDate: '' }, parsed);
+          const data = Object.assign({ kotoba: {}, kanji: {}, chests: {}, streakDays: 1, lastStudyDate: '' }, parsed);
+          if (!data.kotoba || typeof data.kotoba !== 'object') data.kotoba = {};
+          if (!data.kanji || typeof data.kanji !== 'object') data.kanji = {};
+          if (!data.chests || typeof data.chests !== 'object') data.chests = {};
+          // Gentle one-way migration from Build 26-42 6-unit Kotoba IDs (never overwrites new progress)
+          let migrated = false;
+          Object.entries(LEGACY_KOTOBA_MAP).forEach(([oldId, newId]) => {
+            if (data.kotoba[oldId]?.passed && !data.kotoba[newId]) {
+              data.kotoba[newId] = Object.assign({}, data.kotoba[oldId]);
+              migrated = true;
+            }
+          });
+          if (migrated) saveBridgeProgress(data);
+          return data;
         }
       }
     } catch (_) {}
@@ -799,33 +1373,42 @@
     return p.streakDays || 1;
   }
 
-  function markBridgeUnitDone(stageId, unitId, scorePct, xpEarned) {
+  function markBridgeUnitDone(stageId, unitId, scorePct, xpEarned, opts) {
+    const o = opts || {};
+    const passThreshold = Number(o.passThreshold || 75);
+    const kobanReward = Number(o.kobanReward != null ? o.kobanReward : 5);
+    const passedNow = scorePct >= passThreshold;
+
     const p = loadBridgeProgress();
     if (!p[stageId]) p[stageId] = {};
-    const prev = p[stageId][unitId] || { bestScore: 0, completions: 0 };
+    const prev = p[stageId][unitId] || { passed: false, bestScore: 0, completions: 0 };
+    const firstPass = passedNow && !prev.passed;
+
     p[stageId][unitId] = {
-      passed: prev.passed || scorePct >= 75,
+      passed: prev.passed || passedNow,
       bestScore: Math.max(prev.bestScore || 0, scorePct),
-      completions: (prev.completions || 0) + 1,
+      completions: (prev.completions || 0) + (passedNow ? 1 : 0),
+      lastScore: scorePct,
       lastAt: Date.now()
     };
     saveBridgeProgress(p);
     const streak = touchStreak();
 
-    // Sync EXP & Koban cleanly with main app state if present
+    let kobanAdded = 0;
     try {
       const E = global.NGLearningEngineV103;
-      if (E && typeof E.addKoban === 'function' && scorePct >= 75 && prev.completions === 0) {
-        E.addKoban(5);
+      if (E && typeof E.addKoban === 'function' && firstPass && kobanReward > 0) {
+        E.addKoban(kobanReward);
+        kobanAdded = kobanReward;
       }
-      if (global.state && global.state.user) {
+      if (passedNow && global.state && global.state.user) {
         global.state.user.exp = (global.state.user.exp || 0) + (xpEarned || 20);
         if (typeof global.renderHeaderStats === 'function') global.renderHeaderStats();
       }
       if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
     } catch (_) {}
 
-    return { progress: p, streak };
+    return { progress: p, streak, passedNow, firstPass, kobanAdded: firstPass ? kobanReward : 0 };
   }
 
   function claimBridgeChest(chestId, koban) {
@@ -841,11 +1424,153 @@
     return true;
   }
 
+  // Strict 1-by-1 Kotoba Trail Model: 4 Tahap × (3 Pos + 1 Ulasan + 1 Peti + 1 Ujian Unit) + 1 Ujian Akhir
+  function getKotobaTrailModel() {
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kotoba || {};
+    const sections = [];
+    let foundCurrent = false;
+    let prevGroupExamPassed = true;
+    let prevGroupExamTitle = '';
+
+    KOTOBA_GROUPS.forEach((grp) => {
+      const nodes = [];
+      let prevNodePassed = prevGroupExamPassed;
+      let prevNodeTitle = prevGroupExamTitle;
+
+      grp.unitIds.forEach((uid) => {
+        const u = KOTOBA_UNITS.find((x) => x.id === uid);
+        if (!u) return;
+        const done = !!doneMap[u.id]?.passed;
+        const unlocked = prevNodePassed;
+        const isCurrent = unlocked && !done && !foundCurrent;
+        if (isCurrent) foundCurrent = true;
+        nodes.push({
+          raw: Object.assign({}, u, { prereqLabel: prevNodeTitle || 'Pos sebelumnya' }),
+          kind: 'kotoba_unit',
+          glyph: u.icon,
+          title: u.title,
+          sub: done ? `Selesai · Skor terbaik ${doneMap[u.id].bestScore || 0}%` : u.subtitle,
+          done,
+          unlocked,
+          isCurrent,
+          isExam: false,
+          isChest: false,
+          eyebrow: `Kotoba Dasar · Tahap ${grp.num} · Pos ${u.unitNum}/12`,
+          chips: u.words.slice(0, 4).map((w) => w.kana)
+        });
+        prevNodePassed = done;
+        prevNodeTitle = u.title;
+      });
+
+      // Ulasan Gabungan Tahap (70% Tahap ini + 30% Tahap sebelumnya)
+      const revDone = !!doneMap[grp.reviewId]?.passed;
+      const revUnlocked = prevNodePassed;
+      const revCurrent = revUnlocked && !revDone && !foundCurrent;
+      if (revCurrent) foundCurrent = true;
+      nodes.push({
+        raw: { id: grp.reviewId, groupId: grp.id, title: grp.reviewTitle, prereqLabel: prevNodeTitle },
+        kind: 'kotoba_review',
+        glyph: '↻',
+        title: grp.reviewTitle,
+        sub: revDone ? `Ulasan lulus · Skor terbaik ${doneMap[grp.reviewId].bestScore || 0}%` : grp.reviewSub,
+        done: revDone,
+        unlocked: revUnlocked,
+        isCurrent: revCurrent,
+        isExam: false,
+        isChest: false,
+        eyebrow: `Kotoba Dasar · Tahap ${grp.num} · Ulasan`,
+        chips: []
+      });
+
+      // Bonus Peti Koban (terbuka setelah Ulasan selesai — bonus tidak memblokir Ujian)
+      const chestClaimed = !!prog.chests[grp.chestId];
+      nodes.push({
+        raw: { id: grp.chestId, koban: grp.chestKoban, prereqLabel: grp.reviewTitle },
+        kind: 'bridge_chest',
+        glyph: '🎁',
+        title: chestClaimed ? 'Diklaim' : `Peti ${grp.chestKoban} Koban`,
+        sub: chestClaimed ? 'Bonus tahap sudah diambil.' : `Hadiah semangat menyelesaikan ${grp.reviewTitle}!`,
+        done: chestClaimed,
+        unlocked: revDone,
+        isCurrent: false,
+        isExam: false,
+        isChest: true,
+        eyebrow: `Bonus Tahap ${grp.num}`,
+        chips: []
+      });
+
+      // Ujian Unit (≥ 80%, tanpa romaji — syarat membuka Tahap berikutnya!)
+      const examDone = !!doneMap[grp.examId]?.passed;
+      const examUnlocked = revDone;
+      const examCurrent = examUnlocked && !examDone && !foundCurrent;
+      if (examCurrent) foundCurrent = true;
+      nodes.push({
+        raw: {
+          id: grp.examId,
+          groupId: grp.id,
+          title: grp.examTitle,
+          questionCount: grp.examQuestionCount,
+          passScore: grp.passScore,
+          prereqLabel: grp.reviewTitle
+        },
+        kind: 'kotoba_exam',
+        glyph: '★',
+        title: grp.examTitle,
+        sub: examDone ? `Lulus resmi · Skor terbaik ${doneMap[grp.examId].bestScore || 0}%` : grp.examSub,
+        done: examDone,
+        unlocked: examUnlocked,
+        isCurrent: examCurrent,
+        isExam: true,
+        isChest: false,
+        eyebrow: `Ujian Unit ${grp.num} · Tanpa Romaji`,
+        chips: []
+      });
+
+      sections.push({ title: grp.title, nodes });
+      prevGroupExamPassed = examDone;
+      prevGroupExamTitle = grp.examTitle;
+    });
+
+    // Ujian Akhir Kelulusan Kotoba Dasar (20 soal gabungan 4 tahap, stempel 合格 LULUS)
+    const finDone = !!doneMap[KOTOBA_FINAL_EXAM.id]?.passed;
+    const finUnlocked = prevGroupExamPassed;
+    const finCurrent = finUnlocked && !finDone && !foundCurrent;
+    if (finCurrent) foundCurrent = true;
+    sections.push({
+      title: 'Kelulusan Kotoba Dasar · Gerbang Kanji',
+      nodes: [
+        {
+          raw: Object.assign({}, KOTOBA_FINAL_EXAM, { prereqLabel: prevGroupExamTitle || 'Ujian Unit 4' }),
+          kind: 'kotoba_final',
+          glyph: '卒',
+          title: KOTOBA_FINAL_EXAM.title,
+          sub: finDone ? `合格 Lulus resmi · Skor terbaik ${doneMap[KOTOBA_FINAL_EXAM.id].bestScore || 0}%` : KOTOBA_FINAL_EXAM.subtitle,
+          done: finDone,
+          unlocked: finUnlocked,
+          isCurrent: finCurrent,
+          isExam: true,
+          isChest: false,
+          eyebrow: 'Ujian Akhir · 4 Tahap Gabungan',
+          chips: []
+        }
+      ]
+    });
+
+    return sections;
+  }
+
   function getStageStats(stageId) {
     const p = loadBridgeProgress();
     if (stageId === 'kotoba') {
-      const done = KOTOBA_UNITS.filter(u => p.kotoba[u.id]?.passed).length;
-      return { done, total: KOTOBA_UNITS.length, unit: 'unit', pct: Math.round((done / KOTOBA_UNITS.length) * 100) };
+      const ids = [
+        ...KOTOBA_UNITS.map((u) => u.id),
+        ...KOTOBA_GROUPS.map((g) => g.reviewId),
+        ...KOTOBA_GROUPS.map((g) => g.examId),
+        KOTOBA_FINAL_EXAM.id
+      ];
+      const done = ids.filter((id) => p.kotoba[id]?.passed).length;
+      return { done, total: ids.length, unit: 'pos', pct: Math.round((done / Math.max(1, ids.length)) * 100) };
     }
     if (stageId === 'kanji') {
       const done = KANJI_UNITS.filter(u => p.kanji[u.id]?.passed).length;
@@ -859,8 +1584,13 @@
     getIconSvg,
     getRowConcept,
     STAGES,
+    kanaToHex,
+    REUSED_KOTOBA_ASSETS,
+    KOTOBA_GROUPS,
+    KOTOBA_FINAL_EXAM,
     KOTOBA_UNITS,
     KANJI_UNITS,
+    getKotobaTrailModel,
     loadBridgeProgress,
     saveBridgeProgress,
     touchStreak,
@@ -868,4 +1598,5 @@
     claimBridgeChest,
     getStageStats
   };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
+

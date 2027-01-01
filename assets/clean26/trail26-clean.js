@@ -206,6 +206,7 @@
     try {
       const info = global.NGN5V130 && global.NGN5V130.trailInfo ? global.NGN5V130.trailInfo() : null;
       if (activeStage === 'n5' && info) dueCount = Math.max(5, info.dueReviews || 8);
+      else if (activeStage === 'kotoba') dueCount = 10;
       else if (E && E.getReviewDueCount) dueCount = Math.max(6, E.getReviewDueCount(activeStage === 'katakana' ? 'katakana' : 'hiragana') || 10);
     } catch (_) {}
 
@@ -266,6 +267,10 @@
   function openQuickReview() {
     sfx('tap');
     const K = global.NGKanaWorkshop;
+    if (activeStage === 'kotoba' && global.NGBridgePlayer?.startKotobaQuickReview) {
+      global.NGBridgePlayer.startKotobaQuickReview();
+      return;
+    }
     if (activeStage === 'hiragana' || activeStage === 'katakana') {
       if (K && typeof K.startAdaptiveReview === 'function') {
         K.startAdaptiveReview(activeStage);
@@ -377,6 +382,10 @@
         });
       });
       return sections;
+    }
+
+    if (stageId === 'kotoba' && BC && typeof BC.getKotobaTrailModel === 'function') {
+      return BC.getKotobaTrailModel();
     }
 
     if (stageId === 'kotoba' || stageId === 'kanji') {
@@ -565,6 +574,12 @@
       ctaLabel = nodeObj.done ? 'Sudah Diklaim' : `Ambil ${nodeObj.raw.koban || 15} Koban`;
     } else if (nodeObj.kind === 'n5_exam') {
       ctaLabel = 'Mulai Shiken Bab 1';
+    } else if (nodeObj.kind === 'kotoba_review') {
+      ctaLabel = nodeObj.done ? 'Ulas lagi · 12 soal' : 'Mulai ulasan · 12 soal';
+    } else if (nodeObj.kind === 'kotoba_exam') {
+      ctaLabel = nodeObj.done ? 'Ujian ulang · 12 soal' : 'Ujian unit · 12 soal';
+    } else if (nodeObj.kind === 'kotoba_final') {
+      ctaLabel = nodeObj.done ? 'Ujian akhir lagi · 20 soal' : 'Ujian akhir · 20 soal';
     } else if (nodeObj.kind === 'unit_review' || nodeObj.kind === 'row_review' || nodeObj.kind === 'review') {
       ctaLabel = nodeObj.kind === 'unit_review' ? 'Ujian unit · 20 soal' : 'Mulai ulasan';
     } else if (nodeObj.kind === 'graduation') {
@@ -638,6 +653,18 @@
       BP.startBridgeUnit('kotoba', nodeObj.raw.id);
       return;
     }
+    if (nodeObj.kind === 'kotoba_review' && BP) {
+      BP.startKotobaReview(nodeObj.raw.groupId);
+      return;
+    }
+    if (nodeObj.kind === 'kotoba_exam' && BP) {
+      BP.startKotobaExam(nodeObj.raw.id, false);
+      return;
+    }
+    if (nodeObj.kind === 'kotoba_final' && BP) {
+      BP.startKotobaExam(nodeObj.raw.id, true);
+      return;
+    }
     if (nodeObj.kind === 'kanji_unit' && BP) {
       BP.startBridgeUnit('kanji', nodeObj.raw.id);
       return;
@@ -702,7 +729,7 @@
   const REGIONS = {
     hiragana: ['bridge','sakura','home','pagoda','fuji'],
     katakana: ['harbor','bridge','fuji','home'],
-    kotoba: ['home','bridge','sakura'],
+    kotoba: ['home','bridge','sakura','pagoda'],
     kanji: ['pagoda','fuji','sakura'],
     n5: ['home','pagoda','harbor','bridge']
   };
@@ -723,9 +750,9 @@
   };
 
   function trailFace(node) {
-    const exam = node.kind === 'graduation' ? 'graduation' : 'exam';
+    const exam = (node.kind === 'graduation' || node.kind === 'kotoba_final') ? 'graduation' : 'exam';
     const role = node.raw.placedOnly ? 'placed' : node.isExam ? exam :
-      ['row_review','review'].includes(node.kind) ? 'review' : node.kind === 'n5_cp' ? checkpointMarks[node.raw.id - 1] || 'dialogue' : '';
+      ['row_review','review','kotoba_review'].includes(node.kind) ? 'review' : node.kind === 'n5_cp' ? checkpointMarks[node.raw.id - 1] || 'dialogue' : '';
     const mark = role ? `<svg viewBox="0 0 32 32" class="trail-mark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${marks[role]}</svg>` : safe(node.glyph);
     const status = !node.unlocked ? ICO.lock : node.done && !node.raw.placedOnly ? ICO.check : '';
     return `<span aria-hidden="true" class="trail-face">${node.isChest ? ICO.chest : mark}</span>
@@ -751,7 +778,7 @@
   };
   const details = {
     hiragana:['garden','lanterns','grove'], katakana:['shore','grove','shore','garden'],
-    kotoba:['lanterns','garden'], kanji:['grove','garden'], n5:['lanterns','shore','grove']
+    kotoba:['lanterns','garden','grove','lanterns'], kanji:['grove','garden'], n5:['lanterns','shore','grove']
   };
 
   function trailScenery(stage, section, index, dx, hasPet) {
