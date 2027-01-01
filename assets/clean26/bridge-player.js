@@ -1475,14 +1475,37 @@
       const mm = Math.floor(elapsedSec / 60);
       const ss = String(elapsedSec % 60).padStart(2, '0');
 
-      const saveRes = recordId
-        ? BC.markBridgeUnitDone(stageId, recordId, scorePct, xpReward, { passThreshold: passScore, kobanReward })
-        : { passedNow: scorePct >= passScore, kobanAdded: 0, streak: BC.touchStreak() };
-
+      const RL = global.NGRewardLoop;
       const passed = scorePct >= passScore;
+      const prevProg = (recordId && BC.loadBridgeProgress && BC.loadBridgeProgress()[stageId]) ? BC.loadBridgeProgress()[stageId][recordId] : null;
+      const firstPassPredict = passed && !(prevProg && prevProg.passed);
+      const expBreak = (RL && typeof RL.calcSessionExp === 'function')
+        ? RL.calcSessionExp({ passed, firstPass: firstPassPredict, isReview, isExam, isFinal, accuracy: scorePct, bestStreak })
+        : { total: passed ? xpReward : 10, items: [{ label: passed ? 'Sesi selesai' : 'Usaha belajar', exp: passed ? xpReward : 10 }] };
+      const finalXpEarned = expBreak.total;
+
+      const saveRes = recordId
+        ? BC.markBridgeUnitDone(stageId, recordId, scorePct, finalXpEarned, { passThreshold: passScore, kobanReward })
+        : { passedNow: passed, firstPass: firstPassPredict, kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: (RL ? RL.awardExp(finalXpEarned) : null), streak: BC.touchStreak() };
+
+      const expAward = saveRes.expAward || null;
       const resTier = !passed ? 'retry' : isExam ? 'exam-pass' : scorePct >= 95 ? 'perfect' : 'clear';
       const showCrown = resTier === 'perfect' || resTier === 'exam-pass';
       const kobanShown = saveRes.kobanAdded > 0 ? `+${saveRes.kobanAdded}` : '0';
+
+      if (RL && typeof RL.queueMapReward === 'function' && (finalXpEarned > 0 || saveRes.kobanAdded > 0)) {
+        RL.queueMapReward({
+          nodeId: recordId || '',
+          expBefore: expAward ? expAward.before.totalExp : 0,
+          expAfter: expAward ? expAward.after.totalExp : finalXpEarned,
+          expAdded: finalXpEarned,
+          kobanBefore: saveRes.kobanBefore || 0,
+          kobanAfter: saveRes.kobanAfter || 0,
+          kobanAdded: saveRes.kobanAdded || 0,
+          leveledUp: !!(expAward && expAward.leveledUp),
+          levelUpInfo: expAward ? expAward.levelUpInfo : null
+        });
+      }
 
       const tierTitle = resTier === 'retry'
         ? 'Sedikit lagi berhasil!'
@@ -1499,6 +1522,9 @@
           : `おつかれさま！ ${correctFirst}/${scoredTotal} benar pertama · ${mm}:${ss}`;
 
       const chipsData = Array.from(wordStats.values()).slice(0, 8);
+      const expStripHtml = (RL && typeof RL.renderResultExpStrip === 'function' && expAward)
+        ? RL.renderResultExpStrip(expBreak, expAward)
+        : '';
 
       updateTopbar(passed ? 'Selesai' : 'Hasil', 100);
       if (overlayEl) overlayEl.classList.add('is-result-view');
@@ -1536,9 +1562,10 @@
             <div class="c41-res-panel">
               <div class="c27-stat-trio">
                 <div class="c27-stat-box is-acc"><small>Akurasi</small><strong id="c43ResAcc">${isReducedMotion() ? scorePct + '%' : '0%'}</strong></div>
-                <div class="c27-stat-box is-exp"><small>EXP</small><strong id="c43ResExp">+${passed ? (isReducedMotion() ? xpReward : 0) : 0}</strong></div>
+                <div class="c27-stat-box is-exp"><small>EXP</small><strong id="c43ResExp">+${isReducedMotion() ? finalXpEarned : 0}</strong></div>
                 <div class="c27-stat-box is-koban"><small>${passed ? 'Koban' : 'Streak'}</small><strong>${passed ? safe(kobanShown) + ' 🪙' : bestStreak + '×'}</strong></div>
               </div>
+              ${expStripHtml}
               ${chipsData.length ? `
                 <section class="ng35-evidence c41-evidence-compact c43-word-chips" aria-label="Ringkasan kosakata">
                   <div class="c41-ev-head"><strong>Kata di sesi ini</strong><span>Ketuk untuk dengar · ✓ Tepat</span></div>
@@ -1588,7 +1615,7 @@
             const p = Math.min(1, (now - t0) / 520);
             const eased = 1 - Math.pow(1 - p, 3);
             if (accEl) accEl.textContent = `${Math.round(scorePct * eased)}%`;
-            if (expEl && passed) expEl.textContent = `+${Math.round(xpReward * eased)}`;
+            if (expEl) expEl.textContent = `+${Math.round(finalXpEarned * eased)}`;
             if (p < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);

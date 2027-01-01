@@ -1395,20 +1395,43 @@
     const streak = touchStreak();
 
     let kobanAdded = 0;
+    let kobanBefore = 0;
+    let kobanAfter = 0;
+    let expAward = null;
     try {
       const E = global.NGLearningEngineV103;
-      if (E && typeof E.addKoban === 'function' && firstPass && kobanReward > 0) {
-        E.addKoban(kobanReward);
-        kobanAdded = kobanReward;
+      const RL = global.NGRewardLoop;
+      if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function') {
+        kobanBefore = Number(global.NGShiba.loadKoban().coins || 0);
+      } else if (E && typeof E.getKobanState === 'function') {
+        kobanBefore = Number(E.getKobanState().balance || 0);
       }
-      if (passedNow && global.state && global.state.user) {
-        global.state.user.exp = (global.state.user.exp || 0) + (xpEarned || 20);
+      if (firstPass && kobanReward > 0) {
+        if (RL && typeof RL.creditKoban === 'function') {
+          RL.creditKoban(kobanReward, `Bridge ${stageId}:${unitId}`);
+          kobanAdded = kobanReward;
+        } else if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function' && typeof global.NGShiba.saveKoban === 'function') {
+          const k = global.NGShiba.loadKoban();
+          k.coins = Math.max(0, Number(k.coins || 0)) + kobanReward;
+          global.NGShiba.saveKoban(k);
+          kobanAdded = kobanReward;
+        } else if (E && typeof E.addKoban === 'function') {
+          E.addKoban(kobanReward);
+          kobanAdded = kobanReward;
+        }
+      }
+      kobanAfter = kobanBefore + kobanAdded;
+      const finalXp = Math.max(0, Math.floor(Number(xpEarned != null ? xpEarned : 20)));
+      if (RL && typeof RL.awardExp === 'function' && finalXp > 0 && !o.skipRewardAward) {
+        expAward = RL.awardExp(finalXp);
+      } else if (passedNow && global.state && global.state.user) {
+        global.state.user.exp = (global.state.user.exp || 0) + finalXp;
         if (typeof global.renderHeaderStats === 'function') global.renderHeaderStats();
       }
       if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
     } catch (_) {}
 
-    return { progress: p, streak, passedNow, firstPass, kobanAdded: firstPass ? kobanReward : 0 };
+    return { progress: p, streak, passedNow, firstPass, kobanAdded: firstPass ? kobanReward : 0, kobanBefore, kobanAfter, expAward };
   }
 
   function claimBridgeChest(chestId, koban) {
@@ -1418,7 +1441,17 @@
     saveBridgeProgress(p);
     try {
       const E = global.NGLearningEngineV103;
-      if (E && typeof E.addKoban === 'function') E.addKoban(koban || 15);
+      const RL = global.NGRewardLoop;
+      const amt = Number(koban || 15);
+      if (RL && typeof RL.creditKoban === 'function') {
+        RL.creditKoban(amt, `Bridge Chest ${chestId}`);
+      } else if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function' && typeof global.NGShiba.saveKoban === 'function') {
+        const k = global.NGShiba.loadKoban();
+        k.coins = Math.max(0, Number(k.coins || 0)) + amt;
+        global.NGShiba.saveKoban(k);
+      } else if (E && typeof E.addKoban === 'function') {
+        E.addKoban(amt);
+      }
       if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
     } catch (_) {}
     return true;

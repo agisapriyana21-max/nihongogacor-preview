@@ -5120,6 +5120,8 @@
     const kobanAmt = (summary.passed && !isMasteryChallenge && !isRowReviewMode && !isRowMiniMode) ? 5 : 0;
     const reward = E.awardSessionOnce(activeSession, summary, kobanAmt);
     activeSession.rewardResult = reward;
+    const wasRowDone45 = !!(activeSession.mode === 'row' && typeof E.getPathState === 'function' &&
+      E.getPathState(activeSession.script).some((n) => n.row && n.row.id === activeSession.rowId && (n.isComplete || n.passed || n.status === 'completed' || n.status === 'mastery')));
 
     const lessonsList = C.ADVENTURE_LESSONS || C.ALL_ROWS;
     const nextRowIdx = (activeSession.rowIdx + 1) < lessonsList.length ? activeSession.rowIdx + 1 : null;
@@ -5188,11 +5190,51 @@
     const finale = activeSession.mergedCombo || 0;
     const celebrate = summary.passed || finale > 0;
 
+    const RL = global.NGRewardLoop;
+    const expBreak45 = (RL && typeof RL.calcSessionExp === 'function')
+      ? RL.calcSessionExp({
+          passed: summary.passed,
+          firstPass: !wasRowDone45,
+          isReview: isAnyReviewMode,
+          isExam: !!activeSession.assessment33 || activeSession.mode === 'unit_review',
+          isFinal: isGrad || !!activeSession.isGraduationExam,
+          accuracy: summary.accuracy,
+          bestStreak: best
+        })
+      : null;
+    const shownExp45 = expBreak45 ? expBreak45.total : summary.expEarned;
+    const preExp45 = (RL && typeof RL.getState === 'function') ? RL.getState().totalExp : 0;
+
     // Persist to PHP/MySQL backend (idempotent by sessionId); review modes never inflate/overwrite masteredChars
     if (typeof global.completeGuidedSessionSaveV103 === 'function') {
       const masteredToPersist = activeSession.assessment33 || isAnyReviewMode || (activeSession.mode === 'row' && !summary.passed) ? [] : summary.masteredChars;
-      global.completeGuidedSessionSaveV103(masteredToPersist, summary.expEarned, activeSession.script, activeSession.sessionId);
+      global.completeGuidedSessionSaveV103(masteredToPersist, shownExp45, activeSession.script, activeSession.sessionId);
     }
+    let expAward45 = activeSession.expAward45 || null;
+    if (!expAward45 && RL && typeof RL.awardExp === 'function' && !reward.alreadyAwarded) {
+      expAward45 = RL.awardExp(shownExp45, { forceBaseBefore: preExp45 });
+      activeSession.expAward45 = expAward45;
+    }
+    const kobanAfter45 = (global.NGShiba && typeof global.NGShiba.loadKoban === 'function')
+      ? Number(global.NGShiba.loadKoban().coins || 0)
+      : (E && typeof E.getKobanState === 'function' ? Number(E.getKobanState().balance || 0) : 0);
+    const kobanBefore45 = Math.max(0, kobanAfter45 - Number(reward.kobanAdded || 0));
+    if (RL && typeof RL.queueMapReward === 'function' && !reward.alreadyAwarded && (shownExp45 > 0 || Number(reward.kobanAdded || 0) > 0)) {
+      RL.queueMapReward({
+        nodeId: activeSession.rowId || activeSession.chapterId || '',
+        expBefore: expAward45 ? expAward45.before.totalExp : preExp45,
+        expAfter: expAward45 ? expAward45.after.totalExp : preExp45 + shownExp45,
+        expAdded: shownExp45,
+        kobanBefore: kobanBefore45,
+        kobanAfter: kobanAfter45,
+        kobanAdded: Number(reward.kobanAdded || 0),
+        leveledUp: !!(expAward45 && expAward45.leveledUp),
+        levelUpInfo: expAward45 ? expAward45.levelUpInfo : null
+      });
+    }
+    const expStrip45Html = (RL && typeof RL.renderResultExpStrip === 'function' && expAward45)
+      ? RL.renderResultExpStrip(expBreak45, expAward45)
+      : '';
     if (typeof global.renderHomeShibaWidget === 'function') {
       try { global.renderHomeShibaWidget(); } catch (_) {}
     }
@@ -5311,13 +5353,14 @@
                   </div>
                   <div class="c27-stat-box is-exp">
                     <small>EXP Didapat</small>
-                    <strong id="ngrResExp">+${isReducedMotion() ? summary.expEarned : 0}</strong>
+                    <strong id="ngrResExp">+${isReducedMotion() ? shownExp45 : 0}</strong>
                   </div>
                   <div class="c27-stat-box is-koban">
                     <small>${summary.passed ? 'Koban' : 'Streak'}</small>
                     <strong>${summary.passed ? esc(kobanNum) + ' 🪙' : summary.bestStreak + '×'}</strong>
                   </div>
                 </div>
+                ${expStrip45Html}
 
                 ${activeSession.adaptive35 ? `<section class="ng35-evidence c41-evidence-compact" aria-label="Hasil per huruf">
                   <div class="c41-ev-head"><strong>Hasil mandiri sesi ini</strong><span>B Baca · D Dengar · T Tulis</span></div>
@@ -5361,7 +5404,7 @@
               const p = Math.min(1, (ts - t0) / 760);
               const q = 1 - Math.pow(1 - p, 3);
               valEl.textContent = Math.round(summary.accuracy * q) + '%';
-              if (expEl) expEl.textContent = '+' + Math.round(summary.expEarned * q);
+              if (expEl) expEl.textContent = '+' + Math.round(shownExp45 * q);
               if (p < 1) requestAnimationFrame(animNums);
             }
             requestAnimationFrame(animNums);

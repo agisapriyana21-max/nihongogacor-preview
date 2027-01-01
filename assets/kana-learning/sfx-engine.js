@@ -170,7 +170,7 @@
   function play(cue, opts) {
     if (isMuted()) return false;
     const nowMs = Date.now();
-    const minGap = cue === 'tap' ? 35 : 55;
+    const minGap = cue === 'coin_tick' ? 22 : cue === 'tap' ? 35 : 55;
     if (lastCueAt[cue] && nowMs - lastCueAt[cue] < minGap) return false;
     lastCueAt[cue] = nowMs;
 
@@ -179,6 +179,37 @@
     const o = opts || {};
 
     switch (cue) {
+      case 'coin_tick': {
+        // Build 45.0: Ascending Japanese pentatonic Koban metallic clink
+        const scale = [1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0, 2349.32, 2637.02];
+        const idx = Math.max(0, Math.min(scale.length - 1, Number(o.step || 0)));
+        const f = scale[idx];
+        burst(c, { freq: 5200 + idx * 180, q: 3.6, dur: 0.011, gain: 0.042 });
+        tone(c, { f0: f, f1: f * 1.01, dur: 0.14, gain: 0.135, attack: 0.002, type: 'sine', cutoff: 8200 });
+        tone(c, { f0: f * 2.5, dur: 0.09, gain: 0.045, attack: 0.001, type: 'sine', cutoff: 10500 });
+        break;
+      }
+      case 'exp_whoosh':
+        // Build 45.0: Silky upward EXP energy shimmer (E5 -> B5 -> E6)
+        burst(c, { freq: 3100, q: 1.4, dur: 0.14, gain: 0.038 });
+        tone(c, { f0: 659.25, f1: 987.77, dur: 0.16, gain: 0.095, attack: 0.012, type: 'sine', cutoff: 5800 });
+        tone(c, { delay: 0.06, f0: 987.77, f1: 1318.51, dur: 0.18, gain: 0.085, attack: 0.01, type: 'sine', cutoff: 6800 });
+        break;
+      case 'level_up': {
+        // Build 45.0: Tasteful Japanese koto/marimba pentatonic fanfare (~850ms)
+        const notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => {
+          const d = i * 0.088;
+          burst(c, { delay: d, freq: 3800 + i * 240, q: 2.8, dur: 0.014, gain: 0.034 });
+          tone(c, { delay: d, f0: f, dur: 0.34, gain: 0.145, attack: 0.003, type: 'triangle', cutoff: 5400 });
+          tone(c, { delay: d, f0: f * 2, dur: 0.22, gain: 0.055, attack: 0.002, type: 'sine', cutoff: 7800 });
+        });
+        // Warm bloom chord E6 + G6
+        tone(c, { delay: 0.44, f0: 1318.51, dur: 0.46, gain: 0.105, attack: 0.015, type: 'sine', cutoff: 8200 });
+        tone(c, { delay: 0.46, f0: 1567.98, dur: 0.48, gain: 0.09, attack: 0.018, type: 'sine', cutoff: 8600 });
+        tone(c, { delay: 0.44, f0: 523.25, dur: 0.5, gain: 0.095, attack: 0.012, type: 'sine', cutoff: 3200 });
+        break;
+      }
       case 'score_tick':
         burst(c,{freq:1650,q:2,dur:.018,gain:.034});
         tone(c,{f0:460+o.step*62,f1:360+o.step*60,dur:.053,gain:.065,type:'triangle',cutoff:2700});

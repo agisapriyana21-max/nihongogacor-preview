@@ -68,9 +68,21 @@
     let koban = 150;
     let streak = 1;
     let masteredCount = 0;
+    let level = 1;
+    let levelPct = 0;
+    let rank = { jp: '見習い', rom: 'Minarai', id: 'Pendatang Baru', tone: 'sage' };
+    let dailyReady = false;
     try {
       const E = global.NGLearningEngineV103;
-      if (global.state && global.state.user) {
+      const RL = global.NGRewardLoop;
+      if (RL && typeof RL.getState === 'function') {
+        const rs = RL.getState();
+        exp = Number(rs.totalExp || 0);
+        level = Number(rs.level || 1);
+        levelPct = Number(rs.pct || 0);
+        rank = rs.rank || rank;
+        dailyReady = !!rs.dailyReady;
+      } else if (global.state && global.state.user) {
         exp = Number(global.state.user.exp || 0);
       }
       if (global.NGShiba?.loadKoban) koban = global.NGShiba.loadKoban().coins;
@@ -88,7 +100,7 @@
         streak = Number(p.streakDays || 0);
       }
     } catch (_) {}
-    return { exp, koban, streak, masteredCount };
+    return { exp, koban, streak, masteredCount, level, levelPct, rank, dailyReady };
   }
 
   let activeStage = 'hiragana';
@@ -620,6 +632,7 @@
     const activeBtn = wrap.querySelector('[data-pop-act="active"]');
     if(activeBtn) activeBtn.onclick = () => jump('active', true);
     wrap.querySelector('[data-pop-act="primary"]').onclick = () => {
+      const originRect = anchorBtn ? anchorBtn.getBoundingClientRect() : null;
       sfx('tap');
       closePopover();
       if (isLocked) {
@@ -627,7 +640,7 @@
         jump('active', true);
         return;
       }
-      launchNode(nodeObj);
+      launchNode(nodeObj, originRect);
     };
 
     const miniBtn = wrap.querySelector('[data-pop-act="mini"]');
@@ -642,7 +655,7 @@
     }
   }
 
-  function launchNode(nodeObj) {
+  function launchNode(nodeObj, originRect) {
     const E = global.NGLearningEngineV103;
     const K = global.NGKanaWorkshop;
     const BC = global.NGBridgeContent;
@@ -670,20 +683,30 @@
       return;
     }
     if (nodeObj.kind === 'bridge_chest' && BC) {
-      if (BC.claimBridgeChest(nodeObj.raw.id, nodeObj.raw.koban)) {
+      const kobanBefore = getUserStats().koban;
+      const amt = Number(nodeObj.raw.koban || 15);
+      if (BC.claimBridgeChest(nodeObj.raw.id, amt)) {
         sfx('coin');
-        if (typeof global.showToast === 'function') global.showToast(`Mantap! +${nodeObj.raw.koban} Koban didapat!`);
+        if (typeof global.showToast === 'function') global.showToast(`Mantap! +${amt} Koban didapat!`);
         render();
+        if (global.NGRewardLoop && typeof global.NGRewardLoop.flyKobanBurst === 'function') {
+          requestAnimationFrame(() => global.NGRewardLoop.flyKobanBurst(originRect, amt, { kobanBefore, kobanAfter: kobanBefore + amt, count: 8 }));
+        }
       }
       return;
     }
     if (nodeObj.kind === 'chest' && E) {
+      const kobanBefore = getUserStats().koban;
       const res = E.claimChest ? E.claimChest(activeStage, nodeObj.raw.id || nodeObj.raw.chestId) : null;
       if (res && res.ok) {
+        const amt = Number(res.added || res.koban || nodeObj.raw.koban || 15);
         sfx('coin');
         if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
-        if (typeof global.showToast === 'function') global.showToast(`+${res.added || res.koban || nodeObj.raw.koban} Koban diklaim!`);
+        if (typeof global.showToast === 'function') global.showToast(`+${amt} Koban diklaim!`);
         render();
+        if (global.NGRewardLoop && typeof global.NGRewardLoop.flyKobanBurst === 'function') {
+          requestAnimationFrame(() => global.NGRewardLoop.flyKobanBurst(originRect, amt, { kobanBefore, kobanAfter: kobanBefore + amt, count: 8 }));
+        }
       }
       return;
     }
@@ -857,7 +880,7 @@
             ${trailScenery(activeStage, sectionIndex, localIndex, dx, showPet)}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
 
-              <button type="button" class="${cls}" data-c26-node="${myIdx}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
+              <button type="button" class="${cls}" data-c26-node="${myIdx}" data-node-id="${safe(nd.raw?.id || nd.raw?.row?.id || nd.raw?.rowId || nd.raw?.groupId || nd.raw?.chapterId || '')}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
               <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
@@ -892,9 +915,17 @@
           <span class="c27-stat-ico is-paw">${ICO.paw}</span>
           <b class="tnum">${stats.streak}</b>
         </button>
-        <button type="button" class="c27-stat-item is-exp" id="c27ExpBtn" title="Total EXP">
-          <span class="c27-stat-ico is-bolt">${ICO.bolt}</span>
-          <b class="tnum">${stats.exp}</b>
+        <button type="button" class="c27-stat-item is-exp" id="c27ExpBtn" title="Level ${stats.level} (${safe(stats.rank.jp)} · ${safe(stats.rank.id)}) — klik untuk EXP &amp; Pangkat">
+          <span class="r45-ring-wrap" aria-hidden="true">
+            <svg class="r45-ring" viewBox="0 0 32 32">
+              <circle class="r45-ring-bg" cx="16" cy="16" r="13"/>
+              <circle class="r45-ring-fg" cx="16" cy="16" r="13" style="stroke-dasharray:81.68;stroke-dashoffset:${(81.68 * (1 - (stats.levelPct || 0) / 100)).toFixed(2)}"/>
+            </svg>
+            <span class="c27-stat-ico is-bolt">${ICO.bolt}</span>
+          </span>
+          <span class="r45-lv-badge">Lv.${stats.level}</span>
+          <b class="tnum r45-exp-val">${stats.exp}</b>
+          ${stats.dailyReady ? '<span class="r45-daily-dot" aria-label="Peti harian siap diklaim"></span>' : ''}
         </button>
         <button type="button" class="c27-stat-item is-koban" id="c27WardrobeBtn" title="Lemari & Saldo Koban">
           <span class="c27-stat-ico is-ward">${ICO.wardrobe}</span>
@@ -939,7 +970,13 @@
     const wardBtn = listHost.querySelector('#c27WardrobeBtn');
     const soundBtn = listHost.querySelector('#c27SoundBtn');
     if (streakBtn) streakBtn.onclick = openStreakModal;
-    if (expBtn) expBtn.onclick = openStreakModal;
+    if (expBtn) expBtn.onclick = () => {
+      if (global.NGRewardLoop && typeof global.NGRewardLoop.openExpRankModal === 'function') {
+        global.NGRewardLoop.openExpRankModal();
+      } else {
+        openStreakModal();
+      }
+    };
     if (wardBtn) wardBtn.onclick = () => { sfx('tap'); typeof global.switchTab === 'function' && global.switchTab('toko'); };
     if (soundBtn) {
       soundBtn.onclick = () => {
@@ -978,6 +1015,17 @@
         if (global.KoroMotion) global.KoroMotion.trigger(pet, 'pet', 1.0);
       };
     });
+
+    const pending45 = global.NGRewardLoop && typeof global.NGRewardLoop.consumeMapReward === 'function'
+      ? global.NGRewardLoop.consumeMapReward()
+      : null;
+    if (pending45) {
+      requestAnimationFrame(() => {
+        if (global.NGRewardLoop && typeof global.NGRewardLoop.playMapChoreography === 'function') {
+          global.NGRewardLoop.playMapChoreography(pending45);
+        }
+      });
+    }
   }
 
   function jump(target, smooth = true) {
