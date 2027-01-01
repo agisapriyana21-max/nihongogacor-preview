@@ -404,22 +404,31 @@
     if (!mountEl || (E && E.getPrefs().hideKoro)) return;
     const uid = 'ngfpK' + (koroMountSeq++);
     try {
-      if (global.NGShiba && typeof global.NGShiba.renderSVG === 'function') {
+      const friend = (global.NGKemonoV127 && typeof global.NGKemonoV127.getActiveFriend === 'function')
+        ? global.NGKemonoV127.getActiveFriend()
+        : 'koro';
+      if (global.NGKemonoV127 && typeof global.NGKemonoV127.render === 'function' && friend && friend !== 'koro') {
+        mountEl.innerHTML = global.NGKemonoV127.render(friend, null, uid);
+      } else if (global.NGShiba && typeof global.NGShiba.renderSVG === 'function') {
         const sh = getKoroConfig();
         mountEl.innerHTML = global.NGShiba.renderSVG(sh, uid);
-        if (global.KoroMotion) {
-          if (typeof global.KoroMotion.registerContainer === 'function') {
-            global.KoroMotion.registerContainer(mountEl, { followPointer: false, sifat: sh.sifat || 'lincah' });
-          }
-          if (typeof global.KoroMotion.ensureLoop === 'function') {
-            global.KoroMotion.ensureLoop();
-          }
-          if (!isReducedMotion() && pose && typeof global.KoroMotion.trigger === 'function') {
-            global.KoroMotion.trigger(mountEl, pose, pose === 'jump' ? 1.1 : 1.0);
-          }
-        }
+      } else {
+        mountEl.innerHTML = '';
         return;
       }
+      if (global.KoroMotion) {
+        const sh = getKoroConfig();
+        if (typeof global.KoroMotion.registerContainer === 'function') {
+          global.KoroMotion.registerContainer(mountEl, { followPointer: false, sifat: sh.sifat || 'lincah' });
+        }
+        if (typeof global.KoroMotion.ensureLoop === 'function') {
+          global.KoroMotion.ensureLoop();
+        }
+        if (!isReducedMotion() && pose && typeof global.KoroMotion.trigger === 'function') {
+          global.KoroMotion.trigger(mountEl, pose, pose === 'jump' ? 1.1 : 1.0);
+        }
+      }
+      return;
     } catch (_) {}
     mountEl.innerHTML = '';
   }
@@ -460,6 +469,10 @@
     }
   }
 
+  const FB44_WRITE_CHEERS = ['Goresan rapi!', 'Urutan tepat!', 'Bersih sekali!', 'Mantap tulisannya!'];
+  const FB44_PET_CHEERS = ['Ayo lanjut!', 'Mantap bro!', 'Gas terus!', 'Keren!'];
+  const FB44_SPEAKER_ICO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+
   function showFeedback(opts) {
     const o = opts || {};
     if (!rootEl) return;
@@ -472,20 +485,39 @@
       portal.setAttribute('aria-atomic', 'true');
       rootEl.appendChild(portal);
     }
-    const kind = o.kind === 'bad' ? 'bad' : (o.kind === 'info' ? 'info' : 'ok');
-    const ico = kind === 'ok' ? ICO.check : ICO.alert;
+    const kind = o.isWrite || o.kind === 'write'
+      ? 'write'
+      : o.kind === 'bad'
+        ? 'bad'
+        : (o.kind === 'info' ? 'info' : 'ok');
+    const stamp = kind === 'write' ? '✦' : kind === 'ok' ? '✓' : kind === 'info' ? 'i' : '!';
     const primaryCls = kind === 'bad' ? 'v103-btn-danger' : 'v103-btn-primary';
     const E = global.NGLearningEngineV103;
     const showKoro = !(E && E.getPrefs().hideKoro);
+    const st = (activeSession && Number(activeSession.streak || 0)) || 0;
+    const isExamMode = !!(activeSession && activeSession.isExam);
+    const hotStreak = (kind === 'ok' || kind === 'write') && !isExamMode && st >= 3;
+    const hasAudio = !!(o.audioRom || o.audioCh || typeof o.onReplayAudio === 'function');
 
     portal.innerHTML = `
-      <div class="ngf-card is-${kind}${o.secondaryLabel ? ' has-secondary' : ''}" role="status">
+      <div class="ngf-card is-${kind}${hotStreak ? ' is-streak' : ''}${o.secondaryLabel ? ' has-secondary' : ''}" role="status">
         ${showKoro
-          ? `<div class="ngf-koro-slot" id="ngfKoroMount" aria-hidden="true"></div>`
-          : `<div class="ngf-badge" aria-hidden="true">${ico}</div>`}
+          ? `<button type="button" class="ngf-pet-wrap" id="ngfPetBtn" aria-label="Sapa teman belajar">
+               <div class="ngf-koro-slot" id="ngfKoroMount" aria-hidden="true"></div>
+               <span class="c44-fb-stamp" aria-hidden="true">${stamp}</span>
+             </button>`
+          : `<div class="c44-fb-badge-only" aria-hidden="true">${stamp}</div>`}
         <div class="ngf-copy">
-          <div class="ngf-title">${esc(o.title || '')}</div>
-          ${o.detail ? `<div class="ngf-detail">${esc(o.detail)}</div>` : ''}
+          <div class="c44-fb-title-row">
+            <div class="ngf-title" id="ngfTitleEl">${esc(o.title || '')}</div>
+            ${hotStreak ? `<span class="c44-fb-streak">🔥 ${st}× beruntun</span>` : ''}
+          </div>
+          ${(o.detail || hasAudio) ? `
+            <div class="c44-fb-detail-row">
+              ${o.detail ? `<div class="ngf-detail">${esc(o.detail)}</div>` : ''}
+              ${hasAudio ? `<button type="button" class="c44-fb-audio" id="ngfAudioReplayBtn" aria-label="Putar ulang suara">${FB44_SPEAKER_ICO}</button>` : ''}
+            </div>
+          ` : ''}
         </div>
         <div class="ngf-actions">
           ${o.secondaryLabel ? `<button type="button" class="v103-btn v103-btn-soft" id="ngfSecondaryBtn">${esc(o.secondaryLabel)}</button>` : ''}
@@ -496,7 +528,26 @@
 
     if (showKoro) {
       const kSlot = portal.querySelector('#ngfKoroMount');
-      mountKoro(kSlot, o.koroMood || (kind === 'ok' ? 'jump' : 'greet'));
+      const petBtn = portal.querySelector('#ngfPetBtn');
+      const titleEl = portal.querySelector('#ngfTitleEl');
+      mountKoro(kSlot, o.koroMood || ((kind === 'ok' || kind === 'write') ? (hotStreak ? 'jump' : 'jump') : 'curious'));
+      if (petBtn && kSlot) {
+        let tapIdx = 0;
+        petBtn.onclick = () => {
+          playSfx('pet_happy');
+          if (global.KoroMotion && !isReducedMotion()) global.KoroMotion.trigger(kSlot, 'pet', 1.0);
+          if (titleEl && (kind === 'ok' || kind === 'write')) titleEl.textContent = FB44_PET_CHEERS[tapIdx++ % FB44_PET_CHEERS.length];
+        };
+      }
+    }
+
+    const aBtn = portal.querySelector('#ngfAudioReplayBtn');
+    if (aBtn) {
+      aBtn.onclick = () => {
+        playSfx('tap');
+        if (typeof o.onReplayAudio === 'function') o.onReplayAudio();
+        else playKanaAudio(o.audioRom || '', false, o.audioCh || '');
+      };
     }
 
     const pBtn = portal.querySelector('#ngfPrimaryBtn');
@@ -4495,14 +4546,20 @@
       if (subEl) subEl.textContent = usedSmartInk ? 'Benar! Dirapikan.' : 'Goresan lengkap!';
       setMsg('', false);
       hideActionDock();
+      const writeTitle = isStickyAssisted
+        ? 'Selesai dengan bantuan'
+        : (usedSmartInk ? 'Benar! Dirapikan.' : FB44_WRITE_CHEERS[Math.floor(Math.random() * FB44_WRITE_CHEERS.length)]);
       showFeedback({
-        kind: 'ok',
-        title: isStickyAssisted ? 'Selesai dengan bantuan' : (usedSmartInk ? 'Benar! Dirapikan.' : 'Rapi sekali!'),
+        kind: 'write',
+        isWrite: true,
+        title: writeTitle,
         detail: usedSmartInk
           ? `Tulisan "${it.ch}" (${it.rom}) diterima & dirapikan ke bentuk standar.`
           : `${total} goresan "${it.ch}" (${it.rom}) berhasil ditulis.`,
         primaryLabel: 'Lanjut →',
         onPrimary: nextStep,
+        audioRom: it.rom,
+        audioCh: it.ch,
         koroMood: pickMeaningfulKoroMood('ok', 'writing')
       });
       bindKeyHandler((e) => { if (!e.repeat && e.key === 'Enter') { e.preventDefault(); nextStep(); } });

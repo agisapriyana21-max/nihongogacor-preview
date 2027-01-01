@@ -1,13 +1,11 @@
-/* NIHONGOGACOR Build 43.0 — Kotoba Dasar Mastery & Bridge Lesson Player
+/* NIHONGOGACOR Build 44.0 — Unified Luxury Editorial & Atum-Plus Player
  * Powers Stage 3 (Kotoba Dasar: Pos, Ulasan, Ujian Unit, Ujian Akhir, Quick Review),
- * Stage 4 (Kanji Dasar), and Stage Reference Notebook with full Build 40-42 UX parity:
- *  - Natural Leda MP3 audio playback (with graceful slow replay & TTS fallback)
- *  - Watercolor illustration renderer (19 reused Hirakata WebP live + 77 kotoba-xxx.webp ready)
- *  - Romaji toggle (practice & review only; strictly disabled during Unit & Final Exams)
- *  - Same-category semantic distractors + 5 Kotoba drills (Intro, Quiz, Listen, Roleplay, Builder, Match)
- *  - Double-rAF GPU parallax step transitions
- *  - Tiered 5× Sakura Breeze & 10× Matsuri Gold streak celebrations + interactive Koro/Momo/Yuki
- *  - Compact 2-column 4-tier result screen + red 合格 LULUS hanko stamp + rich SFX
+ * Stage 4 (Kanji Dasar), and Stage Reference Notebook with unified Build 44.0 quality:
+ *  - Borderless Atum-Plus floating feedback dock (pet + stamp + varied copy + replay audio)
+ *  - Scaled watercolor illustrations on tablet & phone + Editorial Opening Spread
+ *  - Storybook Scene Stage for Respon Situasi + Atum-style circular audio buttons
+ *  - Natural Leda MP3 audio playback + Romaji toggle (disabled on exams)
+ *  - Single-line tappable Kotoba result pills + compact 2-column 4-tier result screen
  */
 (function (global) {
   'use strict';
@@ -16,9 +14,20 @@
   const ROMAJI_KEY = 'ng_kotoba_romaji';
 
   const ICON_SPEAKER = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-  const ICON_SLOW = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+  const ICON_SLOW = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
   const ICON_CLOSE = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
   const WAVE_BARS = `<span class="c43-wave" aria-hidden="true"><i></i><i></i><i></i></span>`;
+
+  // Varied Indonesian micro-copy pools (Atum-Plus Dock — lively, never monotone)
+  const FB_OK_QUIZ = ['Mantap!', 'Tepat sekali!', 'Keren, lanjut!', 'Makin lancar!', 'Bagus banget!'];
+  const FB_OK_LISTEN = ['Telinga tajam!', 'Dengar jelas!', 'Tepat tangkapnya!', 'Kuping makin peka!'];
+  const FB_OK_ROLEPLAY = ['Respons pas!', 'Natural banget!', 'Cocok situasinya!', 'Siap ngobrol nih!'];
+  const FB_OK_BUILD = ['Susunan tepat!', 'Rapi sekali!', 'Kepingan klop!', 'Hafal urutannya!'];
+  const FB_OK_WRITE = ['Goresan rapi!', 'Urutan tepat!', 'Bersih sekali!', 'Mantap tulisannya!'];
+  const FB_OK_MATCH = ['Semua cocok!', 'Cepat & akurat!', 'Kombinasi pas!'];
+  const FB_BAD = ['Hampir pas!', 'Kurang tepat', 'Belum pas nih', 'Coba ingat lagi'];
+  const FB_PET_CHEERS = ['Ayo lanjut!', 'Mantap bro!', 'Gas terus!', 'Keren!', 'Bagus!'];
+  const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   function sfx(cue) {
     try { global.NGSfxEngineV11 && global.NGSfxEngineV11.play(cue); } catch (_) {}
@@ -50,7 +59,7 @@
       activeAudio = null;
     }
     try { global.speechSynthesis && global.speechSynthesis.cancel(); } catch (_) {}
-    document.querySelectorAll('.c43-audio-btn.is-playing, .c43-listen-hero.is-playing').forEach((el) => el.classList.remove('is-playing'));
+    document.querySelectorAll('.c43-audio-btn.is-playing, .c43-listen-hero.is-playing, .c44-aud-circle.is-playing, .c44-ex-tile.is-playing').forEach((el) => el.classList.remove('is-playing'));
   }
 
   function speakJP(text, rate) {
@@ -704,7 +713,7 @@
             if (node.classList.contains('c41-res-stage') || node.classList.contains('f30-combo')) return [node];
             if (node.children.length < 2) return [node];
             return Array.from(node.children).flatMap((child) =>
-              child.matches('.c26-quiz-grid, .c43-opt-grid, .c43-img-grid') ? Array.from(child.children) : [child]
+              child.matches('.c26-quiz-grid, .c43-opt-grid, .c43-img-grid, .c44-ex-grid') ? Array.from(child.children) : [child]
             );
           }).slice(0, 7);
           const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -731,18 +740,83 @@
       footEl.innerHTML = '';
     }
 
-    function showFootFeedback(ok, titleTxt, detailTxt, btnLabel, onClick) {
-      footEl.className = 'c26-player-foot c43-player-foot ' + (ok ? 'is-ok' : 'is-bad');
+    function showAtumFeedback(opts) {
+      const o = opts || {};
+      const ok = o.kind ? (o.kind === 'ok' || o.kind === 'write') : !!o.ok;
+      const mode = o.isWrite || o.kind === 'write'
+        ? 'write'
+        : o.kind === 'info'
+          ? 'info'
+          : (ok ? 'ok' : 'bad');
+      const hotStreak = (mode === 'ok' || mode === 'write') && !isExam && streak >= 3;
+      const stamp = mode === 'write' ? '✦' : mode === 'ok' ? '✓' : mode === 'info' ? 'i' : '!';
+      const hasAudio = !!(o.audioUrl || o.audioText);
+
+      footEl.className = `c26-player-foot c43-player-foot is-${mode}`;
       footEl.innerHTML = `
-        <div class="c43-foot-inner is-feedback">
-          <div class="c26-foot-msg">
-            <span class="c43-fb-title">${ok ? '✓ ' : '✕ '}${safe(titleTxt)}</span>
-            ${detailTxt ? `<span class="c43-fb-detail">${safe(detailTxt)}</span>` : ''}
+        <div class="c44-fb-card is-${mode}${hotStreak ? ' is-streak' : ''}${isExam ? ' is-exam' : ''}" role="status" aria-live="polite">
+          <button type="button" class="c44-fb-pet-wrap" id="c44FbPet" aria-label="Sapa teman belajar">
+            <span class="c44-fb-pet-svg" id="c44FbPetSvg">${renderActivePetSVG('c44fb_' + idx)}</span>
+            <span class="c44-fb-stamp" aria-hidden="true">${stamp}</span>
+          </button>
+          <div class="c44-fb-body">
+            <div class="c44-fb-title-row">
+              <span class="c44-fb-title" id="c44FbTitle">${safe(o.title || (ok ? 'Mantap!' : 'Kurang tepat'))}</span>
+              ${hotStreak ? `<span class="c44-fb-streak">🔥 ${streak}× beruntun</span>` : ''}
+            </div>
+            ${(o.detail || hasAudio) ? `
+              <div class="c44-fb-detail-row">
+                ${o.detail ? `<span class="c44-fb-detail">${safe(o.detail)}</span>` : ''}
+                ${hasAudio ? `<button type="button" class="c44-fb-audio" id="c44FbAudio" aria-label="Putar ulang suara">${ICON_SPEAKER}</button>` : ''}
+              </div>
+            ` : ''}
           </div>
-          <button type="button" class="c26-foot-cta" id="c26FCta">${safe(btnLabel || 'LANJUTKAN')}</button>
+          <div class="c44-fb-actions">
+            <button type="button" class="c44-fb-cta" id="c26FCta">${safe(o.btnLabel || 'Lanjut')}</button>
+          </div>
         </div>
       `;
-      footEl.querySelector('#c26FCta').onclick = () => { sfx('tap'); onClick(); };
+
+      const petSvg = footEl.querySelector('#c44FbPetSvg');
+      const petBtn = footEl.querySelector('#c44FbPet');
+      const titleEl = footEl.querySelector('#c44FbTitle');
+      if (petSvg && global.KoroMotion) {
+        global.KoroMotion.registerContainer(petSvg, { followPointer: false });
+        if (!isReducedMotion()) {
+          const anim = mode === 'bad' ? 'curious' : (hotStreak ? 'victory' : 'happy_jump');
+          global.KoroMotion.trigger(petSvg, anim, hotStreak ? 1.12 : 1.0);
+        }
+      }
+      if (petBtn && petSvg) {
+        let tapIdx = 0;
+        petBtn.onclick = () => {
+          sfx('pet_happy');
+          if (global.KoroMotion) global.KoroMotion.trigger(petSvg, 'pet', 1.0);
+          if (titleEl && mode !== 'bad') titleEl.textContent = FB_PET_CHEERS[tapIdx++ % FB_PET_CHEERS.length];
+        };
+      }
+      const audBtn = footEl.querySelector('#c44FbAudio');
+      if (audBtn) {
+        audBtn.onclick = () => {
+          sfx('tap');
+          playKotobaAudio(o.audioUrl || '', o.audioText || '', { btn: audBtn, rate: 1 });
+        };
+      }
+      const cta = footEl.querySelector('#c26FCta');
+      if (cta && o.onClick) cta.onclick = () => { sfx('tap'); o.onClick(); };
+    }
+
+    function showFootFeedback(ok, titleTxt, detailTxt, btnLabel, onClick, extra) {
+      showAtumFeedback({
+        kind: ok ? (extra && extra.isWrite ? 'write' : 'ok') : 'bad',
+        title: titleTxt,
+        detail: detailTxt,
+        btnLabel: btnLabel || 'Lanjut',
+        onClick,
+        audioUrl: extra && extra.audioUrl,
+        audioText: extra && extra.audioText,
+        isWrite: !!(extra && extra.isWrite)
+      });
     }
 
     function onScoredResult(ok, word) {
@@ -809,6 +883,7 @@
         renderResultScreen();
         return;
       }
+      overlayEl.classList.remove('is-result-view');
       const step = steps[idx];
       updateTopbar();
       transitionStep((stage) => {
@@ -824,32 +899,36 @@
       });
     }
 
-    // ---------- 1. CONCEPT CARD ----------
+    // ---------- 1. EDITORIAL OPENING SPREAD (CONCEPT) ----------
     function renderConceptStep(stage, step) {
       const c = step.concept;
       const isKanji = stageId === 'kanji';
+      const tipText = String(c.tip || '').replace(/^💡\s*/, '');
       stage.innerHTML = `
-        <div class="c26-concept-card c43-concept-card">
-          <div class="c26-concept-head">
-            <div>
+        <div class="c44-concept-spread">
+          <div class="c44-concept-head">
+            <div class="min-w-0">
               <span class="c26-concept-tag">${safe(c.tag)}</span>
-              <h2 class="c26-concept-title">${safe(c.title)}</h2>
+              <h2 class="c44-concept-title">${safe(c.title)}</h2>
             </div>
-            <div class="c26-concept-koro" id="c26CKoro" title="Sapa teman belajar">${renderActivePetSVG('c43c_' + recordId)}</div>
+            <button type="button" class="c44-concept-pet" id="c26CKoro" aria-label="Sapa teman belajar">${renderActivePetSVG('c43c_' + recordId)}</button>
           </div>
-          <div class="c26-concept-copy">${c.paragraphs.map((p) => `<p>${p}</p>`).join('')}</div>
-          <div class="c26-concept-examples">
+          <div class="c44-concept-copy">${c.paragraphs.map((p) => `<p>${p}</p>`).join('')}</div>
+          <div class="c44-ex-grid">
             ${step.examples.map((ex, i) => `
-              <button type="button" class="c26-ex-chip" data-ex="${i}">
-                ${isKanji ? `<span class="c26-ex-ico">${BC.getIconSvg(ex.svg)}</span>` : renderWordVisual(ex, 'is-chip')}
+              <button type="button" class="c44-ex-tile" data-ex="${i}">
+                <div class="c44-ex-tile-top">
+                  ${isKanji ? `<span class="c26-ex-ico">${BC.getIconSvg(ex.svg)}</span>` : renderWordVisual(ex, 'is-chip')}
+                  <span class="c44-ex-spk" aria-hidden="true">${ICON_SPEAKER}</span>
+                </div>
                 <span class="min-w-0">
-                  <div class="c26-ex-jp" lang="ja">${safe(ex.kana || ex.jp)}</div>
-                  <div class="c26-ex-meta"><span class="c43-rom">${safe(ex.rom)} · </span>${safe(ex.meaning)}</div>
+                  <div class="c44-ex-jp" lang="ja">${safe(ex.kana || ex.jp)}</div>
+                  <div class="c44-ex-meta"><span class="c43-rom">${safe(ex.rom)} · </span>${safe(ex.meaning)}</div>
                 </span>
               </button>
             `).join('')}
           </div>
-          ${c.tip ? `<div class="c26-concept-tip">💡 ${safe(c.tip)}</div>` : ''}
+          ${tipText ? `<div class="c44-pull-note"><strong>Catatan budaya:</strong> ${safe(tipText)}</div>` : ''}
         </div>
       `;
       stage.querySelectorAll('[data-ex]').forEach((b) => {
@@ -864,31 +943,30 @@
         global.KoroMotion.registerContainer(koro, { followPointer: false });
         koro.onclick = () => { sfx('pet_happy'); global.KoroMotion.trigger(koro, 'pet', 1.0); };
       }
-      setSimpleCta('MULAI BELAJAR', advance, false);
+      setSimpleCta('Mulai Belajar →', advance, false);
     }
 
-    // ---------- 2. KOTOBA INTRO CARD (WATERCOLOR + LEDA MP3 + REGISTER + POLITE FORM) ----------
+    // ---------- 2. KOTOBA INTRO SPREAD (BIG WATERCOLOR + CIRCULAR AUDIO) ----------
     function renderWordIntroStep(stage, step) {
       const w = step.word;
       const reg = registerLabel(w.register);
       stage.innerHTML = `
-        <div class="c26-concept-card c43-intro-card">
-          <div class="c43-intro-head">
-            <span class="c26-concept-tag">Kosakata Baru</span>
-            <span class="c43-reg-badge ${reg.cls}">${safe(reg.text)}</span>
-          </div>
-          <div class="c43-intro-grid">
-            ${renderWordVisual(w, 'is-hero')}
-            <div class="c43-intro-copy">
-              <div class="c43-intro-kana font-jp" lang="ja">${safe(w.kana)}</div>
-              <div class="c43-intro-rom c43-rom">${safe(w.rom)}</div>
-              <div class="c43-intro-mean">${safe(w.meaning)}</div>
-              ${w.politeForm ? `<div class="c43-polite-chip"><span>Bentuk sopan:</span> <b lang="ja">${safe(w.politeForm)}</b></div>` : ''}
-              <p class="c43-intro-note">${safe(w.note)}</p>
-              <div class="c43-audio-row">
-                <button type="button" class="c43-audio-btn" id="c43PlayNormal">${ICON_SPEAKER}<span>Dengar</span>${WAVE_BARS}</button>
-                <button type="button" class="c43-audio-slow" id="c43PlaySlow" title="Putar lebih lambat">${ICON_SLOW}<span>Pelan</span></button>
-              </div>
+        <div class="c44-intro-spread">
+          ${renderWordVisual(w, 'is-hero')}
+          <div class="c43-intro-copy">
+            <div class="c44-intro-meta-row">
+              <span class="c26-concept-tag">Kosakata Baru</span>
+              <span class="c43-reg-badge ${reg.cls}">${safe(reg.text)}</span>
+            </div>
+            <div class="c43-intro-kana font-jp" lang="ja">${safe(w.kana)}</div>
+            <div class="c43-intro-rom c43-rom">${safe(w.rom)}</div>
+            <div class="c43-intro-mean">${safe(w.meaning)}</div>
+            ${w.politeForm ? `<div class="c43-polite-chip"><span>Bentuk sopan:</span> <b lang="ja">${safe(w.politeForm)}</b></div>` : ''}
+            <p class="c43-intro-note">${safe(w.note)}</p>
+            <div class="c44-circle-aud-row">
+              <button type="button" class="c44-aud-circle" id="c43PlayNormal" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>
+              <button type="button" class="c44-aud-slow-circle" id="c43PlaySlow" aria-label="Putar lebih lambat" title="Putar lebih lambat">${ICON_SLOW}</button>
+              <span class="c44-aud-caption">Ketuk untuk dengar</span>
             </div>
           </div>
         </div>
@@ -898,7 +976,7 @@
       btnN.onclick = () => { sfx('tap'); playKotobaAudio(w.audio, w.kana, { btn: btnN, rate: 1 }); };
       btnS.onclick = () => { sfx('tap'); playKotobaAudio(w.audio, w.kana, { btn: btnN, rate: 0.76 }); };
       setTimeout(() => { if (btnN.isConnected) playKotobaAudio(w.audio, w.kana, { btn: btnN, rate: 1 }); }, 200);
-      setSimpleCta('LANJUTKAN', advance, false);
+      setSimpleCta('Lanjutkan', advance, false);
     }
 
     // ---------- 3. KANJI PICTOGRAPH INTRO ----------
@@ -1010,11 +1088,11 @@
             onScoredResult(true, null);
             sfx('ok');
             speakJP(k.kana.split('/')[0].trim());
-            showFootFeedback(true, 'Goresan rapi!', `${k.kanji} = ${k.meaning}`, 'LANJUTKAN', advance);
+            showFootFeedback(true, pickFrom(FB_OK_WRITE), `${k.kanji} = ${k.meaning}`, 'Lanjut', advance, { isWrite: true, audioText: k.kana.split('/')[0].trim() });
           }
         }
       };
-      setSimpleCta('LEWATI GORESAN', () => { curStroke = total; drawGuideLayers(); advance(); }, false);
+      setSimpleCta('Lewati Goresan', () => { curStroke = total; drawGuideLayers(); advance(); }, false);
     }
 
     // ---------- 5. SAME-CATEGORY QUIZ (KANA <-> ARTI) ----------
@@ -1031,7 +1109,7 @@
         if (step.direction === 'jp_to_id') {
           heading = 'Apa arti kata ini?';
           visualHtml = renderWordVisual(it, 'is-quiz');
-          promptHtml = `<div class="c43-quiz-jp font-jp" lang="ja">${safe(it.kana)}</div><button type="button" class="c43-audio-btn is-compact" id="c43QuizAud">${ICON_SPEAKER}${WAVE_BARS}</button>`;
+          promptHtml = `<div class="c43-quiz-jp font-jp" lang="ja">${safe(it.kana)}</div><button type="button" class="c44-aud-circle is-sm" id="c43QuizAud" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>`;
         } else {
           heading = 'Pilih bahasa Jepangnya';
           visualHtml = renderWordVisual(it, 'is-quiz');
@@ -1081,14 +1159,15 @@
           if (solved) return;
           const opt = step.options[Number(btn.dataset.opt)];
           const ok = isKanjiQuiz ? (opt.kanji === it.kanji) : (opt.kana === it.kana);
+          const speakText = isKanjiQuiz ? it.kana.split('/')[0].trim() : it.kana;
           if (ok) {
             solved = true;
             btn.classList.add('is-correct');
             optBtns.forEach((b) => { b.disabled = true; });
             onScoredResult(firstTry, isKanjiQuiz ? null : it);
             sfx('ok');
-            playKotobaAudio(it.audio, isKanjiQuiz ? it.kana.split('/')[0].trim() : it.kana);
-            showFootFeedback(true, 'Benar!', `${isKanjiQuiz ? it.kanji : it.kana} · ${it.meaning}`, 'LANJUTKAN', advance);
+            playKotobaAudio(it.audio, speakText);
+            showFootFeedback(true, pickFrom(FB_OK_QUIZ), `${isKanjiQuiz ? it.kanji : it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
           } else {
             firstTry = false;
             btn.classList.add('is-wrong');
@@ -1102,14 +1181,14 @@
                 if (isKanjiQuiz ? bo.kanji === it.kanji : bo.kana === it.kana) b.classList.add('is-correct');
               });
               onScoredResult(false, isKanjiQuiz ? null : it);
-              showFootFeedback(false, 'Kurang tepat', `Jawaban benar: ${isKanjiQuiz ? it.kanji : it.kana} (${it.meaning})`, 'LANJUTKAN', advance);
+              showFootFeedback(false, pickFrom(FB_BAD), `Jawaban benar: ${isKanjiQuiz ? it.kanji : it.kana} (${it.meaning})`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
             }
           }
         };
       });
     }
 
-    // ---------- 6. AUDIO-FIRST LISTEN & PICK (NO JAPANESE TEXT SHOWN!) ----------
+    // ---------- 6. AUDIO-FIRST LISTEN & PICK (ATUM-STYLE AUDIO + WATERCOLOR GALLERY) ----------
     function renderListenPickStep(stage, step) {
       let firstTry = true;
       let solved = false;
@@ -1117,16 +1196,13 @@
 
       stage.innerHTML = `
         <span class="c43-drill-tag is-listen">Dengar & Tangkap</span>
-        <h2 class="c26-quiz-heading">Dengarkan suara Leda, lalu pilih artinya</h2>
-        <div class="c43-listen-stage">
-          <button type="button" class="c43-listen-hero" id="c43ListenMain" aria-label="Putar audio">
-            ${ICON_SPEAKER}
-            <span>Putar Suara</span>
-            ${WAVE_BARS}
-          </button>
-          <button type="button" class="c43-audio-slow" id="c43ListenSlow">${ICON_SLOW}<span>Putar Pelan</span></button>
+        <h2 class="c26-quiz-heading">Dengarkan suara Leda, lalu pilih gambar & artinya</h2>
+        <div class="c44-listen-prompt">
+          <button type="button" class="c44-listen-pet" id="c44ListenPet" aria-label="Sapa teman belajar">${renderActivePetSVG('c44lp_' + idx)}</button>
+          <button type="button" class="c44-aud-circle is-lg" id="c43ListenMain" aria-label="Putar audio">${ICON_SPEAKER}</button>
+          <button type="button" class="c44-aud-slow-circle" id="c43ListenSlow" aria-label="Putar pelan" title="Putar lebih lambat">${ICON_SLOW}</button>
         </div>
-        <div class="c26-quiz-grid c43-opt-grid">
+        <div class="c26-quiz-grid c43-opt-grid is-gallery">
           ${step.options.map((opt, i) => `
             <button type="button" class="c26-opt-btn c43-opt-btn is-img-opt" data-opt="${i}">
               ${renderWordVisual(opt, 'is-thumb')}
@@ -1136,6 +1212,11 @@
         </div>
       `;
 
+      const petEl = stage.querySelector('#c44ListenPet');
+      if (petEl && global.KoroMotion) {
+        global.KoroMotion.registerContainer(petEl, { followPointer: false });
+        petEl.onclick = () => { sfx('pet_happy'); global.KoroMotion.trigger(petEl, 'pet', 1.0); };
+      }
       const mainBtn = stage.querySelector('#c43ListenMain');
       const slowBtn = stage.querySelector('#c43ListenSlow');
       mainBtn.onclick = () => { sfx('tap'); playKotobaAudio(it.audio, it.kana, { btn: mainBtn, rate: 1 }); };
@@ -1154,7 +1235,7 @@
             optBtns.forEach((b) => { b.disabled = true; });
             onScoredResult(firstTry, it);
             sfx('ok');
-            showFootFeedback(true, 'Telinga tajam!', `${it.kana} (${it.rom}) · ${it.meaning}`, 'LANJUTKAN', advance);
+            showFootFeedback(true, pickFrom(FB_OK_LISTEN), `${it.kana} (${it.rom}) · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
           } else {
             firstTry = false;
             btn.classList.add('is-wrong');
@@ -1167,14 +1248,14 @@
                 if (step.options[bi].kana === it.kana) b.classList.add('is-correct');
               });
               onScoredResult(false, it);
-              showFootFeedback(false, 'Belum pas', `Yang diucapkan: ${it.kana} · ${it.meaning}`, 'LANJUTKAN', advance);
+              showFootFeedback(false, pickFrom(FB_BAD), `Yang diucapkan: ${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
             }
           }
         };
       });
     }
 
-    // ---------- 7. MINI-ROLEPLAY / RESPON SITUASI (KHAS KOTOBA DASAR!) ----------
+    // ---------- 7. STORYBOOK SCENE STAGE (RESPON SITUASI) ----------
     function renderRoleplayStep(stage, step) {
       let firstTry = true;
       let solved = false;
@@ -1183,25 +1264,28 @@
 
       stage.innerHTML = `
         <span class="c43-drill-tag is-roleplay">Respon Situasi</span>
-        <div class="c43-roleplay-card">
-          <div class="c43-rp-head">
-            <div class="c43-rp-pet">${renderActivePetSVG('c43rp_' + idx)}</div>
-            <div class="min-w-0">
-              <div class="c43-rp-ctx">${safe(step.context)}</div>
-              <p class="c43-rp-prompt">${safe(step.promptId)}</p>
-            </div>
+        <div class="c44-rp-stage">
+          <div class="c44-rp-scene">
+            ${renderWordVisual(it, 'is-roleplay')}
           </div>
-          ${hasDlg ? `
-            <div class="c43-rp-dlg">
-              <button type="button" class="c43-audio-btn is-compact" id="c43DlgBtn">${ICON_SPEAKER}${WAVE_BARS}</button>
-              <div class="min-w-0">
-                <div class="c43-rp-dlg-jp font-jp" lang="ja">${safe(step.dialogueJp)}</div>
-                <div class="c43-rp-dlg-id">${safe(step.dialogueId || '')}</div>
+          <div class="c44-rp-content">
+            <div class="c44-rp-ctx">${safe(step.context)}</div>
+            <p class="c44-rp-prompt">${safe(step.promptId)}</p>
+            ${hasDlg ? `
+              <div class="c44-rp-bubble">
+                <div class="c44-rp-bubble-aud">
+                  <button type="button" class="c44-aud-circle is-sm" id="c43DlgBtn" aria-label="Putar dialog">${ICON_SPEAKER}</button>
+                  <button type="button" class="c44-aud-slow-circle is-sm" id="c43DlgSlow" aria-label="Putar dialog pelan" title="Putar lebih lambat">${ICON_SLOW}</button>
+                </div>
+                <div class="min-w-0">
+                  <div class="c44-rp-bubble-jp font-jp" lang="ja">${safe(step.dialogueJp)}</div>
+                  <div class="c44-rp-bubble-id">${safe(step.dialogueId || '')}</div>
+                </div>
               </div>
-            </div>
-          ` : ''}
+            ` : ''}
+          </div>
         </div>
-        <div class="c26-quiz-grid c43-opt-grid">
+        <div class="c26-quiz-grid c43-opt-grid is-rp-grid">
           ${step.options.map((opt, i) => `
             <button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}">
               <span class="font-jp">${safe(opt.kana)}</span>
@@ -1212,9 +1296,11 @@
       `;
 
       const dlgBtn = stage.querySelector('#c43DlgBtn');
+      const dlgSlow = stage.querySelector('#c43DlgSlow');
       if (dlgBtn) {
-        dlgBtn.onclick = () => { sfx('tap'); playKotobaAudio(step.dialogueAudio, step.dialogueJp, { btn: dlgBtn }); };
-        setTimeout(() => { if (dlgBtn.isConnected) playKotobaAudio(step.dialogueAudio, step.dialogueJp, { btn: dlgBtn }); }, 260);
+        dlgBtn.onclick = () => { sfx('tap'); playKotobaAudio(step.dialogueAudio, step.dialogueJp, { btn: dlgBtn, rate: 1 }); };
+        if (dlgSlow) dlgSlow.onclick = () => { sfx('tap'); playKotobaAudio(step.dialogueAudio, step.dialogueJp, { btn: dlgBtn, rate: 0.76 }); };
+        setTimeout(() => { if (dlgBtn.isConnected) playKotobaAudio(step.dialogueAudio, step.dialogueJp, { btn: dlgBtn, rate: 1 }); }, 260);
       }
       clearFoot();
 
@@ -1230,7 +1316,7 @@
             onScoredResult(firstTry, it);
             sfx('ok');
             playKotobaAudio(it.audio, it.kana);
-            showFootFeedback(true, 'Respons pas!', `${it.kana} · ${it.meaning}`, 'LANJUTKAN', advance);
+            showFootFeedback(true, pickFrom(FB_OK_ROLEPLAY), `${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
           } else {
             firstTry = false;
             btn.classList.add('is-wrong');
@@ -1243,7 +1329,7 @@
                 if (step.options[bi].kana === it.kana) b.classList.add('is-correct');
               });
               onScoredResult(false, it);
-              showFootFeedback(false, 'Kurang tepat', `Respons terbaik: ${it.kana} · ${it.meaning}`, 'LANJUTKAN', advance);
+              showFootFeedback(false, pickFrom(FB_BAD), `Respons terbaik: ${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
             }
           }
         };
@@ -1291,26 +1377,26 @@
         });
 
         if (!solved) {
-          setSimpleCta('PERIKSA', () => {
+          setSimpleCta('Periksa', () => {
             const built = chosen.map((c) => c.ch).join('');
             if (built === targetStr) {
               solved = true;
               onScoredResult(firstTry, step.word);
               sfx('ok');
               playKotobaAudio(step.word.audio, step.word.kana);
-              showFootFeedback(true, 'Tepat sekali!', `${step.word.kana} = ${step.word.meaning}`, 'LANJUTKAN', advance);
+              showFootFeedback(true, pickFrom(FB_OK_BUILD), `${step.word.kana} = ${step.word.meaning}`, 'Lanjut', advance, { audioUrl: step.word.audio, audioText: step.word.kana });
             } else {
               firstTry = false;
               sfx('bad');
               if (isExam) {
                 solved = true;
                 onScoredResult(false, step.word);
-                showFootFeedback(false, 'Urutan belum pas', `Jawaban benar: ${step.word.kana}`, 'LANJUTKAN', advance);
+                showFootFeedback(false, 'Urutan belum pas', `Jawaban benar: ${step.word.kana}`, 'Lanjut', advance, { audioUrl: step.word.audio, audioText: step.word.kana });
                 return;
               }
               chosen.length = 0;
               redraw();
-              showFootFeedback(false, 'Belum pas', 'Coba susun ulang keping hurufnya.', 'COBA LAGI', redraw);
+              showFootFeedback(false, pickFrom(FB_BAD), 'Coba susun ulang keping hurufnya.', 'Coba Lagi', redraw);
             }
           }, chosen.length !== step.tokens.length);
         }
@@ -1364,7 +1450,7 @@
             if (matched >= step.pairs.length) {
               onScoredResult(firstTry, null);
               sfx('ok');
-              showFootFeedback(true, 'Semua pasangan cocok!', `${step.pairs.length}/${step.pairs.length} tepat`, 'LANJUTKAN', advance);
+              showFootFeedback(true, pickFrom(FB_OK_MATCH), `${step.pairs.length}/${step.pairs.length} tepat`, 'Lanjut', advance);
             }
           } else {
             firstTry = false;
@@ -1415,6 +1501,7 @@
       const chipsData = Array.from(wordStats.values()).slice(0, 8);
 
       updateTopbar(passed ? 'Selesai' : 'Hasil', 100);
+      if (overlayEl) overlayEl.classList.add('is-result-view');
       clearFoot();
 
       transitionStep((stage) => {
@@ -1454,8 +1541,8 @@
               </div>
               ${chipsData.length ? `
                 <section class="ng35-evidence c41-evidence-compact c43-word-chips" aria-label="Ringkasan kosakata">
-                  <div class="c41-ev-head"><strong>Kata di sesi ini</strong><span>✓ Tepat · ! Latih lagi</span></div>
-                  <ul>${chipsData.map((d, ci) => `<li class="${d.ok ? 'is-full' : 'is-weak'}" style="--ci:${ci}"><b lang="ja">${safe(d.word.kana)}</b><span class="${d.ok ? 'c41-chip-ok' : 'c43-chip-warn'}">${d.ok ? '✓' : '!'}</span></li>`).join('')}</ul>
+                  <div class="c41-ev-head"><strong>Kata di sesi ini</strong><span>Ketuk untuk dengar · ✓ Tepat</span></div>
+                  <ul>${chipsData.map((d, ci) => `<li class="${d.ok ? 'is-full' : 'is-weak'}" style="--ci:${ci}" role="button" tabindex="0" data-res-kana="${safe(d.word.kana)}" data-res-audio="${safe(d.word.audio || '')}"><b lang="ja">${safe(d.word.kana)}</b><span class="c44-chip-aud" aria-hidden="true">${ICON_SPEAKER}</span><span class="${d.ok ? 'c41-chip-ok' : 'c43-chip-warn'}">${d.ok ? '✓' : '!'}</span></li>`).join('')}</ul>
                 </section>
               ` : ''}
               <div class="c27-cel-actions">
@@ -1470,6 +1557,17 @@
             </div>
           </div>
         `;
+
+        stage.querySelectorAll('[data-res-kana]').forEach((li) => {
+          const playChip = () => {
+            sfx('tap');
+            playKotobaAudio(li.dataset.resAudio || '', li.dataset.resKana || '', { rate: 1 });
+          };
+          li.onclick = playChip;
+          li.onkeydown = (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); playChip(); }
+          };
+        });
 
         if (resTier === 'retry') sfx('result_retry');
         else if (resTier === 'exam-pass') { sfx('exam_pass'); fireStreakConfetti(true); }
