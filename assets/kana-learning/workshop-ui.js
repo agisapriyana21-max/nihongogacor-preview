@@ -766,8 +766,8 @@
     }
     if (pillEl) {
       pillEl.dataset.streak = String(st);
-      pillEl.textContent = st > 0 ? `${st}×` : '0×';
-      pillEl.classList.toggle('is-zero', st <= 0);
+      pillEl.textContent = st >= 2 ? `🔥 ${st}×` : (st === 1 ? '1×' : '0×');
+      pillEl.classList.toggle('is-zero', st < 2);
       pillEl.classList.toggle('is-streak-5', st >= 5 && st < 10);
       pillEl.classList.toggle('is-streak-10', st >= 10);
     }
@@ -2972,7 +2972,7 @@
     const s = activeSession;
     const first = s.rowId === 'a', extended = s.rowId === 'special-long';
     const pages = [];
-    if (first) pages.push({title:'Kenalan dengan Katakana', text:'Katakana sering dipakai untuk kata serapan seperti コーヒー (kopi).'});
+    if (first) pages.push({title:'Kenalan dengan Katakana', text:'Di Jepang, Katakana dipakai untuk kata serapan (seperti コーヒー · kopi), nama satwa/onomatope (ネコ · ピョン), dan label/penekanan visual.'});
     const sample = step.items[0];
     const note = kataNotes[s.rowId] || ('Baca '+sample.ch+' ('+sample.rom+') dalam satu ketukan. Ukuran ャ・ュ・ョ mengubah cara bacanya.');
     const itemGroups = extended ? [step.items.slice(0,2),step.items.slice(2,6),step.items.slice(6)] : [step.items];
@@ -2980,9 +2980,12 @@
       pages.push({title:first?'Lima vokal pertama':extended?['Panjang dan ティ','Serapan ファ・ヴァ・フォ・フィ','Serapan チェ・ディ・ウェ'][i]:step.row.title,
         text:i===0?note:'Ketuk kombinasinya untuk mendengar bunyi itu dalam satu kata utuh.',items});
     }
-    for (let i=0; i<step.words.length; i+=4) {
-      pages.push({title:'Coba baca kata ini',text:first?'Ketuk untuk mendengar contoh alih aksara.':
-        'Ketuk kata untuk mendengar.',words:step.words.slice(i,i+4)});
+    const displayWords = first
+      ? step.words.filter((w, idx, arr) => !w.art || arr.findIndex(x => x.art === w.art) === idx)
+      : step.words;
+    for (let i=0; i<displayWords.length; i+=4) {
+      pages.push({title:'Coba baca kata ini',text:first?'Ketuk untuk mendengar contoh kata & label Katakana.':
+        'Ketuk kata untuk mendengar.',words:displayWords.slice(i,i+4)});
     }
     const i = Math.min(pages.length-1, Math.max(0, Number(s.guidePage)||0));
     const page = pages[i];
@@ -3492,8 +3495,7 @@
         locked=true;
         if(!E.mark33(s,value,accepted))return;
         playSfx('tap');
-        if(s.steps[s.currentIndex]?.part!==q.part && s.currentIndex<s.steps.length && s.passThreshold===90)overview33();
-        else question33();
+        question33();
       };
       if(q.type==='free_writing')return draw33(stage,q,submit);
       const build=q.type==='word_builder',listen=q.type==='sound_recognition',typed=q.type==='typed_reading';
@@ -3659,11 +3661,11 @@
             <span>${m.name}</span><div><i style="--value:${m.pct}%;--wait:${i*75}ms"></i></div><b>${m.correct}/${m.total}</b></div>`).join('')}
           <small>Target ${s.passThreshold}%${s.passThreshold===90?' · Minimal 80% tiap bagian':''}</small>
         </div>
-        ${jump && !passed && !practice && !report.practiceRequired?'<button class="c27-cel-cta c41-exam-cta" id="practice36">Latih soal yang salah</button>':''}
+        ${jump && !passed && !practice && !report.practiceRequired?'<button class="c41-exam-soft" id="practice36">Latih soal yang salah</button>':''}
         ${wrong.length?`<details class="c41-corrections"><summary>Pelajari ${wrong.length} koreksi</summary>${wrong.map(q=>`<div class="line33"><span>${esc(q.prompt||q.word?.meaning||'Audio')}${q.type==='free_writing'?'':'<br><small>Jawabanmu · '+esc(q.submitted)+'</small>'}</span><b>${esc(q.answer)}</b>${q.modality==='listen'?'<button data-repeat33="'+q.id+'">Putar</button>':''}</div>`).join('')}</details>`:''}
         <div class="c41-exam-actions">
           ${s.isGraduationExam&&report.passed?'<button class="v103-btn v103-btn-primary" id="cert33">Unduh sertifikat · PNG</button>':''}
-          <button class="c27-cel-cta" id="map33">Kembali ke peta</button>
+          <button class="c27-cel-ghost c41-exam-ghost" id="map33">Kembali ke peta</button>
         </div>
       </div></section>`;
     mountKoro(stage.querySelector('#gradPet'),report.passed?'victory':'pet');
@@ -3846,19 +3848,18 @@
     };
 
     const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
-    const checkBtn = setActionDock('Periksa', () => handleCheck(), { disabled: true });
 
     optBtns.forEach((btn, idx) => {
       btn.onclick = () => {
-        if (currentStepState.resolved) return;
+        if (currentStepState.resolved || btn.disabled) return;
+        hideFeedback();
         selectedIdx = idx;
         optBtns.forEach((b, j) => {
           const active = j === idx;
           b.classList.toggle('is-selected', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        checkBtn.disabled = false;
-        playSfx('select');
+        handleCheck();
       };
     });
 
@@ -3867,34 +3868,64 @@
       const chosen = opts[selectedIdx];
       const isRight = !!(chosen && twin && chosen.ch === twin.ch);
       const isFirst = currentStepState.firstAttempt;
-      currentStepState.resolved = true;
-      currentStepState.firstAttempt = false;
-      optBtns.forEach((b, j) => {
-        const isTwin = twin && opts[j].ch === twin.ch;
-        b.disabled = true;
-        if (j === selectedIdx) b.classList.add(isRight ? 'is-correct' : 'is-wrong');
-        if (!isRight && isTwin) b.classList.add('is-correct');
-      });
-      global.NGLearningEngineV103.recordStepResult(activeSession, step, {
-        correct: isRight,
-        firstAttempt: isFirst,
-        kanaChars: [it.ch]
-      });
-      playSfx(isRight ? 'ok' : 'bad');
-      showFeedback(
-        isRight ? 'ok' : 'bad',
-        isRight ? `Tepat! ${it.ch} ↔ ${twin.ch} (${it.rom})` : 'Belum tepat',
-        isRight ? 'Dua aksara itu saling terhubung di memorimu.' : `Pasangan yang tepat: ${it.ch} ↔ ${twin.ch} (${it.rom})`,
-        () => advanceToNextStep(),
-        { nextLabel: 'Lanjut' }
-      );
       if (isRight) {
-        updateStreakPill();
-        if (activeSession.streak === 5 || activeSession.streak === 10) {
-          renderMilestoneInterlude(activeSession.streak, () => advanceToNextStep());
-        }
+        currentStepState.resolved = true;
+        currentStepState.firstAttempt = false;
+        optBtns.forEach((b, j) => {
+          b.classList.remove('is-selected');
+          b.disabled = true;
+          if (j === selectedIdx) b.classList.add('is-correct');
+        });
+        global.NGLearningEngineV103.recordStepResult(activeSession, step, {
+          correct: true,
+          firstAttempt: isFirst,
+          kanaChars: [it.ch]
+        });
+        refreshTopBar();
+        playSfx('ok');
+        playKanaAudio(it.rom, false, it.ch);
+        showFeedback({
+          kind: 'ok',
+          title: `Tepat! ${it.ch} ↔ ${twin.ch}`,
+          detail: `${it.ch} ↔ ${twin.ch} (${it.rom}) saling terhubung.`,
+          primaryLabel: 'Lanjut →',
+          onPrimary: () => {
+            if (activeSession.streak === 5 || activeSession.streak === 10) {
+              renderMilestoneInterlude(activeSession.streak, () => advanceToNextStep());
+            } else {
+              advanceToNextStep();
+            }
+          },
+          audioRom: it.rom,
+          audioCh: it.ch,
+          koroMood: pickMeaningfulKoroMood('ok', 'choice')
+        });
       } else {
-        updateStreakPill();
+        const badBtn = optBtns[selectedIdx];
+        badBtn.classList.remove('is-selected');
+        badBtn.classList.add('is-wrong');
+        badBtn.disabled = true;
+        selectedIdx = null;
+        if (isFirst) {
+          currentStepState.firstAttempt = false;
+          global.NGLearningEngineV103.recordStepResult(activeSession, step, {
+            correct: false,
+            firstAttempt: true,
+            kanaChars: [it.ch]
+          });
+          refreshTopBar();
+        }
+        playSfx('bad');
+        showFeedback({
+          kind: 'bad',
+          title: 'Belum tepat',
+          detail: `Coba cocokkan ulang bentuk ${it.ch} (${it.rom}).`,
+          primaryLabel: 'Coba Lagi',
+          onPrimary: hideFeedback,
+          audioRom: it.rom,
+          audioCh: it.ch,
+          koroMood: 'curious'
+        });
       }
     }
 
@@ -4106,9 +4137,7 @@
         ${promptCardHtml}
         <div class="ngr-options">${choicesHtml}</div>
         ${variant === 'similar' ? `<div id="v103SimTip" hidden></div>` : ''}
-        <div class="ngr-answer-zone" id="ngrAnswerZone">
-          <button type="button" class="v103-btn v103-btn-primary v103-btn-wide" id="ngrCheckBtn" disabled>Periksa</button>
-        </div>
+        <div class="ngr-answer-zone" id="ngrAnswerZone" hidden></div>
         ${variant === 'sound' ? `<button type="button" class="ngr-link-btn" id="ngrVisualFallback">Gunakan latihan visual saja</button>` : ''}
       </div>
     `;
@@ -4149,26 +4178,14 @@
 
     let selectedIdx = null;
     const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
-    const ansZone = stage.querySelector('#ngrAnswerZone');
-
-    function renderCheckButton() {
-      if (activeSession.pilot28) {
-        ansZone.hidden = true;
-        setActionDock('Periksa', handleCheck, {disabled:selectedIdx === null});
-        return;
-      }
-      ansZone.innerHTML = `<button type="button" class="v103-btn v103-btn-primary v103-btn-wide" id="ngrCheckBtn" ${selectedIdx === null ? 'disabled' : ''}>Periksa</button>`;
-      ansZone.querySelector('#ngrCheckBtn').onclick = handleCheck;
-    }
 
     function selectOption(idx) {
       if (currentStepState.resolved) return;
       if (idx < 0 || idx >= optBtns.length) return;
       const btn = optBtns[idx];
-      if (btn.classList.contains('is-wrong')) return;
+      if (btn.classList.contains('is-wrong') || btn.disabled) return;
       hideFeedback();
       selectedIdx = idx;
-      playSfx('select');
       optBtns.forEach((b, i) => {
         const active = i === idx;
         b.classList.toggle('is-selected', active);
@@ -4178,7 +4195,7 @@
         const blankSlot = stage.querySelector('#v105BlankSlot');
         if (blankSlot) blankSlot.textContent = step.options[idx].ch;
       }
-      renderCheckButton();
+      handleCheck();
     }
 
     function handleCheck() {
@@ -4234,6 +4251,8 @@
           detail: desc,
           primaryLabel: 'Lanjut →',
           onPrimary: nextStep,
+          audioRom: it ? it.rom : '',
+          audioCh: it ? it.ch : '',
           koroMood: pickMeaningfulKoroMood('ok', 'choice')
         });
       } else {
@@ -4256,16 +4275,17 @@
         showFeedback({
           kind: 'bad',
           title: variant === 'sound' ? 'Dengarkan lagi' : variant === 'similar' ? 'Cek bentuknya' : 'Belum tepat',
-          detail: isRepeatErr ? (variant === 'similar' ? 'Perhatikan tips pembeda di atas ya!' : pickLine(KORO_LINES.wrong)) : 'Pilih opsi lain lalu tekan Periksa.',
+          detail: isRepeatErr ? (variant === 'similar' ? 'Perhatikan tips pembeda di atas ya!' : pickLine(KORO_LINES.wrong)) : 'Ketuk pilihan lain untuk mencoba lagi.',
           primaryLabel: 'Coba Lagi',
-          onPrimary: renderCheckButton,
-          koroMood: isRepeatErr ? pickMeaningfulKoroMood('bad', 'repeat_error') : null
+          onPrimary: hideFeedback,
+          audioRom: it ? it.rom : '',
+          audioCh: it ? it.ch : '',
+          koroMood: isRepeatErr ? pickMeaningfulKoroMood('bad', 'repeat_error') : 'curious'
         });
       }
     }
 
     optBtns.forEach((btn, idx) => { btn.onclick = () => selectOption(idx); });
-    renderCheckButton();
 
     bindKeyHandler((e) => {
       if (e.repeat) return;
@@ -4931,8 +4951,9 @@
           if (chosen[idx]) { playSfx('tap'); chosen.splice(idx, 1); renderWB(); }
         };
       });
-      const check = pilot ? setActionDock('Periksa', null, {disabled:!ready}) : stage.querySelector('#ngrWbCheck');
-      if (pilot) stage.querySelector('#ngrWbZone').hidden = true;
+      const check = setActionDock('Periksa', null, {disabled:!ready});
+      const wbZone = stage.querySelector('#ngrWbZone');
+      if (wbZone) wbZone.hidden = true;
       check.onclick = () => {
         if (currentStepState.resolved || !ready) return;
         const built = chosen.map(c => c.ch).join('');

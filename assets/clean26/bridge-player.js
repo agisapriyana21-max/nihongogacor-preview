@@ -154,7 +154,8 @@
     return out;
   }
 
-  // ==================== WATERCOLOR ART RENDERER + GRACEFUL FALLBACK ====================
+  // ==================== WATERCOLOR ART RENDERER + SEAMLESS BLEND ====================
+  const FULL_SCENE_IMGS = new Set(['kotoba-017.webp']);
   function renderWordVisual(word, sizeCls) {
     const BC = global.NGBridgeContent;
     const svgFallback = BC ? BC.getIconSvg(word.svg) : '';
@@ -163,7 +164,9 @@
     if (!word.img) {
       return `<div class="c43-art-frame ${cls} is-fallback"><div class="c43-art-fallback"><span class="c43-art-svg">${svgFallback}</span><span class="c43-art-kana" lang="ja">${kana}</span></div></div>`;
     }
-    return `<div class="c43-art-frame ${cls}" data-art-svg="${safe(word.svg || 'star')}" data-art-kana="${kana}"><img src="${safe(word.img)}" alt="" loading="eager" decoding="async" data-c43-img="1"></div>`;
+    const baseName = String(word.img).split('/').pop().split('?')[0];
+    const blendCls = FULL_SCENE_IMGS.has(baseName) ? 'is-scene' : 'is-blend';
+    return `<div class="c43-art-frame ${cls} ${blendCls}" data-art-svg="${safe(word.svg || 'star')}" data-art-kana="${kana}"><img src="${safe(word.img)}" alt="" loading="eager" decoding="async" data-c43-img="1"></div>`;
   }
 
   function bindArtFallbacks(root) {
@@ -598,8 +601,11 @@
       recordId,
       title,
       badgeLabel,
-      steps,
+      steps: initialSteps,
       isExam = false,
+      isJump = false,
+      jumpPlan = null,
+      isMissedPractice = false,
       isFinal = false,
       isReview = false,
       romajiAllowed = true,
@@ -609,6 +615,7 @@
       evidenceWords = []
     } = config;
 
+    let steps = initialSteps.slice();
     let idx = 0;
     let correctFirst = 0;
     let streak = 0;
@@ -616,8 +623,12 @@
     let fired5 = false;
     let fired10 = false;
     let pendingMilestone = 0;
+    let inRedemption = false;
+    let redeemedCount = 0;
+    const missedQueue = [];
+    const missedExamSteps = [];
     let showRomaji = romajiAllowed && getRomajiPref();
-    const scoredTotal = Math.max(1, steps.filter((s) => s.scored).length);
+    const scoredTotal = Math.max(1, initialSteps.filter((s) => s.scored).length);
     const wordStats = new Map();
     const startTs = Date.now();
     let transSeq = 0;
@@ -639,13 +650,14 @@
     document.body.appendChild(overlayEl);
     document.body.style.overflow = 'hidden';
 
+    const modeBadgeTxt = isJump ? 'Tes Lompat' : isFinal ? 'Ujian Akhir' : 'Ujian Unit';
     overlayEl.innerHTML = `
       <div class="c26-player-top c43-player-top">
         <button type="button" class="c26-player-close c43-close-btn" id="c26PClose" aria-label="Keluar sesi">${ICON_CLOSE}</button>
         <div class="c26-player-bar c43-bar"><i id="c43BarFill" style="width:4%"></i></div>
         <div class="c43-top-meta">
           <span class="c43-streak-pill" id="c43StreakPill" hidden></span>
-          ${romajiAllowed ? `<button type="button" class="c43-romaji-btn ${showRomaji ? 'is-on' : ''}" id="c43RomToggle" aria-pressed="${showRomaji ? 'true' : 'false'}">Romaji</button>` : `<span class="c43-mode-pill is-exam">${isFinal ? 'Ujian Akhir' : 'Ujian Unit'}</span>`}
+          ${romajiAllowed ? `<button type="button" class="c43-romaji-btn ${showRomaji ? 'is-on' : ''}" id="c43RomToggle" aria-pressed="${showRomaji ? 'true' : 'false'}">Romaji</button>` : `<span class="c43-mode-pill is-exam">${modeBadgeTxt}</span>`}
           <span class="c26-player-step-txt" id="c43StepTxt">1/${steps.length}</span>
         </div>
       </div>
@@ -821,7 +833,13 @@
       });
     }
 
-    function onScoredResult(ok, word) {
+    function onScoredResult(ok, word, stepObj) {
+      if (inRedemption) {
+        if (ok) streak += 1;
+        else streak = 0;
+        if (word) recordWordResult(word, ok);
+        return;
+      }
       if (ok) {
         correctFirst += 1;
         streak += 1;
@@ -830,6 +848,10 @@
         else if (!fired10 && streak === 10) { fired10 = true; pendingMilestone = 10; }
       } else {
         streak = 0;
+        if (stepObj) {
+          if (isExam && !isJump && !missedExamSteps.includes(stepObj)) missedExamSteps.push(stepObj);
+          else if (!isExam && !isJump && !isMissedPractice && !missedQueue.includes(stepObj)) missedQueue.push(stepObj);
+        }
       }
       if (word) recordWordResult(word, ok);
     }
@@ -882,12 +904,31 @@
 
     function renderFrame() {
       if (idx >= steps.length) {
+        if (!isExam && !isJump && !isMissedPractice && !inRedemption && missedQueue.length > 0) {
+          inRedemption = true;
+          redeemedCount = missedQueue.length;
+          steps = missedQueue.slice();
+          idx = 0;
+          updateTopbar(`Tebus 1/${steps.length}`, 96);
+          transitionStep((stage) => {
+            stage.innerHTML = `
+              <div class="c49-redeem-intro">
+                <div class="c49-redeem-pet">${renderActivePetSVG('c49rdm')}</div>
+                <span class="c49-redeem-pill">✦ Babak Penguatan</span>
+                <h2 class="c26-quiz-heading">Tebus ${steps.length} soal yang sempat keliru</h2>
+                <p class="c49-redeem-sub">Jawab dengan tenang — setelah ini pos langsung selesai &amp; pos berikutnya terbuka!</p>
+              </div>
+            `;
+            setSimpleCta('MULAI TEBUS →', () => { sfx('tap'); renderFrame(); }, false);
+          });
+          return;
+        }
         renderResultScreen();
         return;
       }
       overlayEl.classList.remove('is-result-view');
       const step = steps[idx];
-      updateTopbar();
+      updateTopbar(inRedemption ? `Tebus ${idx + 1}/${steps.length}` : undefined, inRedemption ? 98 : undefined);
       transitionStep((stage) => {
         if (step.type === 'concept') renderConceptStep(stage, step);
         else if (step.type === 'word_intro') renderWordIntroStep(stage, step);
@@ -898,6 +939,12 @@
         else if (step.type === 'situation_roleplay') renderRoleplayStep(stage, step);
         else if (step.type === 'word_builder') renderWordBuilderStep(stage, step);
         else if (step.type === 'match_pairs') renderMatchPairsStep(stage, step);
+        if (inRedemption) {
+          const b = document.createElement('div');
+          b.className = 'c49-redeem-banner';
+          b.textContent = `Babak Penguatan · Tebus soal ${idx + 1} dari ${steps.length}`;
+          stage.prepend(b);
+        }
       });
     }
 
@@ -1158,7 +1205,8 @@
       const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
       optBtns.forEach((btn) => {
         btn.onclick = () => {
-          if (solved) return;
+          if (solved || btn.disabled) return;
+          clearFoot();
           const opt = step.options[Number(btn.dataset.opt)];
           const ok = isKanjiQuiz ? (opt.kanji === it.kanji) : (opt.kana === it.kana);
           const speakText = isKanjiQuiz ? it.kana.split('/')[0].trim() : it.kana;
@@ -1166,7 +1214,7 @@
             solved = true;
             btn.classList.add('is-correct');
             optBtns.forEach((b) => { b.disabled = true; });
-            onScoredResult(firstTry, isKanjiQuiz ? null : it);
+            onScoredResult(firstTry, isKanjiQuiz ? null : it, step);
             sfx('ok');
             playKotobaAudio(it.audio, speakText);
             showFootFeedback(true, pickFrom(FB_OK_QUIZ), `${isKanjiQuiz ? it.kanji : it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
@@ -1182,15 +1230,17 @@
                 const bo = step.options[bi];
                 if (isKanjiQuiz ? bo.kanji === it.kanji : bo.kana === it.kana) b.classList.add('is-correct');
               });
-              onScoredResult(false, isKanjiQuiz ? null : it);
+              onScoredResult(false, isKanjiQuiz ? null : it, step);
               showFootFeedback(false, pickFrom(FB_BAD), `Jawaban benar: ${isKanjiQuiz ? it.kanji : it.kana} (${it.meaning})`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
+            } else {
+              showFootFeedback(false, pickFrom(FB_BAD), 'Ketuk pilihan lain untuk mencoba lagi.', 'Coba Lagi', clearFoot);
             }
           }
         };
       });
     }
 
-    // ---------- 6. AUDIO-FIRST LISTEN & PICK (ATUM-STYLE AUDIO + WATERCOLOR GALLERY) ----------
+    // ---------- 6. AUDIO-FIRST LISTEN & PICK (CLEAN AUDIO STAGE + HERO REVEAL) ----------
     function renderListenPickStep(stage, step) {
       let firstTry = true;
       let solved = false;
@@ -1198,21 +1248,32 @@
 
       stage.innerHTML = `
         <span class="c43-drill-tag is-listen">Dengar & Tangkap</span>
-        <h2 class="c26-quiz-heading">Dengarkan suara Leda, lalu pilih gambar & artinya</h2>
-        <div class="c44-listen-prompt">
-          <button type="button" class="c44-listen-pet" id="c44ListenPet" aria-label="Sapa teman belajar">${renderActivePetSVG('c44lp_' + idx)}</button>
-          <button type="button" class="c44-aud-circle is-lg" id="c43ListenMain" aria-label="Putar audio">${ICON_SPEAKER}</button>
-          <button type="button" class="c44-aud-slow-circle" id="c43ListenSlow" aria-label="Putar pelan" title="Putar lebih lambat">${ICON_SLOW}</button>
+        <h2 class="c26-quiz-heading">Dengarkan audio, lalu pilih arti yang tepat</h2>
+        <div class="c49-listen-stage">
+          <div class="c49-listen-reveal" id="c49ListenReveal" hidden>
+            ${renderWordVisual(it, 'is-quiz')}
+          </div>
+          <div class="c44-listen-prompt">
+            <button type="button" class="c44-listen-pet" id="c44ListenPet" aria-label="Sapa teman belajar">${renderActivePetSVG('c44lp_' + idx)}</button>
+            <button type="button" class="c44-aud-circle is-lg" id="c43ListenMain" aria-label="Putar audio">${ICON_SPEAKER}</button>
+            <button type="button" class="c44-aud-slow-circle" id="c43ListenSlow" aria-label="Putar pelan" title="Putar lebih lambat">${ICON_SLOW}</button>
+          </div>
         </div>
-        <div class="c26-quiz-grid c43-opt-grid is-gallery">
+        <div class="c26-quiz-grid c43-opt-grid">
           ${step.options.map((opt, i) => `
-            <button type="button" class="c26-opt-btn c43-opt-btn is-img-opt" data-opt="${i}">
-              ${renderWordVisual(opt, 'is-thumb')}
+            <button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}">
               <span class="c43-opt-label">${safe(opt.meaning)}</span>
             </button>
           `).join('')}
         </div>
       `;
+
+      const revealEl = stage.querySelector('#c49ListenReveal');
+      const revealArt = () => {
+        if (!revealEl || !revealEl.hidden) return;
+        revealEl.hidden = false;
+        revealEl.classList.add('is-revealed');
+      };
 
       const petEl = stage.querySelector('#c44ListenPet');
       if (petEl && global.KoroMotion) {
@@ -1229,13 +1290,15 @@
       const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
       optBtns.forEach((btn) => {
         btn.onclick = () => {
-          if (solved) return;
+          if (solved || btn.disabled) return;
+          clearFoot();
           const opt = step.options[Number(btn.dataset.opt)];
           if (opt.kana === it.kana) {
             solved = true;
             btn.classList.add('is-correct');
             optBtns.forEach((b) => { b.disabled = true; });
-            onScoredResult(firstTry, it);
+            revealArt();
+            onScoredResult(firstTry, it, step);
             sfx('ok');
             showFootFeedback(true, pickFrom(FB_OK_LISTEN), `${it.kana} (${it.rom}) · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
           } else {
@@ -1249,8 +1312,12 @@
                 b.disabled = true;
                 if (step.options[bi].kana === it.kana) b.classList.add('is-correct');
               });
-              onScoredResult(false, it);
+              revealArt();
+              onScoredResult(false, it, step);
               showFootFeedback(false, pickFrom(FB_BAD), `Yang diucapkan: ${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
+            } else {
+              playKotobaAudio(it.audio, it.kana, { btn: mainBtn, rate: 0.75 });
+              showFootFeedback(false, pickFrom(FB_BAD), 'Dengarkan pelan, lalu ketuk pilihan lain.', 'Coba Lagi', clearFoot, { audioUrl: it.audio, audioText: it.kana });
             }
           }
         };
@@ -1309,13 +1376,14 @@
       const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
       optBtns.forEach((btn) => {
         btn.onclick = () => {
-          if (solved) return;
+          if (solved || btn.disabled) return;
+          clearFoot();
           const opt = step.options[Number(btn.dataset.opt)];
           if (opt.kana === it.kana) {
             solved = true;
             btn.classList.add('is-correct');
             optBtns.forEach((b) => { b.disabled = true; });
-            onScoredResult(firstTry, it);
+            onScoredResult(firstTry, it, step);
             sfx('ok');
             playKotobaAudio(it.audio, it.kana);
             showFootFeedback(true, pickFrom(FB_OK_ROLEPLAY), `${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
@@ -1330,8 +1398,10 @@
                 b.disabled = true;
                 if (step.options[bi].kana === it.kana) b.classList.add('is-correct');
               });
-              onScoredResult(false, it);
+              onScoredResult(false, it, step);
               showFootFeedback(false, pickFrom(FB_BAD), `Respons terbaik: ${it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: it.kana });
+            } else {
+              showFootFeedback(false, pickFrom(FB_BAD), 'Coba pilih ungkapan lain yang paling pas.', 'Coba Lagi', clearFoot);
             }
           }
         };
@@ -1383,7 +1453,7 @@
             const built = chosen.map((c) => c.ch).join('');
             if (built === targetStr) {
               solved = true;
-              onScoredResult(firstTry, step.word);
+              onScoredResult(firstTry, step.word, step);
               sfx('ok');
               playKotobaAudio(step.word.audio, step.word.kana);
               showFootFeedback(true, pickFrom(FB_OK_BUILD), `${step.word.kana} = ${step.word.meaning}`, 'Lanjut', advance, { audioUrl: step.word.audio, audioText: step.word.kana });
@@ -1392,7 +1462,7 @@
               sfx('bad');
               if (isExam) {
                 solved = true;
-                onScoredResult(false, step.word);
+                onScoredResult(false, step.word, step);
                 showFootFeedback(false, 'Urutan belum pas', `Jawaban benar: ${step.word.kana}`, 'Lanjut', advance, { audioUrl: step.word.audio, audioText: step.word.kana });
                 return;
               }
@@ -1450,7 +1520,7 @@
             sfx('match');
             matched += 1;
             if (matched >= step.pairs.length) {
-              onScoredResult(firstTry, null);
+              onScoredResult(firstTry, null, step);
               sfx('ok');
               showFootFeedback(true, pickFrom(FB_OK_MATCH), `${step.pairs.length}/${step.pairs.length} tepat`, 'Lanjut', advance);
             }
@@ -1470,7 +1540,7 @@
       });
     }
 
-    // ---------- 10. COMPACT 1-SCREEN 2-COLUMN 4-TIER RESULT SCREEN (BUILD 41 PARITY) ----------
+    // ---------- 10. COMPACT 1-SCREEN 2-COLUMN 4-TIER RESULT SCREEN (BUILD 41 + 49) ----------
     function renderResultScreen() {
       const scorePct = Math.round((correctFirst / scoredTotal) * 100);
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTs) / 1000));
@@ -1478,17 +1548,28 @@
       const ss = String(elapsedSec % 60).padStart(2, '0');
 
       const RL = global.NGRewardLoop;
-      const passed = scorePct >= passScore;
+      const canRedeemPass = !isExam && !isJump && !isMissedPractice && redeemedCount > 0;
+      const passed = isMissedPractice ? true : (canRedeemPass ? true : scorePct >= passScore);
       const prevProg = (recordId && BC.loadBridgeProgress && BC.loadBridgeProgress()[stageId]) ? BC.loadBridgeProgress()[stageId][recordId] : null;
-      const firstPassPredict = passed && !(prevProg && prevProg.passed);
-      const expBreak = (RL && typeof RL.calcSessionExp === 'function')
-        ? RL.calcSessionExp({ passed, firstPass: firstPassPredict, isReview, isExam, isFinal, accuracy: scorePct, bestStreak })
-        : { total: passed ? xpReward : 10, items: [{ label: passed ? 'Sesi selesai' : 'Usaha belajar', exp: passed ? xpReward : 10 }] };
-      const finalXpEarned = expBreak.total;
+      const firstPassPredict = passed && !isJump && !isMissedPractice && !(prevProg && prevProg.passed);
+      const expBreak = isMissedPractice
+        ? { total: 10, items: [{ label: 'Penguatan selesai', exp: 10 }] }
+        : (RL && typeof RL.calcSessionExp === 'function')
+          ? RL.calcSessionExp({ passed, firstPass: firstPassPredict, isReview, isExam, isFinal, accuracy: scorePct, bestStreak })
+          : { total: passed ? xpReward : 10, items: [{ label: passed ? 'Sesi selesai' : 'Usaha belajar', exp: passed ? xpReward : 10 }] };
+      const finalXpEarned = isJump ? (passed ? 25 : 5) : expBreak.total;
 
-      const saveRes = recordId
-        ? BC.markBridgeUnitDone(stageId, recordId, scorePct, finalXpEarned, { passThreshold: passScore, kobanReward })
-        : { passedNow: passed, firstPass: firstPassPredict, kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: (RL ? RL.awardExp(finalXpEarned) : null), streak: BC.touchStreak() };
+      let saveRes;
+      if (isJump && passed && jumpPlan && typeof BC.markKotobaJumpPassed === 'function') {
+        const jr = BC.markKotobaJumpPassed(jumpPlan);
+        saveRes = { passedNow: true, firstPass: true, kobanAdded: jr.kobanAdded || 0, kobanBefore: jr.kobanBefore || 0, kobanAfter: jr.kobanAfter || 0, expAward: jr.expAward || null, streak: BC.touchStreak() };
+      } else if (isMissedPractice || isJump) {
+        saveRes = { passedNow: passed, firstPass: false, kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: (RL && finalXpEarned > 0 ? RL.awardExp(finalXpEarned) : null), streak: BC.touchStreak() };
+      } else if (recordId) {
+        saveRes = BC.markBridgeUnitDone(stageId, recordId, scorePct, finalXpEarned, { passThreshold: canRedeemPass ? 0 : passScore, kobanReward });
+      } else {
+        saveRes = { passedNow: passed, firstPass: firstPassPredict, kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: (RL ? RL.awardExp(finalXpEarned) : null), streak: BC.touchStreak() };
+      }
 
       const expAward = saveRes.expAward || null;
       const resTier = !passed ? 'retry' : isExam ? 'exam-pass' : scorePct >= 95 ? 'perfect' : 'clear';
@@ -1497,7 +1578,7 @@
 
       if (RL && typeof RL.queueMapReward === 'function' && (finalXpEarned > 0 || saveRes.kobanAdded > 0)) {
         RL.queueMapReward({
-          nodeId: recordId || '',
+          nodeId: isJump && jumpPlan ? (jumpPlan.targetNodeId || '') : (recordId || ''),
           expBefore: expAward ? expAward.before.totalExp : 0,
           expAfter: expAward ? expAward.after.totalExp : finalXpEarned,
           expAdded: finalXpEarned,
@@ -1509,19 +1590,31 @@
         });
       }
 
-      const tierTitle = resTier === 'retry'
-        ? 'Sedikit lagi berhasil!'
-        : resTier === 'exam-pass'
-          ? (isFinal ? 'Lulus Kotoba Dasar!' : 'Ujian Unit Lulus!')
-          : resTier === 'perfect'
-            ? (scorePct === 100 ? 'Sempurna 100%!' : 'Luar Biasa Mahir!')
-            : 'Hebat! Kamu Lulus!';
+      const tierTitle = isMissedPractice
+        ? 'Penguatan Tuntas!'
+        : isJump && passed
+          ? `Lompat Berhasil!`
+          : resTier === 'retry'
+            ? 'Sedikit lagi berhasil!'
+            : resTier === 'exam-pass'
+              ? (isFinal ? 'Lulus Kotoba Dasar!' : 'Ujian Unit Lulus!')
+              : resTier === 'perfect'
+                ? (scorePct === 100 ? 'Sempurna 100%!' : 'Luar Biasa Mahir!')
+                : canRedeemPass
+                  ? 'Tebusan Tuntas! Lanjut!'
+                  : 'Hebat! Kamu Lulus!';
 
-      const tierSub = !passed
-        ? `${correctFirst}/${scoredTotal} benar pertama. Capai minimal ${passScore}% untuk membuka pos berikutnya.`
-        : isFinal
-          ? `おめでとう！ Gerbang Kanji Dasar kini terbuka! · ${mm}:${ss}`
-          : `おつかれさま！ ${correctFirst}/${scoredTotal} benar pertama · ${mm}:${ss}`;
+      const tierSub = isMissedPractice
+        ? `Soal yang sempat keliru sudah kamu taklukkan. Siap uji ulang kapan saja!`
+        : isJump && passed && jumpPlan
+          ? `おめでとう！ ${jumpPlan.targetLabel} kini terbuka · ${mm}:${ss}`
+          : !passed
+            ? `${correctFirst}/${scoredTotal} benar pertama. Capai minimal ${passScore}% untuk lulus.`
+            : canRedeemPass
+              ? `Akurasi awal ${scorePct}% · ${redeemedCount} soal berhasil ditebus & pos berikutnya terbuka!`
+              : isFinal
+                ? `おめでとう！ Gerbang Kanji Dasar kini terbuka! · ${mm}:${ss}`
+                : `おつかれさま！ ${correctFirst}/${scoredTotal} benar pertama · ${mm}:${ss}`;
 
       const chipsData = Array.from(wordStats.values()).slice(0, 8);
       const expStripHtml = (RL && typeof RL.renderResultExpStrip === 'function' && expAward)
@@ -1547,7 +1640,7 @@
           : resTier === 'perfect'
             ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${scorePct}%</span>`
             : resTier === 'clear'
-              ? `<div class="f30-record">Terbaik · ${bestStreak}× beruntun</div>`
+              ? `<div class="f30-record">${canRedeemPass ? `✦ ${redeemedCount} soal ditebus` : `Terbaik · ${bestStreak}× beruntun`}</div>`
               : `<div class="c41-target-bar" aria-label="Skor ${scorePct}% dari target ${passScore}%">
                   <div class="c41-target-meta"><span>Skor ${scorePct}%</span><b>Target ${passScore}%</b></div>
                   <div class="c41-target-track"><i style="width:${Math.min(100, scorePct)}%"></i><em style="left:${passScore}%" aria-hidden="true"></em></div>
@@ -1579,8 +1672,9 @@
                   ? `<button type="button" class="c27-cel-cta" id="c43GoKanji">LANJUT KE KANJI DASAR →</button>
                      <button type="button" class="c27-cel-ghost" id="c43DoneBtn">Kembali ke Peta Kotoba</button>`
                   : passed
-                    ? `<button type="button" class="c27-cel-cta" id="c43DoneBtn">KEMBALI KE PETA</button>`
-                    : `<button type="button" class="c27-cel-cta" id="c43RetryBtn">ULANGI SESI INI</button>
+                    ? `<button type="button" class="c27-cel-cta" id="c43DoneBtn">${isJump ? 'KE POS YANG TERBUKA →' : 'KEMBALI KE PETA'}</button>`
+                    : `${isExam && missedExamSteps.length ? `<button type="button" class="c41-exam-soft" id="c49PracticeMissedBtn">Latih ${missedExamSteps.length} Soal yang Salah (±1 mnt)</button>` : ''}
+                       <button type="button" class="c27-cel-cta" id="c43RetryBtn">${isJump ? 'COBA TES LOMPAT LAGI' : 'ULANGI UJIAN'}</button>
                        <button type="button" class="c27-cel-ghost" id="c43DoneBtn">Kembali ke Peta</button>`}
               </div>
             </div>
@@ -1626,8 +1720,30 @@
         const doneBtn = stage.querySelector('#c43DoneBtn');
         const retryBtn = stage.querySelector('#c43RetryBtn');
         const kanjiBtn = stage.querySelector('#c43GoKanji');
-        if (doneBtn) doneBtn.onclick = () => { sfx('tap'); closePlayer(); };
+        const missedBtn = stage.querySelector('#c49PracticeMissedBtn');
+        if (doneBtn) doneBtn.onclick = () => {
+          sfx('tap');
+          closePlayer();
+          if (isJump && passed && global.NGTrail?.jump) global.NGTrail.jump('active', true);
+        };
         if (retryBtn) retryBtn.onclick = () => { sfx('tap'); runSession(config); };
+        if (missedBtn) missedBtn.onclick = () => {
+          sfx('tap');
+          runSession({
+            stageId,
+            recordId: '',
+            title: 'Latih Soal yang Salah',
+            steps: missedExamSteps.slice(),
+            isExam: false,
+            isJump: false,
+            isMissedPractice: true,
+            isReview: true,
+            romajiAllowed: true,
+            passScore: 0,
+            kobanReward: 0,
+            xpReward: 10
+          });
+        };
         if (kanjiBtn) kanjiBtn.onclick = () => {
           sfx('select');
           closePlayer();
@@ -1736,6 +1852,79 @@
       kobanReward: 0,
       xpReward: 15
     });
+  }
+
+  function buildKotobaJumpSteps(plan) {
+    const BC = global.NGBridgeContent;
+    if (!BC || !plan || !plan.poolUnits?.length) return [];
+    const allUnits = BC.KOTOBA_UNITS;
+    const poolUnits = plan.poolUnits;
+    const poolWords = shuffle(poolUnits.flatMap((u) => u.words));
+    const poolSits = shuffle(poolUnits.flatMap((u) => (u.situations || []).map((s) => ({ s, u }))));
+    const findUnit = (w) => allUnits.find((u) => u.words.some((x) => x.kana === w.kana)) || poolUnits[0];
+    const targetCount = Math.max(8, Number(plan.count || 8));
+    const steps = [];
+    const usedKana = new Set();
+    const takeWord = () => {
+      const w = poolWords.find((x) => !usedKana.has(x.kana)) || poolWords[steps.length % poolWords.length];
+      if (w) usedKana.add(w.kana);
+      return w;
+    };
+
+    // Balanced mix: quiz (jp->id / id->jp), listen_pick, roleplay, word_builder
+    for (let i = 0; i < targetCount; i++) {
+      const slot = i % 4;
+      if (slot === 0) {
+        const w = takeWord();
+        const u = findUnit(w);
+        steps.push({ type: 'quiz', scored: true, direction: i % 8 === 0 ? 'jp_to_id' : 'id_to_jp', item: w, options: shuffle([w, ...pickKotobaDistractors(w, u, allUnits, 3)]) });
+      } else if (slot === 1) {
+        const w = takeWord();
+        const u = findUnit(w);
+        steps.push({ type: 'listen_pick', scored: true, item: w, options: shuffle([w, ...pickKotobaDistractors(w, u, allUnits, 3)]) });
+      } else if (slot === 2 && poolSits.length) {
+        const pick = poolSits[(Math.floor(i / 4)) % poolSits.length];
+        steps.push(makeRoleplayStep(pick.s, pick.u, allUnits));
+      } else {
+        const w = poolWords.find((x) => !usedKana.has(x.kana) && splitKana(x.kana).length >= 2 && splitKana(x.kana).length <= 6) || takeWord();
+        usedKana.add(w.kana);
+        steps.push(makeWordBuilderStep(w, findUnit(w), allUnits, 'kj_' + i));
+      }
+    }
+    return shuffle(steps).slice(0, targetCount);
+  }
+
+  function startKotobaJump(targetId) {
+    const BC = global.NGBridgeContent;
+    if (!BC || typeof BC.getKotobaJumpPlan !== 'function') return false;
+    const plan = BC.getKotobaJumpPlan(targetId);
+    if (!plan) return false;
+    const steps = buildKotobaJumpSteps(plan);
+    if (!steps.length) return false;
+    runSession({
+      stageId: 'kotoba',
+      recordId: '',
+      title: `Tes Lompat · ${plan.targetLabel}`,
+      steps,
+      isExam: true,
+      isJump: true,
+      jumpPlan: plan,
+      isFinal: false,
+      isReview: false,
+      romajiAllowed: false,
+      passScore: 85,
+      kobanReward: 5,
+      xpReward: 25
+    });
+    return true;
+  }
+
+  function startKotobaPlacement() {
+    const BC = global.NGBridgeContent;
+    if (!BC || typeof BC.getKotobaPlacementTarget !== 'function') return false;
+    const target = BC.getKotobaPlacementTarget();
+    if (!target) return false;
+    return startKotobaJump(target);
   }
 
   // ==================== BUKU CATATAN (REFERENCE NOTEBOOK MODAL) ====================
@@ -1849,6 +2038,8 @@
     startKotobaReview,
     startKotobaExam,
     startKotobaQuickReview,
+    startKotobaJump,
+    startKotobaPlacement,
     openNotebook,
     closePlayer,
     speakJP,
@@ -1857,6 +2048,7 @@
       buildKotobaSteps,
       buildKotobaReviewSteps,
       buildKotobaExamSteps,
+      buildKotobaJumpSteps,
       pickKotobaDistractors
     }
   };

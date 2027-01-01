@@ -759,9 +759,9 @@
 
   // Katakana vocabulary from the Build 34 curriculum and asset audit.
   const katakanaWords = {
-    "アオ": {"kana": "アオ", "rom": "ao", "meaning": "warna biru", "art": "h-004.webp", "audio": "30a230aa.mp3", "contextCue": false},
+    "アオ": {"kana": "アオ", "rom": "ao", "meaning": "biru (label warna)", "art": "h-004.webp", "audio": "30a230aa.mp3", "contextCue": false},
     "エア": {"kana": "エア", "rom": "ea", "meaning": "udara", "art": "k-002.webp", "audio": "30a830a2.mp3", "contextCue": false},
-    "アオイ": {"kana": "アオイ", "rom": "aoi", "meaning": "berwarna biru", "art": "h-004.webp", "audio": "30a230aa30a4.mp3", "contextCue": false},
+    "アオイ": {"kana": "アオイ", "rom": "aoi", "meaning": "biru cerah (label)", "art": "h-004.webp", "audio": "30a230aa30a4.mp3", "contextCue": false},
     "ケーキ": {"kana": "ケーキ", "rom": "keeki", "meaning": "kue tart", "art": "kata-001.webp", "audio": "30b130fc30ad.mp3", "contextCue": false},
     "ココア": {"kana": "ココア", "rom": "kokoa", "meaning": "minuman kakao", "art": "kata-002.webp", "audio": "30b330b330a2.mp3", "contextCue": false},
     "キー": {"kana": "キー", "rom": "kii", "meaning": "kunci", "art": "kata-003.webp", "audio": "30ad30fc.mp3", "contextCue": false},
@@ -773,7 +773,7 @@
     "コート": {"kana": "コート", "rom": "kooto", "meaning": "mantel", "art": "kata-009.webp", "audio": "30b330fc30c8.mp3", "contextCue": false},
     "ノート": {"kana": "ノート", "rom": "nooto", "meaning": "buku catatan", "art": "kata-010.webp", "audio": "30ce30fc30c8.mp3", "contextCue": false},
     "テニス": {"kana": "テニス", "rom": "tenisu", "meaning": "tenis", "art": "kata-011.webp", "audio": "30c630cb30b9.mp3", "contextCue": false},
-    "ネコ": {"kana": "ネコ", "rom": "neko", "meaning": "kucing", "art": "h-017.webp", "audio": "306d3053.mp3", "contextCue": false},
+    "ネコ": {"kana": "ネコ", "rom": "neko", "meaning": "kucing (nama satwa)", "art": "h-017.webp", "audio": "306d3053.mp3", "contextCue": false},
     "コーヒー": {"kana": "コーヒー", "rom": "koohii", "meaning": "kopi", "art": "kata-012.webp", "audio": "30b330fc30d230fc.mp3", "contextCue": false},
     "ハット": {"kana": "ハット", "rom": "hatto", "meaning": "topi", "art": "kata-013.webp", "audio": "30cf30c330c8.mp3", "contextCue": false},
     "ヘア": {"kana": "ヘア", "rom": "hea", "meaning": "rambut", "art": "kata-014.webp", "audio": "30d830a2.mp3", "contextCue": false},
@@ -820,7 +820,7 @@
     "ニューヨーク": {"kana": "ニューヨーク", "rom": "nyuuyooku", "meaning": "New York", "art": "kata-055.webp", "audio": "30cb30e530fc30e830fc30af.mp3", "contextCue": true},
     "ヒューズ": {"kana": "ヒューズ", "rom": "hyuuzu", "meaning": "sekering", "art": "kata-056.webp", "audio": "30d230e530fc30ba.mp3", "contextCue": false},
     "ヒュッテ": {"kana": "ヒュッテ", "rom": "hyutte", "meaning": "pondok gunung", "art": "kata-057.webp", "audio": "30d230e530c330c6.mp3", "contextCue": false},
-    "ヒョウ": {"kana": "ヒョウ", "rom": "hyou", "meaning": "macan tutul", "art": "kata-058.webp", "audio": "30d230e730a6.mp3", "contextCue": false},
+    "ヒョウ": {"kana": "ヒョウ", "rom": "hyou", "meaning": "macan tutul (satwa)", "art": "kata-058.webp", "audio": "30d230e730a6.mp3", "contextCue": false},
     "ミュージック": {"kana": "ミュージック", "rom": "myuujikku", "meaning": "musik", "art": "kata-059.webp", "audio": "30df30e530fc30b830c330af.mp3", "contextCue": false},
     "ミュート": {"kana": "ミュート", "rom": "myuuto", "meaning": "bisukan suara", "art": "kata-060.webp", "audio": "30df30e530fc30c8.mp3", "contextCue": false},
     "ミャンマー": {"kana": "ミャンマー", "rom": "myanmaa", "meaning": "Myanmar", "art": "kata-061.webp", "audio": "30df30e330f330de30fc.mp3", "contextCue": true},
@@ -836,7 +836,7 @@
     "レビュー": {"kana": "レビュー", "rom": "rebyuu", "meaning": "ulasan", "art": "kata-071.webp", "audio": "30ec30d330e530fc.mp3", "contextCue": true},
     "ピュア": {"kana": "ピュア", "rom": "pyua", "meaning": "murni", "art": "kata-072.webp", "audio": "30d430e530a2.mp3", "contextCue": true},
     "コンピューター": {"kana": "コンピューター", "rom": "konpyuutaa", "meaning": "komputer", "art": "kata-073.webp", "audio": "30b330f330d430e530fc30bf30fc.mp3", "contextCue": false},
-    "ピョン": {"kana": "ピョン", "rom": "pyon", "meaning": "bunyi satu lompatan", "art": "h-086.webp", "audio": "307430873093.mp3", "contextCue": false},
+    "ピョン": {"kana": "ピョン", "rom": "pyon", "meaning": "lompat! (onomatope)", "art": "h-086.webp", "audio": "307430873093.mp3", "contextCue": false},
     "カップ": {"kana": "カップ", "rom": "kappu", "meaning": "cangkir bergagang", "art": "kata-074.webp", "audio": "30ab30c330d7.mp3", "contextCue": false},
     "チケット": {"kana": "チケット", "rom": "chiketto", "meaning": "tiket", "art": "kata-075.webp", "audio": "30c130b130c330c8.mp3", "contextCue": false},
     "パーティー": {"kana": "パーティー", "rom": "paatii", "meaning": "pesta", "art": "kata-076.webp", "audio": "30d130fc30c630a330fc.mp3", "contextCue": false},

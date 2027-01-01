@@ -1375,8 +1375,8 @@
 
   function markBridgeUnitDone(stageId, unitId, scorePct, xpEarned, opts) {
     const o = opts || {};
-    const passThreshold = Number(o.passThreshold || 75);
-    const kobanReward = Number(o.kobanReward != null ? o.kobanReward : 5);
+    const passThreshold = o.passThreshold != null ? Number(o.passThreshold) : 75;
+    const kobanReward = o.kobanReward != null ? Number(o.kobanReward) : 5;
     const passedNow = scorePct >= passThreshold;
 
     const p = loadBridgeProgress();
@@ -1386,8 +1386,9 @@
 
     p[stageId][unitId] = {
       passed: prev.passed || passedNow,
+      placedOnly: passedNow && o.fromJump ? (prev.completions ? false : true) : (passedNow ? false : !!prev.placedOnly),
       bestScore: Math.max(prev.bestScore || 0, scorePct),
-      completions: (prev.completions || 0) + (passedNow ? 1 : 0),
+      completions: (prev.completions || 0) + (passedNow && !o.fromJump ? 1 : 0),
       lastScore: scorePct,
       lastAt: Date.now()
     };
@@ -1457,6 +1458,193 @@
     return true;
   }
 
+  // Build 49.0: Universal Jump & Placement Plan for Kotoba Dasar
+  function getKotobaJumpPlan(targetId) {
+    if (!targetId) return null;
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kotoba || {};
+    const orderedIds = [];
+    const groupsBefore = [];
+
+    if (targetId === KOTOBA_FINAL_EXAM.id || targetId === 'final') {
+      if (doneMap[KOTOBA_FINAL_EXAM.id]?.passed) return null;
+      const allPriorPassed = KOTOBA_GROUPS.every((g) => doneMap[g.examId]?.passed);
+      if (allPriorPassed) return null;
+      KOTOBA_GROUPS.forEach((g) => {
+        groupsBefore.push(g);
+        g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+        orderedIds.push({ id: g.reviewId, kind: 'review' });
+        orderedIds.push({ id: g.examId, kind: 'exam' });
+      });
+      const skippedUnitIds = orderedIds.filter((x) => x.kind === 'unit' && !doneMap[x.id]?.passed).map((x) => x.id);
+      const skippedReviewIds = orderedIds.filter((x) => x.kind === 'review' && !doneMap[x.id]?.passed).map((x) => x.id);
+      const skippedExamIds = orderedIds.filter((x) => x.kind === 'exam' && !doneMap[x.id]?.passed).map((x) => x.id);
+      if (!skippedUnitIds.length && !skippedReviewIds.length && !skippedExamIds.length) return null;
+      return {
+        targetId: KOTOBA_FINAL_EXAM.id,
+        targetLabel: 'Ujian Akhir Kotoba',
+        targetNodeId: KOTOBA_FINAL_EXAM.id,
+        skippedUnitIds,
+        skippedReviewIds,
+        skippedExamIds,
+        poolUnits: KOTOBA_UNITS.slice(),
+        poolGroups: KOTOBA_GROUPS.slice(),
+        count: 15
+      };
+    }
+
+    // Resolve group index or exact unit/review/exam node
+    let targetGroupIdx = KOTOBA_GROUPS.findIndex((g) => g.id === targetId);
+    let targetLabel = '';
+    let targetNodeId = targetId;
+    if (targetGroupIdx >= 0) {
+      const tg = KOTOBA_GROUPS[targetGroupIdx];
+      targetLabel = `Tahap ${tg.num}`;
+      targetNodeId = tg.unitIds[0];
+      if (targetGroupIdx === 0) return null;
+      // If group is already unlocked (prev exam passed), no jump needed
+      if (doneMap[KOTOBA_GROUPS[targetGroupIdx - 1].examId]?.passed) return null;
+    } else {
+      // Find which group owns targetId
+      for (let gi = 0; gi < KOTOBA_GROUPS.length; gi++) {
+        const g = KOTOBA_GROUPS[gi];
+        const uIdx = g.unitIds.indexOf(targetId);
+        if (uIdx >= 0 || g.reviewId === targetId || g.examId === targetId) {
+          targetGroupIdx = gi;
+          const uObj = uIdx >= 0 ? KOTOBA_UNITS.find((u) => u.id === targetId) : null;
+          targetLabel = uObj ? uObj.title : (g.reviewId === targetId ? g.reviewTitle : g.examTitle);
+          // Collect incomplete nodes strictly before this node
+          for (let pj = 0; pj < gi; pj++) {
+            const pg = KOTOBA_GROUPS[pj];
+            groupsBefore.push(pg);
+            pg.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+            orderedIds.push({ id: pg.reviewId, kind: 'review' });
+            orderedIds.push({ id: pg.examId, kind: 'exam' });
+          }
+          if (uIdx > 0) {
+            groupsBefore.push(g);
+            for (let k = 0; k < uIdx; k++) orderedIds.push({ id: g.unitIds[k], kind: 'unit' });
+          } else if (g.reviewId === targetId) {
+            groupsBefore.push(g);
+            g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+          } else if (g.examId === targetId) {
+            groupsBefore.push(g);
+            g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+            orderedIds.push({ id: g.reviewId, kind: 'review' });
+          }
+          break;
+        }
+      }
+      if (targetGroupIdx < 0) return null;
+      if (doneMap[targetId]?.passed) return null;
+    }
+
+    if (orderedIds.length === 0) {
+      for (let pj = 0; pj < targetGroupIdx; pj++) {
+        const pg = KOTOBA_GROUPS[pj];
+        groupsBefore.push(pg);
+        pg.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+        orderedIds.push({ id: pg.reviewId, kind: 'review' });
+        orderedIds.push({ id: pg.examId, kind: 'exam' });
+      }
+    }
+
+    const skippedUnitIds = orderedIds.filter((x) => x.kind === 'unit' && !doneMap[x.id]?.passed).map((x) => x.id);
+    const skippedReviewIds = orderedIds.filter((x) => x.kind === 'review' && !doneMap[x.id]?.passed).map((x) => x.id);
+    const skippedExamIds = orderedIds.filter((x) => x.kind === 'exam' && !doneMap[x.id]?.passed).map((x) => x.id);
+    if (!skippedUnitIds.length && !skippedReviewIds.length && !skippedExamIds.length) return null;
+
+    const poolUnitSet = new Set(skippedUnitIds);
+    const poolUnits = KOTOBA_UNITS.filter((u) => poolUnitSet.has(u.id));
+    if (!poolUnits.length) {
+      groupsBefore.forEach((g) => g.unitIds.forEach((uid) => {
+        const u = KOTOBA_UNITS.find((x) => x.id === uid);
+        if (u && !poolUnits.includes(u)) poolUnits.push(u);
+      }));
+    }
+    const groupsSkipped = Math.max(1, new Set(poolUnits.map((u) => u.groupId)).size);
+    const count = groupsSkipped <= 1 ? 8 : groupsSkipped === 2 ? 12 : 15;
+    return {
+      targetId,
+      targetLabel,
+      targetNodeId,
+      skippedUnitIds,
+      skippedReviewIds,
+      skippedExamIds,
+      poolUnits,
+      poolGroups: groupsBefore.slice(),
+      count
+    };
+  }
+
+  function getKotobaPlacementTarget() {
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kotoba || {};
+    for (let i = 1; i < KOTOBA_GROUPS.length; i++) {
+      if (!doneMap[KOTOBA_GROUPS[i - 1].examId]?.passed) return KOTOBA_GROUPS[i].id;
+    }
+    if (!doneMap[KOTOBA_FINAL_EXAM.id]?.passed) {
+      const p = getKotobaJumpPlan(KOTOBA_FINAL_EXAM.id);
+      if (p) return KOTOBA_FINAL_EXAM.id;
+    }
+    return null;
+  }
+
+  function markKotobaJumpPassed(plan) {
+    if (!plan) return { kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: null };
+    const p = loadBridgeProgress();
+    if (!p.kotoba) p.kotoba = {};
+    if (!p.jumpRewards) p.jumpRewards = {};
+    const now = Date.now();
+    const markOne = (id) => {
+      const prev = p.kotoba[id] || {};
+      if (prev.passed) return;
+      p.kotoba[id] = {
+        passed: true,
+        placedOnly: true,
+        bestScore: Math.max(prev.bestScore || 0, 85),
+        completions: prev.completions || 0,
+        lastScore: 85,
+        lastAt: now
+      };
+    };
+    (plan.skippedUnitIds || []).forEach(markOne);
+    (plan.skippedReviewIds || []).forEach(markOne);
+    (plan.skippedExamIds || []).forEach(markOne);
+
+    let kobanAdded = 0;
+    let kobanBefore = 0;
+    let expAward = null;
+    const rewardKey = 'kt_jump_' + plan.targetId;
+    const alreadyRewarded = !!p.jumpRewards[rewardKey];
+    if (!alreadyRewarded) p.jumpRewards[rewardKey] = now;
+    saveBridgeProgress(p);
+    touchStreak();
+
+    try {
+      const RL = global.NGRewardLoop;
+      if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function') {
+        kobanBefore = Number(global.NGShiba.loadKoban().coins || 0);
+      }
+      if (!alreadyRewarded) {
+        if (RL && typeof RL.creditKoban === 'function') {
+          RL.creditKoban(5, `Kotoba Jump:${plan.targetId}`);
+          kobanAdded = 5;
+        } else if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function' && typeof global.NGShiba.saveKoban === 'function') {
+          const k = global.NGShiba.loadKoban();
+          k.coins = Math.max(0, Number(k.coins || 0)) + 5;
+          global.NGShiba.saveKoban(k);
+          kobanAdded = 5;
+        }
+        if (RL && typeof RL.awardExp === 'function') {
+          expAward = RL.awardExp(25);
+        }
+      }
+      if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
+    } catch (_) {}
+    return { kobanAdded, kobanBefore, kobanAfter: kobanBefore + kobanAdded, expAward };
+  }
+
   // Strict 1-by-1 Kotoba Trail Model: 4 Tahap × (3 Pos + 1 Ulasan + 1 Peti + 1 Ujian Unit) + 1 Ujian Akhir
   function getKotobaTrailModel() {
     const prog = loadBridgeProgress();
@@ -1474,16 +1662,18 @@
       grp.unitIds.forEach((uid) => {
         const u = KOTOBA_UNITS.find((x) => x.id === uid);
         if (!u) return;
-        const done = !!doneMap[u.id]?.passed;
+        const rec = doneMap[u.id];
+        const done = !!rec?.passed;
+        const placedOnly = !!(rec?.placedOnly && !rec?.completions);
         const unlocked = prevNodePassed;
         const isCurrent = unlocked && !done && !foundCurrent;
         if (isCurrent) foundCurrent = true;
         nodes.push({
-          raw: Object.assign({}, u, { prereqLabel: prevNodeTitle || 'Pos sebelumnya' }),
+          raw: Object.assign({}, u, { prereqLabel: prevNodeTitle || 'Pos sebelumnya', placedOnly }),
           kind: 'kotoba_unit',
           glyph: u.icon,
           title: u.title,
-          sub: done ? `Selesai · Skor terbaik ${doneMap[u.id].bestScore || 0}%` : u.subtitle,
+          sub: placedOnly ? 'Lulus tes lompat · bisa dilatih' : (done ? `Selesai · Skor terbaik ${rec.bestScore || 0}%` : u.subtitle),
           done,
           unlocked,
           isCurrent,
@@ -1497,16 +1687,18 @@
       });
 
       // Ulasan Gabungan Tahap (70% Tahap ini + 30% Tahap sebelumnya)
-      const revDone = !!doneMap[grp.reviewId]?.passed;
+      const revRec = doneMap[grp.reviewId];
+      const revDone = !!revRec?.passed;
+      const revPlaced = !!(revRec?.placedOnly && !revRec?.completions);
       const revUnlocked = prevNodePassed;
       const revCurrent = revUnlocked && !revDone && !foundCurrent;
       if (revCurrent) foundCurrent = true;
       nodes.push({
-        raw: { id: grp.reviewId, groupId: grp.id, title: grp.reviewTitle, prereqLabel: prevNodeTitle },
+        raw: { id: grp.reviewId, groupId: grp.id, title: grp.reviewTitle, prereqLabel: prevNodeTitle, placedOnly: revPlaced },
         kind: 'kotoba_review',
         glyph: '↻',
         title: grp.reviewTitle,
-        sub: revDone ? `Ulasan lulus · Skor terbaik ${doneMap[grp.reviewId].bestScore || 0}%` : grp.reviewSub,
+        sub: revPlaced ? 'Lulus tes lompat · bisa dilatih' : (revDone ? `Ulasan selesai · Skor terbaik ${revRec.bestScore || 0}%` : grp.reviewSub),
         done: revDone,
         unlocked: revUnlocked,
         isCurrent: revCurrent,
@@ -1534,7 +1726,9 @@
       });
 
       // Ujian Unit (≥ 80%, tanpa romaji — syarat membuka Tahap berikutnya!)
-      const examDone = !!doneMap[grp.examId]?.passed;
+      const examRec = doneMap[grp.examId];
+      const examDone = !!examRec?.passed;
+      const examPlaced = !!(examRec?.placedOnly && !examRec?.completions);
       const examUnlocked = revDone;
       const examCurrent = examUnlocked && !examDone && !foundCurrent;
       if (examCurrent) foundCurrent = true;
@@ -1545,12 +1739,13 @@
           title: grp.examTitle,
           questionCount: grp.examQuestionCount,
           passScore: grp.passScore,
-          prereqLabel: grp.reviewTitle
+          prereqLabel: grp.reviewTitle,
+          placedOnly: examPlaced
         },
         kind: 'kotoba_exam',
         glyph: '★',
         title: grp.examTitle,
-        sub: examDone ? `Lulus resmi · Skor terbaik ${doneMap[grp.examId].bestScore || 0}%` : grp.examSub,
+        sub: examPlaced ? 'Lulus tes lompat · bisa diuji ulang' : (examDone ? `Lulus resmi · Skor terbaik ${examRec.bestScore || 0}%` : grp.examSub),
         done: examDone,
         unlocked: examUnlocked,
         isCurrent: examCurrent,
@@ -1560,7 +1755,7 @@
         chips: []
       });
 
-      sections.push({ title: grp.title, nodes });
+      sections.push({ title: grp.title, groupId: grp.id, nodes });
       prevGroupExamPassed = examDone;
       prevGroupExamTitle = grp.examTitle;
     });
@@ -1572,6 +1767,7 @@
     if (finCurrent) foundCurrent = true;
     sections.push({
       title: 'Kelulusan Kotoba Dasar · Gerbang Kanji',
+      groupId: KOTOBA_FINAL_EXAM.id,
       nodes: [
         {
           raw: Object.assign({}, KOTOBA_FINAL_EXAM, { prereqLabel: prevGroupExamTitle || 'Ujian Unit 4' }),
@@ -1624,6 +1820,9 @@
     KOTOBA_UNITS,
     KANJI_UNITS,
     getKotobaTrailModel,
+    getKotobaJumpPlan,
+    getKotobaPlacementTarget,
+    markKotobaJumpPassed,
     loadBridgeProgress,
     saveBridgeProgress,
     touchStreak,

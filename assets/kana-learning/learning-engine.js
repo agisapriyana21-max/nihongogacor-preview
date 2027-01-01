@@ -2180,7 +2180,9 @@
           const word = spaced
             ? (pickCumulativeWord('katakana', prior, rankedOld, usedWords, rng) || pickWord(selectedWords, focusWords))
             : pickWord(selectedWords, focusWords);
-          const distractors = shuffle(words(prior.concat(rows)).filter(w => w.kana!==word.kana),rng).slice(0,3);
+          const basePool = words(prior.concat(rows));
+          const fullPool = basePool.length >= 4 ? basePool : words(all);
+          const distractors = shuffle(fullPool.filter(w => w.kana!==word.kana),rng).slice(0,3);
           Object.assign(q,{type:'sound_recognition',word,answer:word.kana,choices:shuffle([word.kana,...distractors.map(w=>w.kana)],rng)});
         } else if (modality === 'spelling') {
           const word = spaced
@@ -2195,7 +2197,11 @@
             const word = spaced
               ? (pickCumulativeWord('katakana', prior, rankedOld, usedWords, rng) || pickWord(selectedWords, focusWords))
               : pickWord(selectedWords, focusWords);
-            const alternatives = [...new Set(words(prior.concat(rows)).map(w=>w.meaning))].filter(m=>m!==word.meaning);
+            let alternatives = [...new Set(words(prior.concat(rows)).map(w=>w.meaning))].filter(m=>m!==word.meaning);
+            if (alternatives.length < 3) {
+              const extra = [...new Set(words(all).map(w=>w.meaning))].filter(m=>m!==word.meaning && !alternatives.includes(m));
+              alternatives = alternatives.concat(shuffle(extra, rng));
+            }
             Object.assign(q,{type:'rule',word,prompt:'Apa arti '+word.kana+'?',answer:word.meaning,
               choices:shuffle([word.meaning,...shuffle(alternatives,rng).slice(0,3)],rng)});
           }
@@ -2273,10 +2279,12 @@
     }
 
     const earlier = C.ADVENTURE_LESSONS.slice(0, plan.target.idx);
+    const allCurriculumRows = C.ADVENTURE_LESSONS.filter(r => r.category !== 'graduation');
     const items = rows => rows.flatMap(row => C.getRowItems(script, row));
     const words = rows => [...new Map(rows.flatMap(row => C.getRowWords(script, row)).map(w => [w.kana,w])).values()];
     const known = items(earlier);
     const allWords = words(earlier);
+    const fallbackWords = words(allCurriculumRows);
     const writable = it => it.hasStrokes && canListenKatakana(it) &&
       !['ぢ','づ','を','っ','ゃ','ゅ','ょ','おう','えい','は'].includes(it.ch) && /^[a-z]+$/.test(it.rom);
     const label = it => ({'ぢ':'ji','づ':'zu','ヂ':'ji','ヅ':'zu'}[it.ch] || it.rom);
@@ -2290,8 +2298,13 @@
       used.add(key(value));
       return value;
     }
-    function choices(answer, values) {
-      return shuffle([answer, ...shuffle([...new Set(values)].filter(value=>value!==answer),rng).slice(0,3)],rng);
+    function choices(answer, values, fallbackValues) {
+      let pool = [...new Set(values)].filter(value => value !== answer);
+      if (pool.length < 3 && Array.isArray(fallbackValues)) {
+        const extras = [...new Set(fallbackValues)].filter(value => value !== answer && !pool.includes(value));
+        pool = pool.concat(shuffle(extras, rng));
+      }
+      return shuffle([answer, ...shuffle(pool, rng).slice(0,3)], rng);
     }
     const sizes = Array(5).fill(plan.count / 5);
     parts33.forEach((modality, part) => {
@@ -2306,7 +2319,7 @@
           const typed = i % 2 === 1 && /^[a-z]+$/.test(answer);
           const similar = [...new Set(pickDistractors(item,known,3,rng).map(label))].filter(value=>value!==answer);
           Object.assign(q,{type:typed?'typed_reading':'kana_recognition', prompt:item.ch, item, answer,
-            choices:typed?[]:choices(answer,similar.length===3?similar:known.map(label))});
+            choices:typed?[]:choices(answer,similar.length===3?similar:known.map(label),items(allCurriculumRows).map(label))});
         } else if (modality === 'write') {
           const set = source.filter(writable);
           const item = pick(set.length ? set : known.filter(writable), it=>'write:'+it.ch);
@@ -2315,12 +2328,12 @@
           const word = pick(rowWords.length ? rowWords : allWords, entry=>modality+':'+entry.kana);
           if (modality === 'listen') {
             Object.assign(q,{type:'sound_recognition', word, answer:word.kana,
-              choices:choices(word.kana,allWords.filter(w=>w.rom!==word.rom).map(w=>w.kana))});
+              choices:choices(word.kana,allWords.filter(w=>w.rom!==word.rom).map(w=>w.kana),fallbackWords.filter(w=>w.rom!==word.rom).map(w=>w.kana))});
           } else if (modality === 'spelling') {
             Object.assign(q,{type:'word_builder', word, answer:word.kana, ...buildWordTiles(word.kana,known.map(it=>it.ch),rng)});
           } else {
             Object.assign(q,{type:'rule', word, prompt:'Apa arti '+word.kana+'?', answer:word.meaning,
-              choices:choices(word.meaning,allWords.map(w=>w.meaning))});
+              choices:choices(word.meaning,allWords.map(w=>w.meaning),fallbackWords.map(w=>w.meaning))});
           }
         }
         steps.push(q);

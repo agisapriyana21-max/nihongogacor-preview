@@ -7483,6 +7483,235 @@ html[data-theme="dark"] .c26-popover {
   }
 }
 
+/* === BUILD 49.0: FLAGSHIP UNIFICATION (HIRAGANA × KATAKANA × KOTOBA DASAR) === */
+
+/* 1. Seamless Blended Illustrations (Zero white box on isolated watercolor vignettes!) */
+.c43-art-frame.is-blend {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html:not([data-theme="dark"]) .c43-art-frame.is-blend img {
+  mix-blend-mode: multiply;
+  filter: brightness(1.055) contrast(1.07);
+}
+html[data-theme="dark"] .c43-art-frame.is-blend {
+  background: radial-gradient(circle, rgba(251, 248, 241, 0.94) 58%, rgba(251, 248, 241, 0.78) 100%) !important;
+  border-radius: 26px !important;
+  padding: 6px;
+}
+html[data-theme="dark"] .c43-art-frame.is-blend img {
+  mix-blend-mode: multiply;
+}
+.c43-art-frame.is-scene {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 26px rgba(30, 24, 16, 0.11) !important;
+}
+.c43-art-frame.is-quiz {
+  width: clamp(168px, 21vw, 216px) !important;
+  height: clamp(168px, 21vw, 216px) !important;
+}
+@media (max-width: 559px) {
+  .c43-art-frame.is-quiz {
+    width: clamp(136px, 38vw, 168px) !important;
+    height: clamp(136px, 38vw, 168px) !important;
+  }
+}
+
+/* 2. Clean Audio Hero Stage + Post-Answer Reveal (Dengar & Tangkap) */
+.c49-listen-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 4px auto 8px;
+}
+.c49-listen-reveal[hidden] {
+  display: none !important;
+}
+.c49-listen-reveal.is-revealed {
+  display: flex;
+  justify-content: center;
+  animation: c49RevealIn 320ms cubic-bezier(0.22, 1.24, 0.36, 1);
+}
+html:not([data-theme="dark"]) .c49-listen-reveal.is-revealed:has(.is-blend) {
+  mix-blend-mode: multiply;
+}
+@keyframes c49RevealIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 3. Prevent accidental text highlighting on quick-tap learning buttons */
+.c26-opt-btn,
+.c26-match-btn,
+.c26-wb-tile,
+.c26-wb-slot,
+.ngr-option,
+.answers33 button,
+.tiles33 button,
+.c49-jump-ribbon {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 4. Exam Result Button Contrast, Target Badge Separation & Romaji Input Alignment */
+.c41-exam-soft {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.10) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.32) !important;
+  color: #1D4ED8 !important;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+.c41-exam-soft:hover {
+  background: rgba(37, 99, 235, 0.16) !important;
+}
+.c41-exam-soft:active {
+  transform: scale(0.98);
+}
+html[data-theme="dark"] .c41-exam-soft {
+  background: rgba(96, 165, 250, 0.16) !important;
+  border-color: rgba(147, 197, 253, 0.38) !important;
+  color: #93C5FD !important;
+}
+.stats38 #map33.c41-exam-ghost,
+.c41-exam-actions .c41-exam-ghost {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--surface, #FFFFFF) !important;
+  color: var(--ink, #111827) !important;
+  border: 1.5px solid var(--line-strong, rgba(15, 23, 42, 0.14)) !important;
+  box-shadow: 0 3px 0 var(--line, rgba(15, 23, 42, 0.08)) !important;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+html[data-theme="dark"] .stats38 #map33.c41-exam-ghost,
+html[data-theme="dark"] .c41-exam-actions .c41-exam-ghost {
+  background: rgba(30, 41, 59, 0.85) !important;
+  color: #F1F5F9 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+.c41-exam-left .c41-seal-retry {
+  position: static !important;
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  white-space: nowrap;
+  margin-top: 8px;
+}
+.answers33 .ng35-input {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 320px);
+}
+
+/* 5. Unit-Divider Jump Ribbon (Universal Jump Gate on Hiragana, Katakana & Kotoba) */
+.c26-section-div {
+  flex-direction: column;
+  gap: 8px;
+}
+.c49-jump-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: calc(100% - 16px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ng-glass-card, rgba(255, 253, 248, 0.88));
+  border: 1.5px solid rgba(37, 99, 235, 0.30);
+  color: var(--accent, #2563EB);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.10);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+.c49-jump-meta {
+  white-space: nowrap;
+  opacity: 0.9;
+}
+.c49-jump-ribbon:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.08);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.16);
+}
+.c49-jump-ribbon:active {
+  transform: scale(0.98);
+}
+html[data-theme="dark"] .c49-jump-ribbon {
+  background: rgba(30, 41, 59, 0.82);
+  border-color: rgba(147, 197, 253, 0.38);
+  color: #93C5FD;
+}
+
+/* 6. Mistake Redemption Intro & Banner */
+.c49-redeem-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 16px 12px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.c49-redeem-pet {
+  width: 112px;
+  height: 112px;
+}
+.c49-redeem-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1.5px solid rgba(245, 158, 11, 0.38);
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 850;
+}
+html[data-theme="dark"] .c49-redeem-pill {
+  color: #FCD34D;
+}
+.c49-redeem-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.c49-redeem-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: #B45309;
+  font-size: 12px;
+  font-weight: 800;
+}
+html[data-theme="dark"] .c49-redeem-banner {
+  color: #FCD34D;
+}
+
 
 
 

@@ -307,14 +307,18 @@
   function openQuickReview() {
     sfx('tap');
     const K = global.NGKanaWorkshop;
+    const E = global.NGLearningEngineV103;
     if (activeStage === 'kotoba' && global.NGBridgePlayer?.startKotobaQuickReview) {
       global.NGBridgePlayer.startKotobaQuickReview();
       return;
     }
     if (activeStage === 'hiragana' || activeStage === 'katakana') {
-      if (K && typeof K.startAdaptiveReview === 'function') {
-        K.startAdaptiveReview(activeStage);
-        return;
+      if (E && typeof E.buildAdaptiveReviewSession === 'function' && K && typeof K.startAdaptiveReview === 'function') {
+        const probe = E.buildAdaptiveReviewSession(activeStage);
+        if (probe && Array.isArray(probe.steps) && probe.steps.length > 0) {
+          K.startAdaptiveReview(activeStage);
+          return;
+        }
       }
     }
     if (typeof global.switchTab === 'function') global.switchTab('latihan');
@@ -603,13 +607,27 @@
     const isLocked = !nodeObj.unlocked;
 
     const engine = global.NGLearningEngineV103;
-    const plan = isLocked && ['lesson','graduation'].includes(nodeObj.kind) &&
-      engine?.jumpPlan36(activeStage,nodeObj.raw.row?.id);
+    const BC = global.NGBridgeContent;
+    let kanaJumpTargetId = '';
+    if (isLocked && (activeStage === 'hiragana' || activeStage === 'katakana')) {
+      if (['lesson', 'graduation', 'row_review'].includes(nodeObj.kind)) {
+        kanaJumpTargetId = nodeObj.raw?.row?.id || nodeObj.raw?.rowId || '';
+      } else if (nodeObj.kind === 'unit_review' && nodeObj.raw?.chapterId && engine?.getPathState) {
+        const path = engine.getPathState(activeStage);
+        const chRows = path.filter((n) => n.row?.chapterId === nodeObj.raw.chapterId);
+        const afterRow = chRows.length ? path[chRows[chRows.length - 1].idx + 1] : null;
+        kanaJumpTargetId = (afterRow && afterRow.row?.id) || (chRows.find((n) => !n.unlocked)?.row?.id) || '';
+      }
+    }
+    const kanaPlan = isLocked && kanaJumpTargetId && engine?.jumpPlan36?.(activeStage, kanaJumpTargetId);
+    const kotobaTargetId = isLocked && activeStage === 'kotoba' ? (nodeObj.raw?.id || nodeObj.raw?.groupId || '') : '';
+    const kotobaPlan = isLocked && activeStage === 'kotoba' && kotobaTargetId && BC?.getKotobaJumpPlan?.(kotobaTargetId);
+    const plan = kanaPlan || kotobaPlan || null;
     let ctaLabel = 'Mulai belajar';
     let secBtn = '';
     if (isLocked) {
       ctaLabel = plan ? 'Tes lompat · ' + plan.count + ' soal' : 'Ke Pos Aktif';
-      if(plan)secBtn = '<button type="button" class="c26-pop-sec" data-pop-act="active">Ke pos aktif</button>';
+      if (plan) secBtn = '<button type="button" class="c26-pop-sec" data-pop-act="active">Ke pos aktif</button>';
     } else if (nodeObj.kind === 'chest' || nodeObj.kind === 'bridge_chest') {
       ctaLabel = nodeObj.done ? 'Sudah Diklaim' : `Ambil ${nodeObj.raw.koban || 15} Koban`;
     } else if (nodeObj.kind === 'n5_exam') {
@@ -640,7 +658,7 @@
         <button type="button" class="c26-pop-close" aria-label="Tutup">×</button>
         <div class="c26-pop-content"><div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
         <h3 class="c26-pop-title">${safe(nodeObj.title)}</h3>
-        <div class="c26-pop-sub">${safe(plan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? (nodeObj.raw && nodeObj.raw.prereqLabel ? 'Selesaikan ' + nodeObj.raw.prereqLabel + ' dulu untuk membuka.' : 'Selesaikan pos sebelumnya untuk membuka pos ini.') : nodeObj.sub)}</div>
+        <div class="c26-pop-sub">${safe(kotobaPlan ? 'Lulus ≥85% tanpa romaji untuk langsung membuka tahap ini.' : kanaPlan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? (nodeObj.raw && nodeObj.raw.prereqLabel ? 'Selesaikan ' + nodeObj.raw.prereqLabel + ' dulu untuk membuka.' : 'Selesaikan pos sebelumnya untuk membuka pos ini.') : nodeObj.sub)}</div>
         ${nodeObj.chips && nodeObj.chips.length ? `<div class="c26-pop-chips">${nodeObj.chips.slice(0, 6).map((c) => `<span class="c26-pop-chip">${safe(c)}</span>`).join('')}</div>` : ''}
         <button type="button" class="c26-pop-cta" data-pop-act="primary" ${(nodeObj.isChest && nodeObj.done) ? 'disabled' : ''}>${safe(ctaLabel)}</button>
         ${secBtn}</div>
@@ -664,7 +682,8 @@
       sfx('tap');
       closePopover();
       if (isLocked) {
-        if(plan && global.NGKanaWorkshop?.startJump36(activeStage,nodeObj.raw.row.id))return;
+        if (kotobaPlan && global.NGBridgePlayer?.startKotobaJump?.(kotobaTargetId)) return;
+        if (kanaPlan && kanaJumpTargetId && global.NGKanaWorkshop?.startJump36(activeStage, kanaJumpTargetId)) return;
         jump('active', true);
         return;
       }
@@ -877,7 +896,25 @@
     let globalIdx = 0;
     let companionShown = false;
     sections.forEach((sec, sectionIndex) => {
-      sectionsHtml += `<div class="c26-section-div"><span>${safe(sec.title)}</span></div><div class="c26-path">`;
+      let jumpRibbonHtml = '';
+      const allLocked = sec.nodes.length > 0 && sec.nodes.every((n) => !n.unlocked);
+      if (allLocked && (activeStage === 'hiragana' || activeStage === 'katakana')) {
+        const firstRowNode = sec.nodes.find((n) => n.kind === 'lesson' || n.kind === 'graduation');
+        const targetId = firstRowNode?.raw?.row?.id;
+        const plan = targetId && global.NGLearningEngineV103?.jumpPlan36(activeStage, targetId);
+        if (plan) {
+          const shortLbl = sec.title.split('·')[0].trim();
+          jumpRibbonHtml = `<button type="button" class="c49-jump-ribbon" data-jump-stage="${activeStage}" data-jump-target="${safe(targetId)}"><span>⚡ Lompat ke ${safe(shortLbl)}</span><span class="c49-jump-meta">· ${plan.count} soal →</span></button>`;
+        }
+      } else if (allLocked && activeStage === 'kotoba' && BC?.getKotobaJumpPlan) {
+        const targetId = sec.groupId || sec.nodes[0]?.raw?.groupId || sec.nodes[0]?.raw?.id;
+        const plan = targetId && BC.getKotobaJumpPlan(targetId);
+        if (plan) {
+          const shortLbl = plan.targetLabel || sec.title.split('·')[0].trim();
+          jumpRibbonHtml = `<button type="button" class="c49-jump-ribbon" data-jump-stage="kotoba" data-jump-target="${safe(targetId)}"><span>⚡ Lompat ke ${safe(shortLbl)}</span><span class="c49-jump-meta">· ${plan.count} soal →</span></button>`;
+        }
+      }
+      sectionsHtml += `<div class="c26-section-div"><span>${safe(sec.title)}</span>${jumpRibbonHtml}</div><div class="c26-path">`;
       sec.nodes.forEach((nd, localIndex) => {
         const myIdx = flatNodes.length;
         flatNodes.push(nd);
@@ -908,7 +945,7 @@
             ${trailScenery(activeStage, sectionIndex, localIndex, dx, showPet)}
             <div class="c26-node-slot" style="--c26-dx:${dx}px">
 
-              <button type="button" class="${cls}" data-c26-node="${myIdx}" data-node-id="${safe(nd.raw?.id || nd.raw?.row?.id || nd.raw?.rowId || nd.raw?.groupId || nd.raw?.chapterId || '')}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe(nd.title+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
+              <button type="button" class="${cls}" data-c26-node="${myIdx}" data-node-id="${safe(nd.raw?.id || nd.raw?.row?.id || nd.raw?.rowId || nd.raw?.groupId || nd.raw?.chapterId || '')}" aria-haspopup="dialog" aria-expanded="false" aria-label="${safe((nd.title || nd.eyebrow || 'Pos belajar')+(nd.raw.placedOnly?' · Lulus tes lompat':''))}" ${nd.isCurrent ? 'aria-current="step"' : ''}>
                 ${faceHtml}
               </button>
               <div class="c26-node-title">${nd.isCurrent ? (nd.resume ? "Lanjut · " : "Mulai · ") : ""}${safe(nd.title)}
@@ -985,7 +1022,8 @@
         <button type="button" class="c26-pill-btn" id="c26SwitchStageBtn" aria-label="Ganti tahap" title="Ganti tahap">${ICO.swap}<span>Tahap</span></button>
         <button type="button" class="c26-pill-btn" id="c26QuickRevBtn">${ICO.review}<span>Ulasan</span></button>
         <button type="button" class="c26-pill-btn" id="c26NotebookBtn">${ICO.book}<span>Catatan</span></button>
-        ${['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true)
+        ${((['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true))
+          || (activeStage === 'kotoba' && BC?.getKotobaPlacementTarget?.()))
           ? `<button type="button" class="c26-pill-btn" id="c26Place36" aria-label="Tes penempatan" title="Tes penempatan">${ICO.placement}<span>Penempatan</span></button>` : ''}
       </div>
       ${sectionsHtml}
@@ -1025,7 +1063,20 @@
     const nbBtn = listHost.querySelector('#c26NotebookBtn');
     const nxBtn = listHost.querySelector('#c26NextStageBtn');
     const placementBtn=listHost.querySelector('#c26Place36');
-    if(placementBtn) placementBtn.onclick=()=>global.NGKanaWorkshop?.startJump36(activeStage,null,true);
+    if(placementBtn) placementBtn.onclick=()=>{
+      sfx('tap');
+      if(activeStage==='kotoba') global.NGBridgePlayer?.startKotobaPlacement?.();
+      else global.NGKanaWorkshop?.startJump36(activeStage,null,true);
+    };
+    listHost.querySelectorAll('[data-jump-target]').forEach((btn) => {
+      btn.onclick = () => {
+        sfx('tap');
+        const st = btn.dataset.jumpStage;
+        const tid = btn.dataset.jumpTarget;
+        if (st === 'kotoba') global.NGBridgePlayer?.startKotobaJump?.(tid);
+        else global.NGKanaWorkshop?.startJump36(st, tid);
+      };
+    });
     if (swBtn) swBtn.onclick = openStagePicker;
     if (qrBtn) qrBtn.onclick = openQuickReview;
     if (nbBtn) nbBtn.onclick = () => global.NGBridgePlayer && global.NGBridgePlayer.openNotebook(activeStage);
