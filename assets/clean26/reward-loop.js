@@ -347,11 +347,17 @@
     };
   }
 
-  function claimLevelUpBonus(levelUpInfo) {
+  function claimLevelUpBonus(levelUpInfo, nowDate) {
     if (!levelUpInfo || !Array.isArray(levelUpInfo.levels) || !levelUpInfo.levels.length) {
       return { ok: false, kobanAdded: 0, kobanBefore: getKobanBalance(), kobanAfter: getKobanBalance() };
     }
-    const st = loadState();
+    const saved = lsGet(storageKey()) || {};
+    const st = loadState(nowDate);
+    if (!nowDate && saved.lastDate) {
+      st.dailyExp = Math.max(0, Math.floor(Number(saved.dailyExp || 0)));
+      st.dailyChestClaimed = !!saved.dailyChestClaimed;
+      st.lastDate = saved.lastDate;
+    }
     let bonus = 0;
     let changed = false;
     levelUpInfo.levels.forEach((lv) => {

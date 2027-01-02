@@ -7712,6 +7712,82 @@ html[data-theme="dark"] .c49-redeem-banner {
   color: #FCD34D;
 }
 
+/* === BUILD 49.1: KANA ILLUSTRATION SEAMLESS BLEND & PROPORTIONAL POLISH (TAHAP 1–2) === */
+
+/* Light & Warm themes: seamless multiply blend matching Kotoba Dasar */
+html:not([data-theme="dark"]) img.kana-watercolor,
+html:not([data-theme="dark"]) img.ngr-vocab-webp {
+  mix-blend-mode: multiply;
+  filter: brightness(1.055) contrast(1.07);
+}
+html:not([data-theme="dark"]) .v28-picture:has(.kana-watercolor),
+html:not([data-theme="dark"]) .c26-wb-icon-hero:has(.kana-watercolor),
+html:not([data-theme="dark"]) .ngr-vocab-illus:has(.ngr-vocab-webp) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Dark theme: warm-paper halo on wrappers & standalone card thumbnails so dark outlines stay crisp */
+html[data-theme="dark"] .v28-picture:has(.kana-watercolor),
+html[data-theme="dark"] .c26-wb-icon-hero:has(.kana-watercolor),
+html[data-theme="dark"] .ngr-vocab-illus:has(.ngr-vocab-webp) {
+  background: radial-gradient(circle, rgba(251, 248, 241, 0.94) 58%, rgba(251, 248, 241, 0.78) 100%) !important;
+  border-radius: 26px !important;
+  padding: 6px !important;
+  border: none !important;
+}
+html[data-theme="dark"] .v28-picture:has(.kana-watercolor) img.kana-watercolor,
+html[data-theme="dark"] .c26-wb-icon-hero:has(.kana-watercolor) img.kana-watercolor,
+html[data-theme="dark"] .ngr-vocab-illus:has(.ngr-vocab-webp) img.ngr-vocab-webp {
+  mix-blend-mode: multiply;
+  filter: none;
+}
+html[data-theme="dark"] .guide31 .v28-words img.kana-watercolor,
+html[data-theme="dark"] .v29-example > img.kana-watercolor {
+  background: #FAF6EC;
+  border-radius: 14px;
+  padding: 3px;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+/* Proportional sizing for tablet & phone comfort */
+.v28-picture:has(.kana-watercolor) {
+  width: clamp(164px, 21vw, 208px) !important;
+}
+.c26-wb-icon-hero:has(.kana-watercolor) {
+  width: clamp(132px, 18vw, 172px) !important;
+  height: auto !important;
+}
+.guide31 .v28-words img.kana-watercolor {
+  width: clamp(64px, 9.5vw, 82px) !important;
+}
+.ngr-vocab-illus:has(.ngr-vocab-webp) {
+  width: clamp(148px, 19vw, 184px) !important;
+  height: clamp(148px, 19vw, 184px) !important;
+  padding: 0 !important;
+}
+.ngr-vocab-webp {
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-width: 559px) {
+  .v28-picture:has(.kana-watercolor) {
+    width: clamp(136px, 38vw, 168px) !important;
+  }
+  .c26-wb-icon-hero:has(.kana-watercolor) {
+    width: clamp(108px, 30vw, 136px) !important;
+  }
+}
+@media (max-width: 580px), (max-height: 700px) {
+  .guide31 .v28-words img.kana-watercolor {
+    width: 52px !important;
+  }
+}
+
+
 
 
 
