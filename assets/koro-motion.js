@@ -12,7 +12,9 @@
 (function () {
   'use strict';
 
-  const reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function isReduced() {
+    try { return document.documentElement.classList.contains('ng-reduced-motion'); } catch (_) { return false; }
+  }
   const actors = new Map();
   let rafId = null;
   let lastNow = 0;
@@ -314,7 +316,7 @@
       st.stateAmt = 0;
     } else if (options.reset) {
       st.loop = false;
-      if (options.hardReset || st.paused || reducedMQ.matches) {
+      if (options.hardReset || st.paused || isReduced()) {
         st.state = 'idle';
         st.stateAmt = 0;
         st.clock = 0;
@@ -353,7 +355,7 @@
   }
 
   function hasActiveWork() {
-    if (document.hidden || reducedMQ.matches) return false;
+    if (document.hidden || isReduced()) return false;
     for (const st of actors.values()) {
       if (st.svg.isConnected && !st.paused && (st.visible || st.svg.getClientRects().length > 0)) return true;
     }
@@ -367,7 +369,7 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
 
-    if (reducedMQ.matches) {
+    if (isReduced()) {
       actors.forEach((st) => { if (st.svg.isConnected) applyStaticRest(st); });
       return;
     }
@@ -740,7 +742,7 @@
     if (rafId !== null) return;
     if (!hasActiveWork()) {
       actors.forEach((st) => {
-        if (st.svg.isConnected && reducedMQ.matches) applyStaticRest(st);
+        if (st.svg.isConnected && isReduced()) applyStaticRest(st);
       });
       return;
     }
@@ -758,8 +760,11 @@
     }
   });
 
-  if (reducedMQ.addEventListener) {
-    reducedMQ.addEventListener('change', () => ensureLoop());
+  if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+    new MutationObserver(() => ensureLoop()).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
   }
 
   window.KoroMotion = {

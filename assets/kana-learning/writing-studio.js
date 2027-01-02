@@ -30,7 +30,7 @@
 
   function isReducedMotion(container) {
     try {
-      if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      if (global.document && global.document.documentElement && global.document.documentElement.classList.contains('ng-reduced-motion')) return true;
       if (container && container.closest && container.closest('.is-reduced')) return true;
       if (global.NGLearningEngineV103 && global.NGLearningEngineV103.getPrefs().reducedMotion) return true;
     } catch (_) {}

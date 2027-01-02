@@ -638,8 +638,4 @@
   .kvc-nav-btn { font-size: 11.5px; gap: 3px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .kvc-pop,
-  .kvc-dlg-backdrop,
-  .kvc-dlg-card { animation: none !important; transition: none !important; }
-}
+html.ng-reduced-motion .kvc-pop, html.ng-reduced-motion .kvc-dlg-backdrop, html.ng-reduced-motion .kvc-dlg-card { animation: none !important; transition: none !important; }

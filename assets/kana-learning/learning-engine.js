@@ -473,8 +473,23 @@
       const vocab = shuffle(words, rng);
       if (vocab.length > 1) {
         const word = vocab[0];
+        const listenOpts = vocab.slice(0, 4);
+        const seenKana = new Set(listenOpts.map(w => w.kana));
+        if (listenOpts.length < 4 && C && typeof C.getRowWords === 'function') {
+          const fallbackRows = [...lessons.slice(0, maxRowPos).reverse(), ...lessons.slice(maxRowPos + 1)];
+          for (const fr of fallbackRows) {
+            const extra = shuffle(C.getRowWords(sc, fr) || [], rng);
+            for (const ew of extra) {
+              if (!ew || !ew.kana || seenKana.has(ew.kana)) continue;
+              seenKana.add(ew.kana);
+              listenOpts.push(ew);
+              if (listenOpts.length >= 4) break;
+            }
+            if (listenOpts.length >= 4) break;
+          }
+        }
         rounds[2].push({ ...task, id:'mix_word_audio', type:'word_listening', modality:'listen',
-          word, options:shuffle(vocab.slice(0,4), rng), targetTokens:splitKanaWord(word.kana) });
+          word, options:shuffle(listenOpts, rng), targetTokens:splitKanaWord(word.kana) });
       }
       vocab.slice(1,3).forEach((word, i) => {
         rounds[i === 0 && flavor !== 2 ? 2 : 3].push({ ...task, id:'mix_build_'+i,

@@ -152,7 +152,7 @@ html.is-n5-fullscreen #view-n5{position:fixed!important;inset:0;z-index:50;overf
 @keyframes dvSteam{0%{opacity:0;transform:translateY(4px)}45%{opacity:.65}100%{opacity:0;transform:translateY(-10px)}}
 @keyframes dvFall{0%{opacity:0;transform:translate(0,-22px)}20%,80%{opacity:.92}100%{opacity:0;transform:translate(26px,56px) rotate(160deg)}}
 .dv-still *,#view-home[inert] .dv-tile *{animation:none!important}
-@media(prefers-reduced-motion:reduce){#homeSessionRows *,#n5MapStage *{animation:none!important;transition:none!important}}
+html.ng-reduced-motion #homeSessionRows *, html.ng-reduced-motion #n5MapStage * {animation:none!important;transition:none!important}
 
 #n5MapStage .dv-fits{overflow:visible}
 #n5MapStage .dv-above .n5-pop-arrow{top:auto;bottom:-9px;transform:translateX(-50%) rotate(225deg)}

@@ -56,7 +56,10 @@
 
   function isReducedMotion() {
     try {
-      return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      return !!(
+        (global.document && global.document.documentElement && global.document.documentElement.classList.contains('ng-reduced-motion')) ||
+        (global.NGLearningEngineV103 && global.NGLearningEngineV103.getPrefs && global.NGLearningEngineV103.getPrefs().reducedMotion)
+      );
     } catch (_) { return false; }
   }
 

@@ -272,6 +272,4 @@
   outline: 2.5px solid var(--kr-focus, #285EAB);
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: reduce) {
-  #koroRoomOverlay * { transition-duration: 0.01ms !important; }
-}
+html.ng-reduced-motion #koroRoomOverlay * { transition-duration: 0.01ms !important; }

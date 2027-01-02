@@ -45,8 +45,8 @@
 
   function isReducedMotion() {
     try {
-      if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
       if (global.NGLearningEngineV103 && global.NGLearningEngineV103.getPrefs().reducedMotion) return true;
+      if (global.document && global.document.documentElement && global.document.documentElement.classList.contains('ng-reduced-motion')) return true;
     } catch (_) {}
     return false;
   }
@@ -685,11 +685,15 @@
   }
 
   function applyPrefsClasses() {
-    if (!rootEl) return;
     const p = global.NGLearningEngineV103.getPrefs();
+    if (global.document && global.document.documentElement) {
+      global.document.documentElement.classList.toggle('ng-reduced-motion', !!p.reducedMotion);
+    }
+    if (!rootEl) return;
     rootEl.classList.toggle('is-reduced', !!p.reducedMotion);
     rootEl.classList.toggle('v103-left-handed', !!p.leftHanded);
   }
+  try { if (global.NGLearningEngineV103) applyPrefsClasses(); } catch (_) {}
 
   function ensureLessonShell() {
     const root = ensureRoot();
@@ -2636,6 +2640,7 @@
   // are additive so a Build 28 learner can resume without changing the score.
   function rehearseWords(stage, step, words) {
     const E = global.NGLearningEngineV103;
+    refreshTopBar('Pemanasan');
     const index = activeSession.practiceIndex || 0;
     const w = words[index];
     const tokens = E.splitKanaWord(w.kana);
@@ -3054,35 +3059,30 @@
         `<button class="ngr-option" lang="ja" aria-pressed="false" data-heard="${i}">${esc(w.kana)}</button>`).join('')}</div>
     </div>`;
     bindWordCue(stage, step);
+    hideActionDock();
     const buttons = [...stage.querySelectorAll('[data-heard]')];
-    let selected;
-    const check = setActionDock('Periksa', () => {
-      if (!selected || currentStepState.resolved) return;
-      const correct = step.options[selected.dataset.heard].kana === step.word.kana;
+    buttons.forEach(b => b.onclick = () => {
+      if (currentStepState.resolved || b.disabled) return;
+      const correct = step.options[b.dataset.heard].kana === step.word.kana;
       const visual = stage.querySelector('#v28Visual')?.disabled;
       E.recordStepResult(activeSession, visual ? {...step, modality:'vocab'} : step,
         { correct, firstAttempt: currentStepState.firstAttempt, kanaChars: step.targetTokens });
-      selected.disabled = true;
-      selected.classList.remove('is-selected');
-      selected.classList.add(correct ? 'is-correct' : 'is-wrong');
-      selected = null;
-      check.disabled = true;
+      buttons.forEach(other => {
+        other.classList.remove('is-selected');
+        other.setAttribute('aria-pressed', String(other === b));
+      });
+      b.disabled = true;
+      b.classList.add(correct ? 'is-correct' : 'is-wrong');
+      if (correct) {
+        buttons.forEach(other => { other.disabled = true; });
+      }
       currentStepState.resolved = correct;
       currentStepState.firstAttempt = false;
+      refreshTopBar();
       playSfx(correct ? 'ok' : 'bad');
       showFeedback(correct
         ? {kind:'ok', title:'Tepat!', detail:step.word.kana + ' · ' + step.word.meaning, primaryLabel:'Lanjut', onPrimary:nextStep}
-        : {kind:'bad', title:'Coba sekali lagi', detail:'Perhatikan urutan kedua bunyinya.', primaryLabel:'Coba lagi', onPrimary:() => {}});
-    }, {disabled:true});
-    buttons.forEach(b => b.onclick = () => {
-      if (currentStepState.resolved) return;
-      selected = b;
-      buttons.forEach(other => {
-        other.classList.toggle('is-selected', other === b);
-        other.setAttribute('aria-pressed', String(other === b));
-      });
-      check.disabled = false;
-      playSfx('select');
+        : {kind:'bad', title:'Coba sekali lagi', detail:'Perhatikan urutan kedua bunyinya.', primaryLabel:'Coba lagi', onPrimary:hideFeedback});
     });
   }
 

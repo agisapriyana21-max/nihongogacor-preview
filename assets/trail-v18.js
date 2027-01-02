@@ -6,7 +6,7 @@ window.NGTrail = (() => {
   const zones=['hiragana','katakana','n5'], names=['Desa Sakura','Pelabuhan Aozora','Kota Harukaze'], levels=['Hiragana','Katakana','N5 Bab 1'];
   const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let zone=0, progress=[], groups=[], source=[], anchor, req=0, running=false, observer, raf=0;
-  const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches || E?.getPrefs()?.reducedMotion;
+  const reduced=()=>!!(document.documentElement.classList.contains('ng-reduced-motion') || E?.getPrefs()?.reducedMotion);
   const ico=d=>`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   const lock=ico('M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3');
   const chest='<svg aria-hidden="true" width="44" height="37" viewBox="0 0 52 43" stroke="#793f26" stroke-width="2"><rect x="3" y="3" width="46" height="37" rx="8" fill="#e88937"/><path d="M5 14h42v10H5zM5 28h42v7H5z" fill="#a55128"/><path d="M9 4h5v35H9zM38 4h5v35h-5zM3 18h46v5H3z" fill="#ffdd60"/><rect x="20" y="15" width="12" height="13" rx="3" fill="#fff195"/><circle cx="26" cy="21" r="1.4"/></svg>';

@@ -1189,15 +1189,11 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.06s !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ng-v103-overlay *,
-  .ng-v103-overlay *::before,
-  .ng-v103-overlay *::after {
+html.ng-reduced-motion .ng-v103-overlay *, html.ng-reduced-motion .ng-v103-overlay *::before, html.ng-reduced-motion .ng-v103-overlay *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.06s !important;
   }
-}
 
 /* =====================================================================
  * NIHONGOGACOR V11.0 — KANA ADVENTURE UPGRADE STYLES
@@ -2479,15 +2475,9 @@ body.is-tab-hidden .ng-jm-world * {
   .ng-jm-env-svg { width: 62px; height: 62px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ng-jm-world *,
-  .ng-jm-paw-btn.is-current,
-  .ng-jm-float-tag,
-  .ng-jm-halo,
-  .ng-jm-special-btn.is-claimable {
+html.ng-reduced-motion .ng-jm-world *, html.ng-reduced-motion .ng-jm-paw-btn.is-current, html.ng-reduced-motion .ng-jm-float-tag, html.ng-reduced-motion .ng-jm-halo, html.ng-reduced-motion .ng-jm-special-btn.is-claimable {
     animation: none !important;
   }
-}
 
 @media (max-width: 720px) {
   .ngf-portal {
@@ -2618,9 +2608,7 @@ body.is-tab-hidden .ng-jm-world * {
 .ngr-badge-tier.is-perfect { background: #FFF8DF; border-color: #E7C768; color: #8A6112; }
 .ngr-badge-tier.is-mahir { background: #EAF6EF; border-color: #9ED3B6; color: #1E6346; }
 
-@media (prefers-reduced-motion: reduce) {
-  .ngr-combo-kinetic { animation: none; }
-}
+html.ng-reduced-motion .ngr-combo-kinetic { animation: none; }
 
 
 /* ==================== V11.5 MASTERY & GRADUATION STYLES ==================== */
@@ -3856,11 +3844,9 @@ html.is-journey-mode.is-ht-scroll-locked body,
   .ng-ht-prop.is-lantern { width: 48px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ng-ht-world, .ng-ht-popover-scrim, .ng-ht-popover, .ng-ht-tile, .ng-ht-row-review, .ng-ht-unit-review, .ng-ht-medallion, .ng-ht-petal, .ng-ht-koro-heart {
+html.ng-reduced-motion .ng-ht-world, html.ng-reduced-motion .ng-ht-popover-scrim, html.ng-reduced-motion .ng-ht-popover, html.ng-reduced-motion .ng-ht-tile, html.ng-reduced-motion .ng-ht-row-review, html.ng-reduced-motion .ng-ht-unit-review, html.ng-reduced-motion .ng-ht-medallion, html.ng-reduced-motion .ng-ht-petal, html.ng-reduced-motion .ng-ht-koro-heart {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
-  .ng-ht-ambient { display: none !important; }
-}
+  html.ng-reduced-motion .ng-ht-ambient { display: none !important; }
 .v103-reduced-motion .ng-ht-ambient { display: none !important; }

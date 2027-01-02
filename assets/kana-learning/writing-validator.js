@@ -251,6 +251,42 @@
       revPair: +revPair.toFixed(3)
     };
 
+    if (expLen >= 0.25) {
+      const expChord = dist(expR[0], expR[RESAMPLE_N - 1]);
+      const expStr = expChord / Math.max(1e-5, expLen);
+      const candChord = dist(candR[0], candR[RESAMPLE_N - 1]);
+      const candStr = candChord / Math.max(1e-5, candLen);
+      const dx = candR[RESAMPLE_N - 1][0] - candR[0][0];
+      const dy = candR[RESAMPLE_N - 1][1] - candR[0][1];
+      const segLenSq = dx * dx + dy * dy;
+      let maxPerp = 0;
+      for (let i = 1; i < RESAMPLE_N - 1; i++) {
+        const t = segLenSq > 1e-8
+          ? Math.max(0, Math.min(1, ((candR[i][0] - candR[0][0]) * dx + (candR[i][1] - candR[0][1]) * dy) / segLenSq))
+          : 0;
+        const px = candR[0][0] + t * dx;
+        const py = candR[0][1] + t * dy;
+        const d = dist(candR[i], [px, py]);
+        if (d > maxPerp) maxPerp = d;
+      }
+      const maxPerpRatio = maxPerp / Math.max(1e-5, candChord);
+      if (expStr >= 0.90 && (candStr < 0.76 || maxPerpRatio > 0.26)) {
+        return fail('shape', 'Goresan ini harus lurus, bukan melengkung atau berbelok di ujung.', {
+          ...metrics,
+          expStr: +expStr.toFixed(3),
+          candStr: +candStr.toFixed(3),
+          maxPerpRatio: +maxPerpRatio.toFixed(3)
+        });
+      }
+      if (expStr < 0.70 && candStr > 0.95) {
+        return fail('shape', 'Goresan ini perlu melengkung atau berbelok, bukan garis lurus.', {
+          ...metrics,
+          expStr: +expStr.toFixed(3),
+          candStr: +candStr.toFixed(3)
+        });
+      }
+    }
+
     if (!isClosedLoop && !isShort && monoScore < th.minMonoScore) {
       return fail('direction', isFree
         ? 'Arah alur goresan kurang sesuai urutan aslinya.'

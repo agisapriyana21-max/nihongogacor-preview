@@ -2096,7 +2096,7 @@ body.is-session-focus #homeRightRail * {
 #ngV103WorkshopOverlay.v28 .v103-tile-bank { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:min(100%,400px); margin:24px auto; gap:8px }
 #ngV103WorkshopOverlay.v28 .v103-tile { min-width:0; width:100%; padding:0; font-size:28px }
 @media(max-width:360px) { .v28-words svg:last-child { display:none } }
-@media(prefers-reduced-motion:reduce) { #ngV103WorkshopOverlay.v28 * { animation:none!important; transition:none!important } }
+html.ng-reduced-motion #ngV103WorkshopOverlay.v28 * { animation:none!important; transition:none!important }
 #onboardingScreen.hidden { display:none!important }
 .v28-intro h2,.v28-intro h3 { font-weight:800 }
 #ngV103WorkshopOverlay.v28 .v28-task .ngr-options { width:min(100%,420px) }
@@ -2146,19 +2146,15 @@ body.is-session-focus #homeRightRail * {
 .v29-bank { display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
 .v29-bank button { min-width:64px; height:62px; border:1.5px solid var(--line-strong); border-radius:14px; padding:0 8px; background:var(--surface); box-shadow:0 4px var(--line-strong); font:700 28px "Noto Sans JP",sans-serif }
 .v29-bank button:disabled { color:#15803d; background:#dcfce7; box-shadow:none; transform:translateY(3px) }
-@media(prefers-reduced-motion:no-preference) {
-  .v29-example { animation:v29-in .2s ease-out }
+html:not(.ng-reduced-motion) .v29-example { animation:v29-in .2s ease-out }
   @keyframes v29-in { from { opacity:.3; transform:translateY(7px) } }
-}
 /* Small drifting petals only beside the active point. */
-@media(prefers-reduced-motion:no-preference) {
-  body:not(.is-session-focus) .c26-node-row:has(.is-current)::before,
-  body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
+html:not(.ng-reduced-motion) body:not(.is-session-focus) .c26-node-row:has(.is-current)::before, html:not(.ng-reduced-motion) body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
     content:""; position:absolute; top:0; left:calc(50% + 86px); width:10px; height:6px;
     border-radius:80% 0 80% 0; background:#fa9faf; pointer-events:none;
     animation:petal29 4.6s ease-in-out infinite;
   }
-  body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
+  html:not(.ng-reduced-motion) body:not(.is-session-focus) .c26-node-row:has(.is-current)::after {
     left:calc(50% - 115px); animation-delay:-2.3s; background:#7bcba6;
   }
   @keyframes petal29 {
@@ -2167,7 +2163,6 @@ body.is-session-focus #homeRightRail * {
     75% { opacity:.65; transform:translate(-6px,64px) rotate(196deg) }
     100% { opacity:0; transform:translate(6px,85px) rotate(250deg) }
   }
-}
 
 /* 34.1 · Kana streak and lesson feedback */
 .f30-combo { width:min(100%,530px); margin:auto; text-align:center; color:var(--ink) }
@@ -2272,19 +2267,15 @@ body.is-session-focus #homeRightRail * {
   #ngV103WorkshopOverlay .ngf-card.has-secondary .ngf-actions { grid-column:1/-1 }
   #ngV103WorkshopOverlay .ngf-card.has-secondary .ngf-actions .v103-btn { max-width:none }
 }
-@media(prefers-reduced-motion:no-preference) {
-  .f30-scene:not(.still) i { opacity:0 }
-  .f30-scene.is-playing:not(.still) i { animation:f341-spark 650ms var(--delay) ease-out both }
-  .f30-scene.is-playing:not(.still) .f341-halo { animation:f341-halo 520ms ease-out both }
-  .f30-combo > :not(.f30-scene) { animation:f30-up 320ms 290ms ease-out backwards }
-  .c27-cel-wrap:has(.f30-scene:not(.still)) .c27-stat-box { animation:f30-up .38s ease-out backwards }
-  .c27-cel-wrap .c27-stat-box:nth-child(2) { animation-delay:.09s }
-  .c27-cel-wrap .c27-stat-box:nth-child(3) { animation-delay:.18s }
-}
+html:not(.ng-reduced-motion) .f30-scene:not(.still) i { opacity:0 }
+  html:not(.ng-reduced-motion) .f30-scene.is-playing:not(.still) i { animation:f341-spark 650ms var(--delay) ease-out both }
+  html:not(.ng-reduced-motion) .f30-scene.is-playing:not(.still) .f341-halo { animation:f341-halo 520ms ease-out both }
+  html:not(.ng-reduced-motion) .f30-combo > :not(.f30-scene) { animation:f30-up 320ms 290ms ease-out backwards }
+  html:not(.ng-reduced-motion) .c27-cel-wrap:has(.f30-scene:not(.still)) .c27-stat-box { animation:f30-up .38s ease-out backwards }
+  html:not(.ng-reduced-motion) .c27-cel-wrap .c27-stat-box:nth-child(2) { animation-delay:.09s }
+  html:not(.ng-reduced-motion) .c27-cel-wrap .c27-stat-box:nth-child(3) { animation-delay:.18s }
 #ngV103WorkshopOverlay.is-reduced .ngf-portal { transition:none }
-@media(prefers-reduced-motion:reduce) {
-  #ngV103WorkshopOverlay .ngf-portal { transition:none }
-}
+html.ng-reduced-motion #ngV103WorkshopOverlay .ngf-portal { transition:none }
 @keyframes f341-spark {
   0% { opacity:0; translate:calc(-35px * var(--x)) calc(-30px * var(--y)); scale:.15 }
   42% { opacity:1; scale:1 }
@@ -2392,13 +2383,11 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
  .tiles33 button{min-width:43px;padding:7px}
  .wallet33{padding:5px}
 }
-@media(prefers-reduced-motion:no-preference){
- #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage:not(.is-exiting){transition:opacity .2s,transform .28s cubic-bezier(.21,.85,.33,1)!important}
- #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-entering{transform:translateY(7px) scale(.992)!important;opacity:.3!important}
- #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-exiting{transform:translateX(-15px)!important;opacity:.25!important;transition:opacity .09s,transform .09s!important;pointer-events:none}
- #ngV103WorkshopOverlay:not(.is-reduced) :is(.ngr-option,.answers33 button,.tiles33 button,.v28-words button,.ngr-mini-btn,.v103-btn){transition:transform .17s,background-color .17s,box-shadow .17s,border-color .17s}
- #ngV103WorkshopOverlay:not(.is-reduced) button:not(:disabled):active{transform:translateY(2px) scale(.983)}
-}
+html:not(.ng-reduced-motion) #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage:not(.is-exiting) {transition:opacity .2s,transform .28s cubic-bezier(.21,.85,.33,1)!important}
+ html:not(.ng-reduced-motion) #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-entering {transform:translateY(7px) scale(.992)!important;opacity:.3!important}
+ html:not(.ng-reduced-motion) #ngV103WorkshopOverlay:not(.is-reduced) .ngr-stage.is-exiting {transform:translateX(-15px)!important;opacity:.25!important;transition:opacity .09s,transform .09s!important;pointer-events:none}
+ html:not(.ng-reduced-motion) #ngV103WorkshopOverlay:not(.is-reduced) :is(.ngr-option,.answers33 button,.tiles33 button,.v28-words button,.ngr-mini-btn,.v103-btn) {transition:transform .17s,background-color .17s,box-shadow .17s,border-color .17s}
+ html:not(.ng-reduced-motion) #ngV103WorkshopOverlay:not(.is-reduced) button:not(:disabled):active {transform:translateY(2px) scale(.983)}
 
 .kata34-harbor {
   display: block;
@@ -2677,9 +2666,7 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
 #n5MapStage #n5AnchoredPop.stage361-pop .n5-pop-close { width: 44px; height: 44px; color: var(--ink-soft) !important; background: transparent !important; }
 #n5MapStage #n5AnchoredPop.stage361-pop .n5-pop-title { color: var(--ink) !important; }
 #n5MapStage #n5AnchoredPop.stage361-pop .n5-pop-sub { color: var(--ink-soft) !important; }
-@media (prefers-reduced-motion: reduce) {
-  .stage361-landscape img, .c26-popover-backdrop, .c26-popover.stage361-pop, #n5MapStage #n5AnchoredPop.stage361-pop { animation: none !important; }
-}
+html.ng-reduced-motion .stage361-landscape img, html.ng-reduced-motion .c26-popover-backdrop, html.ng-reduced-motion .c26-popover.stage361-pop, html.ng-reduced-motion #n5MapStage #n5AnchoredPop.stage361-pop { animation: none !important; }
 
 /* 37 · Illustrated paths */
 .c26-stage-shell { --trail-tint:#83bc96 }
@@ -2738,11 +2725,9 @@ img.kana-watercolor {display:block;aspect-ratio:1;object-fit:contain;flex:none;h
   .trail-sprig {top:128px}
   .trail-detail {width:84%}
 }
-@media (prefers-reduced-motion:no-preference) {
-  body:not(.is-session-focus) .trail-boat {animation:trailTide 3.8s ease-in-out infinite}
-  body:not(.is-session-focus) :is(.trail-bloom,.trail-light) {animation:trailBreeze 4s ease-in-out infinite alternate}
-  .trail-detail > g:nth-child(odd) .trail-light {animation-delay:-1.3s}
-}
+html:not(.ng-reduced-motion) body:not(.is-session-focus) .trail-boat {animation:trailTide 3.8s ease-in-out infinite}
+  html:not(.ng-reduced-motion) body:not(.is-session-focus) :is(.trail-bloom,.trail-light) {animation:trailBreeze 4s ease-in-out infinite alternate}
+  html:not(.ng-reduced-motion) .trail-detail > g:nth-child(odd) .trail-light {animation-delay:-1.3s}
 @keyframes trailTide {50%{transform:translate(1px,-3px)}}
 @keyframes trailBreeze {from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
 html[data-theme="dark"] .c26-node-btn.is-current + .c26-node-title {color:#94bfff}
@@ -2806,12 +2791,10 @@ html[data-theme=dark] .gold38{--tone:#ffce73}
  .score38 #gradPet{width:90px}
  .stats38>small{font-size:12px}
 }
-@media(prefers-reduced-motion:no-preference){
- .skill38 i{animation:fill38 .48s .24s cubic-bezier(.22,.8,.26,1) backwards;animation-delay:calc(.24s + var(--wait))}
- .score38 .verdict38{animation:rise38 .38s .45s ease-out backwards}
- .settled38 .star38{animation:stamp38 .42s ease-out}
- .settled38 .burst38 i{animation:scatter38 .78s var(--d) ease-out}
-}
+html:not(.ng-reduced-motion) .skill38 i {animation:fill38 .48s .24s cubic-bezier(.22,.8,.26,1) backwards;animation-delay:calc(.24s + var(--wait))}
+ html:not(.ng-reduced-motion) .score38 .verdict38 {animation:rise38 .38s .45s ease-out backwards}
+ html:not(.ng-reduced-motion) .settled38 .star38 {animation:stamp38 .42s ease-out}
+ html:not(.ng-reduced-motion) .settled38 .burst38 i {animation:scatter38 .78s var(--d) ease-out}
 @keyframes fill38{from{transform:scaleX(0)}}
 @keyframes rise38{from{opacity:0;transform:translateY(10px)}}
 @keyframes stamp38{from{transform:scale(1.8) rotate(-18deg);opacity:0}60%{transform:scale(.86)}}
@@ -3356,20 +3339,16 @@ html[data-theme="dark"] .f30-combo.is-tier-10 b {
   background-clip: text;
   color: transparent !important;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .f30-combo:not(.still) b {
+html:not(.ng-reduced-motion) .f30-combo:not(.still) b {
     animation: f40Slam 420ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
   }
-}
 @keyframes f40Slam {
   0% { opacity: 0; transform: scale(1.28) translateY(-6px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .f40-rays, .f40-lantern, .f40-crown, .f40-pulse-ring {
+html.ng-reduced-motion .f40-rays, html.ng-reduced-motion .f40-lantern, html.ng-reduced-motion .f40-crown, html.ng-reduced-motion .f40-pulse-ring {
     animation: none !important;
   }
-}
 
 /* ==========================================================================
    BUILD 41.0 — EDITORIAL WRITING STUDIO + COMPACT TIERED RESULT STAGES
@@ -4011,15 +3990,13 @@ html[data-theme="dark"] .exam33.score38.c41-exam-stage {
 }
 
 /* GPU-only entrance & hanko slam animations */
-@media (prefers-reduced-motion: no-preference) {
-  .c41-hanko {
+html:not(.ng-reduced-motion) .c41-hanko {
     animation: c41StampSlam 460ms 220ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards;
   }
-  .ng35-evidence.c41-evidence-compact li {
+  html:not(.ng-reduced-motion) .ng35-evidence.c41-evidence-compact li {
     animation: c41ChipUp 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: calc(140ms + var(--ci, 0) * 45ms);
   }
-}
 @keyframes c41StampSlam {
   0% { opacity: 0; transform: rotate(-16deg) scale(1.42); }
   70% { opacity: 1; transform: rotate(-6deg) scale(0.96); }
@@ -4029,13 +4006,9 @@ html[data-theme="dark"] .exam33.score38.c41-exam-stage {
   0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.95); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .c41-hanko,
-  .ng35-evidence.c41-evidence-compact li,
-  .c41-dictate-btn.is-playing .c41-wave i {
+html.ng-reduced-motion .c41-hanko, html.ng-reduced-motion .ng35-evidence.c41-evidence-compact li, html.ng-reduced-motion .c41-dictate-btn.is-playing .c41-wave i {
     animation: none !important;
   }
-}
 
 /* ==========================================================================
    BUILD 42.0 — 10/10 HIRAGANA & KATAKANA MASTERY
@@ -5055,9 +5028,7 @@ html[data-theme="dark"] .c43-chip-warn { color: #fcd34d; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .is-playing .c43-wave i { animation: none !important; }
-}
+html.ng-reduced-motion .is-playing .c43-wave i { animation: none !important; }
 
 /* ==========================================================================
    BUILD 44.0 — UNIFIED LUXURY EDITORIAL & ATUM-PLUS FLOATING FEEDBACK DOCK
@@ -5491,11 +5462,9 @@ html[data-theme="dark"] .c44-fb-audio {
   flex: 0 0 auto !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .c44-fb-card {
+html:not(.ng-reduced-motion) .c44-fb-card {
     animation: c44DockIn 260ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
   }
-}
 @keyframes c44DockIn {
   0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.97); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -6076,13 +6045,10 @@ html[data-theme="dark"] .c44-concept-spread .c44-ex-spk {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .c44-fb-card,
-  #ngV103WorkshopOverlay .ngf-portal {
+html.ng-reduced-motion .c44-fb-card, html.ng-reduced-motion #ngV103WorkshopOverlay .ngf-portal {
     animation: none !important;
     transition: none !important;
   }
-}
 
 /* === BUILD 45.0: GACOR REWARD LOOP === */
 
@@ -6874,22 +6840,13 @@ html[data-theme="dark"] .r45-lvlup-bonus {
 }
 
 /* 10. Reduced Motion Safety */
-@media (prefers-reduced-motion: reduce) {
-  .r45-pop-pill,
-  .r45-glint,
-  .r45-hud-pop,
-  .v29-road.r45-road-ignite path:not(.trail-lane),
-  .c26-node-btn.r45-node-unlock,
-  .c26-path-pet.r45-pet-hop,
-  .r45-res-bar i {
+html.ng-reduced-motion .r45-pop-pill, html.ng-reduced-motion .r45-glint, html.ng-reduced-motion .r45-hud-pop, html.ng-reduced-motion .v29-road.r45-road-ignite path:not(.trail-lane), html.ng-reduced-motion .c26-node-btn.r45-node-unlock, html.ng-reduced-motion .c26-path-pet.r45-pet-hop, html.ng-reduced-motion .r45-res-bar i {
     animation: none !important;
     transition: none !important;
   }
-  .r45-ring-fg,
-  .r45-bar-track i {
+  html.ng-reduced-motion .r45-ring-fg, html.ng-reduced-motion .r45-bar-track i {
     transition: none !important;
   }
-}
 
 /* === BUILD 46.0: FLOATING EDITORIAL HUD & 3-ACT WAH CHOREOGRAPHY === */
 
@@ -7017,15 +6974,10 @@ html[data-theme="dark"] .r46-hud-delta.is-cobalt {
 }
 
 /* 5. Reduced Motion Safety */
-@media (prefers-reduced-motion: reduce) {
-  .r46-node-ripple,
-  .r46-spark,
-  .r46-hud-delta,
-  .v29-road.r46-road-flow path:not(.trail-lane) {
+html.ng-reduced-motion .r46-node-ripple, html.ng-reduced-motion .r46-spark, html.ng-reduced-motion .r46-hud-delta, html.ng-reduced-motion .v29-road.r46-road-flow path:not(.trail-lane) {
     animation: none !important;
     transition: none !important;
   }
-}
 
 /* === BUILD 47.0: FLOATING WASHI-GLASS SHELL (iPadOS × JAPANESE EDITORIAL) === */
 
@@ -7274,24 +7226,13 @@ html[data-theme="dark"] .c26-popover {
 }
 
 /* 6. Reduced Motion Safety */
-@media (prefers-reduced-motion: reduce) {
-  .c26-modal,
-  html[data-theme] body #appSidebar,
-  html[data-theme] body #appMainShell,
-  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn,
-  html[data-theme] body.trail-open #homeRightRail .ed-card,
-  html[data-theme] body.trail-open .c27-rail-card,
-  .c26-pill-btn {
+html.ng-reduced-motion .c26-modal, html.ng-reduced-motion[data-theme] body #appSidebar, html.ng-reduced-motion[data-theme] body #appMainShell, html.ng-reduced-motion[data-theme] body #ngMobileBottomNav .mobile-nav-btn, html.ng-reduced-motion[data-theme] body.trail-open #homeRightRail .ed-card, html.ng-reduced-motion[data-theme] body.trail-open .c27-rail-card, html.ng-reduced-motion .c26-pill-btn {
     animation: none !important;
     transition: none !important;
   }
-  html[data-theme] body.trail-open #homeRightRail .ed-card:hover,
-  html[data-theme] body.trail-open .c27-rail-card:hover,
-  html[data-theme] body #ngMobileBottomNav .mobile-nav-btn:active,
-  html[data-theme] body #appSidebar .sb-item:active {
+  html.ng-reduced-motion[data-theme] body.trail-open #homeRightRail .ed-card:hover, html.ng-reduced-motion[data-theme] body.trail-open .c27-rail-card:hover, html.ng-reduced-motion[data-theme] body #ngMobileBottomNav .mobile-nav-btn:active, html.ng-reduced-motion[data-theme] body #appSidebar .sb-item:active {
     transform: none !important;
   }
-}
 
 /* === BUILD 48.0: MOBILE-FIRST COMFORT & ZERO-CLIP OVERHAUL === */
 
