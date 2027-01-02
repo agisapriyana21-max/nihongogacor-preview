@@ -312,6 +312,10 @@
       global.NGBridgePlayer.startKotobaQuickReview();
       return;
     }
+    if (activeStage === 'kanji' && global.NGBridgePlayer?.startKanjiQuickReview) {
+      global.NGBridgePlayer.startKanjiQuickReview();
+      return;
+    }
     if (activeStage === 'hiragana' || activeStage === 'katakana') {
       if (E && typeof E.buildAdaptiveReviewSession === 'function' && K && typeof K.startAdaptiveReview === 'function') {
         const probe = E.buildAdaptiveReviewSession(activeStage);
@@ -430,6 +434,13 @@
 
     if (stageId === 'kotoba' && BC && typeof BC.getKotobaTrailModel === 'function') {
       return BC.getKotobaTrailModel();
+    }
+
+    if (stageId === 'kanji' && BC && typeof BC.getKanjiTrailModel === 'function') {
+      return BC.getKanjiTrailModel().map((sec) => ({
+        ...sec,
+        nodes: (sec.nodes || []).map((n) => (n.glyph === '__CHEST__' ? { ...n, glyph: ICO.chest } : n))
+      }));
     }
 
     if (stageId === 'kotoba' || stageId === 'kanji') {
@@ -622,7 +633,9 @@
     const kanaPlan = isLocked && kanaJumpTargetId && engine?.jumpPlan36?.(activeStage, kanaJumpTargetId);
     const kotobaTargetId = isLocked && activeStage === 'kotoba' ? (nodeObj.raw?.id || nodeObj.raw?.groupId || '') : '';
     const kotobaPlan = isLocked && activeStage === 'kotoba' && kotobaTargetId && BC?.getKotobaJumpPlan?.(kotobaTargetId);
-    const plan = kanaPlan || kotobaPlan || null;
+    const kanjiTargetId = isLocked && activeStage === 'kanji' ? (nodeObj.raw?.id || nodeObj.raw?.groupId || '') : '';
+    const kanjiPlan = isLocked && activeStage === 'kanji' && kanjiTargetId && BC?.getKanjiJumpPlan?.(kanjiTargetId);
+    const plan = kanaPlan || kotobaPlan || kanjiPlan || null;
     let ctaLabel = 'Mulai belajar';
     let secBtn = '';
     if (isLocked) {
@@ -632,11 +645,11 @@
       ctaLabel = nodeObj.done ? 'Sudah Diklaim' : `Ambil ${nodeObj.raw.koban || 15} Koban`;
     } else if (nodeObj.kind === 'n5_exam') {
       ctaLabel = 'Mulai Shiken Bab 1';
-    } else if (nodeObj.kind === 'kotoba_review') {
+    } else if (nodeObj.kind === 'kotoba_review' || nodeObj.kind === 'kanji_review') {
       ctaLabel = nodeObj.done ? 'Ulas lagi · 12 soal' : 'Mulai ulasan · 12 soal';
-    } else if (nodeObj.kind === 'kotoba_exam') {
+    } else if (nodeObj.kind === 'kotoba_exam' || nodeObj.kind === 'kanji_exam') {
       ctaLabel = nodeObj.done ? 'Ujian ulang · 12 soal' : 'Ujian unit · 12 soal';
-    } else if (nodeObj.kind === 'kotoba_final') {
+    } else if (nodeObj.kind === 'kotoba_final' || nodeObj.kind === 'kanji_final') {
       ctaLabel = nodeObj.done ? 'Ujian akhir lagi · 20 soal' : 'Ujian akhir · 20 soal';
     } else if (nodeObj.kind === 'unit_review' || nodeObj.kind === 'row_review' || nodeObj.kind === 'review') {
       ctaLabel = nodeObj.kind === 'unit_review' ? 'Ujian unit · 20 soal' : 'Mulai ulasan';
@@ -658,7 +671,7 @@
         <button type="button" class="c26-pop-close" aria-label="Tutup">×</button>
         <div class="c26-pop-content"><div class="c26-pop-eyebrow">${safe(nodeObj.eyebrow)}</div>
         <h3 class="c26-pop-title">${safe(nodeObj.title)}</h3>
-        <div class="c26-pop-sub">${safe(kotobaPlan ? 'Lulus ≥85% tanpa romaji untuk langsung membuka tahap ini.' : kanaPlan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? (nodeObj.raw && nodeObj.raw.prereqLabel ? 'Selesaikan ' + nodeObj.raw.prereqLabel + ' dulu untuk membuka.' : 'Selesaikan pos sebelumnya untuk membuka pos ini.') : nodeObj.sub)}</div>
+        <div class="c26-pop-sub">${safe((kotobaPlan || kanjiPlan) ? 'Lulus ≥85% tanpa romaji untuk langsung membuka tahap ini.' : kanaPlan ? 'Syarat lulus 90% total · 80% tiap bagian.' : isLocked ? (nodeObj.raw && nodeObj.raw.prereqLabel ? 'Selesaikan ' + nodeObj.raw.prereqLabel + ' dulu untuk membuka.' : 'Selesaikan pos sebelumnya untuk membuka pos ini.') : nodeObj.sub)}</div>
         ${nodeObj.chips && nodeObj.chips.length ? `<div class="c26-pop-chips">${nodeObj.chips.slice(0, 6).map((c) => `<span class="c26-pop-chip">${safe(c)}</span>`).join('')}</div>` : ''}
         <button type="button" class="c26-pop-cta" data-pop-act="primary" ${(nodeObj.isChest && nodeObj.done) ? 'disabled' : ''}>${safe(ctaLabel)}</button>
         ${secBtn}</div>
@@ -683,6 +696,7 @@
       closePopover();
       if (isLocked) {
         if (kotobaPlan && global.NGBridgePlayer?.startKotobaJump?.(kotobaTargetId)) return;
+        if (kanjiPlan && global.NGBridgePlayer?.startKanjiJump?.(kanjiTargetId)) return;
         if (kanaPlan && kanaJumpTargetId && global.NGKanaWorkshop?.startJump36(activeStage, kanaJumpTargetId)) return;
         jump('active', true);
         return;
@@ -727,6 +741,18 @@
     }
     if (nodeObj.kind === 'kanji_unit' && BP) {
       BP.startBridgeUnit('kanji', nodeObj.raw.id);
+      return;
+    }
+    if (nodeObj.kind === 'kanji_review' && BP) {
+      BP.startKanjiReview(nodeObj.raw.groupId);
+      return;
+    }
+    if (nodeObj.kind === 'kanji_exam' && BP) {
+      BP.startKanjiExam(nodeObj.raw.id, false);
+      return;
+    }
+    if (nodeObj.kind === 'kanji_final' && BP) {
+      BP.startKanjiExam(nodeObj.raw.id, true);
       return;
     }
     if (nodeObj.kind === 'bridge_chest' && BC) {
@@ -820,9 +846,9 @@
   };
 
   function trailFace(node) {
-    const exam = (node.kind === 'graduation' || node.kind === 'kotoba_final') ? 'graduation' : 'exam';
+    const exam = (node.kind === 'graduation' || node.kind === 'kotoba_final' || node.kind === 'kanji_final') ? 'graduation' : 'exam';
     const role = node.raw.placedOnly ? 'placed' : node.isExam ? exam :
-      ['row_review','review','kotoba_review'].includes(node.kind) ? 'review' : node.kind === 'n5_cp' ? checkpointMarks[node.raw.id - 1] || 'dialogue' : '';
+      ['row_review','review','kotoba_review','kanji_review'].includes(node.kind) ? 'review' : node.kind === 'n5_cp' ? checkpointMarks[node.raw.id - 1] || 'dialogue' : '';
     const mark = role ? `<svg viewBox="0 0 32 32" class="trail-mark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${marks[role]}</svg>` : safe(node.glyph);
     const status = !node.unlocked ? ICO.lock : node.done && !node.raw.placedOnly ? ICO.check : '';
     return `<span aria-hidden="true" class="trail-face">${node.isChest ? ICO.chest : mark}</span>
@@ -912,6 +938,13 @@
         if (plan) {
           const shortLbl = plan.targetLabel || sec.title.split('·')[0].trim();
           jumpRibbonHtml = `<button type="button" class="c49-jump-ribbon" data-jump-stage="kotoba" data-jump-target="${safe(targetId)}"><span>⚡ Lompat ke ${safe(shortLbl)}</span><span class="c49-jump-meta">· ${plan.count} soal →</span></button>`;
+        }
+      } else if (allLocked && activeStage === 'kanji' && BC?.getKanjiJumpPlan) {
+        const targetId = sec.groupId || sec.nodes[0]?.raw?.groupId || sec.nodes[0]?.raw?.id;
+        const plan = targetId && BC.getKanjiJumpPlan(targetId);
+        if (plan) {
+          const shortLbl = plan.targetLabel || sec.title.split('·')[0].trim();
+          jumpRibbonHtml = `<button type="button" class="c49-jump-ribbon" data-jump-stage="kanji" data-jump-target="${safe(targetId)}"><span>⚡ Lompat ke ${safe(shortLbl)}</span><span class="c49-jump-meta">· ${plan.count} soal →</span></button>`;
         }
       }
       sectionsHtml += `<div class="c26-section-div"><span>${safe(sec.title)}</span>${jumpRibbonHtml}</div><div class="c26-path">`;
@@ -1023,7 +1056,8 @@
         <button type="button" class="c26-pill-btn" id="c26QuickRevBtn">${ICO.review}<span>Ulasan</span></button>
         <button type="button" class="c26-pill-btn" id="c26NotebookBtn">${ICO.book}<span>Catatan</span></button>
         ${((['hiragana','katakana'].includes(activeStage) && global.NGLearningEngineV103?.jumpPlan36(activeStage,global.NGLearningEngineV103.placementTarget36(activeStage),true))
-          || (activeStage === 'kotoba' && BC?.getKotobaPlacementTarget?.()))
+          || (activeStage === 'kotoba' && BC?.getKotobaPlacementTarget?.())
+          || (activeStage === 'kanji' && BC?.getKanjiPlacementTarget?.()))
           ? `<button type="button" class="c26-pill-btn" id="c26Place36" aria-label="Tes penempatan" title="Tes penempatan">${ICO.placement}<span>Penempatan</span></button>` : ''}
       </div>
       ${sectionsHtml}
@@ -1066,6 +1100,7 @@
     if(placementBtn) placementBtn.onclick=()=>{
       sfx('tap');
       if(activeStage==='kotoba') global.NGBridgePlayer?.startKotobaPlacement?.();
+      else if(activeStage==='kanji') global.NGBridgePlayer?.startKanjiPlacement?.();
       else global.NGKanaWorkshop?.startJump36(activeStage,null,true);
     };
     listHost.querySelectorAll('[data-jump-target]').forEach((btn) => {
@@ -1074,6 +1109,7 @@
         const st = btn.dataset.jumpStage;
         const tid = btn.dataset.jumpTarget;
         if (st === 'kotoba') global.NGBridgePlayer?.startKotobaJump?.(tid);
+        else if (st === 'kanji') global.NGBridgePlayer?.startKanjiJump?.(tid);
         else global.NGKanaWorkshop?.startJump36(st, tid);
       };
     });

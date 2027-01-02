@@ -1,10 +1,20 @@
-# NIHONGOGACOR Belajar — Live Preview
+# NIHONGOGACOR Belajar — Full-Stack Source (Private)
 
-Versi preview static untuk pengembangan **NIHONGOGACOR Belajar** (Build 26.0 Clean 2D Cobalt × Bunpo × Duolingo × Atum).
+Repository **private** berisi seluruh source code lengkap **NIHONGOGACOR Belajar** (Build 26.0 Clean 2D Cobalt × Bunpo × Duolingo × Atum).
 
-## Yang Berjalan di Preview Ini
-- **Clean 2D Shell** (Light / Warm / Dark Midnight Slate, zero 3D/WebGL)
-- **5 Tahap Kurikulum**: Hiragana, Katakana, Kotoba Dasar, Kanji Dasar, JLPT N5 Bab 1 Harukaze
-- **Koro, Momo & Yuki 2D**, Konsep Pengantar ala Bunpo, SFX "Tring!", Buku Catatan, & simpan progres lokal (`localStorage`)
+## Struktur Folder (identik dengan folder `belajar/` di cPanel)
+- `index.html`, `sw.js`, `manifest.webmanifest` — Frontend PWA utama
+- `assets/` — Tema Clean 2D (`assets/clean26/`), Koro/Momo/Yuki 2D, Kana Engine, N5 Harukaze, SFX, audio & visual
+- `data/` — Bank data kana & materi N5 publik
+- `api/` — Backend PHP (`auth.php`, `progress.php`, `duel.php`, `leaderboard.php`, `mastery_v115.php`, `n5_v130.php`, `config.example.php`)
+- `private/` — Resource privat ujian/N5 (`.htaccess` diproteksi)
+- `migrations/` & `schema.sql` — Skema & migrasi database MySQL
+- `admin.php` — Panel admin
+- `redirect-from-hirakata.htaccess` — Redirect warisan
 
-> Catatan: Fitur login akun & database MySQL (`api/*.php`) khusus berjalan di hosting cPanel produksi (`nihongogacor.my.id`).
+## Setup Koneksi Database di cPanel / Laptop
+1. Salin `api/config.example.php` menjadi `api/config.php`.
+2. Isi `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` (file `api/config.php` sudah masuk `.gitignore` agar aman).
+3. Import `schema.sql` (dan file di `migrations/` jika perlu) ke MySQL / phpMyAdmin.
+
+> Live preview static (tanpa PHP/MySQL) tersedia di repo publik: `nihongogacor-preview`.

@@ -1,0 +1,4 @@
+# Opsional: Taruh file ini (rename jadi .htaccess) di folder lama /public_html/hirakata/
+# agar pengunjung link lama otomatis diarahkan ke https://nihongogacor.my.id/belajar/
+RewriteEngine On
+RewriteRule ^(.*)$ https://nihongogacor.my.id/belajar/$1 [R=301,L]

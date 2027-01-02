@@ -1039,214 +1039,2694 @@
   }));
 
 
-  // ==================== 3. STAGE 4: KANJI DASAR (5 PICTOGRAPH UNITS, 26 CORE KANJI) ====================
-  // Authentic simplified KanjiVG 0..109 stroke paths so users can trace every Kanji on canvas!
+  // ==================== 3. STAGE 4: DOJO KANJI DASAR (Build 50.0 — 60 Kanji Flagship) ====================
+  const KANJI_GROUPS = [
+  {
+    "id": "kj_g1",
+    "num": 1,
+    "title": "Tahap 1 · Angka, Harga & Waktu",
+    "unitIds": [
+      "kj_p01",
+      "kj_p02",
+      "kj_p03"
+    ],
+    "reviewId": "kj_rev_1",
+    "reviewTitle": "Ulasan Tahap 1",
+    "chestId": "kj_chest_1",
+    "koban": 15,
+    "examId": "kj_exam_1",
+    "examTitle": "Ujian Unit 1",
+    "examSub": "12 soal · Angka, harga & tahun tanpa Romaji",
+    "examQuestionCount": 12,
+    "passScore": 80
+  },
+  {
+    "id": "kj_g2",
+    "num": 2,
+    "title": "Tahap 2 · Alam, Elemen & Cuaca",
+    "unitIds": [
+      "kj_p04",
+      "kj_p05",
+      "kj_p06"
+    ],
+    "reviewId": "kj_rev_2",
+    "reviewTitle": "Ulasan Tahap 2",
+    "chestId": "kj_chest_2",
+    "koban": 15,
+    "examId": "kj_exam_2",
+    "examTitle": "Ujian Unit 2",
+    "examSub": "12 soal · Hari, alam, On vs Kun & cuaca",
+    "examQuestionCount": 12,
+    "passScore": 80
+  },
+  {
+    "id": "kj_g3",
+    "num": 3,
+    "title": "Tahap 3 · Manusia, Tubuh & Arah",
+    "unitIds": [
+      "kj_p07",
+      "kj_p08",
+      "kj_p09"
+    ],
+    "reviewId": "kj_rev_3",
+    "reviewTitle": "Ulasan Tahap 3",
+    "chestId": "kj_chest_3",
+    "koban": 15,
+    "examId": "kj_exam_3",
+    "examTitle": "Ujian Unit 3",
+    "examSub": "12 soal · Tubuh, ukuran & rambu arah",
+    "examQuestionCount": 12,
+    "passScore": 80
+  },
+  {
+    "id": "kj_g4",
+    "num": 4,
+    "title": "Tahap 4 · Keajaiban Gabungan & N5",
+    "unitIds": [
+      "kj_p10",
+      "kj_p11",
+      "kj_p12"
+    ],
+    "reviewId": "kj_rev_4",
+    "reviewTitle": "Ulasan Tahap 4",
+    "chestId": "kj_chest_4",
+    "koban": 15,
+    "examId": "kj_exam_4",
+    "examTitle": "Ujian Unit 4",
+    "examSub": "12 soal · Rakitan Kanji & gerbang N5",
+    "examQuestionCount": 12,
+    "passScore": 80
+  }
+];
+
+  const KANJI_FINAL_EXAM = {
+  "id": "kj_final_exam",
+  "title": "Ujian Akhir Kanji Dasar",
+  "subtitle": "20 soal gabungan 4 tahap · Tanpa Romaji · Stempel 合格",
+  "questionCount": 20,
+  "passScore": 85
+};
+
+  const KANJI_LOOKALIKE_PAIRS = [
+  [
+    "日",
+    "目",
+    "日 punya 1 garis tengah (matahari); 目 punya 2 garis (mata)."
+  ],
+  [
+    "土",
+    "十",
+    "土 punya garis bawah lebar (tanah); 十 tanda tambah seimbang."
+  ],
+  [
+    "木",
+    "本",
+    "本 adalah pohon (木) ditambah garis tebal di pangkal akarnya."
+  ],
+  [
+    "大",
+    "人",
+    "大 adalah orang (人) yang merentangkan tangan lebar-lebar."
+  ],
+  [
+    "上",
+    "下",
+    "上 cabang di ATAS garis dasar; 下 cabang menggantung di BAWAH garis."
+  ],
+  [
+    "千",
+    "十",
+    "千 punya topi miring di atas tanda tambah 十."
+  ],
+  [
+    "左",
+    "右",
+    "左 berakhir kotak エ (seperti huruf E); 右 berakhir kotak 口."
+  ],
+  [
+    "林",
+    "森",
+    "林 = 2 pohon (hutan kecil); 森 = 3 pohon (hutan lebat)."
+  ],
+  [
+    "田",
+    "日",
+    "田 terbagi 4 petak sawah (+); 日 hanya 1 garis tengah."
+  ],
+  [
+    "口",
+    "日",
+    "口 kotak kosong (mulut/pintu); 日 punya garis di dalam."
+  ],
+  [
+    "先",
+    "生",
+    "先 berkaki melangkah di bawah; 生 bertumpu di garis tanah lurus."
+  ],
+  [
+    "見",
+    "目",
+    "見 adalah mata (目) di atas dua kaki melangkah."
+  ],
+  [
+    "前",
+    "後",
+    "前 = depan/sebelum; 後 = belakang/sesudah (ada langkah kiri)."
+  ],
+  [
+    "一",
+    "二",
+    "一 = 1 garis; 二 = 2 garis mendatar."
+  ]
+];
+
   const KANJI_UNITS = [
-    {
-      id: 'kj_num1',
-      unitNum: 1,
-      group: 'Tahap 1 · Kanji Angka',
-      icon: '一',
-      badge: '一〜五',
-      title: 'Kanji Angka 1–5',
-      subtitle: 'Kanji paling mudah di dunia — mulai dari satu garis!',
-      concept: {
-        tag: 'Kanji Dasar · Unit 1',
-        title: 'Kanji Berasal dari Gambar Nyata',
-        paragraphs: [
-          'Jangan takut dulu dengan <strong>Kanji</strong>! Berbeda dari huruf alfabet, setiap Kanji membawa <strong>makna</strong> dan banyak yang berasal dari gambar sederhana.',
-          'Lihat betapa logisnya angka 1, 2, dan 3: <strong>一 (1 garis)</strong>, <strong>二 (2 garis)</strong>, <strong>三 (3 garis)</strong>! Di unit ini kita juga belajar <strong>四 (4)</strong> dan <strong>五 (5)</strong>.'
-        ],
-        tip: 'Setiap Kanji punya urutan goresan rapi: dari kiri ke kanan, atas ke bawah!'
-      },
-      items: [
-        { kanji: '一', kana: 'いち', rom: 'ichi', meaning: 'Satu (1)', onyomi: 'イチ', kunyomi: 'ひと(つ)', svg: 'numbers',
-          origin: 'Satu garis mendatar yang melambangkan angka satu.',
-          example: { jp: '一月', kana: 'いちがつ', rom: 'ichigatsu', meaning: 'Bulan Januari' },
-          strokes: ['M 16 54 H 93'] },
-        { kanji: '二', kana: 'に', rom: 'ni', meaning: 'Dua (2)', onyomi: 'ニ', kunyomi: 'ふた(つ)', svg: 'numbers',
-          origin: 'Dua garis mendatar: garis atas sedikit lebih pendek dari garis bawah.',
-          example: { jp: '二人', kana: 'ふたり', rom: 'futari', meaning: 'Dua orang' },
-          strokes: ['M 26 36 H 83', 'M 14 74 H 95'] },
-        { kanji: '三', kana: 'さん', rom: 'san', meaning: 'Tiga (3)', onyomi: 'サン', kunyomi: 'みっ(つ)', svg: 'numbers',
-          origin: 'Tiga garis mendatar: langit, manusia, dan bumi.',
-          example: { jp: '三月', kana: 'さんがつ', rom: 'sangatsu', meaning: 'Bulan Maret' },
-          strokes: ['M 24 27 H 85', 'M 29 54 H 80', 'M 14 82 H 95'] },
-        { kanji: '四', kana: 'よん', rom: 'yon / shi', meaning: 'Empat (4)', onyomi: 'シ', kunyomi: 'よん / よっ(つ)', svg: 'numbers',
-          origin: 'Kotak jendela terbagi di dalamnya, mudah diingat punya 4 sisi.',
-          example: { jp: '四月', kana: 'しがつ', rom: 'shigatsu', meaning: 'Bulan April' },
-          strokes: ['M 18 26 L 23 84', 'M 20 28 H 89 L 83 84', 'M 44 30 C 44 50 38 62 28 68', 'M 63 29 V 59 C 63 64 68 65 79 64', 'M 24 82 H 83'] },
-        { kanji: '五', kana: 'ご', rom: 'go', meaning: 'Lima (5)', onyomi: 'ゴ', kunyomi: 'いつ(つ)', svg: 'numbers',
-          origin: 'Berbentuk seperti gulungan benang di antara dua garis horizontal.',
-          example: { jp: '五円', kana: 'ごえん', rom: 'goen', meaning: 'Koin 5 yen' },
-          strokes: ['M 24 24 H 84', 'M 54 26 L 44 83', 'M 28 53 H 74 L 69 83', 'M 14 84 H 95'] }
-      ]
+  {
+    "id": "kj_p01",
+    "unitNum": 1,
+    "groupId": "kj_g1",
+    "group": "Tahap 1 · Angka, Harga & Waktu",
+    "icon": "一",
+    "badge": "一〜五",
+    "title": "Kanji Angka 1–5",
+    "subtitle": "Mulai dari satu garis bambu — paling logis di dunia!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 1 · Pos 1",
+      "title": "Kanji Berasal dari Gambar Nyata",
+      "paragraphs": [
+        "Berbeda dari huruf biasa, setiap <strong>Kanji</strong> membawa <strong>makna</strong>! Lihat betapa masuk akalnya <strong>一 (1)</strong>, <strong>二 (2)</strong>, dan <strong>三 (3)</strong>.",
+        "Di setiap pos baru, kamu akan mencoba <strong>Kartu Evolusi Piktograf</strong> (Gambar → Bentuk Kuno → Kanji) dan menulis langsung dengan urutan kuas KanjiVG asli!"
+      ],
+      "tip": "Urutan dasar menulis Kanji: selalu dari KIRI ke KANAN, dan ATAS ke BAWAH."
     },
-    {
-      id: 'kj_num2',
-      unitNum: 2,
-      group: 'Tahap 1 · Kanji Angka',
-      icon: '十',
-      badge: '六〜十',
-      title: 'Kanji Angka 6–10',
-      subtitle: 'Tuntaskan angka 6 sampai 10 yang selalu muncul di tanggal & harga',
-      concept: {
-        tag: 'Kanji Dasar · Unit 2',
-        title: 'Menuntaskan Kanji 6 hingga 10',
-        paragraphs: [
-          'Sekarang kamu lengkapi separuh kedua angka dasar: <strong>六 (6), 七 (7), 八 (8), 九 (9), 十 (10)</strong>.',
-          '<strong>十 (sepuluh)</strong> berbentuk tanda tambah (+) — gampang banget diingat sebagai sepuluh penuh!'
-        ],
-        tip: 'Setelah ini kamu bisa membaca hampir semua angka di menu restoran Jepang!'
-      },
-      items: [
-        { kanji: '六', kana: 'ろく', rom: 'roku', meaning: 'Enam (6)', onyomi: 'ロク', kunyomi: 'むっ(つ)', svg: 'numbers',
-          origin: 'Atap kecil di atas dua kaki terbuka yang kokoh.',
-          example: { jp: '六時', kana: 'ろくじ', rom: 'rokuji', meaning: 'Jam 6' },
-          strokes: ['M 54 16 V 34', 'M 15 39 H 94', 'M 42 54 L 22 86', 'M 66 54 L 87 86'] },
-        { kanji: '七', kana: 'なな', rom: 'nana / shichi', meaning: 'Tujuh (7)', onyomi: 'シチ', kunyomi: 'なな(つ)', svg: 'numbers',
-          origin: 'Mirip angka "7" yang dibalik!',
-          example: { jp: '七日', kana: 'なのか', rom: 'nanoka', meaning: 'Tanggal 7' },
-          strokes: ['M 18 52 L 90 38', 'M 44 18 V 74 C 44 84 52 86 84 85'] },
-        { kanji: '八', kana: 'はち', rom: 'hachi', meaning: 'Delapan (8)', onyomi: 'ハチ', kunyomi: 'やっ(つ)', svg: 'numbers',
-          origin: 'Dua garis membelah terbuka ke bawah — melambangkan kemakmuran yang melebar.',
-          example: { jp: '八月', kana: 'はちがつ', rom: 'hachigatsu', meaning: 'Bulan Agustus' },
-          strokes: ['M 41 34 C 36 56 26 74 14 86', 'M 58 22 C 66 50 78 72 95 86'] },
-        { kanji: '九', kana: 'きゅう', rom: 'kyuu / ku', meaning: 'Sembilan (9)', onyomi: 'キュウ', kunyomi: 'ここの(つ)', svg: 'numbers',
-          origin: 'Lengan yang menekuk — hampir mencapai angka 10.',
-          example: { jp: '九時', kana: 'くじ', rom: 'kuji', meaning: 'Jam 9' },
-          strokes: ['M 46 18 C 44 50 34 74 16 88', 'M 20 44 H 71 C 69 68 68 84 79 84 H 91'] },
-        { kanji: '十', kana: 'じゅう', rom: 'juu', meaning: 'Sepuluh (10)', onyomi: 'ジュウ', kunyomi: 'とお', svg: 'numbers',
-          origin: 'Tanda silang (+) sempurna yang menyatukan arah barat-timur dan utara-selatan.',
-          example: { jp: '十月', kana: 'じゅうがつ', rom: 'juugatsu', meaning: 'Bulan Oktober' },
-          strokes: ['M 15 52 H 94', 'M 54 14 V 94'] }
-      ]
+    "signContext": {
+      "signType": "sign",
+      "label": "Papan Hitung Dojo",
+      "jp": "一・二・三・四・五",
+      "kana": "いち、に、さん、よん、ご",
+      "rom": "ichi, ni, san, yon, go",
+      "meaning": "Satu, dua, tiga, empat, lima",
+      "audio": "./assets/audio/kanji/kj-ctx-01.mp3",
+      "question": "Urutan angka yang benar pada papan ini adalah?",
+      "options": [
+        "Satu sampai lima",
+        "Enam sampai sepuluh",
+        "Seratus sampai seribu",
+        "Senin sampai Jumat"
+      ],
+      "answer": 0
     },
-    {
-      id: 'kj_alam1',
-      unitNum: 3,
-      group: 'Tahap 2 · Alam & Nama Hari',
-      icon: '日',
-      badge: '日〜木',
-      title: 'Matahari, Bulan & Elemen',
-      subtitle: '5 Kanji piktograf ikonik yang membentuk nama hari Jepang!',
-      concept: {
-        tag: 'Kanji Dasar · Unit 3',
-        title: 'Rahasia Nama Hari di Jepang',
-        paragraphs: [
-          'Tahukah kamu? Nama hari di Jepang berasal dari elemen alam! <strong>日 (matahari = Minggu)</strong>, <strong>月 (bulan = Senin)</strong>, <strong>火 (api = Selasa)</strong>, <strong>水 (air = Rabu)</strong>, dan <strong>木 (pohon = Kamis)</strong>.',
-          'Semuanya adalah piktograf yang bentuknya mirip benda aslinya!'
+    "items": [
+      {
+        "id": "kanji-001",
+        "kanji": "一",
+        "kana": "いち",
+        "rom": "ichi",
+        "meaning": "Satu (1)",
+        "onyomi": "イチ / イツ",
+        "kunyomi": "ひと(つ)",
+        "img": "./assets/kanji/illustrations/kanji-001.webp",
+        "audio": "./assets/audio/kotoba/30443061.mp3",
+        "visualType": "piktograf",
+        "origin": "Satu batang bambu lurus mendatar persis seperti garis 一.",
+        "ancientPath": [
+          "M16 50H84"
         ],
-        tip: 'Perhatikan 火 (api) mirip orang merentangkan tangan di dekat api unggun!'
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian/hitung: いち · di bulan: いちがつ · asli Jepang: ひとつ",
+        "lookalikes": [
+          "二",
+          "三"
+        ],
+        "example": {
+          "jp": "一月",
+          "kana": "いちがつ",
+          "rom": "ichigatsu",
+          "meaning": "Bulan Januari",
+          "audio": "./assets/audio/kanji/30443061304c3064.mp3"
+        }
       },
-      items: [
-        { kanji: '日', kana: 'ひ / にち', rom: 'hi / nichi', meaning: 'Matahari / Hari', onyomi: 'ニチ', kunyomi: 'ひ / か', svg: 'sun',
-          origin: 'Dahulu berbentuk lingkaran matahari dengan titik di tengah, lalu menjadi kotak rapi.',
-          example: { jp: '日本', kana: 'にほん', rom: 'Nihon', meaning: 'Jepang (Asal Matahari)' },
-          strokes: ['M 27 20 V 88', 'M 28 22 H 81 V 88', 'M 29 53 H 79', 'M 29 85 H 79'] },
-        { kanji: '月', kana: 'つき / げつ', rom: 'tsuki / getsu', meaning: 'Bulan', onyomi: 'ゲツ', kunyomi: 'つき', svg: 'moon',
-          origin: 'Bentuk bulan sabit tegak dengan dua garis cahaya di tengah.',
-          example: { jp: '一月', kana: 'いちがつ', rom: 'ichigatsu', meaning: 'Januari' },
-          strokes: ['M 34 18 C 34 54 31 74 18 90', 'M 35 20 H 78 V 88 L 68 82', 'M 36 44 H 76', 'M 36 65 H 76'] },
-        { kanji: '火', kana: 'ひ / か', rom: 'hi / ka', meaning: 'Api', onyomi: 'カ', kunyomi: 'ひ', svg: 'fire',
-          origin: 'Nyala api unggun yang menjilat ke atas dengan percikan di kiri dan kanan.',
-          example: { jp: '花火', kana: 'はなび', rom: 'hanabi', meaning: 'Kembang api' },
-          strokes: ['M 24 38 L 31 54', 'M 83 32 L 70 48', 'M 54 16 C 54 54 44 76 18 90', 'M 53 50 C 64 68 78 82 92 88'] },
-        { kanji: '水', kana: 'みず / すい', rom: 'mizu / sui', meaning: 'Air', onyomi: 'スイ', kunyomi: 'みず', svg: 'wave',
-          origin: 'Aliran air sungai di tengah dengan riak percikan di kedua sisi.',
-          example: { jp: '水曜日', kana: 'すいようび', rom: 'suiyoubi', meaning: 'Hari Rabu' },
-          strokes: ['M 54 16 V 88 L 44 80', 'M 19 46 H 40 L 18 76', 'M 82 32 L 62 49', 'M 58 49 L 91 80'] },
-        { kanji: '木', kana: 'き / もく', rom: 'ki / moku', meaning: 'Pohon / Kayu', onyomi: 'モク', kunyomi: 'き', svg: 'tree',
-          origin: 'Batang pohon tegak dengan cabang membentang dan akar menyebar ke bawah.',
-          example: { jp: '木曜日', kana: 'もくようび', rom: 'mokuyoubi', meaning: 'Hari Kamis' },
-          strokes: ['M 18 39 H 90', 'M 54 14 V 92', 'M 53 40 C 42 60 28 74 16 82', 'M 55 40 C 66 60 80 74 93 82'] }
-      ]
+      {
+        "id": "kanji-002",
+        "kanji": "二",
+        "kana": "に",
+        "rom": "ni",
+        "meaning": "Dua (2)",
+        "onyomi": "ニ",
+        "kunyomi": "ふた(つ)",
+        "img": "./assets/kanji/illustrations/kanji-002.webp",
+        "audio": "./assets/audio/kotoba/306b.mp3",
+        "visualType": "piktograf",
+        "origin": "Dua batang sumpit merah sejajar: atas sedikit lebih pendek dari bawah, persis 二.",
+        "ancientPath": [
+          "M26 36H74",
+          "M18 64H82"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka: に · hitung 2 orang (pengecualian): ふたり",
+        "lookalikes": [
+          "一",
+          "三"
+        ],
+        "example": {
+          "jp": "二人",
+          "kana": "ふたり",
+          "rom": "futari",
+          "meaning": "Dua orang",
+          "audio": "./assets/audio/kanji/3075305f308a.mp3"
+        }
+      },
+      {
+        "id": "kanji-003",
+        "kanji": "三",
+        "kana": "さん",
+        "rom": "san",
+        "meaning": "Tiga (3)",
+        "onyomi": "サン",
+        "kunyomi": "みっ(つ)",
+        "img": "./assets/kanji/illustrations/kanji-003.webp",
+        "audio": "./assets/audio/kotoba/30553093.mp3",
+        "visualType": "piktograf",
+        "origin": "Tiga lapis kue dango/mochi pipih tersusun mendatar: langit, manusia, bumi.",
+        "ancientPath": [
+          "M24 28H76",
+          "M30 50H70",
+          "M16 74H84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka/bulan: さん · asli Jepang: みっつ",
+        "lookalikes": [
+          "二",
+          "川"
+        ],
+        "example": {
+          "jp": "三月",
+          "kana": "さんがつ",
+          "rom": "sangatsu",
+          "meaning": "Bulan Maret",
+          "audio": "./assets/audio/kanji/30553093304c3064.mp3"
+        }
+      },
+      {
+        "id": "kanji-004",
+        "kanji": "四",
+        "kana": "よん",
+        "rom": "yon",
+        "meaning": "Empat (4)",
+        "onyomi": "シ",
+        "kunyomi": "よん / よっ(つ)",
+        "img": "./assets/kanji/illustrations/kanji-004.webp",
+        "audio": "./assets/audio/kotoba/30883093.mp3",
+        "visualType": "piktograf",
+        "origin": "Bingkai jendela kayu dengan tirai terbuka di tengah membentuk empat sisi.",
+        "ancientPath": [
+          "M22 30H78L74 72H26Z",
+          "M40 30C40 48 36 58 30 62",
+          "M60 30V54C60 58 64 59 72 58"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Umum: よん · di bulan April (四月): しがつ",
+        "lookalikes": [
+          "田",
+          "口"
+        ],
+        "example": {
+          "jp": "四月",
+          "kana": "しがつ",
+          "rom": "shigatsu",
+          "meaning": "Bulan April",
+          "audio": "./assets/audio/kanji/3057304c3064.mp3"
+        }
+      },
+      {
+        "id": "kanji-005",
+        "kanji": "五",
+        "kana": "ご",
+        "rom": "go",
+        "meaning": "Lima (5)",
+        "onyomi": "ゴ",
+        "kunyomi": "いつ(つ)",
+        "img": "./assets/kanji/illustrations/kanji-005.webp",
+        "audio": "./assets/audio/kotoba/3054.mp3",
+        "visualType": "piktograf",
+        "origin": "Lima kelopak bunga sakura segar dalam satu kelompok rapi — gampang diingat lima!",
+        "ancientPath": [
+          "M24 24H76",
+          "M24 76H76",
+          "M32 24L68 76",
+          "M68 24L32 76"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka & uang: ご (五円 = ごえん)",
+        "lookalikes": [
+          "四",
+          "土"
+        ],
+        "example": {
+          "jp": "五円",
+          "kana": "ごえん",
+          "rom": "goen",
+          "meaning": "Koin 5 yen",
+          "audio": "./assets/audio/kanji/305430483093.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p02",
+    "unitNum": 2,
+    "groupId": "kj_g1",
+    "group": "Tahap 1 · Angka, Harga & Waktu",
+    "icon": "六",
+    "badge": "六〜十",
+    "title": "Kanji Angka 6–10",
+    "subtitle": "Tuntaskan angka 6 sampai 10 yang selalu dipakai di jam & tanggal",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 1 · Pos 2",
+      "title": "Menuntaskan Angka 6 hingga 10",
+      "paragraphs": [
+        "Sekarang kuasai <strong>六 (6), 七 (7), 八 (8), 九 (9), 十 (10)</strong>.",
+        "Perhatikan pengecualian jam di Jepang: <strong>九時</strong> dibaca <strong>くじ</strong> (kuji, bukan kyuuji) dan tanggal 7 (<strong>七日</strong>) dibaca <strong>なのか</strong>."
+      ],
+      "tip": "Hafalkan bentuk 十 seperti tanda (+) yang menyatukan empat arah!"
     },
-    {
-      id: 'kj_alam2',
-      unitNum: 4,
-      group: 'Tahap 2 · Alam & Nama Hari',
-      icon: '山',
-      badge: '金〜田',
-      title: 'Emas, Tanah, Gunung & Sungai',
-      subtitle: 'Lengkapi nama hari (Jumat–Sabtu) + pemandangan alam Jepang',
-      concept: {
-        tag: 'Kanji Dasar · Unit 4',
-        title: 'Pemandangan Alam dalam Satu Huruf',
-        paragraphs: [
-          'Lengkapi 2 hari tersisa dengan <strong>金 (emas = Jumat)</strong> dan <strong>土 (tanah = Sabtu)</strong>!',
-          'Ditambah tiga piktograf pemandangan super terkenal: <strong>山 (gunung)</strong> dengan 3 puncak, <strong>川 (sungai)</strong> dengan 3 aliran air, dan <strong>田 (sawah)</strong> berbentuk petak sawah!'
-        ],
-        tip: 'Lihat 山 dan 川 — bentuknya 100% mirip gambar gunung dan sungai!'
-      },
-      items: [
-        { kanji: '金', kana: 'かね / きん', rom: 'kane / kin', meaning: 'Emas / Uang', onyomi: 'キン', kunyomi: 'かね', svg: 'gold',
-          origin: 'Bongkahan emas berkilau yang tersimpan di bawah atap tambang.',
-          example: { jp: 'お金', kana: 'おかね', rom: 'okane', meaning: 'Uang' },
-          strokes: ['M 54 14 L 16 48', 'M 54 14 L 93 48', 'M 33 45 H 75', 'M 25 63 H 83', 'M 54 46 V 88', 'M 31 71 L 39 81', 'M 77 69 L 69 81', 'M 17 89 H 92'] },
-        { kanji: '土', kana: 'つち / ど', rom: 'tsuchi / do', meaning: 'Tanah', onyomi: 'ド', kunyomi: 'つち', svg: 'earth',
-          origin: 'Tunas kecil tumbuh di atas gundukan tanah yang kokoh.',
-          example: { jp: '土曜日', kana: 'どようび', rom: 'doyoubi', meaning: 'Hari Sabtu' },
-          strokes: ['M 27 51 H 81', 'M 54 18 V 85', 'M 15 86 H 94'] },
-        { kanji: '山', kana: 'やま / さん', rom: 'yama / san', meaning: 'Gunung', onyomi: 'サン', kunyomi: 'やま', svg: 'mountain',
-          origin: 'Tiga puncak pegunungan yang menjulang — puncak tengah paling tinggi.',
-          example: { jp: '富士山', kana: 'ふじさん', rom: 'Fujisan', meaning: 'Gunung Fuji' },
-          strokes: ['M 54 18 V 83', 'M 22 44 V 85 H 87', 'M 88 42 V 89'] },
-        { kanji: '川', kana: 'かわ', rom: 'kawa', meaning: 'Sungai', onyomi: 'セン', kunyomi: 'かわ', svg: 'wave',
-          origin: 'Tiga aliran air sungai yang mengalir sejajar dari hulu ke hilir.',
-          example: { jp: '川口', kana: 'かわぐち', rom: 'kawaguchi', meaning: 'Muara sungai' },
-          strokes: ['M 27 24 C 27 56 24 72 15 86', 'M 54 24 V 78', 'M 82 18 V 90'] },
-        { kanji: '田', kana: 'た / だ', rom: 'ta / da', meaning: 'Sawah', onyomi: 'デン', kunyomi: 'た', svg: 'field',
-          origin: 'Empat petak sawah dilihat dari atas!',
-          example: { jp: '田中', kana: 'たなか', rom: 'Tanaka', meaning: 'Nama keluarga Tanaka' },
-          strokes: ['M 20 24 L 24 85', 'M 21 26 H 88 L 84 85', 'M 54 27 V 83', 'M 23 55 H 85', 'M 24 83 H 84'] }
-      ]
+    "signContext": {
+      "signType": "calendar",
+      "label": "Jadwal Harian",
+      "jp": "六・七・八・九・十",
+      "kana": "ろく、なな、はち、きゅう、じゅう",
+      "rom": "roku, nana, hachi, kyuu, juu",
+      "meaning": "Enam, tujuh, delapan, sembilan, sepuluh",
+      "audio": "./assets/audio/kanji/kj-ctx-02.mp3",
+      "question": "Deretan Kanji pada kartu jadwal ini berarti?",
+      "options": [
+        "Enam sampai sepuluh",
+        "Satu sampai lima",
+        "Bulan sampai tahun",
+        "Atas sampai bawah"
+      ],
+      "answer": 0
     },
-    {
-      id: 'kj_manusia',
-      unitNum: 5,
-      group: 'Tahap 3 · Manusia & Ukuran',
-      icon: '人',
-      badge: '人〜小',
-      title: 'Manusia, Tubuh & Ukuran',
-      subtitle: 'Kanji kunci yang langsung dipakai di Bab 1 JLPT N5!',
-      concept: {
-        tag: 'Kanji Dasar · Unit 5',
-        title: 'Jembatan Terakhir Menuju JLPT N5!',
-        paragraphs: [
-          'Enam Kanji ini adalah jembatan langsung ke <strong>Bab 1 JLPT N5</strong>! Kamu akan melihat <strong>人 (orang)</strong> di kata <em>Nihonjin</em> (orang Jepang), dan <strong>大 (besar)</strong> di kata <em>Daigaku</em> (universitas).',
-          'Lihat gambarnya: <strong>人</strong> seperti orang melangkah, <strong>大</strong> seperti orang merentangkan tangan selebar-lebarnya!'
+    "items": [
+      {
+        "id": "kanji-006",
+        "kanji": "六",
+        "kana": "ろく",
+        "rom": "roku",
+        "meaning": "Enam (6)",
+        "onyomi": "ロク",
+        "kunyomi": "むっ(つ)",
+        "img": "./assets/kanji/illustrations/kanji-006.webp",
+        "audio": "./assets/audio/kotoba/308d304f.mp3",
+        "visualType": "piktograf",
+        "origin": "Enam ruang kotak bento kayu yang tertata rapi dari atas.",
+        "ancientPath": [
+          "M50 16L22 50H78Z",
+          "M36 50L22 82",
+          "M64 50L78 82"
         ],
-        tip: 'Selesaikan unit ini dan pintu JLPT N5 Bab 1 langsung terbuka mulus!'
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka & jam: ろく (六時 = ろくじ)",
+        "lookalikes": [
+          "大",
+          "八"
+        ],
+        "example": {
+          "jp": "六時",
+          "kana": "ろくじ",
+          "rom": "rokuji",
+          "meaning": "Jam 6",
+          "audio": "./assets/audio/kanji/308d304f3058.mp3"
+        }
       },
-      items: [
-        { kanji: '人', kana: 'ひと / じん', rom: 'hito / jin', meaning: 'Orang / Manusia', onyomi: 'ジン / ニン', kunyomi: 'ひと', svg: 'person',
-          origin: 'Siluet manusia yang sedang berjalan melangkah dengan dua kaki.',
-          example: { jp: '日本人', kana: 'にほんじん', rom: 'Nihonjin', meaning: 'Orang Jepang' },
-          strokes: ['M 55 18 C 52 46 38 72 16 89', 'M 49 46 C 60 66 76 80 94 89'] },
-        { kanji: '口', kana: 'くち', rom: 'kuchi', meaning: 'Mulut / Pintu', onyomi: 'コウ', kunyomi: 'くち', svg: 'mouth',
-          origin: 'Bentuk mulut terbuka lebar — juga berarti pintu masuk/keluar stasiun!',
-          example: { jp: '入口', kana: 'いりぐち', rom: 'iriguchi', meaning: 'Pintu masuk' },
-          strokes: ['M 22 30 L 26 80', 'M 24 32 H 85 L 80 78', 'M 27 77 H 80'] },
-        { kanji: '目', kana: 'め', rom: 'me', meaning: 'Mata', onyomi: 'モク', kunyomi: 'め', svg: 'eye',
-          origin: 'Gambar mata dengan pupil di tengah, lalu diputar tegak.',
-          example: { jp: '一日目', kana: 'いちにちめ', rom: 'ichinichime', meaning: 'Hari pertama' },
-          strokes: ['M 29 19 V 89', 'M 30 21 H 79 V 89', 'M 31 44 H 78', 'M 31 66 H 78', 'M 31 87 H 78'] },
-        { kanji: '手', kana: 'て', rom: 'te', meaning: 'Tangan', onyomi: 'シュ', kunyomi: 'て', svg: 'hand',
-          origin: 'Telapak tangan dengan jari-jari terbentang.',
-          example: { jp: '上手', kana: 'じょうず', rom: 'jouzu', meaning: 'Pandai / Jago' },
-          strokes: ['M 74 18 C 58 24 38 28 24 30', 'M 24 46 H 82', 'M 15 65 H 93', 'M 53 26 V 84 C 53 91 46 92 38 87'] },
-        { kanji: '大', kana: 'おお(きい)', rom: 'ookii / dai', meaning: 'Besar', onyomi: 'ダイ / タイ', kunyomi: 'おお(きい)', svg: 'scale',
-          origin: 'Orang (人) yang merentangkan kedua tangannya untuk menunjukkan ukuran besar!',
-          example: { jp: '大学', kana: 'だいがく', rom: 'daigaku', meaning: 'Universitas' },
-          strokes: ['M 18 44 H 90', 'M 53 16 C 52 50 40 76 16 90', 'M 53 45 C 65 67 79 81 94 89'] },
-        { kanji: '小', kana: 'ちい(さい)', rom: 'chiisai / shou', meaning: 'Kecil', onyomi: 'ショウ', kunyomi: 'ちい(さい)', svg: 'scale',
-          origin: 'Benda yang dibelah kecil-kecil di kiri dan kanan.',
-          example: { jp: '小学校', kana: 'しょうがっこう', rom: 'shougakkou', meaning: 'Sekolah dasar (SD)' },
-          strokes: ['M 54 18 V 86 L 44 79', 'M 32 45 C 28 58 22 69 16 76', 'M 77 45 C 83 56 90 67 95 75'] }
-      ]
-    }
-  ];
+      {
+        "id": "kanji-007",
+        "kanji": "七",
+        "kana": "なな",
+        "rom": "nana",
+        "meaning": "Tujuh (7)",
+        "onyomi": "シチ",
+        "kunyomi": "なな(つ)",
+        "img": "./assets/kanji/illustrations/kanji-007.webp",
+        "audio": "./assets/audio/kotoba/306a306a.mp3",
+        "visualType": "piktograf",
+        "origin": "Tujuh bintang berkilau di langit malam seperti rasi Biduk.",
+        "ancientPath": [
+          "M20 50H80",
+          "M50 18V76C50 82 56 82 72 80"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Umum: なな · tanggal 7: なのか · bulan 7: しちがつ",
+        "lookalikes": [
+          "九",
+          "十"
+        ],
+        "example": {
+          "jp": "七日",
+          "kana": "なのか",
+          "rom": "nanoka",
+          "meaning": "Tanggal 7",
+          "audio": "./assets/audio/kanji/306a306e304b.mp3"
+        }
+      },
+      {
+        "id": "kanji-008",
+        "kanji": "八",
+        "kana": "はち",
+        "rom": "hachi",
+        "meaning": "Delapan (8)",
+        "onyomi": "ハチ",
+        "kunyomi": "やっ(つ)",
+        "img": "./assets/kanji/illustrations/kanji-008.webp",
+        "audio": "./assets/audio/kotoba/306f3061.mp3",
+        "visualType": "piktograf",
+        "origin": "Dua sisi kipas lipat terbuka lebar ke bawah seperti angka 八 yang membawa hoki.",
+        "ancientPath": [
+          "M42 26C36 50 28 68 18 78",
+          "M58 26C64 50 72 68 82 78"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka & bulan: はち (八月 = はちがつ)",
+        "lookalikes": [
+          "人",
+          "入"
+        ],
+        "example": {
+          "jp": "八月",
+          "kana": "はちがつ",
+          "rom": "hachigatsu",
+          "meaning": "Bulan Agustus",
+          "audio": "./assets/audio/kanji/306f3061304c3064.mp3"
+        }
+      },
+      {
+        "id": "kanji-009",
+        "kanji": "九",
+        "kana": "きゅう",
+        "rom": "kyuu",
+        "meaning": "Sembilan (9)",
+        "onyomi": "キュウ / ク",
+        "kunyomi": "ここの(つ)",
+        "img": "./assets/kanji/illustrations/kanji-009.webp",
+        "audio": "./assets/audio/kotoba/304d30853046.mp3",
+        "visualType": "piktograf",
+        "origin": "Sembilan batu pijakan di taman Jepang yang melengkung lembut.",
+        "ancientPath": [
+          "M48 18C44 48 34 68 18 82",
+          "M24 44H68C64 68 62 80 78 80H86"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Umum: きゅう · khusus jam 9 (九時): くじ",
+        "lookalikes": [
+          "七",
+          "力"
+        ],
+        "example": {
+          "jp": "九時",
+          "kana": "くじ",
+          "rom": "kuji",
+          "meaning": "Jam 9",
+          "audio": "./assets/audio/kanji/304f3058.mp3"
+        }
+      },
+      {
+        "id": "kanji-010",
+        "kanji": "十",
+        "kana": "じゅう",
+        "rom": "juu",
+        "meaning": "Sepuluh (10)",
+        "onyomi": "ジュウ",
+        "kunyomi": "とお",
+        "img": "./assets/kanji/illustrations/kanji-010.webp",
+        "audio": "./assets/audio/kotoba/305830853046.mp3",
+        "visualType": "piktograf",
+        "origin": "Persimpangan jalan berbentuk tanda tambah (+) — menyatukan empat arah menjadi sepuluh penuh.",
+        "ancientPath": [
+          "M50 16V84",
+          "M24 50H76"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Angka & bulan: じゅう (十月 = じゅうがつ)",
+        "lookalikes": [
+          "土",
+          "千"
+        ],
+        "example": {
+          "jp": "十月",
+          "kana": "じゅうがつ",
+          "rom": "juugatsu",
+          "meaning": "Bulan Oktober",
+          "audio": "./assets/audio/kanji/305830853046304c3064.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p03",
+    "unitNum": 3,
+    "groupId": "kj_g1",
+    "group": "Tahap 1 · Angka, Harga & Waktu",
+    "icon": "百",
+    "badge": "百〜年",
+    "title": "Harga, Ribuan & Tahun",
+    "subtitle": "Langsung bisa baca label harga 五百円 dan 千円 di toko Jepang!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 1 · Pos 3",
+      "title": "Membaca Harga & Tahun di Jepang",
+      "paragraphs": [
+        "Ini 5 Kanji super berguna di kasir & kalender: <strong>百 (100), 千 (1.000), 万 (10.000), 円 (Yen), 年 (Tahun)</strong>.",
+        "Untuk angka besar Jepang punya satuan khusus <strong>万 (10.000)</strong> — jadi 10.000 yen ditulis <strong>一万円</strong>!"
+      ],
+      "tip": "Di kasir minimarket, tinggal gabung: angka + 百/千/万 + 円!"
+    },
+    "signContext": {
+      "signType": "price",
+      "label": "Label Harga Kedai",
+      "jp": "五百円",
+      "kana": "ごひゃくえん",
+      "rom": "gohyakuen",
+      "meaning": "500 Yen",
+      "audio": "./assets/audio/kanji/kj-ctx-03.mp3",
+      "question": "Berapa harga yang tertulis di label kedai ini?",
+      "options": [
+        "500 Yen",
+        "5.000 Yen",
+        "100 Yen",
+        "10.000 Yen"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-011",
+        "kanji": "百",
+        "kana": "ひゃく",
+        "rom": "hyaku",
+        "meaning": "Seratus (100)",
+        "onyomi": "ヒャク",
+        "kunyomi": "もも",
+        "img": "./assets/kanji/illustrations/kanji-011.webp",
+        "audio": "./assets/audio/words29/30723083304f.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Setumpuk rapi koin perak bulat berkilau bernilai besar seperti seratusan.",
+        "ancientPath": [
+          "M26 26H74",
+          "M50 26V42",
+          "M30 42H70L66 80H34Z",
+          "M32 62H68"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Ratusan: ひゃく (百円 = ひゃくえん)",
+        "lookalikes": [
+          "日",
+          "白"
+        ],
+        "example": {
+          "jp": "百円",
+          "kana": "ひゃくえん",
+          "rom": "hyakuen",
+          "meaning": "100 yen",
+          "audio": "./assets/audio/kanji/30723083304f30483093.mp3"
+        }
+      },
+      {
+        "id": "kanji-012",
+        "kanji": "千",
+        "kana": "せん",
+        "rom": "sen",
+        "meaning": "Seribu (1.000)",
+        "onyomi": "セン",
+        "kunyomi": "ち",
+        "img": "./assets/kanji/illustrations/kanji-012.webp",
+        "audio": "./assets/audio/kotoba/305b3093.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Untaian burung bangau kertas warna-warni (senbazuru) yang berjumlah sangat banyak.",
+        "ancientPath": [
+          "M50 16C44 26 38 36 44 46C50 56 56 64 50 84",
+          "M22 44H78"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Ribuan: せん (千円 = せんえん)",
+        "lookalikes": [
+          "十",
+          "干"
+        ],
+        "example": {
+          "jp": "千円",
+          "kana": "せんえん",
+          "rom": "senen",
+          "meaning": "1.000 yen",
+          "audio": "./assets/audio/kanji/305b309330483093.mp3"
+        }
+      },
+      {
+        "id": "kanji-013",
+        "kanji": "万",
+        "kana": "まん",
+        "rom": "man",
+        "meaning": "Sepuluh ribu (10.000)",
+        "onyomi": "マン / バン",
+        "kunyomi": "よろず",
+        "img": "./assets/kanji/illustrations/kanji-013.webp",
+        "audio": "./assets/audio/kotoba/307e3093.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Peti harta kayu Jepang berisi koin emas koban melimpah — sepuluh ribu!",
+        "ancientPath": [
+          "M30 30C44 20 62 20 72 34C78 46 70 72 48 84",
+          "M28 50L66 44"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Puluhan ribu: まん (一万円 = いちまんえん)",
+        "lookalikes": [
+          "百",
+          "千"
+        ],
+        "example": {
+          "jp": "一万円",
+          "kana": "いちまんえん",
+          "rom": "ichimanen",
+          "meaning": "10.000 yen",
+          "audio": "./assets/audio/kanji/30443061307e309330483093.mp3"
+        }
+      },
+      {
+        "id": "kanji-014",
+        "kanji": "円",
+        "kana": "えん",
+        "rom": "en",
+        "meaning": "Yen / Bulat",
+        "onyomi": "エン",
+        "kunyomi": "まる(い)",
+        "img": "./assets/kanji/illustrations/kanji-014.webp",
+        "audio": "./assets/audio/kotoba/30483093.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Koin bundar keemasan dan dompet kain koin (gamaguchi) tradisional Jepang.",
+        "ancientPath": [
+          "M50 22A28 28 0 1 0 50 78A28 28 0 1 0 50 22",
+          "M22 50H78"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Selalu えん saat jadi mata uang yen!",
+        "lookalikes": [
+          "日",
+          "口"
+        ],
+        "example": {
+          "jp": "五百円",
+          "kana": "ごひゃくえん",
+          "rom": "gohyakuen",
+          "meaning": "500 yen",
+          "audio": "./assets/audio/kanji/305430723083304f30483093.mp3"
+        }
+      },
+      {
+        "id": "kanji-015",
+        "kanji": "年",
+        "kana": "ねん",
+        "rom": "nen",
+        "meaning": "Tahun",
+        "onyomi": "ネン",
+        "kunyomi": "とし",
+        "img": "./assets/kanji/illustrations/kanji-015.webp",
+        "audio": "./assets/audio/kanji/306d3093.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Empat musim berganti dalam satu pohon sakura kecil: kuncup, hijau, merah, salju.",
+        "ancientPath": [
+          "M50 16V84",
+          "M34 30C42 24 58 24 68 32",
+          "M26 48H74",
+          "M38 66L50 54L64 66"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Gabungan: ねん (一年) · tahun ini (khusus): ことし",
+        "lookalikes": [
+          "千",
+          "手"
+        ],
+        "example": {
+          "jp": "今年",
+          "kana": "ことし",
+          "rom": "kotoshi",
+          "meaning": "Tahun ini",
+          "audio": "./assets/audio/kanji/305330683057.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p04",
+    "unitNum": 4,
+    "groupId": "kj_g2",
+    "group": "Tahap 2 · Alam, Elemen & Cuaca",
+    "icon": "日",
+    "badge": "日〜木",
+    "title": "Matahari, Bulan & Hari",
+    "subtitle": "Rahasia nama hari Jepang + aturan emas Onyomi vs Kunyomi!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 2 · Pos 4",
+      "title": "Aturan Emas: Onyomi vs Kunyomi",
+      "paragraphs": [
+        "Kenapa satu Kanji punya dua cara baca? Pakai 1 aturan gampang ini:<br><strong>• Kunyomi (Asli Jepang)</strong> → dipakai saat Kanji berdiri <em>sendirian</em> (mis. <strong>水 = みず</strong>, <strong>山 = やま</strong>).<br><strong>• Onyomi (Gabungan)</strong> → dipakai saat <em>digabung 2+ Kanji</em> (mis. <strong>水曜日 = すいようび</strong>, <strong>富士山 = ふじさん</strong>).",
+        "Di pos ini kamu langsung mengenal asal nama hari Minggu–Kamis: <strong>日・月・火・水・木</strong>!"
+      ],
+      "tip": "Jangan hafal tabel On/Kun kering — rasakan langsung lewat Duel On vs Kun!"
+    },
+    "signContext": {
+      "signType": "calendar",
+      "label": "Kalender Meja Jepang",
+      "jp": "水曜日",
+      "kana": "すいようび",
+      "rom": "suiyoubi",
+      "meaning": "Hari Rabu",
+      "audio": "./assets/audio/kanji/kj-ctx-04.mp3",
+      "question": "Kalender meja ini menunjukkan hari apa?",
+      "options": [
+        "Hari Rabu",
+        "Hari Senin",
+        "Hari Kamis",
+        "Hari Selasa"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-016",
+        "kanji": "日",
+        "kana": "ひ",
+        "rom": "hi",
+        "meaning": "Matahari / Hari",
+        "onyomi": "ニチ / ジツ",
+        "kunyomi": "ひ / か",
+        "img": "./assets/kanji/illustrations/kanji-016.webp",
+        "audio": "./assets/audio/kanji/3072.mp3",
+        "visualType": "piktograf",
+        "origin": "Matahari bulat hangat terbit di balik awan tipis — asal bentuk 日.",
+        "ancientPath": [
+          "M50 18A32 32 0 1 0 50 82A32 32 0 1 0 50 18",
+          "M46 50A4 4 0 1 0 54 50A4 4 0 1 0 46 50"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: ひ · di 日本: にほん · di nama hari: ようび",
+        "lookalikes": [
+          "目",
+          "口",
+          "田"
+        ],
+        "example": {
+          "jp": "日本",
+          "kana": "にほん",
+          "rom": "Nihon",
+          "meaning": "Jepang",
+          "audio": "./assets/audio/kanji/306b307b3093.mp3"
+        }
+      },
+      {
+        "id": "kanji-017",
+        "kanji": "月",
+        "kana": "つき",
+        "rom": "tsuki",
+        "meaning": "Bulan",
+        "onyomi": "ゲツ / ガツ",
+        "kunyomi": "つき",
+        "img": "./assets/kanji/illustrations/kanji-017.webp",
+        "audio": "./assets/audio/words29/3064304d.mp3",
+        "visualType": "piktograf",
+        "origin": "Bulan sabit ramping bersinar lembut di langit malam — persis lekukan 月.",
+        "ancientPath": [
+          "M56 18C26 24 26 76 56 82C40 70 40 30 56 18Z"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: つき · hari Senin: げつ · bulan: がつ",
+        "lookalikes": [
+          "目",
+          "日"
+        ],
+        "example": {
+          "jp": "月曜日",
+          "kana": "げつようび",
+          "rom": "getsuyoubi",
+          "meaning": "Hari Senin",
+          "audio": "./assets/audio/kanji/30523064308830463073.mp3"
+        }
+      },
+      {
+        "id": "kanji-018",
+        "kanji": "火",
+        "kana": "ひ",
+        "rom": "hi",
+        "meaning": "Api",
+        "onyomi": "カ",
+        "kunyomi": "ひ / ほ",
+        "img": "./assets/kanji/illustrations/kanji-018.webp",
+        "audio": "./assets/audio/kanji/3072.mp3",
+        "visualType": "piktograf",
+        "origin": "Lidah api unggun menjilat ke atas dengan percikan di kiri dan kanan seperti 火.",
+        "ancientPath": [
+          "M50 18C48 44 36 66 20 82",
+          "M50 44C60 62 72 74 82 82",
+          "M28 38L34 50",
+          "M74 34L66 48"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: ひ · hari Selasa: かようび · kembang api: はなび",
+        "lookalikes": [
+          "人",
+          "大"
+        ],
+        "example": {
+          "jp": "花火",
+          "kana": "はなび",
+          "rom": "hanabi",
+          "meaning": "Kembang api",
+          "audio": "./assets/audio/kanji/306f306a3073.mp3"
+        }
+      },
+      {
+        "id": "kanji-019",
+        "kanji": "水",
+        "kana": "みず",
+        "rom": "mizu",
+        "meaning": "Air",
+        "onyomi": "スイ",
+        "kunyomi": "みず",
+        "img": "./assets/kanji/illustrations/kanji-019.webp",
+        "audio": "./assets/audio/words29/307f305a.mp3",
+        "visualType": "piktograf",
+        "origin": "Aliran air jernih di tengah dengan percikan riak di kiri dan kanan seperti 水.",
+        "ancientPath": [
+          "M50 14C44 32 56 48 50 68C48 76 46 82 44 86",
+          "M26 30L32 42",
+          "M24 58L32 70",
+          "M74 28L66 42",
+          "M76 58L66 72"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: みず · hari Rabu: すいようび",
+        "lookalikes": [
+          "木",
+          "小"
+        ],
+        "example": {
+          "jp": "水曜日",
+          "kana": "すいようび",
+          "rom": "suiyoubi",
+          "meaning": "Hari Rabu",
+          "audio": "./assets/audio/kanji/30593044308830463073.mp3"
+        }
+      },
+      {
+        "id": "kanji-020",
+        "kanji": "木",
+        "kana": "き",
+        "rom": "ki",
+        "meaning": "Pohon / Kayu",
+        "onyomi": "モク / ボク",
+        "kunyomi": "き / こ",
+        "img": "./assets/kanji/illustrations/kanji-020.webp",
+        "audio": "./assets/audio/kanji/304d.mp3",
+        "visualType": "piktograf",
+        "origin": "Batang pohon lurus tegak, dahan membentang, dan akar melebar ke bawah persis 木.",
+        "ancientPath": [
+          "M50 18V84",
+          "M50 38C36 36 26 28 20 18",
+          "M50 38C64 36 74 28 80 18",
+          "M50 60C38 68 28 76 22 84",
+          "M50 60C62 68 72 76 78 84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: き · hari Kamis: もくようび",
+        "lookalikes": [
+          "本",
+          "大"
+        ],
+        "example": {
+          "jp": "木曜日",
+          "kana": "もくようび",
+          "rom": "mokuyoubi",
+          "meaning": "Hari Kamis",
+          "audio": "./assets/audio/kanji/3082304f308830463073.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p05",
+    "unitNum": 5,
+    "groupId": "kj_g2",
+    "group": "Tahap 2 · Alam, Elemen & Cuaca",
+    "icon": "金",
+    "badge": "金〜田",
+    "title": "Emas, Tanah & Pemandangan",
+    "subtitle": "Tuntaskan nama hari Jumat–Sabtu plus pemandangan Gunung & Sawah",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 2 · Pos 5",
+      "title": "Pemandangan Alam dalam Satu Huruf",
+      "paragraphs": [
+        "Tambahkan <strong>金 (Jumat)</strong> dan <strong>土 (Sabtu)</strong> untuk melengkapi seluruh 7 hari seminggu!",
+        "Perhatikan juga piktograf paling terkenal di dunia: <strong>山 (gunung)</strong> 3 puncak, <strong>川 (sungai)</strong> 3 arus air, dan <strong>田 (sawah)</strong> 4 petak!"
+      ],
+      "tip": "Awas ketukar 山 (gunung) dan 川 (sungai) — atau 田 (sawah) dan 日 (matahari)!"
+    },
+    "signContext": {
+      "signType": "sign",
+      "label": "Papan Wisata Alam",
+      "jp": "山と川",
+      "kana": "やまとかわ",
+      "rom": "yama to kawa",
+      "meaning": "Gunung dan sungai",
+      "audio": "./assets/audio/kanji/kj-ctx-05.mp3",
+      "question": "Apa yang ditunjukkan papan wisata ini?",
+      "options": [
+        "Gunung dan sungai",
+        "Sawah dan tanah",
+        "Bulan dan api",
+        "Emas dan air"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-021",
+        "kanji": "金",
+        "kana": "かね",
+        "rom": "kane",
+        "meaning": "Emas / Uang",
+        "onyomi": "キン / コン",
+        "kunyomi": "かね / かな",
+        "img": "./assets/kanji/illustrations/kanji-021.webp",
+        "audio": "./assets/audio/kanji/304b306d.mp3",
+        "visualType": "piktograf",
+        "origin": "Bongkahan emas berkilau tersimpan rapi di bawah atap segitiga gunung tambang.",
+        "ancientPath": [
+          "M50 16L18 46",
+          "M50 16L82 46",
+          "M50 32V82",
+          "M26 52H74",
+          "M22 82H78",
+          "M36 66L38 72",
+          "M64 66L62 72"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Uang: おかね · hari Jumat: きんようび",
+        "lookalikes": [
+          "全",
+          "土"
+        ],
+        "example": {
+          "jp": "金曜日",
+          "kana": "きんようび",
+          "rom": "kinyoubi",
+          "meaning": "Hari Jumat",
+          "audio": "./assets/audio/kanji/304d3093308830463073.mp3"
+        }
+      },
+      {
+        "id": "kanji-022",
+        "kanji": "土",
+        "kana": "つち",
+        "rom": "tsuchi",
+        "meaning": "Tanah",
+        "onyomi": "ド / ト",
+        "kunyomi": "つち",
+        "img": "./assets/kanji/illustrations/kanji-022.webp",
+        "audio": "./assets/audio/kanji/30643061.mp3",
+        "visualType": "piktograf",
+        "origin": "Satu tunas hijau kecil tumbuh dari gundukan tanah subur berlapis dua seperti 土.",
+        "ancientPath": [
+          "M50 20V80",
+          "M30 48C34 38 66 38 70 48",
+          "M16 80H84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: つち · hari Sabtu: どようび",
+        "lookalikes": [
+          "十",
+          "上"
+        ],
+        "example": {
+          "jp": "土曜日",
+          "kana": "どようび",
+          "rom": "doyoubi",
+          "meaning": "Hari Sabtu",
+          "audio": "./assets/audio/kanji/3069308830463073.mp3"
+        }
+      },
+      {
+        "id": "kanji-023",
+        "kanji": "山",
+        "kana": "やま",
+        "rom": "yama",
+        "meaning": "Gunung",
+        "onyomi": "サン",
+        "kunyomi": "やま",
+        "img": "./assets/kanji/illustrations/kanji-023.webp",
+        "audio": "./assets/audio/words29/3084307e.mp3",
+        "visualType": "piktograf",
+        "origin": "Tiga puncak gunung berjajar dengan puncak tengah paling tinggi persis 山.",
+        "ancientPath": [
+          "M18 78V48L24 56L50 22L76 56L82 48V78Z"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: やま · Gunung Fuji: ふじさん",
+        "lookalikes": [
+          "川",
+          "田"
+        ],
+        "example": {
+          "jp": "富士山",
+          "kana": "ふじさん",
+          "rom": "Fujisan",
+          "meaning": "Gunung Fuji",
+          "audio": "./assets/audio/kanji/3075305830553093.mp3"
+        }
+      },
+      {
+        "id": "kanji-024",
+        "kanji": "川",
+        "kana": "かわ",
+        "rom": "kawa",
+        "meaning": "Sungai",
+        "onyomi": "セン",
+        "kunyomi": "かわ",
+        "img": "./assets/kanji/illustrations/kanji-024.webp",
+        "audio": "./assets/audio/words29/304b308f.mp3",
+        "visualType": "piktograf",
+        "origin": "Tiga alur arus air sungai mengalir sejajar vertikal seperti goresan 川.",
+        "ancientPath": [
+          "M26 18C18 38 34 62 22 82",
+          "M50 18C42 38 58 62 46 82",
+          "M74 18C66 38 82 62 70 82"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: かわ · nama tempat/gabungan: かわ / がわ",
+        "lookalikes": [
+          "三",
+          "山"
+        ],
+        "example": {
+          "jp": "川口",
+          "kana": "かわぐち",
+          "rom": "kawaguchi",
+          "meaning": "Muara sungai",
+          "audio": "./assets/audio/kanji/304b308f30503061.mp3"
+        }
+      },
+      {
+        "id": "kanji-025",
+        "kanji": "田",
+        "kana": "た",
+        "rom": "ta",
+        "meaning": "Sawah",
+        "onyomi": "デン",
+        "kunyomi": "た",
+        "img": "./assets/kanji/illustrations/kanji-025.webp",
+        "audio": "./assets/audio/kanji/305f.mp3",
+        "visualType": "piktograf",
+        "origin": "Empat petak sawah hijau keemasan dibagi pematang tanda tambah dilihat dari atas.",
+        "ancientPath": [
+          "M22 22H78V78H22Z",
+          "M50 22V78",
+          "M22 50H78"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian/nama Jepang: た / だ (田中 = たなか)",
+        "lookalikes": [
+          "日",
+          "目",
+          "口"
+        ],
+        "example": {
+          "jp": "田中",
+          "kana": "たなか",
+          "rom": "Tanaka",
+          "meaning": "Nama keluarga Tanaka",
+          "audio": "./assets/audio/kanji/305f306a304b.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p06",
+    "unitNum": 6,
+    "groupId": "kj_g2",
+    "group": "Tahap 2 · Alam, Elemen & Cuaca",
+    "icon": "天",
+    "badge": "天〜空",
+    "title": "Cuaca, Bunga & Langit",
+    "subtitle": "Kuasai kanji天気 (cuaca), 元気 (semangat), & 青空 (langit biru)",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 2 · Pos 6",
+      "title": "Membaca Cuaca & Suasana Langit",
+      "paragraphs": [
+        "Lima Kanji ini langsung sering muncul di percakapan harian: <strong>天気 (cuaca), 元気 (sehat), 大雨 (hujan deras), 花見 (hanami), 青空 (langit biru)</strong>.",
+        "Coba perhatikan <strong>花</strong>: bagian atas <strong>艹</strong> adalah radikal rumput/tanaman!"
+      ],
+      "tip": "Kalau melihat 水・雨・空・花 di papan prakiraan cuaca, artinya langsung kebaca!"
+    },
+    "signContext": {
+      "signType": "sign",
+      "label": "Prakiraan Cuaca Pagi",
+      "jp": "いい天気",
+      "kana": "いいてんき",
+      "rom": "ii tenki",
+      "meaning": "Cuaca cerah / bagus",
+      "audio": "./assets/audio/kanji/kj-ctx-06.mp3",
+      "question": "Papan cuaca ini mengabarkan apa?",
+      "options": [
+        "Cuaca cerah / bagus",
+        "Hujan deras",
+        "Langit malam",
+        "Melihat bunga"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-026",
+        "kanji": "天",
+        "kana": "てん",
+        "rom": "ten",
+        "meaning": "Langit / Surga",
+        "onyomi": "テン",
+        "kunyomi": "あま / あめ",
+        "img": "./assets/kanji/illustrations/kanji-026.webp",
+        "audio": "./assets/audio/kanji/30663093.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Langit biru cerah terbuka tinggi di atas kepala seseorang yang menengadah.",
+        "ancientPath": [
+          "M50 22A10 10 0 1 0 50 42A10 10 0 1 0 50 22",
+          "M50 42V64",
+          "M22 50H78",
+          "M50 64L26 84",
+          "M50 64L74 84"
+        ],
+        "radicals": [
+          "一",
+          "大"
+        ],
+        "radicalNote": {
+          "recipe": "一 + 大 → 天",
+          "story": "Sesuatu yang luas tepat di atas orang besar (大) = langit!"
+        },
+        "onKunNote": "Gabungan cuaca: てん (天気 = てんき)",
+        "lookalikes": [
+          "大",
+          "夫"
+        ],
+        "example": {
+          "jp": "天気",
+          "kana": "てんき",
+          "rom": "tenki",
+          "meaning": "Cuaca",
+          "audio": "./assets/audio/kanji/30663093304d.mp3"
+        }
+      },
+      {
+        "id": "kanji-027",
+        "kanji": "気",
+        "kana": "き",
+        "rom": "ki",
+        "meaning": "Udara / Energi / Perasaan",
+        "onyomi": "キ / ケ",
+        "kunyomi": "いき",
+        "img": "./assets/kanji/illustrations/kanji-027.webp",
+        "audio": "./assets/audio/kanji/304d.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Uap hangat mengepul naik ringan dari cangkir teh hijau — energi hidup!",
+        "ancientPath": [
+          "M24 28C38 22 58 22 72 28",
+          "M20 48C38 42 60 42 78 48",
+          "M24 68C40 62 60 62 76 68"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Gabungan energi/cuaca: き (元気・天気)",
+        "lookalikes": [
+          "天",
+          "水"
+        ],
+        "example": {
+          "jp": "元気",
+          "kana": "げんき",
+          "rom": "genki",
+          "meaning": "Sehat / Semangat",
+          "audio": "./assets/audio/kanji/30523093304d.mp3"
+        }
+      },
+      {
+        "id": "kanji-028",
+        "kanji": "雨",
+        "kana": "あめ",
+        "rom": "ame",
+        "meaning": "Hujan",
+        "onyomi": "ウ",
+        "kunyomi": "あめ / あま",
+        "img": "./assets/kanji/illustrations/kanji-028.webp",
+        "audio": "./assets/audio/kanji/30423081.mp3",
+        "visualType": "piktograf",
+        "origin": "Jendela kayu melihat empat titik rintik hujan jatuh dari awan kelabu lembut.",
+        "ancientPath": [
+          "M22 24H78",
+          "M24 38V74",
+          "M76 38V74",
+          "M50 24V76",
+          "M36 48V56",
+          "M36 64V72",
+          "M64 48V56",
+          "M64 64V72"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: あめ · hujan deras: おおあめ",
+        "lookalikes": [
+          "田",
+          "空"
+        ],
+        "example": {
+          "jp": "大雨",
+          "kana": "おおあめ",
+          "rom": "ooame",
+          "meaning": "Hujan deras",
+          "audio": "./assets/audio/kanji/304a304a30423081.mp3"
+        }
+      },
+      {
+        "id": "kanji-029",
+        "kanji": "花",
+        "kana": "はな",
+        "rom": "hana",
+        "meaning": "Bunga",
+        "onyomi": "カ",
+        "kunyomi": "はな",
+        "img": "./assets/kanji/illustrations/kanji-029.webp",
+        "audio": "./assets/audio/words29/306f306a.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Rumput hijau (艹) di atas yang bermekaran menjadi kelopak bunga indah.",
+        "ancientPath": [
+          "M22 30H78",
+          "M36 18V38",
+          "M64 18V38",
+          "M50 38C36 48 34 68 50 82C66 68 64 48 50 38Z"
+        ],
+        "radicals": [
+          "艹",
+          "化"
+        ],
+        "radicalNote": {
+          "recipe": "艹 + 化 → 花",
+          "story": "Tumbuhan (艹) yang berubah mekar (化) = bunga!"
+        },
+        "onKunNote": "Sendirian: はな · hanami: はなみ",
+        "lookalikes": [
+          "草",
+          "木"
+        ],
+        "example": {
+          "jp": "花見",
+          "kana": "はなみ",
+          "rom": "hanami",
+          "meaning": "Menikmati sakura",
+          "audio": "./assets/audio/kanji/306f306a307f.mp3"
+        }
+      },
+      {
+        "id": "kanji-030",
+        "kanji": "空",
+        "kana": "そら",
+        "rom": "sora",
+        "meaning": "Langit Kosong",
+        "onyomi": "クウ",
+        "kunyomi": "そら / あ(く)",
+        "img": "./assets/kanji/illustrations/kanji-030.webp",
+        "audio": "./assets/audio/words29/305d3089.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Kubah langit biru cerah lapang dengan seekor burung kecil melayang bebas.",
+        "ancientPath": [
+          "M18 46C22 24 78 24 82 46",
+          "M28 54H72",
+          "M50 54V78",
+          "M26 78H74"
+        ],
+        "radicals": [
+          "穴",
+          "エ"
+        ],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: そら · langit biru: あおぞら",
+        "lookalikes": [
+          "穴",
+          "天"
+        ],
+        "example": {
+          "jp": "青空",
+          "kana": "あおぞら",
+          "rom": "aozora",
+          "meaning": "Langit biru cerah",
+          "audio": "./assets/audio/kanji/3042304a305e3089.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p07",
+    "unitNum": 7,
+    "groupId": "kj_g3",
+    "group": "Tahap 3 · Manusia, Tubuh & Arah",
+    "icon": "人",
+    "badge": "人〜足",
+    "title": "Manusia & Anggota Tubuh",
+    "subtitle": "5 Kanji tubuh paling penting yang selalu dipakai di rambu stasiun",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 3 · Pos 7",
+      "title": "Dari Tubuh Manusia ke Rambu Stasiun",
+      "paragraphs": [
+        "<strong>人 (orang), 口 (mulut/pintu), 目 (mata), 手 (tangan), 足 (kaki)</strong> semuanya lahir dari gambar tubuh manusia!",
+        "Uniknya, <strong>口 (mulut)</strong> juga berarti pintu masuk/keluar stasiun seperti <strong>入口 (いりぐち)</strong>!"
+      ],
+      "tip": "Ingat pasangan jebakan: 目 (mata) punya 2 garis dalam; 日 (matahari) cuma 1."
+    },
+    "signContext": {
+      "signType": "station",
+      "label": "Papan Stasiun Tokyo",
+      "jp": "入口",
+      "kana": "いりぐち",
+      "rom": "iriguchi",
+      "meaning": "Pintu masuk",
+      "audio": "./assets/audio/kanji/kj-ctx-07.mp3",
+      "question": "Arti papan penunjuk di stasiun ini adalah?",
+      "options": [
+        "Pintu masuk",
+        "Tangga atas",
+        "Area istirahat",
+        "Arah kiri"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-031",
+        "kanji": "人",
+        "kana": "ひと",
+        "rom": "hito",
+        "meaning": "Orang / Manusia",
+        "onyomi": "ジン / ニン",
+        "kunyomi": "ひと",
+        "img": "./assets/kanji/illustrations/kanji-031.webp",
+        "audio": "./assets/audio/words29/30723068.mp3",
+        "visualType": "piktograf",
+        "origin": "Siluet manusia sedang berjalan santai dengan dua kaki melangkah seperti 人.",
+        "ancientPath": [
+          "M52 16C48 42 36 66 20 84",
+          "M48 46C58 64 70 76 82 84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: ひと · warga negara: じん (日本人)",
+        "lookalikes": [
+          "大",
+          "八"
+        ],
+        "example": {
+          "jp": "日本人",
+          "kana": "にほんじん",
+          "rom": "Nihonjin",
+          "meaning": "Orang Jepang",
+          "audio": "./assets/audio/kanji/306b307b309330583093.mp3"
+        }
+      },
+      {
+        "id": "kanji-032",
+        "kanji": "口",
+        "kana": "くち",
+        "rom": "kuchi",
+        "meaning": "Mulut / Pintu",
+        "onyomi": "コウ / ク",
+        "kunyomi": "くち",
+        "img": "./assets/kanji/illustrations/kanji-032.webp",
+        "audio": "./assets/audio/kanji/304f3061.mp3",
+        "visualType": "piktograf",
+        "origin": "Bentuk mulut terbuka & gerbang pintu masuk kayu berbentuk kotak seperti 口.",
+        "ancientPath": [
+          "M20 34C32 54 68 54 80 34",
+          "M20 34C22 76 78 76 80 34"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: くち · pintu masuk: いりぐち",
+        "lookalikes": [
+          "日",
+          "田"
+        ],
+        "example": {
+          "jp": "入口",
+          "kana": "いりぐち",
+          "rom": "iriguchi",
+          "meaning": "Pintu masuk",
+          "audio": "./assets/audio/kanji/3044308a30503061.mp3"
+        }
+      },
+      {
+        "id": "kanji-033",
+        "kanji": "目",
+        "kana": "め",
+        "rom": "me",
+        "meaning": "Mata",
+        "onyomi": "モク / ボク",
+        "kunyomi": "め",
+        "img": "./assets/kanji/illustrations/kanji-033.webp",
+        "audio": "./assets/audio/words29/3081.mp3",
+        "visualType": "piktograf",
+        "origin": "Bentuk mata jernih dengan pupil dan kelopak mata — lalu diputar berdiri menjadi 目.",
+        "ancientPath": [
+          "M16 50C32 26 68 26 84 50C68 74 32 74 16 50Z",
+          "M50 40A10 10 0 1 0 50 60A10 10 0 1 0 50 40"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: め · urutan ke-1: いちにちめ",
+        "lookalikes": [
+          "日",
+          "月"
+        ],
+        "example": {
+          "jp": "一日目",
+          "kana": "いちにちめ",
+          "rom": "ichinichime",
+          "meaning": "Hari pertama",
+          "audio": "./assets/audio/kanji/30443061306b30613081.mp3"
+        }
+      },
+      {
+        "id": "kanji-034",
+        "kanji": "手",
+        "kana": "て",
+        "rom": "te",
+        "meaning": "Tangan",
+        "onyomi": "シュ",
+        "kunyomi": "て",
+        "img": "./assets/kanji/illustrations/kanji-034.webp",
+        "audio": "./assets/audio/words29/3066.mp3",
+        "visualType": "piktograf",
+        "origin": "Telapak tangan terbuka ramah dengan jari-jari rapi seperti goresan 手.",
+        "ancientPath": [
+          "M50 84V34",
+          "M50 42L26 24",
+          "M50 42L74 24",
+          "M50 56L22 48",
+          "M50 56L78 48",
+          "M50 20V38"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: て · pandai (khusus): じょうず",
+        "lookalikes": [
+          "千",
+          "年"
+        ],
+        "example": {
+          "jp": "上手",
+          "kana": "じょうず",
+          "rom": "jouzu",
+          "meaning": "Pandai / Jago",
+          "audio": "./assets/audio/words29/305830873046305a.mp3"
+        }
+      },
+      {
+        "id": "kanji-035",
+        "kanji": "足",
+        "kana": "あし",
+        "rom": "ashi",
+        "meaning": "Kaki / Cukup",
+        "onyomi": "ソク",
+        "kunyomi": "あし / た(りる)",
+        "img": "./assets/kanji/illustrations/kanji-035.webp",
+        "audio": "./assets/audio/kanji/30423057.mp3",
+        "visualType": "piktograf",
+        "origin": "Sepasang kaki melangkah memakai sandal kayu geta tradisional Jepang.",
+        "ancientPath": [
+          "M38 18H62V38H38Z",
+          "M50 38V68",
+          "M50 52H72",
+          "M42 54L24 80",
+          "M40 66L78 82"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: あし · sekitar kaki: あしもと",
+        "lookalikes": [
+          "口",
+          "人"
+        ],
+        "example": {
+          "jp": "足元",
+          "kana": "あしもと",
+          "rom": "ashimoto",
+          "meaning": "Sekitar kaki",
+          "audio": "./assets/audio/kanji/3042305730823068.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p08",
+    "unitNum": 8,
+    "groupId": "kj_g3",
+    "group": "Tahap 3 · Manusia, Tubuh & Arah",
+    "icon": "大",
+    "badge": "大〜中",
+    "title": "Ukuran & Posisi Dasar",
+    "subtitle": "Pasangan wajib: Besar–Kecil, Atas–Bawah, dan Tengah!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 3 · Pos 8",
+      "title": "Ukuran & Posisi yang Mudah Dibayangkan",
+      "paragraphs": [
+        "Lihat betapa visualnya: <strong>大</strong> = orang rentangkan tangan, <strong>上</strong> = di atas garis, <strong>下</strong> = di bawah garis, <strong>中</strong> = tepat di tengah kotak!",
+        "Bonus besar: sekarang kamu bisa baca <strong>大学 (universitas)</strong>, <strong>小学校 (SD)</strong>, dan <strong>地下鉄 (kereta bawah tanah)</strong>!"
+      ],
+      "tip": "Saat berdiri sendiri: 大きい / 小さい. Saat gabung: 大 = ダイ, 小 = ショウ."
+    },
+    "signContext": {
+      "signType": "sign",
+      "label": "Papan Pemandangan",
+      "jp": "大きい山",
+      "kana": "おおきいやま",
+      "rom": "ookii yama",
+      "meaning": "Gunung besar",
+      "audio": "./assets/audio/kanji/kj-ctx-08.mp3",
+      "question": "Apa arti frasa pada papan ini?",
+      "options": [
+        "Gunung besar",
+        "Gunung kecil",
+        "Di tengah gunung",
+        "Di bawah gunung"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-036",
+        "kanji": "大",
+        "kana": "おおきい",
+        "rom": "ookii",
+        "meaning": "Besar",
+        "onyomi": "ダイ / タイ",
+        "kunyomi": "おお(きい)",
+        "img": "./assets/kanji/illustrations/kanji-036.webp",
+        "audio": "./assets/audio/kotoba/304a304a304d3044.mp3",
+        "visualType": "piktograf",
+        "origin": "Orang (人) merentangkan kedua tangan selebar-lebarnya: BESAR (大)!",
+        "ancientPath": [
+          "M50 18V56",
+          "M18 40H82",
+          "M50 54L24 84",
+          "M50 54L76 84"
+        ],
+        "radicals": [
+          "一",
+          "人"
+        ],
+        "radicalNote": null,
+        "onKunNote": "Kata sifat: おおきい · universitas: だいがく",
+        "lookalikes": [
+          "人",
+          "天"
+        ],
+        "example": {
+          "jp": "大学",
+          "kana": "だいがく",
+          "rom": "daigaku",
+          "meaning": "Universitas",
+          "audio": "./assets/audio/kanji/30603044304c304f.mp3"
+        }
+      },
+      {
+        "id": "kanji-037",
+        "kanji": "小",
+        "kana": "ちいさい",
+        "rom": "chiisai",
+        "meaning": "Kecil",
+        "onyomi": "ショウ",
+        "kunyomi": "ちい(さい)",
+        "img": "./assets/kanji/illustrations/kanji-037.webp",
+        "audio": "./assets/audio/kotoba/3061304430553044.mp3",
+        "visualType": "piktograf",
+        "origin": "Satu benda mungil terbagi menjadi tiga keping kecil: benih mungil atau teko kecil.",
+        "ancientPath": [
+          "M30 40C28 52 24 60 20 66",
+          "M50 24V76",
+          "M70 40C72 52 76 60 80 66"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Kata sifat: ちいさい · SD: しょうがっこう",
+        "lookalikes": [
+          "水",
+          "木"
+        ],
+        "example": {
+          "jp": "小学校",
+          "kana": "しょうがっこう",
+          "rom": "shougakkou",
+          "meaning": "Sekolah dasar (SD)",
+          "audio": "./assets/audio/kanji/305730873046304c306330533046.mp3"
+        }
+      },
+      {
+        "id": "kanji-038",
+        "kanji": "上",
+        "kana": "うえ",
+        "rom": "ue",
+        "meaning": "Atas",
+        "onyomi": "ジョウ",
+        "kunyomi": "うえ / あ(がる)",
+        "img": "./assets/kanji/illustrations/kanji-038.webp",
+        "audio": "./assets/audio/words29/30463048.mp3",
+        "visualType": "piktograf",
+        "origin": "Seekor burung bertengger tinggi tepat di ATAS garis dahan mendatar.",
+        "ancientPath": [
+          "M18 72H82",
+          "M50 72V28",
+          "M50 44H74"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Posisi: うえ · pandai: じょうず",
+        "lookalikes": [
+          "下",
+          "土"
+        ],
+        "example": {
+          "jp": "上手",
+          "kana": "じょうず",
+          "rom": "jouzu",
+          "meaning": "Pandai / Di atas",
+          "audio": "./assets/audio/words29/305830873046305a.mp3"
+        }
+      },
+      {
+        "id": "kanji-039",
+        "kanji": "下",
+        "kana": "した",
+        "rom": "shita",
+        "meaning": "Bawah",
+        "onyomi": "カ / ゲ",
+        "kunyomi": "した / さ(がる)",
+        "img": "./assets/kanji/illustrations/kanji-039.webp",
+        "audio": "./assets/audio/kanji/3057305f.mp3",
+        "visualType": "piktograf",
+        "origin": "Seekor kucing kecil berteduh santai tepat di BAWAH garis meja kayu mendatar.",
+        "ancientPath": [
+          "M18 28H82",
+          "M50 28V78",
+          "M50 50L74 62"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Posisi: した · kereta bawah tanah: ちかてつ",
+        "lookalikes": [
+          "上",
+          "十"
+        ],
+        "example": {
+          "jp": "地下鉄",
+          "kana": "ちかてつ",
+          "rom": "chikatetsu",
+          "meaning": "Kereta bawah tanah",
+          "audio": "./assets/audio/kanji/3061304b30663064.mp3"
+        }
+      },
+      {
+        "id": "kanji-040",
+        "kanji": "中",
+        "kana": "なか",
+        "rom": "naka",
+        "meaning": "Tengah / Dalam",
+        "onyomi": "チュウ",
+        "kunyomi": "なか",
+        "img": "./assets/kanji/illustrations/kanji-040.webp",
+        "audio": "./assets/audio/kanji/306a304b.mp3",
+        "visualType": "piktograf",
+        "origin": "Tiang bendera/batang menembus tepat di TENGAH kotak persegi — persis 中.",
+        "ancientPath": [
+          "M26 36H74V64H26Z",
+          "M50 16V84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Posisi: なか · seharian: いちにちじゅう",
+        "lookalikes": [
+          "口",
+          "田"
+        ],
+        "example": {
+          "jp": "一日中",
+          "kana": "いちにちじゅう",
+          "rom": "ichinichijuu",
+          "meaning": "Seharian penuh",
+          "audio": "./assets/audio/kanji/30443061306b3061305830853046.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p09",
+    "unitNum": 9,
+    "groupId": "kj_g3",
+    "group": "Tahap 3 · Manusia, Tubuh & Arah",
+    "icon": "左",
+    "badge": "左〜外",
+    "title": "Arah, Posisi & Luar",
+    "subtitle": "Siap navigasi di Jepang: Kiri, Kanan, Depan, Belakang, Luar",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 3 · Pos 9",
+      "title": "Navigasi Arah di Jalanan Jepang",
+      "paragraphs": [
+        "Lima Kanji arah ini bikin kamu nggak bakal nyasar di stasiun Jepang: <strong>左 (kiri), 右 (kanan), 前 (depan), 後 (belakang/PM), 外 (luar)</strong>.",
+        "Trik anti-ketukar <strong>左 vs 右</strong>: bagian bawah <strong>左</strong> berbentuk <strong>エ</strong> (kiri), sedangkan <strong>右</strong> berisi kotak <strong>口</strong> (kanan)!"
+      ],
+      "tip": "Di rambu pintu keluar stasiun, sering muncul 左口 (pintu kiri) dan 右口 (pintu kanan)."
+    },
+    "signContext": {
+      "signType": "station",
+      "label": "Rambu Arah Peron",
+      "jp": "右を見てください",
+      "kana": "みぎをみてください",
+      "rom": "migi o mite kudasai",
+      "meaning": "Tolong lihat ke sebelah kanan",
+      "audio": "./assets/audio/kanji/kj-ctx-09.mp3",
+      "question": "Pesan keselamatan di peron ini menyuruh apa?",
+      "options": [
+        "Lihat ke sebelah kanan",
+        "Lihat ke sebelah kiri",
+        "Keluar ke pintu depan",
+        "Berdiri di luar garis"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-041",
+        "kanji": "左",
+        "kana": "ひだり",
+        "rom": "hidari",
+        "meaning": "Kiri",
+        "onyomi": "サ",
+        "kunyomi": "ひだり",
+        "img": "./assets/kanji/illustrations/kanji-041.webp",
+        "audio": "./assets/audio/kanji/30723060308a.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Karakter menunjuk mantap ke arah KIRI penonton dengan papan panah kayu polos.",
+        "ancientPath": [
+          "M24 38H74",
+          "M44 20C38 48 28 68 16 82",
+          "M40 60H74",
+          "M56 60V80",
+          "M36 80H80"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: ひだり · pintu kiri: ひだりぐち",
+        "lookalikes": [
+          "右",
+          "大"
+        ],
+        "example": {
+          "jp": "左口",
+          "kana": "ひだりぐち",
+          "rom": "hidariguchi",
+          "meaning": "Pintu kiri",
+          "audio": "./assets/audio/kanji/30723060308a30503061.mp3"
+        }
+      },
+      {
+        "id": "kanji-042",
+        "kanji": "右",
+        "kana": "みぎ",
+        "rom": "migi",
+        "meaning": "Kanan",
+        "onyomi": "ウ / ユウ",
+        "kunyomi": "みぎ",
+        "img": "./assets/kanji/illustrations/kanji-042.webp",
+        "audio": "./assets/audio/kanji/307f304e.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Karakter menunjuk mantap ke arah KANAN penonton dengan papan panah kayu polos.",
+        "ancientPath": [
+          "M24 38H74",
+          "M44 20C38 48 28 68 16 82",
+          "M42 56H76V80H42Z"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: みぎ · belok kanan: うせつ",
+        "lookalikes": [
+          "左",
+          "口"
+        ],
+        "example": {
+          "jp": "右折",
+          "kana": "うせつ",
+          "rom": "usetsu",
+          "meaning": "Belok kanan",
+          "audio": "./assets/audio/kanji/3046305b3064.mp3"
+        }
+      },
+      {
+        "id": "kanji-043",
+        "kanji": "前",
+        "kana": "まえ",
+        "rom": "mae",
+        "meaning": "Depan / Sebelum",
+        "onyomi": "ゼン",
+        "kunyomi": "まえ",
+        "img": "./assets/kanji/illustrations/kanji-043.webp",
+        "audio": "./assets/audio/kanji/307e3048.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Karakter berdiri tepat di DEPAN sebuah gerbang torii kecil — menonjol ke depan.",
+        "ancientPath": [
+          "M28 24L38 34",
+          "M72 24L62 34",
+          "M20 38H80",
+          "M26 48H48V82H26Z",
+          "M68 48V82"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: まえ · nama (khusus): なまえ",
+        "lookalikes": [
+          "後",
+          "明"
+        ],
+        "example": {
+          "jp": "名前",
+          "kana": "なまえ",
+          "rom": "namae",
+          "meaning": "Nama",
+          "audio": "./assets/audio/kanji/306a307e3048.mp3"
+        }
+      },
+      {
+        "id": "kanji-044",
+        "kanji": "後",
+        "kana": "うしろ",
+        "rom": "ushiro",
+        "meaning": "Belakang / Sesudah",
+        "onyomi": "ゴ / コウ",
+        "kunyomi": "うしろ / あと",
+        "img": "./assets/kanji/illustrations/kanji-044.webp",
+        "audio": "./assets/audio/kanji/30463057308d.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Karakter mengintip ramah dari BELAKANG pohon sakura besar.",
+        "ancientPath": [
+          "M34 22L20 40",
+          "M36 42L18 62",
+          "M30 56V84",
+          "M62 24L48 40H74",
+          "M46 62H78L50 84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: うしろ · siang/PM: ごご",
+        "lookalikes": [
+          "前",
+          "行"
+        ],
+        "example": {
+          "jp": "午後",
+          "kana": "ごご",
+          "rom": "gogo",
+          "meaning": "Sore / Siang (PM)",
+          "audio": "./assets/audio/kanji/30543054.mp3"
+        }
+      },
+      {
+        "id": "kanji-045",
+        "kanji": "外",
+        "kana": "そと",
+        "rom": "soto",
+        "meaning": "Luar",
+        "onyomi": "ガイ / ゲ",
+        "kunyomi": "そと / ほか",
+        "img": "./assets/kanji/illustrations/kanji-045.webp",
+        "audio": "./assets/audio/kanji/305d3068.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Membuka jendela shoji menatap hamparan kebun & bukit luas di LUAR rumah.",
+        "ancientPath": [
+          "M38 22L20 56",
+          "M32 34H54L24 82",
+          "M64 20V84",
+          "M64 46L82 62"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Sendirian: そと · luar negeri: がいこく",
+        "lookalikes": [
+          "名",
+          "左"
+        ],
+        "example": {
+          "jp": "外国",
+          "kana": "がいこく",
+          "rom": "gaikoku",
+          "meaning": "Luar negeri",
+          "audio": "./assets/audio/kanji/304c30443053304f.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p10",
+    "unitNum": 10,
+    "groupId": "kj_g4",
+    "group": "Tahap 4 · Keajaiban Gabungan & N5",
+    "icon": "本",
+    "badge": "本〜明",
+    "title": "Keajaiban Rakit Kanji!",
+    "subtitle": "Pos paling seru — semua Kanji dirakit dari yang sudah kamu kuasai!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 4 · Pos 10",
+      "title": "Momen 'Ohhh Gini Toh!' Rakitan Kanji",
+      "paragraphs": [
+        "Inilah rahasia bikin belajar Kanji jadi nagih! Semua huruf di pos ini adalah <strong>rakitan</strong> dari Kanji yang sudah kamu hafal:",
+        "<strong>人 + 木 = 休 (istirahat)</strong> · <strong>日 + 月 = 明 (terang)</strong> · <strong>木 + 木 = 林 (hutan kecil)</strong> · <strong>木×3 = 森 (hutan lebat)</strong> · <strong>木 + garis akar = 本 (asal/buku)</strong>!"
+      ],
+      "tip": "Coba mainkan puzzle Rakit Kanji di sesi ini untuk mengunci logikanya di memori!"
+    },
+    "signContext": {
+      "signType": "sign",
+      "label": "Papan Taman Kota",
+      "jp": "木の下で休みます",
+      "kana": "きのしたでやすみます",
+      "rom": "ki no shita de yasumimasu",
+      "meaning": "Istirahat di bawah pohon",
+      "audio": "./assets/audio/kanji/kj-ctx-10.mp3",
+      "question": "Kalimat pada papan taman ini berarti?",
+      "options": [
+        "Istirahat di bawah pohon",
+        "Makan di dalam hutan",
+        "Besok pagi cerah",
+        "Buku di atas meja"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-046",
+        "kanji": "本",
+        "kana": "ほん",
+        "rom": "hon",
+        "meaning": "Buku / Asal",
+        "onyomi": "ホン",
+        "kunyomi": "もと",
+        "img": "./assets/kanji/illustrations/kanji-046.webp",
+        "audio": "./assets/audio/words29/307b3093.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Pohon (木) diberi tanda garis tebal di akarnya → asal-usul & buku (dari kertas pohon)!",
+        "ancientPath": [
+          "M50 16V84",
+          "M20 36H80",
+          "M50 38L20 68",
+          "M50 38L80 68",
+          "M28 70H72"
+        ],
+        "radicals": [
+          "木",
+          "一"
+        ],
+        "radicalNote": {
+          "recipe": "木 + 一 → 本",
+          "story": "Pohon (木) diberi tanda garis (一) di pangkal akar = asal / buku!"
+        },
+        "onKunNote": "Buku: ほん · Jepang: にほん · benar: ほんとう",
+        "lookalikes": [
+          "木",
+          "体"
+        ],
+        "example": {
+          "jp": "本当",
+          "kana": "ほんとう",
+          "rom": "hontou",
+          "meaning": "Benar / Sungguhan",
+          "audio": "./assets/audio/kanji/307b309330683046.mp3"
+        }
+      },
+      {
+        "id": "kanji-047",
+        "kanji": "休",
+        "kana": "やすむ",
+        "rom": "yasumu",
+        "meaning": "Istirahat",
+        "onyomi": "キュウ",
+        "kunyomi": "やす(む)",
+        "img": "./assets/kanji/illustrations/kanji-047.webp",
+        "audio": "./assets/audio/kanji/308430593080.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Orang (亻/人) bersandar santai di bawah pohon (木) teduh → ISTIRAHAT (休)!",
+        "ancientPath": [
+          "M34 20C28 42 22 60 16 74",
+          "M26 44V84",
+          "M64 18V84",
+          "M42 40H84",
+          "M64 40L44 74",
+          "M64 40L84 74"
+        ],
+        "radicals": [
+          "人",
+          "木"
+        ],
+        "radicalNote": {
+          "recipe": "人 + 木 → 休",
+          "story": "Orang (人) bersandar di samping pohon (木) teduh = istirahat!"
+        },
+        "onKunNote": "Kata kerja: やすむ · libur: やすみ",
+        "lookalikes": [
+          "木",
+          "人"
+        ],
+        "example": {
+          "jp": "休み",
+          "kana": "やすみ",
+          "rom": "yasumi",
+          "meaning": "Libur / Istirahat",
+          "audio": "./assets/audio/kanji/30843059307f.mp3"
+        }
+      },
+      {
+        "id": "kanji-048",
+        "kanji": "林",
+        "kana": "はやし",
+        "rom": "hayashi",
+        "meaning": "Hutan kecil (Rimbun)",
+        "onyomi": "リン",
+        "kunyomi": "はやし",
+        "img": "./assets/kanji/illustrations/kanji-048.webp",
+        "audio": "./assets/audio/kanji/306f30843057.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Dua pohon (木 + 木) berdiri berdampingan membentuk hutan kecil rindang (林).",
+        "ancientPath": [
+          "M30 20V82",
+          "M14 42H46",
+          "M30 42L14 72",
+          "M30 42L46 72",
+          "M70 20V82",
+          "M54 42H86",
+          "M70 42L54 72",
+          "M70 42L86 72"
+        ],
+        "radicals": [
+          "木",
+          "木"
+        ],
+        "radicalNote": {
+          "recipe": "木 + 木 → 林",
+          "story": "Dua pohon (木) berdiri berdampingan = hutan kecil!"
+        },
+        "onKunNote": "Sendirian: はやし · hutan bambu: ちくりん",
+        "lookalikes": [
+          "木",
+          "森"
+        ],
+        "example": {
+          "jp": "竹林",
+          "kana": "ちくりん",
+          "rom": "chikurin",
+          "meaning": "Hutan bambu",
+          "audio": "./assets/audio/kanji/3061304f308a3093.mp3"
+        }
+      },
+      {
+        "id": "kanji-049",
+        "kanji": "森",
+        "kana": "もり",
+        "rom": "mori",
+        "meaning": "Hutan lebat",
+        "onyomi": "シン",
+        "kunyomi": "もり",
+        "img": "./assets/kanji/illustrations/kanji-049.webp",
+        "audio": "./assets/audio/kanji/3082308a.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Tiga pohon (木 + 木 + 木) bertumpuk penuh membentuk hutan lebat (森)!",
+        "ancientPath": [
+          "M50 12V46",
+          "M34 24H66",
+          "M50 24L34 44",
+          "M50 24L66 44",
+          "M28 50V86",
+          "M14 64H42",
+          "M72 50V86",
+          "M58 64H86"
+        ],
+        "radicals": [
+          "木",
+          "木",
+          "木"
+        ],
+        "radicalNote": {
+          "recipe": "木 + 木 + 木 → 森",
+          "story": "Tiga pohon (木) berkumpul rindang = hutan lebat!"
+        },
+        "onKunNote": "Sendirian: もり · hutan rimba: しんりん",
+        "lookalikes": [
+          "林",
+          "木"
+        ],
+        "example": {
+          "jp": "森林",
+          "kana": "しんりん",
+          "rom": "shinrin",
+          "meaning": "Hutan rimba",
+          "audio": "./assets/audio/kanji/30573093308a3093.mp3"
+        }
+      },
+      {
+        "id": "kanji-050",
+        "kanji": "明",
+        "kana": "あかるい",
+        "rom": "akarui",
+        "meaning": "Terang / Cerah",
+        "onyomi": "メイ / ミョウ",
+        "kunyomi": "あか(るい)",
+        "img": "./assets/kanji/illustrations/kanji-050.webp",
+        "audio": "./assets/audio/kanji/3042304b308b3044.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Matahari (日) dan Bulan (月) bersinar bersama → dunia jadi TERANG (明)!",
+        "ancientPath": [
+          "M20 26H46V74H20Z",
+          "M20 50H46",
+          "M58 24H82V82",
+          "M58 46H82",
+          "M58 64H82"
+        ],
+        "radicals": [
+          "日",
+          "月"
+        ],
+        "radicalNote": {
+          "recipe": "日 + 月 → 明",
+          "story": "Matahari (日) dan bulan (月) bersinar bersama = terang!"
+        },
+        "onKunNote": "Kata sifat: あかるい · besok (khusus): あした",
+        "lookalikes": [
+          "日",
+          "月"
+        ],
+        "example": {
+          "jp": "明日",
+          "kana": "あした",
+          "rom": "ashita",
+          "meaning": "Besok",
+          "audio": "./assets/audio/kotoba/30423057305f.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p11",
+    "unitNum": 11,
+    "groupId": "kj_g4",
+    "group": "Tahap 4 · Keajaiban Gabungan & N5",
+    "icon": "先",
+    "badge": "先〜私",
+    "title": "Kampus & Gerbang N5",
+    "subtitle": "Langsung buka kata wajib Bab 1 JLPT N5: 先生, 学生, 学校, 私!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 4 · Pos 11",
+      "title": "Kunci Langsung ke JLPT N5 Bab 1",
+      "paragraphs": [
+        "Lima Kanji ini adalah bintang utama perkenalan diri di Jepang: <strong>先生 (guru), 学生 (pelajar), 学校 (sekolah), 大学 (universitas), 私 (saya)</strong>.",
+        "Lihat betapa mudahnya: <strong>私</strong> = saya, <strong>学生</strong> = murid/mahasiswa!"
+      ],
+      "tip": "Setelah pos ini, kamu tinggal 1 pos lagi menuju kalimat aktif sehari-hari!"
+    },
+    "signContext": {
+      "signType": "sign",
+      "label": "Kartu Perkenalan",
+      "jp": "私は学生です",
+      "kana": "わたしはがくせいです",
+      "rom": "watashi wa gakusei desu",
+      "meaning": "Saya adalah pelajar",
+      "audio": "./assets/audio/kanji/kj-ctx-11.mp3",
+      "question": "Apa arti perkenalan pada kartu ini?",
+      "options": [
+        "Saya adalah pelajar",
+        "Saya adalah guru",
+        "Ini sekolah saya",
+        "Saya pergi ke kampus"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-051",
+        "kanji": "先",
+        "kana": "さき",
+        "rom": "saki",
+        "meaning": "Lebih dahulu / Depan",
+        "onyomi": "セン",
+        "kunyomi": "さき",
+        "img": "./assets/kanji/illustrations/kanji-051.webp",
+        "audio": "./assets/audio/kanji/3055304d.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Seorang pemandu melangkah di paling depan membawa lentera penunjuk arah.",
+        "ancientPath": [
+          "M36 22C34 32 30 40 26 46",
+          "M26 42H74",
+          "M50 18V56",
+          "M18 58H82",
+          "M42 58L24 84",
+          "M58 58V78C58 84 68 84 82 82"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Depan: さき · guru: せんせい",
+        "lookalikes": [
+          "生",
+          "見"
+        ],
+        "example": {
+          "jp": "先生",
+          "kana": "せんせい",
+          "rom": "sensei",
+          "meaning": "Guru",
+          "audio": "./assets/audio/words29/305b3093305b3044.mp3"
+        }
+      },
+      {
+        "id": "kanji-052",
+        "kanji": "生",
+        "kana": "いきる",
+        "rom": "ikiru",
+        "meaning": "Hidup / Lahir",
+        "onyomi": "セイ / ショウ",
+        "kunyomi": "い(きる) / う(まれる)",
+        "img": "./assets/kanji/illustrations/kanji-052.webp",
+        "audio": "./assets/audio/kanji/3044304d308b.mp3",
+        "visualType": "piktograf",
+        "origin": "Tunas hijau muda menembus tanah ke atas penuh kehidupan → HIDUP (生).",
+        "ancientPath": [
+          "M28 42H74",
+          "M50 18V82",
+          "M24 62H76",
+          "M16 82H84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Hidup: いきる · pelajar: がくせい",
+        "lookalikes": [
+          "先",
+          "土"
+        ],
+        "example": {
+          "jp": "学生",
+          "kana": "がくせい",
+          "rom": "gakusei",
+          "meaning": "Pelajar / Mahasiswa",
+          "audio": "./assets/audio/kotoba/304c304f305b3044.mp3"
+        }
+      },
+      {
+        "id": "kanji-053",
+        "kanji": "学",
+        "kana": "まなぶ",
+        "rom": "manabu",
+        "meaning": "Belajar",
+        "onyomi": "ガク",
+        "kunyomi": "まな(ぶ)",
+        "img": "./assets/kanji/illustrations/kanji-053.webp",
+        "audio": "./assets/audio/kanji/307e306a3076.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Anak/pelajar di bawah atap belajar tekun dikelilingi buku dan meja kayu hangat.",
+        "ancientPath": [
+          "M30 18L36 30",
+          "M50 16V30",
+          "M70 18L64 30",
+          "M20 34H80",
+          "M32 50H68L50 64V84",
+          "M22 68H78"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Belajar: まなぶ · universitas: だいがく",
+        "lookalikes": [
+          "校",
+          "字"
+        ],
+        "example": {
+          "jp": "大学",
+          "kana": "だいがく",
+          "rom": "daigaku",
+          "meaning": "Universitas",
+          "audio": "./assets/audio/kanji/30603044304c304f.mp3"
+        }
+      },
+      {
+        "id": "kanji-054",
+        "kanji": "校",
+        "kana": "こう",
+        "rom": "kou",
+        "meaning": "Sekolah",
+        "onyomi": "コウ",
+        "kunyomi": "—",
+        "img": "./assets/kanji/illustrations/kanji-054.webp",
+        "audio": "./assets/audio/kanji/30533046.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Gedung sekolah Jepang kayu klasik dengan pohon sakura di halamannya.",
+        "ancientPath": [
+          "M28 20V84",
+          "M14 42H42",
+          "M66 18V32",
+          "M48 32H84",
+          "M58 44L46 60",
+          "M74 44L86 60",
+          "M50 56L82 84",
+          "M82 56L50 84"
+        ],
+        "radicals": [
+          "木",
+          "交"
+        ],
+        "radicalNote": {
+          "recipe": "木 + 交 → 校",
+          "story": "Bangunan kayu (木) tempat orang bertemu (交) = sekolah!"
+        },
+        "onKunNote": "Gabungan sekolah: こう (学校 = がっこう)",
+        "lookalikes": [
+          "学",
+          "木"
+        ],
+        "example": {
+          "jp": "学校",
+          "kana": "がっこう",
+          "rom": "gakkou",
+          "meaning": "Sekolah",
+          "audio": "./assets/audio/words29/304c306330533046.mp3"
+        }
+      },
+      {
+        "id": "kanji-055",
+        "kanji": "私",
+        "kana": "わたし",
+        "rom": "watashi",
+        "meaning": "Saya / Aku",
+        "onyomi": "シ",
+        "kunyomi": "わたし / わたくし",
+        "img": "./assets/kanji/illustrations/kanji-055.webp",
+        "audio": "./assets/audio/kotoba/308f305f3057.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Karakter tersenyum ramah meletakkan satu tangan lembut di dada memperkenalkan diri.",
+        "ancientPath": [
+          "M22 26L44 20",
+          "M34 24V82",
+          "M18 46H46",
+          "M68 28L52 72H82",
+          "M74 56L86 80"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Kata ganti sopan: わたし",
+        "lookalikes": [
+          "木",
+          "休"
+        ],
+        "example": {
+          "jp": "私",
+          "kana": "わたし",
+          "rom": "watashi",
+          "meaning": "Saya (sopan)",
+          "audio": "./assets/audio/kotoba/308f305f3057.mp3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kj_p12",
+    "unitNum": 12,
+    "groupId": "kj_g4",
+    "group": "Tahap 4 · Keajaiban Gabungan & N5",
+    "icon": "時",
+    "badge": "時〜行",
+    "title": "Waktu & Aksi Harian",
+    "subtitle": "Pos puncak: 時 (jam), 分 (menit), 見 (lihat), 食 (makan), 行 (pergi)!",
+    "concept": {
+      "tag": "Kanji Dasar · Tahap 4 · Pos 12",
+      "title": "Membaca Kalimat Nyata Jepang!",
+      "paragraphs": [
+        "Selamat sampai di pos puncak Kanji Dasar! Kamu sekarang melengkapi Kanji waktu & kata kerja terpenting: <strong>時 (jam), 分 (menit), 見 (melihat), 食 (makan), 行 (pergi)</strong>.",
+        "Tuntaskan pos ini, lewati Ujian Akhir <strong>合格</strong>, dan pintu <strong>JLPT N5 Bab 1</strong> terbuka lebar!"
+      ],
+      "tip": "Perhatikan 分 dibaca ふん (五分 = ごふん) untuk durasi menit!"
+    },
+    "signContext": {
+      "signType": "station",
+      "label": "Papan Keberangkatan",
+      "jp": "五分で行きます",
+      "kana": "ごふんでいきます",
+      "rom": "gofun de ikimasu",
+      "meaning": "Berangkat dalam 5 menit",
+      "audio": "./assets/audio/kanji/kj-ctx-12.mp3",
+      "question": "Info keberangkatan pada papan ini berarti?",
+      "options": [
+        "Berangkat dalam 5 menit",
+        "Makan dalam 5 menit",
+        "Melihat jam 5",
+        "Libur 5 hari"
+      ],
+      "answer": 0
+    },
+    "items": [
+      {
+        "id": "kanji-056",
+        "kanji": "時",
+        "kana": "とき",
+        "rom": "toki",
+        "meaning": "Jam / Waktu",
+        "onyomi": "ジ",
+        "kunyomi": "とき",
+        "img": "./assets/kanji/illustrations/kanji-056.webp",
+        "audio": "./assets/audio/kanji/3068304d.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Matahari (日) berputar menemani kuil waktu → jam meja klasik tanpa angka.",
+        "ancientPath": [
+          "M18 28H40V72H18Z",
+          "M18 50H40",
+          "M64 16V44",
+          "M48 30H80",
+          "M44 46H84",
+          "M46 60H84",
+          "M72 48V82"
+        ],
+        "radicals": [
+          "日",
+          "寺"
+        ],
+        "radicalNote": {
+          "recipe": "日 + 寺 → 時",
+          "story": "Matahari (日) bergerak di atas kuil (寺) = waktu / jam!"
+        },
+        "onKunNote": "Waktu: とき · jam ke-N: じ (六時)",
+        "lookalikes": [
+          "明",
+          "日"
+        ],
+        "example": {
+          "jp": "時間",
+          "kana": "じかん",
+          "rom": "jikan",
+          "meaning": "Waktu / Jam",
+          "audio": "./assets/audio/kanji/3058304b3093.mp3"
+        }
+      },
+      {
+        "id": "kanji-057",
+        "kanji": "分",
+        "kana": "ふん",
+        "rom": "fun",
+        "meaning": "Menit / Membagi",
+        "onyomi": "ブン / フン / プン",
+        "kunyomi": "わ(ける)",
+        "img": "./assets/kanji/illustrations/kanji-057.webp",
+        "audio": "./assets/audio/kanji/30753093.mp3",
+        "visualType": "rakitan_radikal",
+        "origin": "Pisau membagi sepotong kue bulat rapi menjadi beberapa bagian sama besar.",
+        "ancientPath": [
+          "M42 20L20 48",
+          "M58 20L80 48",
+          "M30 52H70L64 82",
+          "M48 52L30 82"
+        ],
+        "radicals": [
+          "八",
+          "刀"
+        ],
+        "radicalNote": {
+          "recipe": "八 + 刀 → 分",
+          "story": "Pisau (刀) membelah dua (八) = membagi / menit!"
+        },
+        "onKunNote": "Menit: ふん/ぷん (五分 = ごふん)",
+        "lookalikes": [
+          "八",
+          "今"
+        ],
+        "example": {
+          "jp": "五分",
+          "kana": "ごふん",
+          "rom": "gofun",
+          "meaning": "5 menit",
+          "audio": "./assets/audio/kanji/305430753093.mp3"
+        }
+      },
+      {
+        "id": "kanji-058",
+        "kanji": "見",
+        "kana": "みる",
+        "rom": "miru",
+        "meaning": "Melihat",
+        "onyomi": "ケン",
+        "kunyomi": "み(る)",
+        "img": "./assets/kanji/illustrations/kanji-058.webp",
+        "audio": "./assets/audio/kotoba/307f308b.mp3",
+        "visualType": "piktograf",
+        "origin": "Mata (目) di atas dua kaki melangkah mendekat untuk MELIHAT lebih jelas!",
+        "ancientPath": [
+          "M30 18H70V54H30Z",
+          "M30 30H70",
+          "M30 42H70",
+          "M42 56C40 72 30 80 20 86",
+          "M58 56V78C58 84 68 84 82 82"
+        ],
+        "radicals": [
+          "目",
+          "儿"
+        ],
+        "radicalNote": {
+          "recipe": "目 + 儿 → 見",
+          "story": "Mata (目) di atas dua kaki (儿) berjalan mendekat = melihat!"
+        },
+        "onKunNote": "Kata kerja: みる (見ます = みます)",
+        "lookalikes": [
+          "目",
+          "先"
+        ],
+        "example": {
+          "jp": "見ます",
+          "kana": "みます",
+          "rom": "mimasu",
+          "meaning": "Melihat (sopan)",
+          "audio": "./assets/audio/kanji/307f307e3059.mp3"
+        }
+      },
+      {
+        "id": "kanji-059",
+        "kanji": "食",
+        "kana": "たべる",
+        "rom": "taberu",
+        "meaning": "Makan",
+        "onyomi": "ショク",
+        "kunyomi": "た(べる)",
+        "img": "./assets/kanji/illustrations/kanji-059.webp",
+        "audio": "./assets/audio/kotoba/305f3079308b.mp3",
+        "visualType": "konsep_adegan",
+        "origin": "Semangkuk nasi hangat pulen, sup miso, dan sumpit kayu tertata mengundang selera.",
+        "ancientPath": [
+          "M50 14L18 44",
+          "M50 14L82 44",
+          "M32 42H68V64H32Z",
+          "M32 53H68",
+          "M32 64V86L50 78",
+          "M52 68L78 86"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Kata kerja: たべる · makan bersama: しょくじ",
+        "lookalikes": [
+          "金",
+          "人"
+        ],
+        "example": {
+          "jp": "食事",
+          "kana": "しょくじ",
+          "rom": "shokuji",
+          "meaning": "Hidangan / Makan bersama",
+          "audio": "./assets/audio/kanji/30573087304f3058.mp3"
+        }
+      },
+      {
+        "id": "kanji-060",
+        "kanji": "行",
+        "kana": "いく",
+        "rom": "iku",
+        "meaning": "Pergi / Berjalan",
+        "onyomi": "コウ / ギョウ",
+        "kunyomi": "い(く) / おこな(う)",
+        "img": "./assets/kanji/illustrations/kanji-060.webp",
+        "audio": "./assets/audio/kotoba/3044304f.mp3",
+        "visualType": "piktograf",
+        "origin": "Karakter membawa tas kecil berjalan riang menyusuri persimpangan jalan Jepang.",
+        "ancientPath": [
+          "M38 20L18 40",
+          "M38 42L18 64",
+          "M30 54V84",
+          "M54 28H80",
+          "M50 46H86",
+          "M70 46V84"
+        ],
+        "radicals": [],
+        "radicalNote": null,
+        "onKunNote": "Kata kerja: いく · wisata: りょこう",
+        "lookalikes": [
+          "後",
+          "川"
+        ],
+        "example": {
+          "jp": "旅行",
+          "kana": "りょこう",
+          "rom": "ryokou",
+          "meaning": "Perjalanan / Wisata",
+          "audio": "./assets/audio/words29/308a308730533046.mp3"
+        }
+      }
+    ]
+  }
+];
+
+  // Hydrate official KanjiVG strokes when window.NGKanjiStrokes60 is loaded
+  (function hydrateKanjiVG() {
+    const KS = global.NGKanjiStrokes60;
+    if (!KS || typeof KS.getGlyph !== 'function') return;
+    KANJI_UNITS.forEach((u) => {
+      u.items.forEach((it) => {
+        const g = KS.getGlyph(it.kanji);
+        if (g && Array.isArray(g.strokes)) {
+          it.strokes = g.strokes.map((s) => s.d);
+          it.strokeObjs = g.strokes;
+        }
+      });
+    });
+  })();
 
   // ==================== 4. STAGE METADATA (5 COMPLETE STAGES) ====================
   const STAGES = [
@@ -1296,7 +3776,7 @@
       kanji: '基本漢字',
       title: 'Kanji Dasar',
       tag: 'Tahap 4 · Piktograf Inti',
-      subtitle: '26 Kanji piktografik: angka, hari, alam & manusia lengkap goresan',
+      subtitle: '4 tahap · 60 Kanji inti, evolusi piktograf, KanjiVG & 5 game sebelum N5',
       glyph: '山',
       accent: '#0F766E',
       bannerTone: 'teal',
@@ -1789,6 +4269,343 @@
     return sections;
   }
 
+  // Build 50.0: Universal Jump & Placement Plan + Strict Trail Model for Kanji Dasar
+  function getKanjiJumpPlan(targetId) {
+    if (!targetId) return null;
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kanji || {};
+    const orderedIds = [];
+    const groupsBefore = [];
+
+    if (targetId === KANJI_FINAL_EXAM.id || targetId === 'final') {
+      if (doneMap[KANJI_FINAL_EXAM.id]?.passed) return null;
+      if (KANJI_GROUPS.every((g) => doneMap[g.examId]?.passed)) return null;
+      KANJI_GROUPS.forEach((g) => {
+        groupsBefore.push(g);
+        g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+        orderedIds.push({ id: g.reviewId, kind: 'review' });
+        orderedIds.push({ id: g.examId, kind: 'exam' });
+      });
+      const skippedUnitIds = orderedIds.filter((x) => x.kind === 'unit' && !doneMap[x.id]?.passed).map((x) => x.id);
+      const skippedReviewIds = orderedIds.filter((x) => x.kind === 'review' && !doneMap[x.id]?.passed).map((x) => x.id);
+      const skippedExamIds = orderedIds.filter((x) => x.kind === 'exam' && !doneMap[x.id]?.passed).map((x) => x.id);
+      if (!skippedUnitIds.length && !skippedReviewIds.length && !skippedExamIds.length) return null;
+      return {
+        targetId: KANJI_FINAL_EXAM.id,
+        targetLabel: 'Ujian Akhir Kanji',
+        targetNodeId: KANJI_FINAL_EXAM.id,
+        skippedUnitIds,
+        skippedReviewIds,
+        skippedExamIds,
+        poolUnits: KANJI_UNITS.slice(),
+        poolGroups: KANJI_GROUPS.slice(),
+        count: 15
+      };
+    }
+
+    let targetGroupIdx = KANJI_GROUPS.findIndex((g) => g.id === targetId);
+    let targetLabel = '';
+    let targetNodeId = targetId;
+    if (targetGroupIdx >= 0) {
+      const tg = KANJI_GROUPS[targetGroupIdx];
+      targetLabel = `Tahap ${tg.num}`;
+      targetNodeId = tg.unitIds[0];
+      if (targetGroupIdx === 0) return null;
+      if (doneMap[KANJI_GROUPS[targetGroupIdx - 1].examId]?.passed) return null;
+    } else {
+      for (let gi = 0; gi < KANJI_GROUPS.length; gi++) {
+        const g = KANJI_GROUPS[gi];
+        const uIdx = g.unitIds.indexOf(targetId);
+        if (uIdx >= 0 || g.reviewId === targetId || g.examId === targetId) {
+          targetGroupIdx = gi;
+          const uObj = uIdx >= 0 ? KANJI_UNITS.find((u) => u.id === targetId) : null;
+          targetLabel = uObj ? uObj.title : (g.reviewId === targetId ? g.reviewTitle : g.examTitle);
+          for (let pj = 0; pj < gi; pj++) {
+            const pg = KANJI_GROUPS[pj];
+            groupsBefore.push(pg);
+            pg.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+            orderedIds.push({ id: pg.reviewId, kind: 'review' });
+            orderedIds.push({ id: pg.examId, kind: 'exam' });
+          }
+          if (uIdx > 0) {
+            groupsBefore.push(g);
+            for (let k = 0; k < uIdx; k++) orderedIds.push({ id: g.unitIds[k], kind: 'unit' });
+          } else if (g.reviewId === targetId) {
+            groupsBefore.push(g);
+            g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+          } else if (g.examId === targetId) {
+            groupsBefore.push(g);
+            g.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+            orderedIds.push({ id: g.reviewId, kind: 'review' });
+          }
+          break;
+        }
+      }
+      if (targetGroupIdx < 0) return null;
+      if (doneMap[targetId]?.passed) return null;
+    }
+
+    if (orderedIds.length === 0) {
+      for (let pj = 0; pj < targetGroupIdx; pj++) {
+        const pg = KANJI_GROUPS[pj];
+        groupsBefore.push(pg);
+        pg.unitIds.forEach((uid) => orderedIds.push({ id: uid, kind: 'unit' }));
+        orderedIds.push({ id: pg.reviewId, kind: 'review' });
+        orderedIds.push({ id: pg.examId, kind: 'exam' });
+      }
+    }
+
+    const skippedUnitIds = orderedIds.filter((x) => x.kind === 'unit' && !doneMap[x.id]?.passed).map((x) => x.id);
+    const skippedReviewIds = orderedIds.filter((x) => x.kind === 'review' && !doneMap[x.id]?.passed).map((x) => x.id);
+    const skippedExamIds = orderedIds.filter((x) => x.kind === 'exam' && !doneMap[x.id]?.passed).map((x) => x.id);
+    if (!skippedUnitIds.length && !skippedReviewIds.length && !skippedExamIds.length) return null;
+
+    const poolUnitSet = new Set(skippedUnitIds);
+    const poolUnits = KANJI_UNITS.filter((u) => poolUnitSet.has(u.id));
+    if (!poolUnits.length) {
+      groupsBefore.forEach((g) => g.unitIds.forEach((uid) => {
+        const u = KANJI_UNITS.find((x) => x.id === uid);
+        if (u && !poolUnits.includes(u)) poolUnits.push(u);
+      }));
+    }
+    const groupsSkipped = Math.max(1, new Set(poolUnits.map((u) => u.groupId)).size);
+    const count = groupsSkipped <= 1 ? 8 : groupsSkipped === 2 ? 12 : 15;
+    return {
+      targetId,
+      targetLabel,
+      targetNodeId,
+      skippedUnitIds,
+      skippedReviewIds,
+      skippedExamIds,
+      poolUnits,
+      poolGroups: groupsBefore.slice(),
+      count
+    };
+  }
+
+  function getKanjiPlacementTarget() {
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kanji || {};
+    for (let i = 1; i < KANJI_GROUPS.length; i++) {
+      if (!doneMap[KANJI_GROUPS[i - 1].examId]?.passed) return KANJI_GROUPS[i].id;
+    }
+    if (!doneMap[KANJI_FINAL_EXAM.id]?.passed) {
+      const p = getKanjiJumpPlan(KANJI_FINAL_EXAM.id);
+      if (p) return KANJI_FINAL_EXAM.id;
+    }
+    return null;
+  }
+
+  function markKanjiJumpPassed(plan) {
+    if (!plan) return { kobanAdded: 0, kobanBefore: 0, kobanAfter: 0, expAward: null };
+    const p = loadBridgeProgress();
+    if (!p.kanji) p.kanji = {};
+    if (!p.jumpRewards) p.jumpRewards = {};
+    const now = Date.now();
+    const markOne = (id) => {
+      const prev = p.kanji[id] || {};
+      if (prev.passed) return;
+      p.kanji[id] = {
+        passed: true,
+        placedOnly: true,
+        bestScore: Math.max(prev.bestScore || 0, 85),
+        completions: prev.completions || 0,
+        lastScore: 85,
+        lastAt: now
+      };
+    };
+    (plan.skippedUnitIds || []).forEach(markOne);
+    (plan.skippedReviewIds || []).forEach(markOne);
+    (plan.skippedExamIds || []).forEach(markOne);
+
+    let kobanAdded = 0;
+    let kobanBefore = 0;
+    let expAward = null;
+    const rewardKey = 'kj_jump_' + plan.targetId;
+    const alreadyRewarded = !!p.jumpRewards[rewardKey];
+    if (!alreadyRewarded) p.jumpRewards[rewardKey] = now;
+    saveBridgeProgress(p);
+    touchStreak();
+
+    try {
+      const RL = global.NGRewardLoop;
+      if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function') {
+        kobanBefore = Number(global.NGShiba.loadKoban().coins || 0);
+      }
+      if (!alreadyRewarded) {
+        if (RL && typeof RL.creditKoban === 'function') {
+          RL.creditKoban(5, `Kanji Jump:${plan.targetId}`);
+          kobanAdded = 5;
+        } else if (global.NGShiba && typeof global.NGShiba.loadKoban === 'function' && typeof global.NGShiba.saveKoban === 'function') {
+          const k = global.NGShiba.loadKoban();
+          k.coins = Math.max(0, Number(k.coins || 0)) + 5;
+          global.NGShiba.saveKoban(k);
+          kobanAdded = 5;
+        }
+        if (RL && typeof RL.awardExp === 'function') {
+          expAward = RL.awardExp(25);
+        }
+      }
+      if (typeof global.renderHomeShibaWidget === 'function') global.renderHomeShibaWidget();
+    } catch (_) {}
+    return { kobanAdded, kobanBefore, kobanAfter: kobanBefore + kobanAdded, expAward };
+  }
+
+  // Strict 1-by-1 Kanji Trail Model: 4 Tahap × (3 Pos + 1 Ulasan + 1 Peti + 1 Ujian Unit) + 1 Ujian Akhir = 25 nodes
+  function getKanjiTrailModel() {
+    const prog = loadBridgeProgress();
+    const doneMap = prog.kanji || {};
+    const sections = [];
+    let foundCurrent = false;
+    let prevGroupExamPassed = true;
+    let prevGroupExamTitle = '';
+
+    KANJI_GROUPS.forEach((grp) => {
+      const nodes = [];
+      let prevNodePassed = prevGroupExamPassed;
+      let prevNodeTitle = prevGroupExamTitle;
+
+      grp.unitIds.forEach((uid) => {
+        const u = KANJI_UNITS.find((x) => x.id === uid);
+        if (!u) return;
+        const rec = doneMap[u.id] || {};
+        const done = !!rec.passed;
+        const placedOnly = !!(rec.placedOnly && (rec.completions || 0) === 0);
+        const unlocked = prevNodePassed;
+        const isCurrent = unlocked && !done && !foundCurrent;
+        if (isCurrent) foundCurrent = true;
+        nodes.push({
+          raw: Object.assign({}, u, { prereqLabel: prevNodeTitle, placedOnly }),
+          kind: 'kanji_unit',
+          glyph: u.icon,
+          title: u.title,
+          sub: placedOnly ? 'Lulus tes lompat · bisa dilatih' : (done ? `Selesai · Skor terbaik ${rec.bestScore || 0}%` : u.subtitle),
+          done,
+          unlocked,
+          isCurrent,
+          isExam: false,
+          isChest: false,
+          eyebrow: `Kanji Dasar · Tahap ${grp.num} · Pos ${u.unitNum}/12`,
+          chips: u.items.map((x) => x.kanji)
+        });
+        prevNodePassed = done;
+        prevNodeTitle = u.title;
+      });
+
+      // Ulasan Tahap
+      const revRec = doneMap[grp.reviewId] || {};
+      const revDone = !!revRec.passed;
+      const revPlaced = !!(revRec.placedOnly && (revRec.completions || 0) === 0);
+      const revUnlocked = prevNodePassed;
+      const revCurrent = revUnlocked && !revDone && !foundCurrent;
+      if (revCurrent) foundCurrent = true;
+      nodes.push({
+        raw: { id: grp.reviewId, groupId: grp.id, title: grp.reviewTitle, prereqLabel: prevNodeTitle, placedOnly: revPlaced },
+        kind: 'kanji_review',
+        glyph: '↻',
+        title: grp.reviewTitle,
+        sub: revPlaced ? 'Lulus tes lompat · bisa dilatih' : (revDone ? `Mantap · Skor terbaik ${revRec.bestScore || 0}%` : 'Ulas 15 Kanji tahap ini sebelum ujian'),
+        done: revDone,
+        unlocked: revUnlocked,
+        isCurrent: revCurrent,
+        isExam: false,
+        isChest: false,
+        eyebrow: `Ulasan Tahap ${grp.num} · 12 Soal`,
+        chips: []
+      });
+      prevNodePassed = revDone;
+      prevNodeTitle = grp.reviewTitle;
+
+      // Peti Koban
+      const chestClaimed = !!(prog.chests && prog.chests[grp.chestId]);
+      const chestUnlocked = revDone;
+      nodes.push({
+        raw: { id: grp.chestId, koban: grp.koban, prereqLabel: grp.reviewTitle },
+        kind: 'bridge_chest',
+        glyph: '__CHEST__',
+        title: chestClaimed ? 'Diklaim' : `Peti ${grp.koban} Koban`,
+        sub: `Hadiah semangat menyelesaikan ${grp.title}!`,
+        done: chestClaimed,
+        unlocked: chestUnlocked,
+        isCurrent: false,
+        isExam: false,
+        isChest: true,
+        eyebrow: `Bonus Tahap ${grp.num}`,
+        chips: []
+      });
+
+      // Ujian Unit
+      const examRec = doneMap[grp.examId] || {};
+      const examDone = !!examRec.passed;
+      const examPlaced = !!(examRec.placedOnly && (examRec.completions || 0) === 0);
+      const examUnlocked = revDone;
+      const examCurrent = examUnlocked && !examDone && !foundCurrent;
+      if (examCurrent) foundCurrent = true;
+      nodes.push({
+        raw: {
+          id: grp.examId,
+          groupId: grp.id,
+          title: grp.examTitle,
+          questionCount: grp.examQuestionCount,
+          passScore: grp.passScore,
+          prereqLabel: grp.reviewTitle,
+          placedOnly: examPlaced
+        },
+        kind: 'kanji_exam',
+        glyph: '★',
+        title: grp.examTitle,
+        sub: examPlaced ? 'Lulus tes lompat · bisa diuji ulang' : (examDone ? `Lulus resmi · Skor terbaik ${examRec.bestScore || 0}%` : grp.examSub),
+        done: examDone,
+        unlocked: examUnlocked,
+        isCurrent: examCurrent,
+        isExam: true,
+        isChest: false,
+        eyebrow: `Ujian Unit ${grp.num} · Tanpa Romaji`,
+        chips: []
+      });
+
+      sections.push({ title: grp.title, groupId: grp.id, nodes });
+      prevGroupExamPassed = examDone;
+      prevGroupExamTitle = grp.examTitle;
+    });
+
+    // Ujian Akhir Kanji Dasar
+    const finDone = !!doneMap[KANJI_FINAL_EXAM.id]?.passed;
+    const finUnlocked = prevGroupExamPassed;
+    const finCurrent = finUnlocked && !finDone && !foundCurrent;
+    if (finCurrent) foundCurrent = true;
+    sections.push({
+      title: 'Kelulusan Kanji Dasar · Gerbang JLPT N5',
+      groupId: KANJI_FINAL_EXAM.id,
+      nodes: [
+        {
+          raw: Object.assign({}, KANJI_FINAL_EXAM, { prereqLabel: prevGroupExamTitle || 'Ujian Unit 4' }),
+          kind: 'kanji_final',
+          glyph: '卒',
+          title: KANJI_FINAL_EXAM.title,
+          sub: finDone ? `合格 Lulus resmi · Skor terbaik ${doneMap[KANJI_FINAL_EXAM.id].bestScore || 0}%` : KANJI_FINAL_EXAM.subtitle,
+          done: finDone,
+          unlocked: finUnlocked,
+          isCurrent: finCurrent,
+          isExam: true,
+          isChest: false,
+          eyebrow: 'Ujian Akhir · 4 Tahap Gabungan',
+          chips: []
+        }
+      ]
+    });
+
+    return sections;
+  }
+
+  function getAllKanjiItems() {
+    const out = [];
+    KANJI_UNITS.forEach((u) => {
+      u.items.forEach((it) => out.push(Object.assign({}, it, { unitId: u.id, unitNum: u.unitNum, groupId: u.groupId, groupTitle: u.group })));
+    });
+    return out;
+  }
+
   function getStageStats(stageId) {
     const p = loadBridgeProgress();
     if (stageId === 'kotoba') {
@@ -1802,8 +4619,14 @@
       return { done, total: ids.length, unit: 'pos', pct: Math.round((done / Math.max(1, ids.length)) * 100) };
     }
     if (stageId === 'kanji') {
-      const done = KANJI_UNITS.filter(u => p.kanji[u.id]?.passed).length;
-      return { done, total: KANJI_UNITS.length, unit: 'unit', pct: Math.round((done / KANJI_UNITS.length) * 100) };
+      const ids = [
+        ...KANJI_UNITS.map((u) => u.id),
+        ...KANJI_GROUPS.map((g) => g.reviewId),
+        ...KANJI_GROUPS.map((g) => g.examId),
+        KANJI_FINAL_EXAM.id
+      ];
+      const done = ids.filter((id) => p.kanji[id]?.passed).length;
+      return { done, total: ids.length, unit: 'pos', pct: Math.round((done / Math.max(1, ids.length)) * 100) };
     }
     return { done: 0, total: 1, unit: 'unit', pct: 0 };
   }
@@ -1818,7 +4641,15 @@
     KOTOBA_GROUPS,
     KOTOBA_FINAL_EXAM,
     KOTOBA_UNITS,
+    KANJI_GROUPS,
+    KANJI_FINAL_EXAM,
+    KANJI_LOOKALIKE_PAIRS,
     KANJI_UNITS,
+    getAllKanjiItems,
+    getKanjiTrailModel,
+    getKanjiJumpPlan,
+    getKanjiPlacementTarget,
+    markKanjiJumpPassed,
     getKotobaTrailModel,
     getKotobaJumpPlan,
     getKotobaPlacementTarget,

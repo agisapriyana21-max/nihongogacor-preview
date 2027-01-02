@@ -174,6 +174,57 @@
     return `<div class="c43-art-frame ${cls} ${blendCls}" data-art-svg="${safe(word.svg || 'star')}" data-art-kana="${kana}"><img src="${safe(word.img)}" alt="" loading="eager" decoding="async" data-c43-img="1"></div>`;
   }
 
+  function renderKanjiVisual(k, sizeCls) {
+    const BC = global.NGBridgeContent;
+    const svgFallback = BC ? BC.getIconSvg(k && k.svg ? k.svg : 'star') : '';
+    const ch = safe((k && k.kanji) || '');
+    const cls = sizeCls || '';
+    if (!k || !k.img) {
+      return `<div class="c43-art-frame ${cls} is-fallback"><div class="c43-art-fallback"><span class="c43-art-svg">${svgFallback}</span><span class="c43-art-kana" lang="ja">${ch}</span></div></div>`;
+    }
+    return `<div class="c43-art-frame ${cls} is-blend is-kanji-art" data-art-svg="${safe(k.svg || 'star')}" data-art-kana="${ch}"><img src="${safe(k.img)}" alt="" loading="eager" decoding="async" data-c43-img="1"></div>`;
+  }
+
+  function playKanjiVGAnimation(svgEl, strokes, opts) {
+    if (!svgEl || !Array.isArray(strokes) || !strokes.length) return;
+    const o = opts || {};
+    const onlyIdx = typeof o.onlyIdx === 'number' ? o.onlyIdx : -1;
+    const paths = Array.from(svgEl.querySelectorAll('path[data-kvg-idx]'));
+    if (!paths.length) return;
+    const still = isReducedMotion();
+    paths.forEach((p) => {
+      const pi = Number(p.dataset.kvgIdx);
+      if (p.getAnimations) p.getAnimations().forEach((a) => a.cancel());
+      if (onlyIdx >= 0 && pi !== onlyIdx) {
+        p.style.strokeDasharray = '';
+        p.style.strokeDashoffset = '';
+        return;
+      }
+      let len = 140;
+      try { len = Math.max(10, p.getTotalLength()); } catch (_) {}
+      if (still) {
+        p.style.strokeDasharray = '';
+        p.style.strokeDashoffset = '0';
+        return;
+      }
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = `${len}`;
+    });
+    if (still) return;
+    const targetPaths = onlyIdx >= 0 ? paths.filter((p) => Number(p.dataset.kvgIdx) === onlyIdx) : paths;
+    let delay = 60;
+    targetPaths.forEach((p) => {
+      let len = 140;
+      try { len = Math.max(10, p.getTotalLength()); } catch (_) {}
+      const dur = Math.max(260, Math.min(720, len * 3.8));
+      p.animate(
+        [{ strokeDashoffset: `${len}` }, { strokeDashoffset: '0' }],
+        { duration: dur, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+      delay += dur + 110;
+    });
+  }
+
   function bindArtFallbacks(root) {
     const BC = global.NGBridgeContent;
     root.querySelectorAll('img[data-c43-img]').forEach((img) => {
@@ -448,58 +499,348 @@
     return shuffle(steps).slice(0, 12);
   }
 
+  // ==================== BUILD 50.0: DOJO KANJI STEP BUILDERS ====================
+  const COMMON_RADICALS = ['一', '二', '口', '日', '月', '木', '火', '水', '土', '人', '大', '小', '女', '子', '手', '目', '田', '山', '川', '心'];
+
+  function getKanjiLearnedPool(unit, allUnits) {
+    const uNum = (unit && unit.unitNum) || 1;
+    const learned = allUnits.filter((u) => (u.unitNum || 1) <= uNum).flatMap((u) => u.items || []);
+    const base = learned.length >= 4 ? learned : allUnits.flatMap((u) => u.items || []);
+    const seen = new Set();
+    return base.filter((k) => {
+      if (!k || seen.has(k.kanji)) return false;
+      seen.add(k.kanji);
+      return true;
+    });
+  }
+
+  function pickKanjiDistractors(target, pool, allUnits, count) {
+    const need = count || 3;
+    const seen = new Set([target.kanji]);
+    const picked = [];
+    const lookSet = new Set(Array.isArray(target.lookalikes) ? target.lookalikes : []);
+    const lookItems = pool.filter((x) => x && lookSet.has(x.kanji) && !seen.has(x.kanji));
+    for (const item of shuffle(lookItems)) {
+      if (picked.length >= need) break;
+      seen.add(item.kanji);
+      picked.push(item);
+    }
+    for (const item of shuffle(pool)) {
+      if (picked.length >= need) break;
+      if (!item || seen.has(item.kanji)) continue;
+      seen.add(item.kanji);
+      picked.push(item);
+    }
+    if (picked.length < need) {
+      for (const item of shuffle(allUnits.flatMap((u) => u.items || []))) {
+        if (picked.length >= need) break;
+        if (!item || seen.has(item.kanji)) continue;
+        seen.add(item.kanji);
+        picked.push(item);
+      }
+    }
+    return picked;
+  }
+
+  function makeKanjiQuizStep(k, direction, pool, allUnits) {
+    const distractors = pickKanjiDistractors(k, pool, allUnits, 3);
+    return {
+      type: 'kanji_quiz',
+      scored: true,
+      direction,
+      item: k,
+      options: shuffle([k, ...distractors])
+    };
+  }
+
+  function makeKanjiPuzzleStep(k, pool) {
+    const need = (k.radicals || []).slice();
+    const distractorSet = new Set(need);
+    const poolExtras = shuffle([
+      ...pool.map((x) => x.kanji),
+      ...COMMON_RADICALS
+    ]).filter((ch) => ch && ch !== k.kanji && !distractorSet.has(ch));
+    const extras = poolExtras.slice(0, Math.max(2, 5 - need.length));
+    const tiles = shuffle([...need, ...extras]).map((ch, idx) => ({ id: `${k.id}_r${idx}_${ch}`, ch }));
+    return {
+      type: 'kanji_puzzle',
+      scored: true,
+      kanji: k,
+      targetRadicals: need,
+      tiles
+    };
+  }
+
+  function makeKanjiOnKunStep(k, pool, allUnits) {
+    const ex = k.example || { jp: k.kanji, kana: k.kana, rom: k.rom, meaning: k.meaning, audio: k.audio };
+    const useExample = ex.jp && ex.jp.length >= 2 && ex.kana;
+    const correctReading = useExample ? ex.kana : k.kana.split('/')[0].trim();
+    const altReading = useExample ? k.kana.split('/')[0].trim() : '';
+    const seen = new Set([correctReading]);
+    const opts = [{ reading: correctReading, rom: useExample ? ex.rom : k.rom, ok: true, label: useExample ? 'Bacaan gabungan (On / Jukugo)' : 'Bacaan utama' }];
+    if (altReading && !seen.has(altReading)) {
+      seen.add(altReading);
+      opts.push({ reading: altReading, rom: k.rom, ok: false, label: 'Bacaan tunggal (Kun)' });
+    }
+    const candPool = shuffle(pool.filter((x) => x.kanji !== k.kanji));
+    for (const c of candPool) {
+      if (opts.length >= 4) break;
+      const r1 = (c.example && c.example.kana) || c.kana.split('/')[0].trim();
+      const r2 = c.kana.split('/')[0].trim();
+      if (r1 && !seen.has(r1)) {
+        seen.add(r1);
+        opts.push({ reading: r1, rom: (c.example && c.example.rom) || c.rom, ok: false });
+      } else if (r2 && !seen.has(r2)) {
+        seen.add(r2);
+        opts.push({ reading: r2, rom: c.rom, ok: false });
+      }
+    }
+    if (opts.length < 4) {
+      for (const c of shuffle(allUnits.flatMap((u) => u.items || []))) {
+        if (opts.length >= 4) break;
+        const r = c.kana.split('/')[0].trim();
+        if (r && !seen.has(r)) { seen.add(r); opts.push({ reading: r, rom: c.rom, ok: false }); }
+      }
+    }
+    return {
+      type: 'kanji_onkun',
+      scored: true,
+      kanji: k,
+      mode: useExample ? 'jukugo' : 'solo',
+      promptJp: useExample ? ex.jp : k.kanji,
+      promptMeaning: useExample ? ex.meaning : k.meaning,
+      audio: useExample ? (ex.audio || k.audio) : k.audio,
+      correctReading,
+      options: shuffle(opts)
+    };
+  }
+
+  function makeKanjiJukugoListenStep(k, pool, allUnits) {
+    const distractors = pickKanjiDistractors(k, pool, allUnits, 3);
+    const ex = k.example || { jp: k.kanji, kana: k.kana, rom: k.rom, meaning: k.meaning, audio: k.audio };
+    return {
+      type: 'kanji_jukugo_listen',
+      scored: true,
+      kanji: k,
+      audio: ex.audio || k.audio,
+      jp: ex.jp || k.kanji,
+      kana: ex.kana || k.kana,
+      rom: ex.rom || k.rom,
+      meaning: ex.meaning || k.meaning,
+      options: shuffle([k, ...distractors])
+    };
+  }
+
+  function makeKanjiLookalikeStep(targetUnitItems, pool, allUnits) {
+    const BC = global.NGBridgeContent;
+    const pairs = (BC && Array.isArray(BC.KANJI_LOOKALIKE_PAIRS)) ? BC.KANJI_LOOKALIKE_PAIRS : [];
+    const poolMap = new Map(pool.map((x) => [x.kanji, x]));
+    const targetSet = new Set(targetUnitItems.map((x) => x.kanji));
+
+    const matchingPairs = pairs.filter(([a, b]) =>
+      (targetSet.has(a) && poolMap.has(b)) || (targetSet.has(b) && poolMap.has(a))
+    );
+    if (matchingPairs.length) {
+      const [a, b, tip] = shuffle(matchingPairs)[0];
+      const targetCh = targetSet.has(a) ? a : b;
+      const otherCh = targetCh === a ? b : a;
+      const target = poolMap.get(targetCh) || targetUnitItems[0];
+      const other = poolMap.get(otherCh);
+      const seen = new Set([target.kanji, ...(other ? [other.kanji] : [])]);
+      const extras = shuffle(pool.filter((x) => !seen.has(x.kanji))).slice(0, other ? 2 : 3);
+      return {
+        type: 'kanji_lookalike',
+        scored: true,
+        kanji: target,
+        otherKanji: otherCh,
+        tip,
+        options: shuffle([target, ...(other ? [other] : []), ...extras])
+      };
+    }
+
+    const withLook = targetUnitItems.find((k) => Array.isArray(k.lookalikes) && k.lookalikes.length);
+    const target = withLook || targetUnitItems[0];
+    const otherCh = (target.lookalikes && target.lookalikes[0]) || '';
+    const allMap = new Map(allUnits.flatMap((u) => u.items || []).map((x) => [x.kanji, x]));
+    const other = otherCh ? (poolMap.get(otherCh) || allMap.get(otherCh)) : null;
+    const seen = new Set([target.kanji, ...(other ? [other.kanji] : [])]);
+    const extras = shuffle(pool.filter((x) => !seen.has(x.kanji))).slice(0, other ? 2 : 3);
+    return {
+      type: 'kanji_lookalike',
+      scored: true,
+      kanji: target,
+      otherKanji: other ? other.kanji : (extras[0] ? extras[0].kanji : ''),
+      tip: `Perhatikan bentuk & jumlah goresan: ${target.kanji} = ${target.meaning}.`,
+      options: shuffle([target, ...(other ? [other] : []), ...extras])
+    };
+  }
+
+  function makeKanjiSignStep(unit) {
+    const s = unit && unit.signContext;
+    if (!s || !Array.isArray(s.options) || s.options.length < 4) return null;
+    const indexed = s.options.slice(0, 4).map((text, idx) => ({ text, isCorrect: idx === Number(s.answer || 0) }));
+    return {
+      type: 'kanji_sign',
+      scored: true,
+      sign: s,
+      item: (unit.items && unit.items[0]) || null,
+      options: shuffle(indexed)
+    };
+  }
+
   function buildKanjiSteps(unit, allUnits) {
     const steps = [];
-    const pool = allUnits.flatMap((u) => u.items);
-    const items = unit.items;
+    const items = unit.items || [];
+    const pool = getKanjiLearnedPool(unit, allUnits);
 
+    // 1. Editorial Concept Spread (FIXED: pass kana & rom separately so Romaji toggle never hides Hiragana!)
     steps.push({
       type: 'concept',
       scored: false,
       concept: unit.concept,
-      examples: items.slice(0, 3).map((k) => ({ jp: k.kanji, rom: k.kana, meaning: k.meaning, svg: k.svg }))
+      examples: items.slice(0, 3).map((k) => ({
+        jp: k.kanji,
+        kana: k.kanji,
+        rom: `${k.kana} (${k.rom})`,
+        meaning: k.meaning,
+        img: k.img,
+        audio: k.audio,
+        svg: k.svg
+      }))
     });
 
-    const halfA = items.slice(0, Math.ceil(items.length / 2));
-    const halfB = items.slice(Math.ceil(items.length / 2));
+    const halfA = items.slice(0, 3);
+    const halfB = items.slice(3);
 
+    // 2. Half A: Intro + Guided KanjiVG Trace (3 Kanji)
     halfA.forEach((k) => {
       steps.push({ type: 'kanji_intro', scored: false, kanji: k });
       steps.push({ type: 'kanji_trace', scored: true, kanji: k });
     });
-    halfA.forEach((k, idx) => {
-      const distractors = shuffle(pool.filter((x) => x.kanji !== k.kanji)).slice(0, 3);
-      steps.push({
-        type: 'kanji_quiz',
-        scored: true,
-        direction: idx % 2 === 0 ? 'kanji_to_meaning' : 'meaning_to_kanji',
-        item: k,
-        options: shuffle([k, ...distractors])
-      });
-    });
+    if (halfA[0]) steps.push(makeKanjiQuizStep(halfA[0], 'kanji_to_meaning', pool, allUnits));
 
+    // 3. Half B: Intro + Guided KanjiVG Trace (2 Kanji)
     halfB.forEach((k) => {
       steps.push({ type: 'kanji_intro', scored: false, kanji: k });
       steps.push({ type: 'kanji_trace', scored: true, kanji: k });
     });
-    halfB.slice(0, 2).forEach((k, idx) => {
-      const distractors = shuffle(pool.filter((x) => x.kanji !== k.kanji)).slice(0, 3);
-      steps.push({
-        type: 'kanji_quiz',
-        scored: true,
-        direction: idx % 2 === 0 ? 'kanji_to_reading' : 'meaning_to_kanji',
-        item: k,
-        options: shuffle([k, ...distractors])
-      });
+    if (halfB[0]) steps.push(makeKanjiQuizStep(halfB[0], 'meaning_to_kanji', pool, allUnits));
+
+    // 4. All 5 Interactive Games
+    const composite = items.find((k) => Array.isArray(k.radicals) && k.radicals.length >= 2);
+    if (composite) steps.push(makeKanjiPuzzleStep(composite, pool));
+
+    const onKunTarget = items.find((k) => k.example && k.example.jp && k.example.jp.length >= 2) || items[1] || items[0];
+    if (onKunTarget) steps.push(makeKanjiOnKunStep(onKunTarget, pool, allUnits));
+
+    const listenTarget = items[2] || items[0];
+    if (listenTarget) steps.push(makeKanjiJukugoListenStep(listenTarget, pool, allUnits));
+
+    if (items.length) steps.push(makeKanjiLookalikeStep(items, pool, allUnits));
+
+    const signStep = makeKanjiSignStep(unit);
+    if (signStep) steps.push(signStep);
+
+    // 5. Free Recall Writing on 2 core Kanji per pos (adaptive validator)
+    const freeTargets = shuffle(items.slice()).slice(0, 2);
+    freeTargets.forEach((k) => {
+      steps.push({ type: 'kanji_write_free', scored: true, kanji: k });
     });
 
+    // 6. Match pairs (5 Kanji with Leda audio)
     steps.push({
       type: 'match_pairs',
       scored: true,
-      pairs: shuffle(items).slice(0, 5).map((k) => ({ id: k.kanji, left: k.kanji, right: k.meaning, speak: k.kana.split('/')[0].trim() }))
+      pairs: shuffle(items).slice(0, 5).map((k) => ({
+        id: k.kanji,
+        left: k.kanji,
+        right: k.meaning,
+        speak: k.kana.split('/')[0].trim(),
+        audio: k.audio || ''
+      }))
     });
 
     return steps;
+  }
+
+  function buildKanjiReviewSteps(group, allUnits) {
+    const gUnits = allUnits.filter((u) => group.unitIds.includes(u.id));
+    const lastUnit = gUnits[gUnits.length - 1] || allUnits[0];
+    const pool = getKanjiLearnedPool(lastUnit, allUnits);
+    const gItems = shuffle(gUnits.flatMap((u) => u.items || []));
+    const steps = [];
+
+    if (gItems[0]) steps.push(makeKanjiQuizStep(gItems[0], 'kanji_to_meaning', pool, allUnits));
+    if (gItems[1]) steps.push(makeKanjiQuizStep(gItems[1], 'kanji_to_reading', pool, allUnits));
+    if (gItems[2]) steps.push(makeKanjiOnKunStep(gItems[2], pool, allUnits));
+    if (gItems[3]) steps.push(makeKanjiJukugoListenStep(gItems[3], pool, allUnits));
+    if (gItems[4]) steps.push(makeKanjiLookalikeStep([gItems[4]], pool, allUnits));
+    const comp = gItems.find((k) => Array.isArray(k.radicals) && k.radicals.length >= 2);
+    if (comp) steps.push(makeKanjiPuzzleStep(comp, pool));
+    const signU = gUnits.find((u) => u.signContext);
+    if (signU) { const ss = makeKanjiSignStep(signU); if (ss) steps.push(ss); }
+    if (gItems[5]) steps.push(makeKanjiQuizStep(gItems[5], 'meaning_to_kanji', pool, allUnits));
+    if (gItems[6]) steps.push(makeKanjiJukugoListenStep(gItems[6], pool, allUnits));
+    if (gItems[7]) steps.push(makeKanjiOnKunStep(gItems[7], pool, allUnits));
+    if (gItems[8]) steps.push(makeKanjiQuizStep(gItems[8], 'kanji_to_meaning', pool, allUnits));
+    steps.push({
+      type: 'match_pairs',
+      scored: true,
+      pairs: gItems.slice(0, 5).map((k) => ({ id: k.kanji, left: k.kanji, right: k.meaning, speak: k.kana.split('/')[0].trim(), audio: k.audio || '' }))
+    });
+    return shuffle(steps).slice(0, 12);
+  }
+
+  function buildKanjiExamSteps(group, allUnits, isFinal) {
+    const scopeUnits = isFinal ? allUnits : allUnits.filter((u) => group.unitIds.includes(u.id));
+    const lastUnit = scopeUnits[scopeUnits.length - 1] || allUnits[0];
+    const pool = isFinal ? allUnits.flatMap((u) => u.items || []) : getKanjiLearnedPool(lastUnit, allUnits);
+    const items = shuffle(scopeUnits.flatMap((u) => u.items || []));
+    const targetCount = isFinal ? 20 : 12;
+    const steps = [];
+
+    let i = 0;
+    for (let slot = 0; slot < targetCount; slot++) {
+      const k = items[i % items.length];
+      i += 1;
+      const mod = slot % 6;
+      if (mod === 0) steps.push(makeKanjiQuizStep(k, slot % 12 === 0 ? 'kanji_to_meaning' : 'meaning_to_kanji', pool, allUnits));
+      else if (mod === 1) steps.push(makeKanjiQuizStep(k, 'kanji_to_reading', pool, allUnits));
+      else if (mod === 2) steps.push(makeKanjiJukugoListenStep(k, pool, allUnits));
+      else if (mod === 3) steps.push(makeKanjiOnKunStep(k, pool, allUnits));
+      else if (mod === 4) steps.push(makeKanjiLookalikeStep([k], pool, allUnits));
+      else {
+        const signU = scopeUnits[slot % scopeUnits.length];
+        const comp = items.find((x) => Array.isArray(x.radicals) && x.radicals.length >= 2 && x.kanji === k.kanji);
+        if (comp) steps.push(makeKanjiPuzzleStep(comp, pool));
+        else if (signU && signU.signContext && slot < 12) {
+          const ss = makeKanjiSignStep(signU);
+          steps.push(ss || makeKanjiQuizStep(k, 'kanji_to_meaning', pool, allUnits));
+        } else {
+          steps.push({ type: 'kanji_write_free', scored: true, kanji: k });
+        }
+      }
+    }
+    return shuffle(steps).slice(0, targetCount);
+  }
+
+  function buildKanjiJumpSteps(plan) {
+    if (!plan || !Array.isArray(plan.poolUnits) || !plan.poolUnits.length) return [];
+    const BC = global.NGBridgeContent;
+    const allUnits = (BC && BC.KANJI_UNITS) || plan.poolUnits;
+    const pool = plan.poolUnits.flatMap((u) => u.items || []);
+    const items = shuffle(pool);
+    const count = Math.max(8, Number(plan.count || 8));
+    const steps = [];
+    for (let i = 0; i < count; i++) {
+      const k = items[i % items.length];
+      const mod = i % 4;
+      if (mod === 0) steps.push(makeKanjiQuizStep(k, i % 8 === 0 ? 'kanji_to_meaning' : 'meaning_to_kanji', pool, allUnits));
+      else if (mod === 1) steps.push(makeKanjiJukugoListenStep(k, pool, allUnits));
+      else if (mod === 2) steps.push(makeKanjiOnKunStep(k, pool, allUnits));
+      else steps.push(makeKanjiLookalikeStep([k], pool, allUnits));
+    }
+    return shuffle(steps).slice(0, count);
   }
 
   // ==================== BUILD 40-41 STREAK CELEBRATION HELPERS ====================
@@ -639,11 +980,13 @@
     let transSeq = 0;
 
     function recordWordResult(word, ok) {
-      if (!word || !word.kana) return;
-      const prev = wordStats.get(word.kana) || { word, ok: true, tries: 0 };
+      if (!word) return;
+      const key = word.kanji || word.kana;
+      if (!key) return;
+      const prev = wordStats.get(key) || { word, ok: true, tries: 0 };
       prev.tries += 1;
       if (!ok) prev.ok = false;
-      wordStats.set(word.kana, prev);
+      wordStats.set(key, prev);
     }
 
     if (overlayEl) overlayEl.remove();
@@ -939,6 +1282,12 @@
         else if (step.type === 'word_intro') renderWordIntroStep(stage, step);
         else if (step.type === 'kanji_intro') renderKanjiIntroStep(stage, step);
         else if (step.type === 'kanji_trace') renderKanjiTraceStep(stage, step);
+        else if (step.type === 'kanji_write_free') renderKanjiFreeWriteStep(stage, step);
+        else if (step.type === 'kanji_puzzle') renderKanjiPuzzleStep(stage, step);
+        else if (step.type === 'kanji_onkun') renderKanjiOnKunStep(stage, step);
+        else if (step.type === 'kanji_jukugo_listen') renderKanjiJukugoListenStep(stage, step);
+        else if (step.type === 'kanji_lookalike') renderKanjiLookalikeStep(stage, step);
+        else if (step.type === 'kanji_sign') renderKanjiSignStep(stage, step);
         else if (step.type === 'quiz' || step.type === 'kanji_quiz') renderQuizStep(stage, step);
         else if (step.type === 'listen_pick') renderListenPickStep(stage, step);
         else if (step.type === 'situation_roleplay') renderRoleplayStep(stage, step);
@@ -972,7 +1321,7 @@
             ${step.examples.map((ex, i) => `
               <button type="button" class="c44-ex-tile" data-ex="${i}">
                 <div class="c44-ex-tile-top">
-                  ${isKanji ? `<span class="c26-ex-ico">${BC.getIconSvg(ex.svg)}</span>` : renderWordVisual(ex, 'is-chip')}
+                  ${isKanji ? (ex.img ? renderKanjiVisual(ex, 'is-chip') : `<span class="c26-ex-ico">${BC.getIconSvg(ex.svg)}</span>`) : renderWordVisual(ex, 'is-chip')}
                   <span class="c44-ex-spk" aria-hidden="true">${ICON_SPEAKER}</span>
                 </div>
                 <span class="min-w-0">
@@ -1033,89 +1382,205 @@
       setSimpleCta('Lanjutkan', advance, false);
     }
 
-    // ---------- 3. KANJI PICTOGRAPH INTRO ----------
+    // ---------- 3. KANJI EVOLUSI PIKTOGRAF INTRO (BUILD 50.0) ----------
     function renderKanjiIntroStep(stage, step) {
       const k = step.kanji;
+      const strokes = Array.isArray(k.strokes) ? k.strokes : [];
+      const hasAncient = Array.isArray(k.ancientPath) && k.ancientPath.length > 0;
+      const ancientSvg = hasAncient
+        ? `<svg class="c50-ancient-svg" viewBox="0 0 100 100" aria-label="Bentuk kuno ${safe(k.kanji)}">${k.ancientPath.map((d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`
+        : `<div class="c50-ancient-fallback font-jp">${safe(k.kanji)}</div>`;
+      const kvgSvg = `<svg class="c50-intro-kvg" viewBox="0 0 109 109" aria-label="Urutan goresan ${safe(k.kanji)}">
+        <line x1="54.5" y1="0" x2="54.5" y2="109" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="0" y1="54.5" x2="109" y2="54.5" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+        ${strokes.map((d) => `<path d="${d}" fill="none" stroke="var(--line-strong)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>`).join('')}
+        ${strokes.map((d, si) => `<path data-kvg-idx="${si}" d="${d}" fill="none" stroke="var(--ink)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+      </svg>`;
+      const ex = k.example || {};
+      const speakMain = k.kana ? k.kana.split('/')[0].trim() : k.kanji;
+      const radRecipe = Array.isArray(k.radicals) && k.radicals.length >= 2
+        ? `<div class="c50-radical-recipe">${k.radicals.map((r) => `<span class="c50-radical-chip font-jp">${safe(r)}</span>`).join('<span class="c50-rad-op">+</span>')}<span class="c50-rad-op">=</span><span class="c50-radical-chip is-res font-jp">${safe(k.kanji)}</span>${k.radicalNote ? `<small>${safe(k.radicalNote)}</small>` : ''}</div>`
+        : '';
+
       stage.innerHTML = `
-        <div class="c26-concept-card" style="text-align:center;">
-          <span class="c26-concept-tag">Kanji Piktograf</span>
-          <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin:14px 0 8px;">
-            <div style="width:86px;height:86px;border-radius:20px;border:2px solid var(--accent-border);background:var(--accent-soft);display:grid;place-items:center;font-family:'Noto Sans JP',sans-serif;font-size:52px;font-weight:900;color:var(--ink)">${safe(k.kanji)}</div>
-            <div style="width:68px;height:68px">${BC.getIconSvg(k.svg)}</div>
+        <div class="c44-intro-spread c50-kanji-intro">
+          <div class="c50-evol-box">
+            <div class="c50-evol-tabs" role="tablist" aria-label="Evolusi bentuk Kanji">
+              <button type="button" class="c50-evol-tab is-active" data-evol="art" role="tab" aria-selected="true">Gambar</button>
+              <button type="button" class="c50-evol-tab" data-evol="ancient" role="tab" aria-selected="false">Kuno</button>
+              <button type="button" class="c50-evol-tab" data-evol="kanji" role="tab" aria-selected="false">Goresan · ${strokes.length}</button>
+            </div>
+            <div class="c50-evol-stage" id="c50EvolStage">
+              <div class="c50-evol-panel is-active" data-panel="art">${renderKanjiVisual(k, 'is-hero')}</div>
+              <div class="c50-evol-panel" data-panel="ancient">${ancientSvg}<div class="c50-evol-cap">Piktograf kuno → disederhanakan jadi <strong class="font-jp">${safe(k.kanji)}</strong></div></div>
+              <div class="c50-evol-panel" data-panel="kanji">${kvgSvg}<button type="button" class="c50-play-kvg-btn" id="c50PlayKvg">▶ Putar Urutan (${strokes.length} goresan)</button></div>
+            </div>
           </div>
-          <div style="font-size:22px;font-weight:900;color:var(--ink)">${safe(k.meaning)}</div>
-          <div style="font-size:14px;font-weight:800;color:var(--accent);margin-top:3px">${safe(k.kana)} (${safe(k.rom)})</div>
-          <p style="font-size:14px;color:var(--ink-soft);margin:12px 0;line-height:1.55">${safe(k.origin)}</p>
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-            <span style="padding:4px 10px;border-radius:10px;background:var(--surface-alt);font-size:12px;font-weight:800">On: ${safe(k.onyomi)}</span>
-            <span style="padding:4px 10px;border-radius:10px;background:var(--surface-alt);font-size:12px;font-weight:800">Kun: ${safe(k.kunyomi)}</span>
+          <div class="c43-intro-copy">
+            <div class="c44-intro-meta-row">
+              <span class="c26-concept-tag">${k.visualType === 'rakit' ? 'Kanji Rakit' : 'Kanji Piktograf'}</span>
+              <span class="c43-reg-badge is-netral">${strokes.length} goresan</span>
+            </div>
+            <div class="c50-intro-kanji-row">
+              <span class="c50-intro-glyph font-jp" lang="ja">${safe(k.kanji)}</span>
+              <div class="min-w-0">
+                <div class="c43-intro-mean">${safe(k.meaning)}</div>
+                <div class="c43-intro-kana font-jp" style="font-size:18px" lang="ja">${safe(k.kana)}</div>
+                <div class="c43-intro-rom c43-rom">${safe(k.rom)}</div>
+              </div>
+            </div>
+            <p class="c43-intro-note">${safe(k.origin)}</p>
+            ${radRecipe}
+            <div class="c50-onkun-pills">
+              <span class="c50-onkun-pill"><b>On</b> ${safe(k.onyomi || '—')}</span>
+              <span class="c50-onkun-pill"><b>Kun</b> ${safe(k.kunyomi || '—')}</span>
+            </div>
+            ${k.onKunNote ? `<div class="c50-onkun-note">${safe(k.onKunNote)}</div>` : ''}
+            <div class="c44-circle-aud-row">
+              <button type="button" class="c44-aud-circle" id="c50PlayNormal" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>
+              <button type="button" class="c44-aud-slow-circle" id="c50PlaySlow" aria-label="Putar lebih lambat" title="Putar lebih lambat">${ICON_SLOW}</button>
+              <span class="c44-aud-caption">Suara bacaan</span>
+            </div>
+            ${ex.jp ? `
+              <button type="button" class="c50-ex-card" id="c50KEx">
+                <span class="c50-ex-card-jp font-jp" lang="ja">${safe(ex.jp)}</span>
+                <span class="c50-ex-card-meta"><strong>${safe(ex.kana || '')}</strong> <span class="c43-rom">(${safe(ex.rom || '')})</span> · ${safe(ex.meaning || '')}</span>
+                <span class="c44-ex-spk" aria-hidden="true">${ICON_SPEAKER}</span>
+              </button>
+            ` : ''}
           </div>
-          <button type="button" class="c26-ex-chip" id="c26KEx" style="margin:0 auto;justify-content:center">
-            <span>
-              <div class="c26-ex-jp" style="font-size:15px">Contoh: ${safe(k.example.jp)} (${safe(k.example.kana)})</div>
-              <div class="c26-ex-meta">${safe(k.example.rom)} · ${safe(k.example.meaning)}</div>
-            </span>
-          </button>
         </div>
       `;
-      stage.querySelector('#c26KEx').onclick = () => { sfx('select'); speakJP(k.example.kana); };
-      speakJP(k.kana.split('/')[0].trim());
-      setSimpleCta('MULAI TULIS KANJI →', advance, false);
+
+      const tabs = Array.from(stage.querySelectorAll('[data-evol]'));
+      const panels = Array.from(stage.querySelectorAll('[data-panel]'));
+      const kvgEl = stage.querySelector('.c50-intro-kvg');
+      const activateTab = (name) => {
+        sfx('tap');
+        tabs.forEach((t) => {
+          const on = t.dataset.evol === name;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === name));
+        if (name === 'kanji' && kvgEl) playKanjiVGAnimation(kvgEl, strokes);
+      };
+      tabs.forEach((t) => { t.onclick = () => activateTab(t.dataset.evol); });
+
+      const playKvgBtn = stage.querySelector('#c50PlayKvg');
+      if (playKvgBtn && kvgEl) playKvgBtn.onclick = () => { sfx('tap'); playKanjiVGAnimation(kvgEl, strokes); };
+
+      const btnN = stage.querySelector('#c50PlayNormal');
+      const btnS = stage.querySelector('#c50PlaySlow');
+      if (btnN) btnN.onclick = () => { sfx('tap'); playKotobaAudio(k.audio, speakMain, { btn: btnN, rate: 1 }); };
+      if (btnS) btnS.onclick = () => { sfx('tap'); playKotobaAudio(k.audio, speakMain, { btn: btnN, rate: 0.76 }); };
+      const exBtn = stage.querySelector('#c50KEx');
+      if (exBtn) exBtn.onclick = () => { sfx('select'); playKotobaAudio(ex.audio || k.audio, ex.kana || ex.jp, { btn: exBtn, rate: 1 }); };
+      setTimeout(() => { if (btnN && btnN.isConnected) playKotobaAudio(k.audio, speakMain, { btn: btnN, rate: 1 }); }, 200);
+      setSimpleCta('Latih Goresan →', advance, false);
     }
 
-    // ---------- 4. KANJI STROKE TRACE ----------
+    // ---------- 4. KANJIVG ADAPTIVE GUIDED STROKE TRACE (NO FAKE PASS, NO SKIP) ----------
     function renderKanjiTraceStep(stage, step) {
       const k = step.kanji;
+      const strokeObjs = Array.isArray(k.strokeObjs) && k.strokeObjs.length
+        ? k.strokeObjs
+        : (k.strokes || []).map((d, si) => ({ id: `${k.id}-s${si}`, d, points: [] }));
+      const total = strokeObjs.length;
+      const vMode = total >= 5 ? 'free' : 'guided';
+      const validator = global.NGWritingValidator;
       let curStroke = 0;
-      const total = k.strokes.length;
+      let missStreak = 0;
+      let wrongOnce = false;
+      let solved = false;
+      const speakMain = k.kana ? k.kana.split('/')[0].trim() : k.kanji;
 
       stage.innerHTML = `
-        <h2 class="c26-quiz-heading">Ikuti garis Kanji <strong style="color:var(--ink)">${safe(k.kanji)}</strong> (${safe(k.meaning)})</h2>
-        <div class="c26-kanji-board-wrap">
-          <svg class="c26-kanji-svg" viewBox="0 0 109 109">
+        <span class="c43-drill-tag is-write">Latihan Tulis · ${total} Goresan</span>
+        <h2 class="c26-quiz-heading">Tulis Kanji <strong class="font-jp" style="color:var(--ink)">${safe(k.kanji)}</strong> (${safe(k.meaning)})</h2>
+        <div class="c26-kanji-board-wrap c50-kanji-board">
+          <svg class="c26-kanji-svg" id="c50KSvg" viewBox="0 0 109 109">
             <line x1="54.5" y1="0" x2="54.5" y2="109" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
             <line x1="0" y1="54.5" x2="109" y2="54.5" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
-            <g id="c26KGuides"></g><g id="c26KDone"></g><g id="c26KActive"></g>
+            <g id="c26KGuides"></g><g id="c26KDone"></g><g id="c26KActive"></g><g id="c50KStartDot"></g>
           </svg>
           <canvas class="c26-kanji-canvas" id="c26KCanvas" width="280" height="280"></canvas>
         </div>
-        <div style="font-size:13px;font-weight:800;color:var(--muted)" id="c26KCount">Goresan 1 dari ${total}</div>
+        <div class="c50-trace-status" id="c26KCount">Goresan 1 dari ${total} · Mulai dari titik hijau</div>
+        <div class="c50-trace-tools">
+          <button type="button" class="c50-tool-btn" id="c50TraceDemo">▶ Demo</button>
+          <button type="button" class="c50-tool-btn" id="c50TraceReset">↺ Ulang</button>
+          <button type="button" class="c50-tool-btn" id="c50TraceAudio">${ICON_SPEAKER}<span>Dengar</span></button>
+        </div>
       `;
 
+      const svgEl = stage.querySelector('#c50KSvg');
       const guidesG = stage.querySelector('#c26KGuides');
       const doneG = stage.querySelector('#c26KDone');
       const activeG = stage.querySelector('#c26KActive');
+      const dotG = stage.querySelector('#c50KStartDot');
       const countEl = stage.querySelector('#c26KCount');
       const canvas = stage.querySelector('#c26KCanvas');
       const ctx = canvas.getContext('2d');
 
-      function drawGuideLayers() {
-        guidesG.innerHTML = k.strokes.map((d) => `<path d="${d}" fill="none" stroke="var(--line-strong)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>`).join('');
-        doneG.innerHTML = k.strokes.slice(0, curStroke).map((d) => `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+      function drawGuideLayers(pulse) {
+        guidesG.innerHTML = strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="var(--line-strong)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>`).join('');
+        doneG.innerHTML = strokeObjs.slice(0, curStroke).map((s) => `<path d="${s.d}" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
         if (curStroke < total) {
-          activeG.innerHTML = `<path d="${k.strokes[curStroke]}" fill="none" stroke="#60A5FA" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"/>`;
-          countEl.textContent = `Goresan ${curStroke + 1} dari ${total} · Ikuti garis biru`;
+          const cur = strokeObjs[curStroke];
+          activeG.innerHTML = `<path data-kvg-idx="${curStroke}" d="${cur.d}" fill="none" stroke="${pulse ? '#F59E0B' : '#2563EB'}" stroke-width="5.5" stroke-dasharray="${pulse ? 'none' : '6 5'}" stroke-linecap="round" stroke-linejoin="round"/>`;
+          if (cur.points && cur.points.length) {
+            const sx = (cur.points[0][0] / 1000) * 109;
+            const sy = (cur.points[0][1] / 1000) * 109;
+            dotG.innerHTML = `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.6" fill="#16A34A" stroke="#fff" stroke-width="1.6"/>`;
+          } else {
+            dotG.innerHTML = '';
+          }
+          countEl.textContent = `Goresan ${curStroke + 1} dari ${total} · Mulai dari titik hijau`;
+          if (pulse) playKanjiVGAnimation(activeG, [cur], { onlyIdx: curStroke });
         } else {
           activeG.innerHTML = '';
+          dotG.innerHTML = '';
           countEl.textContent = `Sempurna! Semua ${total} goresan selesai.`;
         }
       }
-      drawGuideLayers();
+      drawGuideLayers(false);
+      clearFoot();
+
+      stage.querySelector('#c50TraceDemo').onclick = () => {
+        if (curStroke >= total) return;
+        sfx('tap');
+        drawGuideLayers(true);
+      };
+      stage.querySelector('#c50TraceReset').onclick = () => {
+        if (solved) return;
+        sfx('tap');
+        curStroke = 0;
+        missStreak = 0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawGuideLayers(false);
+        clearFoot();
+      };
+      stage.querySelector('#c50TraceAudio').onclick = () => {
+        sfx('tap');
+        playKotobaAudio(k.audio, speakMain, { rate: 1 });
+      };
 
       let drawing = false;
       let pts = [];
-      const toLocal = (ev) => {
+      const toCanvas = (ev) => {
         const r = canvas.getBoundingClientRect();
         return { x: ((ev.clientX - r.left) / r.width) * canvas.width, y: ((ev.clientY - r.top) / r.height) * canvas.height };
       };
       canvas.onpointerdown = (ev) => {
-        if (curStroke >= total) return;
+        if (solved || curStroke >= total) return;
+        ev.preventDefault();
         drawing = true;
-        canvas.setPointerCapture(ev.pointerId);
-        pts = [toLocal(ev)];
+        try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        pts = [toCanvas(ev)];
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.strokeStyle = '#2563EB';
-        ctx.lineWidth = 14;
+        ctx.lineWidth = 13;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
@@ -1123,7 +1588,8 @@
       };
       canvas.onpointermove = (ev) => {
         if (!drawing) return;
-        const p = toLocal(ev);
+        ev.preventDefault();
+        const p = toCanvas(ev);
         pts.push(p);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
@@ -1131,25 +1597,519 @@
       canvas.onpointerup = () => {
         if (!drawing) return;
         drawing = false;
+        const candNorm = pts.map((p) => [p.x / canvas.width, p.y / canvas.height]);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let len = 0;
-        for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-        if (len >= 22) {
+        const curObj = strokeObjs[curStroke];
+        const res = (validator && curObj && curObj.points && curObj.points.length >= 2)
+          ? validator.validateStroke(candNorm, curObj, curStroke, vMode)
+          : { accepted: false, reason: 'data', cue: 'Data goresan tidak tersedia.' };
+        if (res.accepted) {
           sfx('snap');
+          missStreak = 0;
           curStroke += 1;
-          drawGuideLayers();
+          drawGuideLayers(false);
           if (curStroke >= total) {
-            onScoredResult(true, null);
+            solved = true;
+            onScoredResult(!wrongOnce, k, step);
             sfx('ok');
-            speakJP(k.kana.split('/')[0].trim());
-            showFootFeedback(true, pickFrom(FB_OK_WRITE), `${k.kanji} = ${k.meaning}`, 'Lanjut', advance, { isWrite: true, audioText: k.kana.split('/')[0].trim() });
+            playKotobaAudio(k.audio, speakMain, { rate: 1 });
+            showFootFeedback(true, pickFrom(FB_OK_WRITE), `${k.kanji} (${k.kana}) = ${k.meaning}`, 'Lanjut', advance, { isWrite: true, audioUrl: k.audio, audioText: speakMain });
+          } else {
+            countEl.textContent = `Bagus! Goresan ${curStroke + 1} dari ${total} · Ikuti titik hijau`;
+          }
+        } else {
+          missStreak += 1;
+          wrongOnce = true;
+          sfx('bad');
+          countEl.textContent = res.cue || 'Belum pas. Mulai dari titik hijau dan ikuti arah garis.';
+          if (missStreak >= 2) drawGuideLayers(true);
+        }
+      };
+      canvas.onpointercancel = () => { drawing = false; ctx.clearRect(0, 0, canvas.width, canvas.height); };
+      void svgEl;
+    }
+
+    // ---------- 4B. FREE RECALL KANJI WRITING (ADAPTIVE, NO GUIDES) ----------
+    function renderKanjiFreeWriteStep(stage, step) {
+      const k = step.kanji;
+      const strokeObjs = Array.isArray(k.strokeObjs) ? k.strokeObjs : [];
+      const total = strokeObjs.length;
+      const validator = global.NGWritingValidator;
+      const userStrokes = [];
+      let solved = false;
+      let firstTry = true;
+      const speakMain = k.kana ? k.kana.split('/')[0].trim() : k.kanji;
+
+      stage.innerHTML = `
+        <span class="c43-drill-tag is-write">Tulis Mandiri · Recall</span>
+        <h2 class="c26-quiz-heading">Tulis Kanji untuk <strong>"${safe(k.meaning)}"</strong></h2>
+        <div class="c50-free-meta">
+          <span class="font-jp" style="font-weight:800;color:var(--accent)">${safe(k.kana)}</span>
+          <span class="c43-rom">(${safe(k.rom)})</span>
+          <span class="c43-reg-badge is-netral">${total} goresan</span>
+        </div>
+        <div class="c26-kanji-board-wrap c50-kanji-board is-free">
+          <svg class="c26-kanji-svg" viewBox="0 0 109 109">
+            <line x1="54.5" y1="0" x2="54.5" y2="109" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="54.5" x2="109" y2="54.5" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+            <g id="c50FreeHintG"></g>
+          </svg>
+          <canvas class="c26-kanji-canvas" id="c50FreeCanvas" width="280" height="280"></canvas>
+        </div>
+        <div class="c50-trace-status" id="c50FreeStatus">Goresan tertulis: 0 / ${total}</div>
+        <div class="c50-trace-tools">
+          <button type="button" class="c50-tool-btn" id="c50FreeHint">💡 Petunjuk</button>
+          <button type="button" class="c50-tool-btn" id="c50FreeUndo">↩ Urungkan</button>
+          <button type="button" class="c50-tool-btn" id="c50FreeClear">↺ Hapus</button>
+        </div>
+      `;
+
+      const hintG = stage.querySelector('#c50FreeHintG');
+      const statusEl = stage.querySelector('#c50FreeStatus');
+      const canvas = stage.querySelector('#c50FreeCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function redrawInk() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'var(--ink)';
+        ctx.strokeStyle = document.documentElement.dataset.theme === 'dark' ? '#F8FAFC' : '#1E293B';
+        ctx.lineWidth = 13;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        userStrokes.forEach((st) => {
+          if (st.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo((st[0][0] / 1000) * canvas.width, (st[0][1] / 1000) * canvas.height);
+          for (let i = 1; i < st.length; i++) ctx.lineTo((st[i][0] / 1000) * canvas.width, (st[i][1] / 1000) * canvas.height);
+          ctx.stroke();
+        });
+        statusEl.textContent = `Goresan tertulis: ${userStrokes.length} / ${total}`;
+        const cta = footEl.querySelector('#c26FCta');
+        if (cta && !solved) cta.disabled = userStrokes.length === 0;
+      }
+
+      const checkAnswer = () => {
+        if (solved) return;
+        const res = validator
+          ? validator.validateFreeCharacter(userStrokes, { strokes: strokeObjs })
+          : { accepted: false, cue: 'Validator tidak tersedia.' };
+        if (res.accepted) {
+          solved = true;
+          onScoredResult(firstTry, k, step);
+          sfx('ok');
+          playKotobaAudio(k.audio, speakMain, { rate: 1 });
+          hintG.innerHTML = strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" opacity="0.32"/>`).join('');
+          showFootFeedback(true, pickFrom(FB_OK_WRITE), `${k.kanji} = ${k.meaning}`, 'Lanjut', advance, { isWrite: true, audioUrl: k.audio, audioText: speakMain });
+        } else {
+          firstTry = false;
+          sfx('bad');
+          if (typeof res.failedStrokeIndex === 'number' && strokeObjs[res.failedStrokeIndex]) {
+            const fs = strokeObjs[res.failedStrokeIndex];
+            hintG.innerHTML = `<path data-kvg-idx="${res.failedStrokeIndex}" d="${fs.d}" fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.82"/>`;
+            playKanjiVGAnimation(hintG, [fs], { onlyIdx: res.failedStrokeIndex });
+          }
+          if (isExam) {
+            solved = true;
+            onScoredResult(false, k, step);
+            hintG.innerHTML = strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" opacity="0.45"/>`).join('');
+            showFootFeedback(false, 'Bentuk belum pas', `${res.cue || 'Periksa kembali urutan goresan.'} Kanji benar: ${k.kanji}`, 'Lanjut', advance, { audioUrl: k.audio, audioText: speakMain });
+          } else {
+            statusEl.textContent = res.cue || 'Belum pas. Coba rapikan goresannya.';
+            showFootFeedback(false, pickFrom(FB_BAD), res.cue || 'Cek jumlah & arah goresan lalu periksa lagi.', 'Coba Lagi', () => {
+              clearFoot();
+              setSimpleCta('Periksa', checkAnswer, userStrokes.length === 0);
+            });
           }
         }
       };
-      setSimpleCta('Lewati Goresan', () => { curStroke = total; drawGuideLayers(); advance(); }, false);
+
+      stage.querySelector('#c50FreeHint').onclick = () => {
+        const hi = Math.min(userStrokes.length, total - 1);
+        const hs = strokeObjs[hi];
+        if (!hs) return;
+        sfx('tap');
+        hintG.innerHTML = `<path data-kvg-idx="${hi}" d="${hs.d}" fill="none" stroke="#2563EB" stroke-width="6" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.78"/>`;
+        playKanjiVGAnimation(hintG, [hs], { onlyIdx: hi });
+      };
+      stage.querySelector('#c50FreeUndo').onclick = () => {
+        if (solved || !userStrokes.length) return;
+        sfx('tap');
+        userStrokes.pop();
+        hintG.innerHTML = '';
+        redrawInk();
+      };
+      stage.querySelector('#c50FreeClear').onclick = () => {
+        if (solved) return;
+        sfx('tap');
+        userStrokes.length = 0;
+        hintG.innerHTML = '';
+        redrawInk();
+      };
+
+      let drawing = false;
+      let curPts = [];
+      const to1000 = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        return [
+          Math.max(0, Math.min(1000, ((ev.clientX - r.left) / r.width) * 1000)),
+          Math.max(0, Math.min(1000, ((ev.clientY - r.top) / r.height) * 1000))
+        ];
+      };
+      canvas.onpointerdown = (ev) => {
+        if (solved) return;
+        ev.preventDefault();
+        drawing = true;
+        try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        curPts = [to1000(ev)];
+        hintG.innerHTML = '';
+      };
+      canvas.onpointermove = (ev) => {
+        if (!drawing) return;
+        ev.preventDefault();
+        const p = to1000(ev);
+        curPts.push(p);
+        redrawInk();
+        ctx.beginPath();
+        ctx.moveTo((curPts[0][0] / 1000) * canvas.width, (curPts[0][1] / 1000) * canvas.height);
+        for (let i = 1; i < curPts.length; i++) ctx.lineTo((curPts[i][0] / 1000) * canvas.width, (curPts[i][1] / 1000) * canvas.height);
+        ctx.stroke();
+      };
+      canvas.onpointerup = () => {
+        if (!drawing) return;
+        drawing = false;
+        if (curPts.length >= 2) userStrokes.push(curPts.slice());
+        curPts = [];
+        redrawInk();
+      };
+      canvas.onpointercancel = () => { drawing = false; curPts = []; redrawInk(); };
+
+      setSimpleCta('Periksa', checkAnswer, true);
     }
 
-    // ---------- 5. SAME-CATEGORY QUIZ (KANA <-> ARTI) ----------
+    // ---------- 4C. GAME 1: RAKIT KANJI (RADICAL PUZZLE) ----------
+    function renderKanjiPuzzleStep(stage, step) {
+      const k = step.kanji;
+      const chosen = [];
+      let firstTry = true;
+      let solved = false;
+      const needSorted = step.targetRadicals.slice().sort().join('|');
+      const speakMain = k.kana ? k.kana.split('/')[0].trim() : k.kanji;
+
+      function redraw() {
+        stage.innerHTML = `
+          <span class="c43-drill-tag is-build">Rakit Kanji · Puzzle Radikal</span>
+          <h2 class="c26-quiz-heading">Susun ${step.targetRadicals.length} bagian pembentuk Kanji untuk <strong>"${safe(k.meaning)}"</strong></h2>
+          <div class="c50-puzzle-reveal" id="c50PuzReveal" ${solved ? '' : 'hidden'}>
+            ${renderKanjiVisual(k, 'is-quiz')}
+          </div>
+          <div class="c50-puzzle-slots">
+            ${solved ? `<span class="c50-puzzle-done font-jp">${safe(k.kanji)}</span>` : chosen.length
+              ? chosen.map((c, i) => `<button type="button" class="c50-rad-slot font-jp" data-rm="${i}">${safe(c.ch)}</button>`).join('')
+              : `<span class="c43-wb-ph">Pilih ${step.targetRadicals.length} radikal di bawah…</span>`}
+          </div>
+          ${k.radicalNote && solved ? `<div class="c50-onkun-note" style="text-align:center">${safe(k.radicalNote)}</div>` : ''}
+          <div class="c26-wb-bank">
+            ${step.tiles.map((t) => {
+              const used = chosen.some((c) => c.id === t.id);
+              return `<button type="button" class="c26-wb-tile font-jp" data-tid="${safe(t.id)}" ${(used || solved) ? 'disabled' : ''}>${safe(t.ch)}</button>`;
+            }).join('')}
+          </div>
+        `;
+        bindArtFallbacks(stage);
+        stage.querySelectorAll('[data-tid]').forEach((b) => {
+          b.onclick = () => {
+            if (solved || chosen.length >= step.targetRadicals.length) return;
+            const t = step.tiles.find((x) => x.id === b.dataset.tid);
+            if (t) { sfx('select'); chosen.push(t); redraw(); }
+          };
+        });
+        stage.querySelectorAll('[data-rm]').forEach((b) => {
+          b.onclick = () => {
+            if (solved) return;
+            sfx('tap');
+            chosen.splice(Number(b.dataset.rm), 1);
+            redraw();
+          };
+        });
+        if (!solved) {
+          setSimpleCta('Periksa', () => {
+            const got = chosen.map((c) => c.ch).sort().join('|');
+            if (got === needSorted) {
+              solved = true;
+              onScoredResult(firstTry, k, step);
+              sfx('ok');
+              playKotobaAudio(k.audio, speakMain, { rate: 1 });
+              redraw();
+              showFootFeedback(true, 'Rakitan pas!', `${step.targetRadicals.join(' + ')} = ${k.kanji} (${k.meaning})`, 'Lanjut', advance, { audioUrl: k.audio, audioText: speakMain });
+            } else {
+              firstTry = false;
+              sfx('bad');
+              if (isExam) {
+                solved = true;
+                onScoredResult(false, k, step);
+                redraw();
+                showFootFeedback(false, 'Kombinasi belum pas', `Jawaban benar: ${step.targetRadicals.join(' + ')} = ${k.kanji}`, 'Lanjut', advance, { audioUrl: k.audio, audioText: speakMain });
+                return;
+              }
+              chosen.length = 0;
+              redraw();
+              showFootFeedback(false, pickFrom(FB_BAD), `Coba lagi kombinasi ${step.targetRadicals.length} radikal untuk "${k.meaning}".`, 'Coba Lagi', () => { clearFoot(); redraw(); });
+            }
+          }, chosen.length !== step.targetRadicals.length);
+        }
+      }
+      redraw();
+    }
+
+    // ---------- 4D. GAME 2: PAPAN DUNIA NYATA ----------
+    function renderKanjiSignStep(stage, step) {
+      const s = step.sign;
+      let firstTry = true;
+      let solved = false;
+      const badgeMap = { station: 'STASIUN · 駅', price: 'LABEL HARGA · 円', calendar: 'KALENDER · 暦', sign: 'PAPAN JEPANG · 案内' };
+      stage.innerHTML = `
+        <span class="c43-drill-tag is-roleplay">Papan Dunia Nyata</span>
+        <div class="c50-sign-card is-${safe(s.signType || 'sign')}">
+          <div class="c50-sign-top">
+            <span class="c50-sign-badge">${safe(badgeMap[s.signType] || 'PAPAN JEPANG')}</span>
+            <button type="button" class="c44-aud-circle is-sm" id="c50SignAud" aria-label="Putar audio papan">${ICON_SPEAKER}</button>
+          </div>
+          <div class="c50-sign-label">${safe(s.label || '')}</div>
+          <div class="c50-sign-jp font-jp" lang="ja">${safe(s.jp)}</div>
+          <div class="c50-sign-reveal" id="c50SignReveal" hidden>
+            <div class="c50-sign-kana font-jp">${safe(s.kana || '')}</div>
+            <div class="c50-sign-rom c43-rom">${safe(s.rom || '')}</div>
+            <div class="c50-sign-mean">${safe(s.meaning || '')}</div>
+          </div>
+        </div>
+        <h2 class="c26-quiz-heading">${safe(s.question)}</h2>
+        <div class="c26-quiz-grid c43-opt-grid">
+          ${step.options.map((o, i) => `<button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}"><span>${safe(o.text)}</span></button>`).join('')}
+        </div>
+      `;
+      const audBtn = stage.querySelector('#c50SignAud');
+      const revEl = stage.querySelector('#c50SignReveal');
+      if (audBtn) {
+        audBtn.onclick = () => { sfx('tap'); playKotobaAudio(s.audio, s.kana || s.jp, { btn: audBtn, rate: 1 }); };
+      }
+      clearFoot();
+      const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
+      optBtns.forEach((btn) => {
+        btn.onclick = () => {
+          if (solved || btn.disabled) return;
+          const opt = step.options[Number(btn.dataset.opt)];
+          if (opt.isCorrect) {
+            solved = true;
+            btn.classList.add('is-correct');
+            optBtns.forEach((b) => { b.disabled = true; });
+            if (revEl) revEl.hidden = false;
+            onScoredResult(firstTry, step.item, step);
+            sfx('ok');
+            playKotobaAudio(s.audio, s.kana || s.jp, { rate: 1 });
+            showFootFeedback(true, 'Paham konteks!', `${s.jp} · ${s.meaning}`, 'Lanjut', advance, { audioUrl: s.audio, audioText: s.kana || s.jp });
+          } else {
+            firstTry = false;
+            btn.classList.add('is-wrong');
+            btn.disabled = true;
+            sfx('bad');
+            if (isExam) {
+              solved = true;
+              optBtns.forEach((b, bi) => { b.disabled = true; if (step.options[bi].isCorrect) b.classList.add('is-correct'); });
+              if (revEl) revEl.hidden = false;
+              onScoredResult(false, step.item, step);
+              showFootFeedback(false, 'Belum pas', `Arti papan: ${s.meaning}`, 'Lanjut', advance, { audioUrl: s.audio, audioText: s.kana || s.jp });
+            } else {
+              showFootFeedback(false, pickFrom(FB_BAD), 'Baca lagi huruf pada papan lalu coba pilihan lain.', 'Coba Lagi', clearFoot);
+            }
+          }
+        };
+      });
+    }
+
+    // ---------- 4E. GAME 3: DUEL ON VS KUN ----------
+    function renderKanjiOnKunStep(stage, step) {
+      const k = step.kanji;
+      let firstTry = true;
+      let solved = false;
+      const badgeTxt = step.mode === 'jukugo' ? 'Duel On vs Kun · Gabungan' : 'Duel On vs Kun · Tunggal';
+      stage.innerHTML = `
+        <span class="c43-drill-tag">${safe(badgeTxt)}</span>
+        <h2 class="c26-quiz-heading">${step.mode === 'jukugo' ? `Bagaimana cara membaca kata ini?` : `Bagaimana membaca Kanji ini?`}</h2>
+        <div class="c50-onkun-stage">
+          <div class="c50-onkun-jp font-jp" lang="ja">${safe(step.promptJp)}</div>
+          <div class="c50-onkun-mean">${safe(step.promptMeaning)}</div>
+          <div class="c50-onkun-tip" id="c50OkTip" hidden>${safe(k.onKunNote || `On: ${k.onyomi} · Kun: ${k.kunyomi}`)}</div>
+        </div>
+        <div class="c26-quiz-grid c43-opt-grid">
+          ${step.options.map((o, i) => `<button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}"><span class="font-jp">${safe(o.reading)}</span><small class="c43-rom">${safe(o.rom || '')}</small></button>`).join('')}
+        </div>
+      `;
+      clearFoot();
+      const tipEl = stage.querySelector('#c50OkTip');
+      const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
+      optBtns.forEach((btn) => {
+        btn.onclick = () => {
+          if (solved || btn.disabled) return;
+          const opt = step.options[Number(btn.dataset.opt)];
+          if (opt.ok) {
+            solved = true;
+            btn.classList.add('is-correct');
+            optBtns.forEach((b) => { b.disabled = true; });
+            if (tipEl) tipEl.hidden = false;
+            onScoredResult(firstTry, k, step);
+            sfx('ok');
+            playKotobaAudio(step.audio, step.correctReading, { rate: 1 });
+            showFootFeedback(true, 'Bacaan tepat!', `${step.promptJp} dibaca ${step.correctReading}`, 'Lanjut', advance, { audioUrl: step.audio, audioText: step.correctReading });
+          } else {
+            firstTry = false;
+            btn.classList.add('is-wrong');
+            btn.disabled = true;
+            sfx('bad');
+            if (isExam) {
+              solved = true;
+              optBtns.forEach((b, bi) => { b.disabled = true; if (step.options[bi].ok) b.classList.add('is-correct'); });
+              if (tipEl) tipEl.hidden = false;
+              onScoredResult(false, k, step);
+              showFootFeedback(false, 'Tertukar bacaan', `Yang tepat: ${step.promptJp} = ${step.correctReading}`, 'Lanjut', advance, { audioUrl: step.audio, audioText: step.correctReading });
+            } else {
+              showFootFeedback(false, pickFrom(FB_BAD), 'Ingat beda bacaan gabungan (On) & tunggal (Kun).', 'Coba Lagi', clearFoot);
+            }
+          }
+        };
+      });
+    }
+
+    // ---------- 4F. GAME 4: DENGAR & TANGKAP JUKUGO (HIDE ART UNTIL ANSWER) ----------
+    function renderKanjiJukugoListenStep(stage, step) {
+      const k = step.kanji;
+      let firstTry = true;
+      let solved = false;
+      stage.innerHTML = `
+        <span class="c43-drill-tag is-listen">Dengar & Tangkap Jukugo</span>
+        <h2 class="c26-quiz-heading">Dengarkan audio, lalu pilih Kanji yang tepat</h2>
+        <div class="c49-listen-stage">
+          <div class="c49-listen-reveal" id="c50ListenReveal" hidden>
+            ${renderKanjiVisual(k, 'is-quiz')}
+          </div>
+          <div class="c44-listen-prompt">
+            <button type="button" class="c44-listen-pet" id="c50LPet" aria-label="Sapa teman belajar">${renderActivePetSVG('c50lp_' + idx)}</button>
+            <button type="button" class="c44-aud-circle is-lg" id="c50LMain" aria-label="Putar audio">${ICON_SPEAKER}</button>
+            <button type="button" class="c44-aud-slow-circle" id="c50LSlow" aria-label="Putar pelan" title="Putar lebih lambat">${ICON_SLOW}</button>
+          </div>
+        </div>
+        <div class="c26-quiz-grid c43-opt-grid">
+          ${step.options.map((opt, i) => `
+            <button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}">
+              <span class="font-jp" style="font-size:22px;font-weight:900">${safe(opt.example ? opt.example.jp : opt.kanji)}</span>
+              <small>${safe(opt.example ? opt.example.meaning : opt.meaning)}</small>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const revEl = stage.querySelector('#c50ListenReveal');
+      const mainBtn = stage.querySelector('#c50LMain');
+      const slowBtn = stage.querySelector('#c50LSlow');
+      const petEl = stage.querySelector('#c50LPet');
+      if (petEl && global.KoroMotion) {
+        global.KoroMotion.registerContainer(petEl, { followPointer: false });
+        petEl.onclick = () => { sfx('pet_happy'); global.KoroMotion.trigger(petEl, 'pet', 1.0); };
+      }
+      mainBtn.onclick = () => { sfx('tap'); playKotobaAudio(step.audio, step.kana, { btn: mainBtn, rate: 1 }); };
+      slowBtn.onclick = () => { sfx('tap'); playKotobaAudio(step.audio, step.kana, { btn: mainBtn, rate: 0.75 }); };
+      setTimeout(() => { if (mainBtn.isConnected) playKotobaAudio(step.audio, step.kana, { btn: mainBtn, rate: 1 }); }, 240);
+      clearFoot();
+
+      const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
+      optBtns.forEach((btn) => {
+        btn.onclick = () => {
+          if (solved || btn.disabled) return;
+          const opt = step.options[Number(btn.dataset.opt)];
+          if (opt.kanji === k.kanji) {
+            solved = true;
+            btn.classList.add('is-correct');
+            optBtns.forEach((b) => { b.disabled = true; });
+            if (revEl) { revEl.hidden = false; revEl.classList.add('is-revealed'); }
+            onScoredResult(firstTry, k, step);
+            sfx('ok');
+            showFootFeedback(true, pickFrom(FB_OK_LISTEN), `${step.jp} (${step.kana}) · ${step.meaning}`, 'Lanjut', advance, { audioUrl: step.audio, audioText: step.kana });
+          } else {
+            firstTry = false;
+            btn.classList.add('is-wrong');
+            btn.disabled = true;
+            sfx('bad');
+            if (isExam) {
+              solved = true;
+              optBtns.forEach((b, bi) => { b.disabled = true; if (step.options[bi].kanji === k.kanji) b.classList.add('is-correct'); });
+              if (revEl) { revEl.hidden = false; revEl.classList.add('is-revealed'); }
+              onScoredResult(false, k, step);
+              showFootFeedback(false, pickFrom(FB_BAD), `Yang diucapkan: ${step.jp} (${step.kana}) · ${step.meaning}`, 'Lanjut', advance, { audioUrl: step.audio, audioText: step.kana });
+            } else {
+              playKotobaAudio(step.audio, step.kana, { btn: mainBtn, rate: 0.75 });
+              showFootFeedback(false, pickFrom(FB_BAD), 'Dengarkan pelan, lalu pilih lagi.', 'Coba Lagi', clearFoot, { audioUrl: step.audio, audioText: step.kana });
+            }
+          }
+        };
+      });
+    }
+
+    // ---------- 4G. GAME 5: KLINIK KANJI MIRIP ----------
+    function renderKanjiLookalikeStep(stage, step) {
+      const k = step.kanji;
+      let firstTry = true;
+      let solved = false;
+      const speakMain = k.kana ? k.kana.split('/')[0].trim() : k.kanji;
+      stage.innerHTML = `
+        <span class="c43-drill-tag is-lookalike">Klinik Kanji Mirip</span>
+        <h2 class="c26-quiz-heading">Awas tertukar dengan <strong class="font-jp">${safe(step.otherKanji)}</strong>! Pilih Kanji untuk:</h2>
+        <div class="c50-lookalike-prompt">
+          <div class="c49-listen-reveal" id="c50LookReveal" hidden>${renderKanjiVisual(k, 'is-quiz')}</div>
+          <div class="c43-quiz-mean">${safe(k.meaning)}</div>
+          <div class="c43-intro-kana font-jp" style="font-size:18px" lang="ja">${safe(k.kana)} <span class="c43-rom">(${safe(k.rom)})</span></div>
+        </div>
+        <div class="c26-quiz-grid c43-opt-grid">
+          ${step.options.map((opt, i) => `
+            <button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}">
+              <span class="font-jp" style="font-size:34px;font-weight:900">${safe(opt.kanji)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      clearFoot();
+      const revEl = stage.querySelector('#c50LookReveal');
+      const optBtns = Array.from(stage.querySelectorAll('[data-opt]'));
+      optBtns.forEach((btn) => {
+        btn.onclick = () => {
+          if (solved || btn.disabled) return;
+          const opt = step.options[Number(btn.dataset.opt)];
+          if (opt.kanji === k.kanji) {
+            solved = true;
+            btn.classList.add('is-correct');
+            optBtns.forEach((b) => { b.disabled = true; });
+            if (revEl) { revEl.hidden = false; revEl.classList.add('is-revealed'); }
+            onScoredResult(firstTry, k, step);
+            sfx('ok');
+            playKotobaAudio(k.audio, speakMain, { rate: 1 });
+            showFootFeedback(true, 'Mata jeli!', step.tip || `${k.kanji} = ${k.meaning}`, 'Lanjut', advance, { audioUrl: k.audio, audioText: speakMain });
+          } else {
+            firstTry = false;
+            btn.classList.add('is-wrong');
+            btn.disabled = true;
+            sfx('bad');
+            if (isExam) {
+              solved = true;
+              optBtns.forEach((b, bi) => { b.disabled = true; if (step.options[bi].kanji === k.kanji) b.classList.add('is-correct'); });
+              if (revEl) { revEl.hidden = false; revEl.classList.add('is-revealed'); }
+              onScoredResult(false, k, step);
+              showFootFeedback(false, 'Tertukar mirip!', `${step.tip} Jawaban: ${k.kanji}`, 'Lanjut', advance, { audioUrl: k.audio, audioText: speakMain });
+            } else {
+              showFootFeedback(false, 'Hampir mirip!', step.tip || 'Perhatikan detail garisnya, lalu coba lagi.', 'Coba Lagi', clearFoot);
+            }
+          }
+        };
+      });
+    }
+
+    // ---------- 5. SAME-CATEGORY QUIZ (KANA <-> ARTI & KANJI HIDE-THEN-REVEAL) ----------
     function renderQuizStep(stage, step) {
       let firstTry = true;
       let solved = false;
@@ -1171,8 +2131,12 @@
         }
       } else {
         heading = step.direction === 'kanji_to_meaning' ? 'Apa arti Kanji ini?' : step.direction === 'kanji_to_reading' ? 'Bagaimana cara membaca Kanji ini?' : `Pilih Kanji untuk "${it.meaning}"`;
-        promptHtml = `<div class="c43-quiz-jp font-jp">${safe(step.direction === 'meaning_to_kanji' ? it.meaning : it.kanji)}</div>`;
-        if (step.direction === 'meaning_to_kanji') visualHtml = `<div class="c26-quiz-art">${BC.getIconSvg(it.svg)}</div>`;
+        promptHtml = step.direction === 'meaning_to_kanji'
+          ? `<div class="c43-quiz-mean">${safe(it.meaning)}</div>`
+          : step.direction === 'kanji_to_reading'
+            ? `<div class="c43-quiz-jp font-jp" lang="ja">${safe(it.kanji)}</div>`
+            : `<div class="c43-quiz-jp font-jp" lang="ja">${safe(it.kanji)}</div><button type="button" class="c44-aud-circle is-sm" id="c43QuizAud" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>`;
+        visualHtml = `<div class="c49-listen-reveal" id="c50QuizReveal" hidden>${renderKanjiVisual(it, 'is-quiz')}</div>`;
       }
 
       stage.innerHTML = `
@@ -1195,15 +2159,19 @@
             } else {
               main = opt.kanji;
             }
-            return `<button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}"><span class="${(!isKanjiQuiz && step.direction === 'id_to_jp') || isKanjiQuiz ? 'font-jp' : ''}">${safe(main)}</span>${sub ? `<small class="c43-rom">${safe(sub)}</small>` : ''}</button>`;
+            return `<button type="button" class="c26-opt-btn c43-opt-btn" data-opt="${i}"><span class="${(!isKanjiQuiz && step.direction === 'id_to_jp') || (isKanjiQuiz && step.direction !== 'kanji_to_meaning') ? 'font-jp' : ''}">${safe(main)}</span>${sub ? `<small class="c43-rom">${safe(sub)}</small>` : ''}</button>`;
           }).join('')}
         </div>
       `;
 
       const audBtn = stage.querySelector('#c43QuizAud');
+      const kRev = stage.querySelector('#c50QuizReveal');
+      const kSpeak = isKanjiQuiz ? it.kana.split('/')[0].trim() : it.kana;
       if (audBtn) {
-        audBtn.onclick = () => { sfx('tap'); playKotobaAudio(it.audio, it.kana, { btn: audBtn }); };
-        setTimeout(() => { if (audBtn.isConnected) playKotobaAudio(it.audio, it.kana, { btn: audBtn }); }, 220);
+        audBtn.onclick = () => { sfx('tap'); playKotobaAudio(it.audio, kSpeak, { btn: audBtn }); };
+        if (!isKanjiQuiz || step.direction !== 'kanji_to_reading') {
+          setTimeout(() => { if (audBtn.isConnected) playKotobaAudio(it.audio, kSpeak, { btn: audBtn }); }, 220);
+        }
       }
       clearFoot();
 
@@ -1214,15 +2182,15 @@
           clearFoot();
           const opt = step.options[Number(btn.dataset.opt)];
           const ok = isKanjiQuiz ? (opt.kanji === it.kanji) : (opt.kana === it.kana);
-          const speakText = isKanjiQuiz ? it.kana.split('/')[0].trim() : it.kana;
           if (ok) {
             solved = true;
             btn.classList.add('is-correct');
             optBtns.forEach((b) => { b.disabled = true; });
-            onScoredResult(firstTry, isKanjiQuiz ? null : it, step);
+            if (kRev) { kRev.hidden = false; kRev.classList.add('is-revealed'); }
+            onScoredResult(firstTry, it, step);
             sfx('ok');
-            playKotobaAudio(it.audio, speakText);
-            showFootFeedback(true, pickFrom(FB_OK_QUIZ), `${isKanjiQuiz ? it.kanji : it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
+            playKotobaAudio(it.audio, kSpeak);
+            showFootFeedback(true, pickFrom(FB_OK_QUIZ), `${isKanjiQuiz ? it.kanji : it.kana} · ${it.meaning}`, 'Lanjut', advance, { audioUrl: it.audio, audioText: kSpeak });
           } else {
             firstTry = false;
             btn.classList.add('is-wrong');
@@ -1235,8 +2203,9 @@
                 const bo = step.options[bi];
                 if (isKanjiQuiz ? bo.kanji === it.kanji : bo.kana === it.kana) b.classList.add('is-correct');
               });
-              onScoredResult(false, isKanjiQuiz ? null : it, step);
-              showFootFeedback(false, pickFrom(FB_BAD), `Jawaban benar: ${isKanjiQuiz ? it.kanji : it.kana} (${it.meaning})`, 'Lanjut', advance, { audioUrl: it.audio, audioText: speakText });
+              if (kRev) { kRev.hidden = false; kRev.classList.add('is-revealed'); }
+              onScoredResult(false, it, step);
+              showFootFeedback(false, pickFrom(FB_BAD), `Jawaban benar: ${isKanjiQuiz ? it.kanji : it.kana} (${it.meaning})`, 'Lanjut', advance, { audioUrl: it.audio, audioText: kSpeak });
             } else {
               showFootFeedback(false, pickFrom(FB_BAD), 'Ketuk pilihan lain untuk mencoba lagi.', 'Coba Lagi', clearFoot);
             }
@@ -1565,7 +2534,10 @@
       const finalXpEarned = isJump ? (passed ? 25 : 5) : expBreak.total;
 
       let saveRes;
-      if (isJump && passed && jumpPlan && typeof BC.markKotobaJumpPassed === 'function') {
+      if (isJump && passed && jumpPlan && stageId === 'kanji' && typeof BC.markKanjiJumpPassed === 'function') {
+        const jr = BC.markKanjiJumpPassed(jumpPlan);
+        saveRes = { passedNow: true, firstPass: true, kobanAdded: jr.kobanAdded || 0, kobanBefore: jr.kobanBefore || 0, kobanAfter: jr.kobanAfter || 0, expAward: jr.expAward || null, streak: BC.touchStreak() };
+      } else if (isJump && passed && jumpPlan && typeof BC.markKotobaJumpPassed === 'function') {
         const jr = BC.markKotobaJumpPassed(jumpPlan);
         saveRes = { passedNow: true, firstPass: true, kobanAdded: jr.kobanAdded || 0, kobanBefore: jr.kobanBefore || 0, kobanAfter: jr.kobanAfter || 0, expAward: jr.expAward || null, streak: BC.touchStreak() };
       } else if (isMissedPractice || isJump) {
@@ -1602,7 +2574,7 @@
           : resTier === 'retry'
             ? 'Sedikit lagi berhasil!'
             : resTier === 'exam-pass'
-              ? (isFinal ? 'Lulus Kotoba Dasar!' : 'Ujian Unit Lulus!')
+              ? (isFinal ? (stageId === 'kanji' ? 'Lulus Kanji Dasar!' : 'Lulus Kotoba Dasar!') : 'Ujian Unit Lulus!')
               : resTier === 'perfect'
                 ? (scorePct === 100 ? 'Sempurna 100%!' : 'Luar Biasa Mahir!')
                 : canRedeemPass
@@ -1618,7 +2590,7 @@
             : canRedeemPass
               ? `Akurasi awal ${scorePct}% · ${redeemedCount} soal berhasil ditebus & pos berikutnya terbuka!`
               : isFinal
-                ? `おめでとう！ Gerbang Kanji Dasar kini terbuka! · ${mm}:${ss}`
+                ? (stageId === 'kanji' ? `おめでとう！ Gerbang JLPT N5 kini terbuka! · ${mm}:${ss}` : `おめでとう！ Gerbang Kanji Dasar kini terbuka! · ${mm}:${ss}`)
                 : `おつかれさま！ ${correctFirst}/${scoredTotal} benar pertama · ${mm}:${ss}`;
 
       const chipsData = Array.from(wordStats.values()).slice(0, 8);
@@ -1667,15 +2639,15 @@
               </div>
               ${expStripHtml}
               ${chipsData.length ? `
-                <section class="ng35-evidence c41-evidence-compact c43-word-chips" aria-label="Ringkasan kosakata">
-                  <div class="c41-ev-head"><strong>Kata di sesi ini</strong><span>Ketuk untuk dengar · ✓ Tepat</span></div>
-                  <ul>${chipsData.map((d, ci) => `<li class="${d.ok ? 'is-full' : 'is-weak'}" style="--ci:${ci}" role="button" tabindex="0" data-res-kana="${safe(d.word.kana)}" data-res-audio="${safe(d.word.audio || '')}"><b lang="ja">${safe(d.word.kana)}</b><span class="c44-chip-aud" aria-hidden="true">${ICON_SPEAKER}</span><span class="${d.ok ? 'c41-chip-ok' : 'c43-chip-warn'}">${d.ok ? '✓' : '!'}</span></li>`).join('')}</ul>
+                <section class="ng35-evidence c41-evidence-compact c43-word-chips" aria-label="${stageId === 'kanji' ? 'Ringkasan kanji' : 'Ringkasan kosakata'}">
+                  <div class="c41-ev-head"><strong>${stageId === 'kanji' ? 'Kanji di sesi ini' : 'Kata di sesi ini'}</strong><span>Ketuk untuk dengar · ✓ Tepat</span></div>
+                  <ul>${chipsData.map((d, ci) => `<li class="${d.ok ? 'is-full' : 'is-weak'}" style="--ci:${ci}" role="button" tabindex="0" data-res-kana="${safe(String(d.word.kana || '').split('/')[0].trim())}" data-res-audio="${safe(d.word.audio || '')}"><b lang="ja">${safe(d.word.kanji || d.word.kana)}</b><span class="c44-chip-aud" aria-hidden="true">${ICON_SPEAKER}</span><span class="${d.ok ? 'c41-chip-ok' : 'c43-chip-warn'}">${d.ok ? '✓' : '!'}</span></li>`).join('')}</ul>
                 </section>
               ` : ''}
               <div class="c27-cel-actions">
                 ${passed && isFinal
-                  ? `<button type="button" class="c27-cel-cta" id="c43GoKanji">LANJUT KE KANJI DASAR →</button>
-                     <button type="button" class="c27-cel-ghost" id="c43DoneBtn">Kembali ke Peta Kotoba</button>`
+                  ? `<button type="button" class="c27-cel-cta" id="c43GoNextStage">${stageId === 'kanji' ? 'LANJUT KE JLPT N5 →' : 'LANJUT KE KANJI DASAR →'}</button>
+                     <button type="button" class="c27-cel-ghost" id="c43DoneBtn">${stageId === 'kanji' ? 'Kembali ke Peta Kanji' : 'Kembali ke Peta Kotoba'}</button>`
                   : passed
                     ? `<button type="button" class="c27-cel-cta" id="c43DoneBtn">${isJump ? 'KE POS YANG TERBUKA →' : 'KEMBALI KE PETA'}</button>`
                     : `${isExam && missedExamSteps.length ? `<button type="button" class="c41-exam-soft" id="c49PracticeMissedBtn">Latih ${missedExamSteps.length} Soal yang Salah (±1 mnt)</button>` : ''}
@@ -1724,7 +2696,7 @@
 
         const doneBtn = stage.querySelector('#c43DoneBtn');
         const retryBtn = stage.querySelector('#c43RetryBtn');
-        const kanjiBtn = stage.querySelector('#c43GoKanji');
+        const nextStageBtn = stage.querySelector('#c43GoNextStage');
         const missedBtn = stage.querySelector('#c49PracticeMissedBtn');
         if (doneBtn) doneBtn.onclick = () => {
           sfx('tap');
@@ -1749,10 +2721,10 @@
             xpReward: 10
           });
         };
-        if (kanjiBtn) kanjiBtn.onclick = () => {
+        if (nextStageBtn) nextStageBtn.onclick = () => {
           sfx('select');
           closePlayer();
-          if (global.NGTrail && typeof global.NGTrail.jump === 'function') global.NGTrail.jump('kanji', true);
+          if (global.NGTrail && typeof global.NGTrail.jump === 'function') global.NGTrail.jump(stageId === 'kanji' ? 'n5' : 'kanji', true);
         };
       });
     }
@@ -1932,6 +2904,113 @@
     return startKotobaJump(target);
   }
 
+  function startKanjiReview(groupId) {
+    const BC = global.NGBridgeContent;
+    if (!BC) return;
+    const grp = BC.KANJI_GROUPS.find((g) => g.id === groupId);
+    if (!grp) return;
+    runSession({
+      stageId: 'kanji',
+      recordId: grp.reviewId,
+      title: grp.reviewTitle,
+      steps: buildKanjiReviewSteps(grp, BC.KANJI_UNITS),
+      isReview: true,
+      romajiAllowed: true,
+      passScore: 75,
+      kobanReward: 5,
+      xpReward: 25
+    });
+  }
+
+  function startKanjiExam(examId, isFinal) {
+    const BC = global.NGBridgeContent;
+    if (!BC) return;
+    if (isFinal) {
+      const fe = BC.KANJI_FINAL_EXAM;
+      runSession({
+        stageId: 'kanji',
+        recordId: fe.id,
+        title: fe.title,
+        steps: buildKanjiExamSteps(null, BC.KANJI_UNITS, true),
+        isExam: true,
+        isFinal: true,
+        romajiAllowed: false,
+        passScore: fe.passScore || 85,
+        kobanReward: 35,
+        xpReward: 60
+      });
+      return;
+    }
+    const grp = BC.KANJI_GROUPS.find((g) => g.examId === examId);
+    if (!grp) return;
+    runSession({
+      stageId: 'kanji',
+      recordId: grp.examId,
+      title: grp.examTitle,
+      steps: buildKanjiExamSteps(grp, BC.KANJI_UNITS, false),
+      isExam: true,
+      isFinal: false,
+      romajiAllowed: false,
+      passScore: grp.passScore || 80,
+      kobanReward: 10,
+      xpReward: 35
+    });
+  }
+
+  function startKanjiQuickReview() {
+    const BC = global.NGBridgeContent;
+    if (!BC) return;
+    const prog = BC.loadBridgeProgress().kanji || {};
+    const learnedUnits = BC.KANJI_UNITS.filter((u) => prog[u.id]?.passed);
+    const poolGroup = learnedUnits.length
+      ? { id: 'kj_quick', num: 1, unitIds: learnedUnits.map((u) => u.id), reviewId: '', reviewTitle: 'Ulangan Cepat Kanji' }
+      : BC.KANJI_GROUPS[0];
+    runSession({
+      stageId: 'kanji',
+      recordId: '',
+      title: 'Ulangan Cepat Kanji',
+      steps: buildKanjiReviewSteps(poolGroup, BC.KANJI_UNITS).slice(0, 10),
+      isReview: true,
+      romajiAllowed: true,
+      passScore: 70,
+      kobanReward: 0,
+      xpReward: 15
+    });
+  }
+
+  function startKanjiJump(targetId) {
+    const BC = global.NGBridgeContent;
+    if (!BC || typeof BC.getKanjiJumpPlan !== 'function') return false;
+    const plan = BC.getKanjiJumpPlan(targetId);
+    if (!plan) return false;
+    const steps = buildKanjiJumpSteps(plan);
+    if (!steps.length) return false;
+    runSession({
+      stageId: 'kanji',
+      recordId: '',
+      title: `Tes Lompat · ${plan.targetLabel}`,
+      steps,
+      isExam: true,
+      isJump: true,
+      jumpPlan: plan,
+      isFinal: false,
+      isReview: false,
+      romajiAllowed: false,
+      passScore: 85,
+      kobanReward: 5,
+      xpReward: 25
+    });
+    return true;
+  }
+
+  function startKanjiPlacement() {
+    const BC = global.NGBridgeContent;
+    if (!BC || typeof BC.getKanjiPlacementTarget !== 'function') return false;
+    const target = BC.getKanjiPlacementTarget();
+    if (!target) return false;
+    return startKanjiJump(target);
+  }
+
   // ==================== BUKU CATATAN (REFERENCE NOTEBOOK MODAL) ====================
   function openNotebook(stageId) {
     const BC = global.NGBridgeContent;
@@ -1988,22 +3067,32 @@
         `;
       }).join('');
     } else if (stageId === 'kanji') {
-      bodyHtml = BC.KANJI_UNITS.map((u) => `
-        <div style="padding:12px 14px;border-radius:16px;border:1px solid var(--line);margin-bottom:10px;background:var(--bg)">
-          <div style="font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:8px">${safe(u.title)}</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px">
-            ${u.items.map((k) => `
-              <button type="button" data-nb-sp="${safe(k.kana.split('/')[0].trim())}" style="padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:left;cursor:pointer">
-                <div style="display:flex;align-items:baseline;gap:8px">
-                  <span class="font-jp" style="font-size:24px;font-weight:900;color:var(--ink)">${safe(k.kanji)}</span>
-                  <span style="font-size:12px;font-weight:800;color:var(--accent)">${safe(k.meaning)}</span>
+      bodyHtml = (BC.KANJI_GROUPS || []).map((grp) => {
+        const gUnits = BC.KANJI_UNITS.filter((u) => grp.unitIds.includes(u.id));
+        return `
+          <div class="c43-nb-group">
+            <div class="c43-nb-group-title">${safe(grp.title)}</div>
+            ${gUnits.map((u) => `
+              <div class="c43-nb-unit">
+                <div class="c43-nb-unit-title">Pos ${u.unitNum} · ${safe(u.title)}</div>
+                <div class="c43-nb-grid">
+                  ${u.items.map((k) => `
+                    <button type="button" class="c43-nb-card c50-nb-kanji-card" data-nb-sp="${safe(String(k.kana || '').split('/')[0].trim())}" data-nb-au="${safe(k.audio || '')}">
+                      <div class="c50-nb-kanji-top">
+                        ${k.img ? `<span class="c50-nb-thumb is-blend"><img src="${safe(k.img)}" alt="" loading="lazy"></span>` : ''}
+                        <span class="font-jp" style="font-size:26px;font-weight:900;color:var(--ink)">${safe(k.kanji)}</span>
+                        <span class="c43-reg-badge is-xs is-netral">${(k.strokes || []).length}g</span>
+                      </div>
+                      <div class="c43-nb-mean" style="color:var(--accent)">${safe(k.meaning)}</div>
+                      <div class="c43-nb-rom">${safe(k.kana)} · ${safe(k.example ? k.example.jp : '')}</div>
+                    </button>
+                  `).join('')}
                 </div>
-                <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${safe(k.kana)} · ${safe(k.example.jp)}</div>
-              </button>
+              </div>
             `).join('')}
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     } else {
       bodyHtml = `
         <div style="padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);line-height:1.6;font-size:14px">
@@ -2045,6 +3134,12 @@
     startKotobaQuickReview,
     startKotobaJump,
     startKotobaPlacement,
+    startKanjiReview,
+    startKanjiExam,
+    startKanjiQuickReview,
+    startKanjiJump,
+    startKanjiPlacement,
+    playKanjiVGAnimation,
     openNotebook,
     closePlayer,
     speakJP,
@@ -2054,7 +3149,12 @@
       buildKotobaReviewSteps,
       buildKotobaExamSteps,
       buildKotobaJumpSteps,
-      pickKotobaDistractors
+      pickKotobaDistractors,
+      buildKanjiSteps,
+      buildKanjiReviewSteps,
+      buildKanjiExamSteps,
+      buildKanjiJumpSteps,
+      pickKanjiDistractors
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

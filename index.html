@@ -33,7 +33,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="./assets/shiba.js?v=4920"></script>
+<script src="./assets/shiba.js?v=5000"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2866,23 +2866,23 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
   html.ng-reduced-motion *, html.ng-reduced-motion *::before, html.ng-reduced-motion *::after { transition-duration: 0.01ms !important; }
 
   </style>
-  <link rel="stylesheet" href="./assets/onboarding-v101.css?v=4920" />
-  <link rel="stylesheet" href="./assets/koro-living.css?v=4920" />
-  <link rel="stylesheet" href="./assets/v1021-polish.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/workshop.css?v=4920" />
-  <link rel="stylesheet" href="./assets/v119-ui-renaissance.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/living-world-v119.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/living-kingdom-v120.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/kana-flow-v121.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/memory-magic-v122.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/seasons-v123.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/aozora-world-v124.css?v=4920" />
-  <link rel="stylesheet" href="./assets/koro-companion-v125.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kana-learning/living-universe-v126.css?v=4920" />
-  <link rel="stylesheet" href="./assets/kemono-friends-v127.css?v=4920" />
-  <link rel="stylesheet" href="./assets/n5/n5-b01.css?v=4920" />
-  <link rel="stylesheet" href="./assets/trail-v18.css?v=4920" />
-  <link rel="stylesheet" href="./assets/clean26/clean26-theme.css?v=4920" />
+  <link rel="stylesheet" href="./assets/onboarding-v101.css?v=5000" />
+  <link rel="stylesheet" href="./assets/koro-living.css?v=5000" />
+  <link rel="stylesheet" href="./assets/v1021-polish.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/workshop.css?v=5000" />
+  <link rel="stylesheet" href="./assets/v119-ui-renaissance.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/living-world-v119.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/living-kingdom-v120.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/kana-flow-v121.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/memory-magic-v122.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/seasons-v123.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/aozora-world-v124.css?v=5000" />
+  <link rel="stylesheet" href="./assets/koro-companion-v125.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kana-learning/living-universe-v126.css?v=5000" />
+  <link rel="stylesheet" href="./assets/kemono-friends-v127.css?v=5000" />
+  <link rel="stylesheet" href="./assets/n5/n5-b01.css?v=5000" />
+  <link rel="stylesheet" href="./assets/trail-v18.css?v=5000" />
+  <link rel="stylesheet" href="./assets/clean26/clean26-theme.css?v=5000" />
 </head>
 <body class="min-h-screen antialiased trail-open">
 
@@ -3404,9 +3404,10 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
             <h1 class="text-2xl sm:text-[30px] font-extrabold tracking-tight" style="color: var(--ink);">Peta Huruf</h1>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-1 rounded-xl" style="background: var(--surface-alt); border: 1px solid var(--line);">
+            <div class="inline-flex p-1 rounded-xl flex-wrap" style="background: var(--surface-alt); border: 1px solid var(--line);">
               <button data-script="hiragana" class="script-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition">ひらがな Hiragana</button>
               <button data-script="katakana" class="script-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition">カタカナ Katakana</button>
+              <button data-script="kanji" class="script-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition">漢字 Kanji</button>
             </div>
             <div class="inline-flex p-1 rounded-xl" style="background: var(--surface-alt); border: 1px solid var(--line);">
               <button data-rate="0.8" class="rate-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition">0.8x</button>
@@ -3416,11 +3417,18 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <div id="kanaCatBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
             <button data-cat="seion" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">01 · Seion (46)</button>
             <button data-cat="dakuon" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">02 · Dakuon (25)</button>
             <button data-cat="yoon" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">03 · Yōon (33)</button>
             <button data-cat="pairs" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">04 · Huruf Kembar</button>
+          </div>
+          <div id="kanjiCatBar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            <button data-kgrp="all" class="kgrp-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">Semua (60)</button>
+            <button data-kgrp="kj_g1" class="kgrp-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">Tahap 1 · Angka &amp; Waktu</button>
+            <button data-kgrp="kj_g2" class="kgrp-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">Tahap 2 · Alam</button>
+            <button data-kgrp="kj_g3" class="kgrp-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">Tahap 3 · Manusia</button>
+            <button data-kgrp="kj_g4" class="kgrp-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap">Tahap 4 · Aksi</button>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0" style="color: var(--muted);">
             <span>Hafal: <strong id="masteryText" style="color: var(--ink);">0/46</strong></span>
@@ -3434,10 +3442,11 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
           <div class="lg:col-span-7 ed-card p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
               <span id="kanaGridTitle" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--muted);">Tabel Gojūon · Hiragana</span>
-              <span class="text-[11px]" style="color: var(--muted);">Titik hijau = hafal</span>
+              <span id="kanaGridHint" class="text-[11px]" style="color: var(--muted);">Titik hijau = hafal</span>
             </div>
             <div id="kanaGrid" class="grid grid-cols-5 gap-2 sm:gap-2.5"></div>
             <div id="pairsContainer" class="hidden space-y-3"></div>
+            <div id="kanjiGrid" class="hidden c50-huruf-kanji-grid"></div>
           </div>
           <div class="hidden lg:block lg:col-span-5 sticky top-20" id="desktopInspectorSlot"></div>
         </div>
@@ -3456,14 +3465,14 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
             <div>
               <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-3" style="background: var(--accent-soft); color: var(--accent);">Mode Baca</span>
               <h3 class="font-bold text-base" style="color: var(--ink);">Tebak Romaji Cepat</h3>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);">Lihat karakter Kana, pilih bacaan Romaji yang tepat tanpa ragu.</p>
+              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);">Lihat karakter Kana atau Kanji, pilih bacaan yang tepat tanpa ragu.</p>
             </div>
             <button onclick="startDrill('reading')" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Mulai Latihan Baca</button>
           </div>
           <div class="ed-card p-5 flex flex-col justify-between gap-5">
             <div>
               <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-3" style="background: var(--sage-soft); color: var(--sage);">Audio Studio AI</span>
-              <h3 class="font-bold text-base" style="color: var(--ink);">Listening Kana Drill</h3>
+              <h3 class="font-bold text-base" style="color: var(--ink);">Listening Kana &amp; Kanji</h3>
               <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);">Dengarkan pelafalan suara cewek Jepang yang lembut &amp; jelas, lalu pilih hurufnya.</p>
             </div>
             <button onclick="startDrill('listening')" class="w-full py-2.5 rounded-xl text-xs font-bold text-white transition" style="background: var(--sage);">Mulai Listening Drill</button>
@@ -3472,7 +3481,7 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
             <div>
               <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-3" style="background: var(--amber-soft); color: var(--amber);">Anti-Ketuker</span>
               <h3 class="font-bold text-base" style="color: var(--ink);">Uji Huruf Kembar</h3>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);">Fokus pasangan jebakan: シ vs ツ, ソ vs ン, あ vs お, め vs ぬ.</p>
+              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);">Fokus pasangan jebakan: シ vs ツ, ソ vs ン, 日 vs 目, 土 vs 十.</p>
             </div>
             <button onclick="startDrill('pairs')" class="w-full py-2.5 rounded-xl text-xs font-bold text-white transition" style="background: var(--amber);">Uji Huruf Kembar</button>
           </div>
@@ -3480,9 +3489,10 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
 
         <div id="drillScopeBar" class="ed-card p-4 flex flex-wrap items-center justify-between gap-3">
           <span class="text-xs font-semibold" style="color: var(--ink-soft);">Cakupan Huruf Latihan:</span>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button data-scope="hiragana" class="scope-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">Hiragana</button>
             <button data-scope="katakana" class="scope-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">Katakana</button>
+            <button data-scope="kanji" class="scope-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">Kanji Dasar</button>
             <button data-scope="all" class="scope-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">Campur Keduanya</button>
           </div>
         </div>
@@ -5548,6 +5558,76 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
         b.style.color = a ? 'var(--accent)' : 'var(--muted)';
         b.style.boxShadow = a ? '0 1px 4px rgba(0,0,0,0.06)' : 'none';
       });
+      const kanaCatBar = document.getElementById('kanaCatBar');
+      const kanjiCatBar = document.getElementById('kanjiCatBar');
+      const grid = document.getElementById('kanaGrid');
+      const pairsBox = document.getElementById('pairsContainer');
+      const kanjiGrid = document.getElementById('kanjiGrid');
+      const titleEl = document.getElementById('kanaGridTitle');
+      const hintEl = document.getElementById('kanaGridHint');
+
+      if (state.script === 'kanji') {
+        if (kanaCatBar) kanaCatBar.classList.add('hidden');
+        if (kanjiCatBar) kanjiCatBar.classList.remove('hidden');
+        grid.classList.add('hidden'); pairsBox.classList.add('hidden');
+        if (kanjiGrid) kanjiGrid.classList.remove('hidden');
+        const BC = window.NGBridgeContent;
+        const allK = (BC && typeof BC.getAllKanjiItems === 'function') ? BC.getAllKanjiItems() : [];
+        const groups = (BC && BC.KANJI_GROUPS) || [];
+        const activeGrp = state.kanjiGroup || 'all';
+        document.querySelectorAll('.kgrp-btn').forEach(b => {
+          const a = b.dataset.kgrp === activeGrp;
+          b.style.background = a ? 'var(--ink)' : 'var(--surface)';
+          b.style.color = a ? 'var(--bg)' : 'var(--muted)';
+          b.style.borderColor = a ? 'var(--ink)' : 'var(--line)';
+        });
+        const progK = (BC && BC.loadBridgeProgress && BC.loadBridgeProgress().kanji) || {};
+        const passedUnits = new Set(Object.keys(progK).filter(id => progK[id]?.passed));
+        const unitItemsPassed = new Set();
+        ((BC && BC.KANJI_UNITS) || []).forEach(u => {
+          if (passedUnits.has(u.id)) (u.items || []).forEach(it => unitItemsPassed.add(it.kanji));
+        });
+        const masteredList = state.user?.mastered || [];
+        const doneCount = allK.filter(k => unitItemsPassed.has(k.kanji) || masteredList.includes(k.kanji)).length;
+        document.getElementById('masteryText').textContent = `${doneCount}/${allK.length || 60}`;
+        document.getElementById('masteryBar').style.width = `${Math.round((doneCount / Math.max(1, allK.length)) * 100)}%`;
+
+        let list = allK;
+        let label = 'Kanji Dasar · 60 Karakter';
+        if (activeGrp !== 'all') {
+          const grp = groups.find(g => g.id === activeGrp);
+          if (grp) {
+            const uSet = new Set(grp.unitIds);
+            list = ((BC && BC.KANJI_UNITS) || []).filter(u => uSet.has(u.id)).flatMap(u => u.items || []);
+            label = grp.title;
+          }
+        }
+        titleEl.textContent = label;
+        if (hintEl) hintEl.textContent = 'Ketuk untuk evolusi & goresan';
+        if (!state.selectedKanji || !list.some(k => k.kanji === state.selectedKanji)) {
+          state.selectedKanji = list[0]?.kanji || '一';
+        }
+        if (kanjiGrid) {
+          kanjiGrid.innerHTML = list.map(k => {
+            const isSel = k.kanji === state.selectedKanji;
+            const isDone = unitItemsPassed.has(k.kanji) || masteredList.includes(k.kanji);
+            return `<button type="button" onclick="onSelectKanji('${k.kanji}')" class="c50-huruf-k-tile ${isSel ? 'is-selected' : ''} ${isDone ? 'is-done' : ''}">
+              ${isDone ? '<span class="c50-huruf-dot" aria-hidden="true"></span>' : ''}
+              <span class="font-jp c50-huruf-glyph" lang="ja">${k.kanji}</span>
+              <span class="c50-huruf-mean">${String(k.meaning || '').split('/')[0].trim()}</span>
+              <span class="c50-huruf-sub">${(k.strokes || []).length}g</span>
+            </button>`;
+          }).join('');
+        }
+        renderInspector();
+        return;
+      }
+
+      if (kanaCatBar) kanaCatBar.classList.remove('hidden');
+      if (kanjiCatBar) kanjiCatBar.classList.add('hidden');
+      if (kanjiGrid) kanjiGrid.classList.add('hidden');
+      if (hintEl) hintEl.textContent = 'Titik hijau = hafal';
+
       document.querySelectorAll('.cat-btn').forEach(b => {
         const a = b.dataset.cat === state.category;
         b.style.background = a ? 'var(--ink)' : 'var(--surface)';
@@ -5561,10 +5641,6 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
       const curDone = state.category === 'dakuon' ? countFor('dakuon') : state.category === 'yoon' ? countFor('yoon') : countFor('seion');
       document.getElementById('masteryText').textContent = `${curDone}/${curTotal}`;
       document.getElementById('masteryBar').style.width = `${Math.round((curDone / curTotal) * 100)}%`;
-
-      const grid = document.getElementById('kanaGrid');
-      const pairsBox = document.getElementById('pairsContainer');
-      const titleEl = document.getElementById('kanaGridTitle');
 
       if (state.category === 'pairs') {
         grid.classList.add('hidden'); pairsBox.classList.remove('hidden');
@@ -5630,6 +5706,14 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
     }
 
     function onSelectKana(ch) { state.selectedChar = ch; playKanaAudio(ch); renderBelajar(); if (window.innerWidth < 1024) openMobileSheet(); }
+    function onSelectKanji(ch) {
+      state.selectedKanji = ch;
+      const BC = window.NGBridgeContent;
+      const k = (BC && typeof BC.getAllKanjiItems === 'function') ? BC.getAllKanjiItems().find(x => x.kanji === ch) : null;
+      if (k && window.NGBridgePlayer) window.NGBridgePlayer.playKotobaAudio(k.audio, String(k.kana || '').split('/')[0].trim(), { rate: state.speechRate || 1 });
+      renderBelajar();
+      if (window.innerWidth < 1024) openMobileSheet();
+    }
     function selectKanaFromPairs(ch) { state.selectedChar = ch; playKanaAudio(ch); renderInspector(); if (window.innerWidth < 1024) openMobileSheet(); }
     function stepKana(delta) {
       const list = getAllKanaObjects(state.script).filter(k => k.cat === (state.category === 'pairs' ? 'seion' : state.category));
@@ -5638,8 +5722,73 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
       const next = list[(idx + delta + list.length) % list.length];
       if (next) { state.selectedChar = next.ch; playKanaAudio(next.ch); renderBelajar(); }
     }
+    function playKanjiInspectorAudio(url, txt) {
+      if (window.NGBridgePlayer) window.NGBridgePlayer.playKotobaAudio(url || '', txt || '', { rate: state.speechRate || 1 });
+    }
+    function playInspectorKanjiVG() {
+      const svg = document.getElementById('c50InsKvg');
+      const BC = window.NGBridgeContent;
+      const k = (BC && BC.getAllKanjiItems) ? BC.getAllKanjiItems().find(x => x.kanji === state.selectedKanji) : null;
+      if (svg && k && window.NGBridgePlayer?.playKanjiVGAnimation) window.NGBridgePlayer.playKanjiVGAnimation(svg, k.strokes || []);
+    }
+    function setInspectorEvolTab(mode) {
+      document.querySelectorAll('[data-ins-evol]').forEach(b => b.classList.toggle('is-active', b.dataset.insEvol === mode));
+      document.querySelectorAll('[data-ins-panel]').forEach(p => p.classList.toggle('is-active', p.dataset.insPanel === mode));
+      if (mode === 'kanji') playInspectorKanjiVG();
+    }
 
     function renderInspector() {
+      if (state.script === 'kanji') {
+        const dSlot = document.getElementById('desktopInspectorSlot'), mSlot = document.getElementById('mobileInspectorSlot');
+        const BC = window.NGBridgeContent;
+        const allK = (BC && typeof BC.getAllKanjiItems === 'function') ? BC.getAllKanjiItems() : [];
+        const k = allK.find(x => x.kanji === state.selectedKanji) || allK[0];
+        if (!k) return;
+        const strokes = k.strokes || [];
+        const ex = k.example || {};
+        const speakMain = String(k.kana || '').split('/')[0].trim();
+        const safeTxt = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const ancientSvg = (Array.isArray(k.ancientPath) && k.ancientPath.length)
+          ? `<svg class="c50-ancient-svg" style="width:120px;height:120px" viewBox="0 0 100 100">${k.ancientPath.map(d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`
+          : `<div class="c50-ancient-fallback font-jp">${safeTxt(k.kanji)}</div>`;
+        const kvgSvg = `<svg id="c50InsKvg" class="c50-intro-kvg" style="width:140px;height:140px" viewBox="0 0 109 109">
+          <line x1="54.5" y1="0" x2="54.5" y2="109" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+          <line x1="0" y1="54.5" x2="109" y2="54.5" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+          ${strokes.map(d => `<path d="${d}" fill="none" stroke="var(--line-strong)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>`).join('')}
+          ${strokes.map((d, si) => `<path data-kvg-idx="${si}" d="${d}" fill="none" stroke="var(--ink)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+        </svg>`;
+        const html = `<div class="ed-card p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-16 h-16 rounded-2xl ed-sub flex items-center justify-center font-jp text-4xl font-bold shrink-0" style="color:var(--ink)">${safeTxt(k.kanji)}</div>
+              <div class="min-w-0">
+                <div class="text-lg font-extrabold" style="color:var(--ink)">${safeTxt(k.meaning)}</div>
+                <div class="text-xs font-bold" style="color:var(--accent)">${safeTxt(k.kana)} (${safeTxt(k.rom)}) · ${strokes.length} goresan</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--muted)">On: ${safeTxt(k.onyomi || '—')} · Kun: ${safeTxt(k.kunyomi || '—')}</div>
+              </div>
+            </div>
+            <button type="button" onclick="playKanjiInspectorAudio('${safeTxt(k.audio || '')}','${safeTxt(speakMain)}')" class="btn-primary w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" aria-label="Putar audio Kanji"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
+          </div>
+          <div class="c50-evol-box" style="padding:10px">
+            <div class="c50-evol-tabs">
+              <button type="button" class="c50-evol-tab is-active" data-ins-evol="art" onclick="setInspectorEvolTab('art')">Gambar</button>
+              <button type="button" class="c50-evol-tab" data-ins-evol="ancient" onclick="setInspectorEvolTab('ancient')">Kuno</button>
+              <button type="button" class="c50-evol-tab" data-ins-evol="kanji" onclick="setInspectorEvolTab('kanji')">Goresan</button>
+            </div>
+            <div class="c50-evol-stage" style="min-height:165px">
+              <div class="c50-evol-panel is-active" data-ins-panel="art"><div class="c50-ins-art is-blend"><img src="${safeTxt(k.img || '')}" alt=""></div></div>
+              <div class="c50-evol-panel" data-ins-panel="ancient">${ancientSvg}</div>
+              <div class="c50-evol-panel" data-ins-panel="kanji">${kvgSvg}<button type="button" class="c50-play-kvg-btn" onclick="playInspectorKanjiVG()">▶ Putar Urutan</button></div>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color:var(--ink-soft)">${safeTxt(k.origin || '')}</p>
+          ${ex.jp ? `<button type="button" onclick="playKanjiInspectorAudio('${safeTxt(ex.audio || '')}','${safeTxt(ex.kana || ex.jp)}')" class="c50-ex-card w-full"><span class="c50-ex-card-jp font-jp">${safeTxt(ex.jp)}</span><span class="c50-ex-card-meta"><strong>${safeTxt(ex.kana || '')}</strong> (${safeTxt(ex.rom || '')}) · ${safeTxt(ex.meaning || '')}</span></button>` : ''}
+        </div>`;
+        if (window.innerWidth >= 1024) { dSlot.innerHTML = html; mSlot.innerHTML = ''; }
+        else { mSlot.innerHTML = html; dSlot.innerHTML = ''; }
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
       const k = findKanaByChar(state.selectedChar);
       const isMastered = (state.user?.mastered || []).includes(k.ch);
       const html = `
@@ -5743,9 +5892,38 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
     }
     function startDrill(mode) {
       drillState = { mode, questions: [], idx: 0, correct: 0, locked: false };
-      let pool = getAllKanaObjects(state.drillScope).filter(k => k.cat === 'seion' || k.cat === 'dakuon');
-      if (mode === 'pairs') pool = (KANA_DATA.pairs || []).flatMap(p => [{ ch: p.a.ch, rom: p.a.rom }, { ch: p.b.ch, rom: p.b.rom }]);
-      drillState.questions = shuffle(pool).slice(0, 10).map(q => ({ q, options: shuffle([q, ...shuffle(pool.filter(x => x.rom !== q.rom)).slice(0, 3)]) }));
+      if (state.drillScope === 'kanji') {
+        const BC = window.NGBridgeContent;
+        const allK = (BC && typeof BC.getAllKanjiItems === 'function') ? BC.getAllKanjiItems() : [];
+        if (mode === 'pairs' && BC && Array.isArray(BC.KANJI_LOOKALIKE_PAIRS)) {
+          const mapK = new Map(allK.map(k => [k.kanji, k]));
+          const pairQs = shuffle(BC.KANJI_LOOKALIKE_PAIRS).slice(0, 10).map(([a, b, tip]) => {
+            const pickA = Math.random() < 0.5;
+            const target = mapK.get(pickA ? a : b);
+            const other = mapK.get(pickA ? b : a);
+            if (!target) return null;
+            const extras = shuffle(allK.filter(x => x.kanji !== target.kanji && (!other || x.kanji !== other.kanji))).slice(0, other ? 2 : 3);
+            const opts = shuffle([target, ...(other ? [other] : []), ...extras]).map(k => ({
+              ch: k.kanji, rom: `${k.kana} · ${k.meaning}`, meaning: k.meaning, kana: k.kana, audio: k.audio, isKanji: true
+            }));
+            return {
+              q: { ch: target.kanji, rom: `${target.kana} · ${target.meaning}`, meaning: target.meaning, kana: target.kana, audio: target.audio, other: other ? other.kanji : '', tip, isKanji: true, isPair: true },
+              options: opts
+            };
+          }).filter(Boolean);
+          drillState.questions = pairQs;
+        } else {
+          const pool = allK.map(k => ({ ch: k.kanji, rom: `${k.kana} · ${k.meaning}`, meaning: k.meaning, kana: k.kana, audio: k.audio, isKanji: true }));
+          drillState.questions = shuffle(pool).slice(0, 10).map(q => ({
+            q,
+            options: shuffle([q, ...shuffle(pool.filter(x => x.ch !== q.ch)).slice(0, 3)])
+          }));
+        }
+      } else {
+        let pool = getAllKanaObjects(state.drillScope).filter(k => k.cat === 'seion' || k.cat === 'dakuon');
+        if (mode === 'pairs') pool = (KANA_DATA.pairs || []).flatMap(p => [{ ch: p.a.ch, rom: p.a.rom }, { ch: p.b.ch, rom: p.b.rom }]);
+        drillState.questions = shuffle(pool).slice(0, 10).map(q => ({ q, options: shuffle([q, ...shuffle(pool.filter(x => x.rom !== q.rom)).slice(0, 3)]) }));
+      }
       document.getElementById('drillSetup').classList.add('hidden');
       document.getElementById('drillScopeBar').classList.add('hidden');
       document.getElementById('drillResult').classList.add('hidden');
@@ -5754,36 +5932,67 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
     }
     function renderDrillQuestion() {
       const item = drillState.questions[drillState.idx];
+      if (!item) { exitDrill(); return; }
       drillState.locked = false;
-      document.getElementById('drillBadge').textContent = ({ reading:'Latihan Baca', listening:'Listening Drill AI', pairs:'Uji Huruf Kembar' })[drillState.mode];
+      const isK = !!item.q.isKanji;
+      document.getElementById('drillBadge').textContent = ({
+        reading: isK ? 'Latihan Baca Kanji' : 'Latihan Baca',
+        listening: isK ? 'Listening Kanji AI' : 'Listening Drill AI',
+        pairs: isK ? 'Klinik Kanji Mirip' : 'Uji Huruf Kembar'
+      })[drillState.mode];
       document.getElementById('drillCounter').textContent = `${drillState.idx + 1} / ${drillState.questions.length}`;
       document.getElementById('drillProgress').style.width = `${((drillState.idx + 1) / drillState.questions.length) * 100}%`;
       document.getElementById('drillFeedback').classList.add('hidden');
       const qBox = document.getElementById('drillQuestionBox'), aWrap = document.getElementById('drillAudioBtnWrap'), hint = document.getElementById('drillPromptHint');
-      if (drillState.mode === 'listening') { hint.textContent = 'Dengarkan pelafalan, lalu pilih huruf yang tepat:'; qBox.textContent = '🎧'; aWrap.classList.remove('hidden'); playKanaAudio(item.q.rom); }
-      else { hint.textContent = 'Pilih bacaan Romaji yang tepat:'; qBox.textContent = item.q.ch; aWrap.classList.add('hidden'); }
-      document.getElementById('drillOptions').innerHTML = item.options.map((o, i) => `<button onclick="answerDrill(${i})" class="drill-opt btn-ghost py-3.5 px-4 rounded-xl text-base font-bold ${drillState.mode === 'listening' ? 'font-jp text-2xl' : ''}">${drillState.mode === 'listening' ? o.ch : o.rom}</button>`).join('');
+      if (drillState.mode === 'listening') {
+        hint.textContent = isK ? 'Dengarkan suara Kanji, lalu pilih hurufnya:' : 'Dengarkan pelafalan, lalu pilih huruf yang tepat:';
+        qBox.textContent = '🎧';
+        aWrap.classList.remove('hidden');
+        if (isK && window.NGBridgePlayer) window.NGBridgePlayer.playKotobaAudio(item.q.audio, String(item.q.kana || '').split('/')[0].trim(), { rate: state.speechRate || 1 });
+        else playKanaAudio(item.q.rom);
+      } else if (isK && item.q.isPair) {
+        hint.textContent = `Awas tertukar dengan ${item.q.other}! Pilih Kanji untuk:`;
+        qBox.textContent = item.q.meaning;
+        qBox.style.fontSize = '24px';
+        aWrap.classList.add('hidden');
+      } else {
+        hint.textContent = isK ? 'Pilih bacaan & arti Kanji yang tepat:' : 'Pilih bacaan Romaji yang tepat:';
+        qBox.textContent = item.q.ch;
+        qBox.style.fontSize = '';
+        aWrap.classList.add('hidden');
+      }
+      const optAsChar = drillState.mode === 'listening' || (isK && item.q.isPair);
+      document.getElementById('drillOptions').innerHTML = item.options.map((o, i) => `<button onclick="answerDrill(${i})" class="drill-opt btn-ghost py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold ${optAsChar ? 'font-jp text-2xl' : ''}">${optAsChar ? o.ch : o.rom}</button>`).join('');
     }
-    function replayDrillAudio() { const item = drillState.questions[drillState.idx]; if (item) playKanaAudio(item.q.rom); }
+    function replayDrillAudio() {
+      const item = drillState.questions[drillState.idx];
+      if (!item) return;
+      if (item.q.isKanji && window.NGBridgePlayer) window.NGBridgePlayer.playKotobaAudio(item.q.audio, String(item.q.kana || '').split('/')[0].trim(), { rate: state.speechRate || 1 });
+      else playKanaAudio(item.q.rom);
+    }
     function answerDrill(optIdx) {
       if (drillState.locked) return;
       drillState.locked = true;
       const item = drillState.questions[drillState.idx];
-      const isRight = item.options[optIdx].rom === item.q.rom;
+      const isK = !!item.q.isKanji;
+      const isRight = isK ? (item.options[optIdx].ch === item.q.ch) : (item.options[optIdx].rom === item.q.rom);
       document.querySelectorAll('.drill-opt').forEach((b, i) => {
-        if (item.options[i].rom === item.q.rom) { b.style.background = 'var(--sage-soft)'; b.style.borderColor = 'var(--sage)'; b.style.color = 'var(--sage)'; }
+        const match = isK ? (item.options[i].ch === item.q.ch) : (item.options[i].rom === item.q.rom);
+        if (match) { b.style.background = 'var(--sage-soft)'; b.style.borderColor = 'var(--sage)'; b.style.color = 'var(--sage)'; }
         else if (i === optIdx && !isRight) { b.style.background = 'var(--accent-soft)'; b.style.borderColor = 'var(--accent)'; b.style.color = 'var(--accent)'; }
       });
+      if (isK && window.NGBridgePlayer) window.NGBridgePlayer.playKotobaAudio(item.q.audio, String(item.q.kana || '').split('/')[0].trim(), { rate: 1 });
       const fb = document.getElementById('drillFeedback');
       fb.classList.remove('hidden');
+      const tipNote = item.q.tip ? ` · ${item.q.tip}` : '';
       if (isRight) {
         drillState.correct++; sfxCorrect();
         fb.style.background = 'var(--sage-soft)'; fb.style.color = 'var(--sage)';
-        fb.innerHTML = `<span>Benar! <strong>${item.q.ch}</strong> = <strong>${item.q.rom}</strong></span><button onclick="nextDrill()" class="px-3.5 py-1.5 rounded-lg text-white font-bold" style="background: var(--sage);">Lanjut</button>`;
+        fb.innerHTML = `<span>Benar! <strong>${item.q.ch}</strong> = <strong>${item.q.rom}</strong>${tipNote}</span><button onclick="nextDrill()" class="px-3.5 py-1.5 rounded-lg text-white font-bold shrink-0" style="background: var(--sage);">Lanjut</button>`;
       } else {
         sfxWrong();
         fb.style.background = 'var(--accent-soft)'; fb.style.color = 'var(--accent)';
-        fb.innerHTML = `<span>Salah. <strong>${item.q.ch}</strong> dibaca <strong>${item.q.rom}</strong>.</span><button onclick="nextDrill()" class="px-3.5 py-1.5 rounded-lg text-white font-bold" style="background: var(--accent);">Lanjut</button>`;
+        fb.innerHTML = `<span>Salah. <strong>${item.q.ch}</strong> dibaca <strong>${item.q.rom}</strong>.${tipNote}</span><button onclick="nextDrill()" class="px-3.5 py-1.5 rounded-lg text-white font-bold shrink-0" style="background: var(--accent);">Lanjut</button>`;
       }
     }
     function nextDrill() { drillState.idx++; if (drillState.idx >= drillState.questions.length) finishDrill(); else renderDrillQuestion(); }
@@ -7175,7 +7384,8 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
 
     // ==================== INIT ====================
     document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-    document.querySelectorAll('.script-btn').forEach(b => b.addEventListener('click', () => { state.script = b.dataset.script; state.selectedChar = state.script === 'hiragana' ? 'あ' : 'ア'; renderBelajar(); }));
+    document.querySelectorAll('.script-btn').forEach(b => b.addEventListener('click', () => { state.script = b.dataset.script; if (state.script === 'kanji') state.selectedKanji = state.selectedKanji || '一'; else state.selectedChar = state.script === 'hiragana' ? 'あ' : 'ア'; renderBelajar(); }));
+    document.querySelectorAll('.kgrp-btn').forEach(b => b.addEventListener('click', () => { state.kanjiGroup = b.dataset.kgrp; renderBelajar(); }));
     document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => { state.category = b.dataset.cat; renderBelajar(); }));
     document.querySelectorAll('.scope-btn').forEach(b => b.addEventListener('click', () => { state.drillScope = b.dataset.scope; renderScopeButtons(); }));
     document.querySelectorAll('.rate-btn').forEach(b => b.addEventListener('click', () => { state.speechRate = parseFloat(b.dataset.rate); renderBelajar(); }));
@@ -7226,7 +7436,7 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
       if (pendingJoinRoom) { switchTab('arena'); joinRealRoom(pendingJoinRoom); }
       if (window.NGIcons) NGIcons.hydrate();
       if (window.lucide) lucide.createIcons();
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=4920').catch(() => {});
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=5000').catch(() => {});
     };
   </script>
 
@@ -7306,31 +7516,32 @@ html.ng-reduced-motion .v10-stagger > *, html.ng-reduced-motion .anim-in { anima
       syncGuards();
     })();
 </script>
-  <script src="./assets/ng-icons.js?v=4920"></script>
-  <script src="./assets/koro-motion.js?v=4920"></script>
-  <script src="./assets/kana-learning/seasons-v123.js?v=4920"></script>
-  <script src="./assets/kana-learning/aozora-world-v124.js?v=4920"></script>
-  <script src="./assets/kana-learning/living-universe-v126.js?v=4920"></script>
-  <script src="./assets/koro-companion-v125.js?v=4920"></script>
-  <script src="./assets/kemono-friends-v127.js?v=4920"></script>
-  <script src="./assets/n5/n5-engine-v130.js?v=4920"></script>
-  <script src="./assets/onboarding-v101.js?v=4920"></script>
-  <script src="./assets/koro-living.js?v=4920"></script>
-  <script src="./assets/kana-learning/sfx-engine.js?v=4920"></script>
-  <script src="./assets/kana-learning/strokes-all.js?v=4920"></script>
-  <script src="./assets/kana-learning/writing-validator.js?v=4920"></script>
-  <script src="./assets/kana-learning/curriculum-v103.js?v=4920"></script>
-  <script src="./assets/clean26/bridge-content.js?v=4920"></script>
-  <script src="./assets/clean26/reward-loop.js?v=4920"></script>
-  <script src="./assets/kana-learning/memory-magic-data-v122.js?v=4920"></script>
-  <script src="./assets/kana-learning/memory-magic-v122.js?v=4920"></script>
-  <script src="./assets/kana-learning/writing-studio.js?v=4920"></script>
-  <script src="./assets/kana-learning/learning-engine.js?v=4920"></script>
-  <script src="assets/kana-learning/certificate-v115.js?v=4920" defer></script>
-  <script src="./assets/kana-learning/living-kingdom-v120.js?v=4920"></script>
-  <script src="./assets/kana-learning/workshop-ui.js?v=4920"></script>
-  <script src="./assets/clean26/bridge-player.js?v=4920"></script>
-  <script src="./assets/clean26/trail26-clean.js?v=4920"></script>
+  <script src="./assets/ng-icons.js?v=5000"></script>
+  <script src="./assets/koro-motion.js?v=5000"></script>
+  <script src="./assets/kana-learning/seasons-v123.js?v=5000"></script>
+  <script src="./assets/kana-learning/aozora-world-v124.js?v=5000"></script>
+  <script src="./assets/kana-learning/living-universe-v126.js?v=5000"></script>
+  <script src="./assets/koro-companion-v125.js?v=5000"></script>
+  <script src="./assets/kemono-friends-v127.js?v=5000"></script>
+  <script src="./assets/n5/n5-engine-v130.js?v=5000"></script>
+  <script src="./assets/onboarding-v101.js?v=5000"></script>
+  <script src="./assets/koro-living.js?v=5000"></script>
+  <script src="./assets/kana-learning/sfx-engine.js?v=5000"></script>
+  <script src="./assets/kana-learning/strokes-all.js?v=5000"></script>
+  <script src="./assets/kana-learning/writing-validator.js?v=5000"></script>
+  <script src="./assets/kana-learning/curriculum-v103.js?v=5000"></script>
+  <script src="./assets/kanji/kanji-strokes-60.js?v=5000"></script>
+  <script src="./assets/clean26/bridge-content.js?v=5000"></script>
+  <script src="./assets/clean26/reward-loop.js?v=5000"></script>
+  <script src="./assets/kana-learning/memory-magic-data-v122.js?v=5000"></script>
+  <script src="./assets/kana-learning/memory-magic-v122.js?v=5000"></script>
+  <script src="./assets/kana-learning/writing-studio.js?v=5000"></script>
+  <script src="./assets/kana-learning/learning-engine.js?v=5000"></script>
+  <script src="assets/kana-learning/certificate-v115.js?v=5000" defer></script>
+  <script src="./assets/kana-learning/living-kingdom-v120.js?v=5000"></script>
+  <script src="./assets/kana-learning/workshop-ui.js?v=5000"></script>
+  <script src="./assets/clean26/bridge-player.js?v=5000"></script>
+  <script src="./assets/clean26/trail26-clean.js?v=5000"></script>
   <script>
     window.renderHomeGuidedPath = function () { if (typeof renderHomeSessionRows === 'function') renderHomeSessionRows(); };
     document.addEventListener('DOMContentLoaded', () => {
