@@ -843,20 +843,38 @@
     return shuffle(steps).slice(0, count);
   }
 
-  // ==================== BUILD 40-41 STREAK CELEBRATION HELPERS ====================
-  function festivalSceneHtml(streak, result, showCrown) {
-    const night = streak >= 10;
+  // ==================== BUILD 40-41 + 50.1 5-TIER RESULT CELEBRATION HELPERS ====================
+  function classifyResultTier(passed, scorePct, redeemedCount) {
+    if (!passed) return 'retry';
+    const pct = Number(scorePct || 0);
+    if (pct === 100 && !(Number(redeemedCount || 0) > 0)) return 'perfect-100';
+    if (pct >= 90) return 'great-90';
+    if (pct >= 80) return 'good-80';
+    return 'pass-70';
+  }
+
+  function festivalSceneHtml(streak, result, showCrown, tierOverride) {
+    const tier = tierOverride || (streak >= 10 ? 'perfect-100' : 'good-80');
+    const isS = tier === 'perfect-100';
+    const isA = tier === 'great-90';
+    const isB = tier === 'good-80';
+    const isC = tier === 'pass-70';
+    const night = isS;
     const still = isReducedMotion();
-    const particleCount = night ? 18 : 10;
+    const particleCount = isS ? 18 : isA ? 12 : isB ? 8 : 4;
     const sparks = Array.from({ length: particleCount }, (_, i) => {
-      const ring = night && i % 3 === 0 ? 1.24 : (night ? 0.96 : 1);
+      const ring = isS && i % 3 === 0 ? 1.24 : (isS ? 0.96 : isA ? 1.04 : 0.94);
       const angle = (i / particleCount) * 2 * Math.PI;
       const x = Math.cos(angle) * ring;
       const y = Math.sin(angle) * ring;
-      const cls = night
+      const cls = isS
         ? (i % 3 === 0 ? 'f40-ribbon' : 'f40-spark')
-        : (i % 2 === 0 ? 'f40-petal' : 'f40-spark');
-      return `<i aria-hidden="true" class="${cls}" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--rot:${(i * 47) % 360}deg;--delay:${160 + i * 24}ms"></i>`;
+        : isA
+          ? (i % 2 === 0 ? 'f40-petal' : 'f40-spark')
+          : isB
+            ? 'f40-petal'
+            : 'f40-spark';
+      return `<i aria-hidden="true" class="${cls}" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--rot:${(i * 47) % 360}deg;--delay:${140 + i * 24}ms"></i>`;
     }).join('');
     const lanternSvg = (side) => `
       <svg class="f40-lantern is-${side}" viewBox="0 0 42 74" fill="none" aria-hidden="true">
@@ -874,32 +892,54 @@
       <circle cx="15" cy="23" r="2.2" fill="#FEF3C7"/>
       <circle cx="41" cy="23" r="2.2" fill="#FEF3C7"/>
     </svg>`;
-    return `<div class="f30-scene ${night ? 'night is-tier-10' : 'day is-tier-5'} ${still ? 'still' : ''} ${result ? 'result' : ''}">
-      ${night ? '<div class="f40-rays" aria-hidden="true"></div>' : ''}
+    const crestSvg = `<svg class="f50-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+      <path d="M20 9l3.2 6.8 7.5.9-5.5 5.2 1.4 7.4L20 25.6l-6.6 3.7 1.4-7.4-5.5-5.2 7.5-.9L20 9z" fill="#F59E0B" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>`;
+    const sceneTierCls = isS
+      ? 'night is-tier-10 is-tier-s'
+      : isA
+        ? 'day is-tier-5 is-tier-a'
+        : isB
+          ? 'day is-tier-5 is-tier-b'
+          : isC
+            ? 'day is-tier-c'
+            : 'day is-tier-5';
+    return `<div class="f30-scene ${sceneTierCls} ${still ? 'still' : ''} ${result ? 'result' : ''}">
+      ${isS ? '<div class="f40-rays" aria-hidden="true"></div>' : ''}
       <div class="f341-halo" aria-hidden="true"></div>
-      <div class="f40-pulse-ring" aria-hidden="true"></div>
-      ${night ? lanternSvg('left') + lanternSvg('right') : ''}
+      ${(isS || isA || isB) ? '<div class="f40-pulse-ring" aria-hidden="true"></div>' : ''}
+      ${isS ? lanternSvg('left') + lanternSvg('right') : ''}
       ${!result ? `<span class="f40-speech" id="c43Speech">${night ? 'Gacor 10×!! 🔥' : 'Mantap! Ketuk aku ✨'}</span>` : ''}
       ${sparks}
       <button type="button" id="${result ? 'c43ResPet' : 'c43MsPet'}" class="f30-pet" aria-label="Rayakan bersama temanmu">
-        ${night && (!result || showCrown) ? crownSvg : ''}
+        ${isS && (!result || showCrown) ? crownSvg : (isA && result ? crestSvg : '')}
         <span id="${result ? 'c43ResKoro' : 'c43MsKoro'}">${renderActivePetSVG(result ? 'c43res' : 'c43ms')}</span>
       </button>
     </div>`;
   }
 
-  function bounceFestival(el, big) {
+  function bounceFestival(el, level) {
     if (!el || isReducedMotion() || !el.animate) return;
+    const mode = level === true ? 'perfect-100' : level === false ? 'good-80' : String(level || 'good-80');
+    const isS = mode === 'perfect-100';
+    const isA = mode === 'great-90';
+    const isC = mode === 'pass-70';
     const scene = el.closest('.f30-scene');
-    const duration = big ? 980 : 700;
-    const poses = big
+    const duration = isS ? 980 : isA ? 760 : isC ? 500 : 620;
+    const poses = isS
       ? ['none', 'scale(1.1,.85)', 'translateY(-30%) rotate(-14deg) scale(1.08)', 'scale(1.08,.9) translateY(-8%)', 'translateY(-22%) rotate(12deg) scale(1.05)', 'scale(1.04,.95)', 'none']
-      : ['none', 'scale(1.09,.89)', 'translateY(-20%) rotate(-7deg) scale(1.04)', 'scale(1.05,.94) translateY(-4%)', 'translateY(-10%) rotate(5deg)', 'none'];
+      : isA
+        ? ['none', 'scale(1.09,.89)', 'translateY(-22%) rotate(-8deg) scale(1.05)', 'scale(1.05,.94) translateY(-4%)', 'translateY(-11%) rotate(6deg)', 'none']
+        : isC
+          ? ['none', 'translateY(-8%) scale(1.03)', 'none']
+          : ['none', 'scale(1.06,.92)', 'translateY(-14%) rotate(-5deg)', 'none'];
     el.animate(poses.map((transform) => ({ transform })), { duration, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     const koroInner = el.querySelector('#c43MsKoro, #c43ResKoro');
     if (koroInner && global.KoroMotion) {
       global.KoroMotion.registerContainer(koroInner, { followPointer: false });
-      global.KoroMotion.trigger(koroInner, big ? 'victory' : 'happy_jump', big ? 1.15 : 1.0);
+      const anim = isS ? 'victory' : isC ? 'curious' : 'happy_jump';
+      global.KoroMotion.trigger(koroInner, anim, isS ? 1.15 : isA ? 1.05 : 0.9);
     }
     scene?.classList.remove('is-playing');
     requestAnimationFrame(() => {
@@ -907,11 +947,17 @@
     });
   }
 
-  function fireStreakConfetti(big) {
+  function fireStreakConfetti(level) {
     if (isReducedMotion() || typeof global.confetti !== 'function') return;
+    const mode = level === true ? 'perfect-100' : level === false ? 'good-80' : String(level || 'good-80');
+    if (mode === 'pass-70' || mode === 'retry') return;
     try {
-      if (!big) {
-        global.confetti({ particleCount: 28, spread: 72, startVelocity: 32, origin: { x: 0.5, y: 0.56 }, colors: ['#2563EB', '#60A5FA', '#F472B6', '#F59E0B'] });
+      if (mode === 'good-80') {
+        global.confetti({ particleCount: 10, spread: 58, startVelocity: 24, origin: { x: 0.5, y: 0.54 }, colors: ['#F9A8D4', '#FDE68A', '#60A5FA'] });
+        return;
+      }
+      if (mode === 'great-90') {
+        global.confetti({ particleCount: 28, spread: 72, startVelocity: 32, origin: { x: 0.5, y: 0.52 }, colors: ['#2563EB', '#60A5FA', '#F472B6', '#F59E0B'] });
         return;
       }
       const colors = ['#F59E0B', '#FBBF24', '#EF4444', '#2563EB', '#F472B6'];
@@ -1416,38 +1462,40 @@
               <div class="c50-evol-panel" data-panel="kanji">${kvgSvg}<button type="button" class="c50-play-kvg-btn" id="c50PlayKvg">▶ Putar Urutan (${strokes.length} goresan)</button></div>
             </div>
           </div>
-          <div class="c43-intro-copy">
-            <div class="c44-intro-meta-row">
-              <span class="c26-concept-tag">${k.visualType === 'rakit' ? 'Kanji Rakit' : 'Kanji Piktograf'}</span>
-              <span class="c43-reg-badge is-netral">${strokes.length} goresan</span>
-            </div>
-            <div class="c50-intro-kanji-row">
+          <div class="c43-intro-copy c50-intro-copy">
+            <div class="c50-hero-strip">
               <span class="c50-intro-glyph font-jp" lang="ja">${safe(k.kanji)}</span>
-              <div class="min-w-0">
+              <div class="c50-hero-meta min-w-0">
                 <div class="c43-intro-mean">${safe(k.meaning)}</div>
-                <div class="c43-intro-kana font-jp" style="font-size:18px" lang="ja">${safe(k.kana)}</div>
-                <div class="c43-intro-rom c43-rom">${safe(k.rom)}</div>
+                <div class="c50-hero-read">
+                  <span class="c43-intro-kana font-jp" lang="ja">${safe(k.kana)}</span>
+                  <span class="c43-rom">${safe(k.rom)}</span>
+                </div>
+                <div class="c50-hero-sub">${k.visualType === 'rakit' ? 'Rakit' : 'Piktograf'} · ${strokes.length}g</div>
+              </div>
+              <div class="c50-hero-aud">
+                <button type="button" class="c44-aud-circle is-sm" id="c50PlayNormal" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>
+                <button type="button" class="c44-aud-slow-circle is-sm" id="c50PlaySlow" aria-label="Putar lebih lambat" title="Putar lebih lambat">${ICON_SLOW}</button>
               </div>
             </div>
-            <p class="c43-intro-note">${safe(k.origin)}</p>
+            <p class="c50-origin-line">${safe(k.origin)}</p>
             ${radRecipe}
-            <div class="c50-onkun-pills">
-              <span class="c50-onkun-pill"><b>On</b> ${safe(k.onyomi || '—')}</span>
-              <span class="c50-onkun-pill"><b>Kun</b> ${safe(k.kunyomi || '—')}</span>
+            <div class="c50-unified-card">
+              <div class="c50-uni-readings">
+                <div class="c50-onkun-pills">
+                  <span class="c50-onkun-pill"><b>ON</b> ${safe(k.onyomi || '—')}</span>
+                  <span class="c50-onkun-pill"><b>KUN</b> ${safe(k.kunyomi || '—')}</span>
+                </div>
+                ${k.onKunNote ? `<div class="c50-uni-note">${safe(k.onKunNote)}</div>` : ''}
+              </div>
+              ${ex.jp ? `
+                <button type="button" class="c50-uni-ex" id="c50KEx">
+                  <span class="c50-uni-ex-jp font-jp" lang="ja">${safe(ex.jp)}</span>
+                  <span class="c50-uni-ex-meta"><strong>${safe(ex.kana || '')}</strong> <span class="c43-rom">(${safe(ex.rom || '')})</span> · ${safe(ex.meaning || '')}</span>
+                  <span class="c44-ex-spk" aria-hidden="true">${ICON_SPEAKER}</span>
+                </button>
+              ` : ''}
             </div>
-            ${k.onKunNote ? `<div class="c50-onkun-note">${safe(k.onKunNote)}</div>` : ''}
-            <div class="c44-circle-aud-row">
-              <button type="button" class="c44-aud-circle" id="c50PlayNormal" aria-label="Putar pengucapan">${ICON_SPEAKER}</button>
-              <button type="button" class="c44-aud-slow-circle" id="c50PlaySlow" aria-label="Putar lebih lambat" title="Putar lebih lambat">${ICON_SLOW}</button>
-              <span class="c44-aud-caption">Suara bacaan</span>
-            </div>
-            ${ex.jp ? `
-              <button type="button" class="c50-ex-card" id="c50KEx">
-                <span class="c50-ex-card-jp font-jp" lang="ja">${safe(ex.jp)}</span>
-                <span class="c50-ex-card-meta"><strong>${safe(ex.kana || '')}</strong> <span class="c43-rom">(${safe(ex.rom || '')})</span> · ${safe(ex.meaning || '')}</span>
-                <span class="c44-ex-spk" aria-hidden="true">${ICON_SPEAKER}</span>
-              </button>
-            ` : ''}
           </div>
         </div>
       `;
@@ -1648,13 +1696,15 @@
           <span class="c43-rom">(${safe(k.rom)})</span>
           <span class="c43-reg-badge is-netral">${total} goresan</span>
         </div>
-        <div class="c26-kanji-board-wrap c50-kanji-board is-free">
+        <div class="c26-kanji-board-wrap c50-kanji-board is-free" id="c50FreeBoard">
           <svg class="c26-kanji-svg" viewBox="0 0 109 109">
             <line x1="54.5" y1="0" x2="54.5" y2="109" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
             <line x1="0" y1="54.5" x2="109" y2="54.5" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
             <g id="c50FreeHintG"></g>
+            <g id="c50FreeSnapG"></g>
           </svg>
           <canvas class="c26-kanji-canvas" id="c50FreeCanvas" width="280" height="280"></canvas>
+          <span class="c50-neat-stamp" id="c50FreeStamp" hidden>✦ Rapi!</span>
         </div>
         <div class="c50-trace-status" id="c50FreeStatus">Goresan tertulis: 0 / ${total}</div>
         <div class="c50-trace-tools">
@@ -1664,14 +1714,20 @@
         </div>
       `;
 
+      const boardEl = stage.querySelector('#c50FreeBoard');
       const hintG = stage.querySelector('#c50FreeHintG');
+      const snapG = stage.querySelector('#c50FreeSnapG');
+      const stampEl = stage.querySelector('#c50FreeStamp');
       const statusEl = stage.querySelector('#c50FreeStatus');
       const canvas = stage.querySelector('#c50FreeCanvas');
       const ctx = canvas.getContext('2d');
+      const hintBtn = stage.querySelector('#c50FreeHint');
+      const undoBtn = stage.querySelector('#c50FreeUndo');
+      const clearBtn = stage.querySelector('#c50FreeClear');
 
       function redrawInk() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = 'var(--ink)';
+        canvas.style.opacity = '1';
         ctx.strokeStyle = document.documentElement.dataset.theme === 'dark' ? '#F8FAFC' : '#1E293B';
         ctx.lineWidth = 13;
         ctx.lineCap = 'round';
@@ -1698,7 +1754,32 @@
           onScoredResult(firstTry, k, step);
           sfx('ok');
           playKotobaAudio(k.audio, speakMain, { rate: 1 });
-          hintG.innerHTML = strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" opacity="0.32"/>`).join('');
+          if (hintBtn) hintBtn.disabled = true;
+          if (undoBtn) undoBtn.disabled = true;
+          if (clearBtn) clearBtn.disabled = true;
+          if (boardEl) boardEl.classList.add('is-neaten-done');
+          hintG.innerHTML = '';
+          const snapHtml =
+            strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="#16A34A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.2"/>`).join('') +
+            strokeObjs.map((s) => `<path d="${s.d}" fill="none" stroke="var(--ink)" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+          if (snapG) {
+            snapG.innerHTML = snapHtml;
+            snapG.classList.remove('is-snapped');
+            void snapG.getBBox;
+            snapG.classList.add('is-snapped');
+          }
+          if (isReducedMotion()) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.style.opacity = '0';
+          } else {
+            canvas.style.transition = 'opacity 200ms ease';
+            canvas.style.opacity = '0';
+            setTimeout(() => {
+              if (canvas.isConnected && solved) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }, 210);
+          }
+          if (stampEl) stampEl.hidden = false;
+          statusEl.textContent = `Kaligrafi rapi! ${k.kanji} (${total}/${total} goresan)`;
           showFootFeedback(true, pickFrom(FB_OK_WRITE), `${k.kanji} = ${k.meaning}`, 'Lanjut', advance, { isWrite: true, audioUrl: k.audio, audioText: speakMain });
         } else {
           firstTry = false;
@@ -1724,6 +1805,7 @@
       };
 
       stage.querySelector('#c50FreeHint').onclick = () => {
+        if (solved) return;
         const hi = Math.min(userStrokes.length, total - 1);
         const hs = strokeObjs[hi];
         if (!hs) return;
@@ -2549,8 +2631,9 @@
       }
 
       const expAward = saveRes.expAward || null;
-      const resTier = !passed ? 'retry' : isExam ? 'exam-pass' : scorePct >= 95 ? 'perfect' : 'clear';
-      const showCrown = resTier === 'perfect' || resTier === 'exam-pass';
+      const scoreTier = classifyResultTier(passed, scorePct, redeemedCount);
+      const isExamPass = passed && isExam;
+      const showCrown = scoreTier === 'perfect-100';
       const kobanShown = saveRes.kobanAdded > 0 ? `+${saveRes.kobanAdded}` : '0';
 
       if (RL && typeof RL.queueMapReward === 'function' && (finalXpEarned > 0 || saveRes.kobanAdded > 0)) {
@@ -2571,15 +2654,19 @@
         ? 'Penguatan Tuntas!'
         : isJump && passed
           ? `Lompat Berhasil!`
-          : resTier === 'retry'
+          : scoreTier === 'retry'
             ? 'Sedikit lagi berhasil!'
-            : resTier === 'exam-pass'
-              ? (isFinal ? (stageId === 'kanji' ? 'Lulus Kanji Dasar!' : 'Lulus Kotoba Dasar!') : 'Ujian Unit Lulus!')
-              : resTier === 'perfect'
-                ? (scorePct === 100 ? 'Sempurna 100%!' : 'Luar Biasa Mahir!')
-                : canRedeemPass
-                  ? 'Tebusan Tuntas! Lanjut!'
-                  : 'Hebat! Kamu Lulus!';
+            : isExamPass && scoreTier === 'perfect-100'
+              ? (isFinal ? (stageId === 'kanji' ? 'Kanji Dasar 100%!' : 'Kotoba Dasar 100%!') : 'Ujian Sempurna 100%!')
+              : isExamPass
+                ? (isFinal ? (stageId === 'kanji' ? 'Lulus Kanji Dasar!' : 'Lulus Kotoba Dasar!') : 'Ujian Unit Lulus!')
+                : scoreTier === 'perfect-100'
+                  ? 'Sempurna 100%!'
+                  : scoreTier === 'great-90'
+                    ? (canRedeemPass ? 'Hampir Sempurna! Ditebus!' : 'Luar Biasa Mahir!')
+                    : scoreTier === 'good-80'
+                      ? (canRedeemPass ? 'Bagus · Ditebus!' : 'Bagus Sekali!')
+                      : (canRedeemPass ? 'Tebusan Tuntas! Lanjut!' : 'Lulus! Terus Maju!');
 
       const tierSub = isMissedPractice
         ? `Soal yang sempat keliru sudah kamu taklukkan. Siap uji ulang kapan saja!`
@@ -2588,7 +2675,7 @@
           : !passed
             ? `${correctFirst}/${scoredTotal} benar pertama. Capai minimal ${passScore}% untuk lulus.`
             : canRedeemPass
-              ? `Akurasi awal ${scorePct}% · ${redeemedCount} soal berhasil ditebus & pos berikutnya terbuka!`
+              ? `Akurasi awal ${scorePct}% · ${redeemedCount} soal ditebus & pos berikutnya terbuka!`
               : isFinal
                 ? (stageId === 'kanji' ? `おめでとう！ Gerbang JLPT N5 kini terbuka! · ${mm}:${ss}` : `おめでとう！ Gerbang Kanji Dasar kini terbuka! · ${mm}:${ss}`)
                 : `おつかれさま！ ${correctFirst}/${scoredTotal} benar pertama · ${mm}:${ss}`;
@@ -2603,28 +2690,32 @@
       clearFoot();
 
       transitionStep((stage) => {
-        const heroVisual = resTier === 'retry'
+        const heroVisual = scoreTier === 'retry'
           ? `<div class="c41-retry-scene ${isReducedMotion() ? 'still' : ''}">
               <div class="c41-retry-halo" aria-hidden="true"></div>
               <button type="button" id="c43ResPet" class="f30-pet" aria-label="Semangati bersama temanmu">
                 <span id="c43ResKoro">${renderActivePetSVG('c43retry')}</span>
               </button>
             </div>`
-          : festivalSceneHtml(showCrown ? 10 : 5, true, showCrown);
+          : festivalSceneHtml(showCrown ? 10 : 5, true, showCrown, scoreTier);
 
-        const tierBadge = resTier === 'exam-pass'
-          ? `<span class="c41-hanko" aria-label="Lulus resmi"><b>合格</b><small>LULUS</small></span>`
-          : resTier === 'perfect'
-            ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${scorePct}%</span>`
-            : resTier === 'clear'
-              ? `<div class="f30-record">${canRedeemPass ? `✦ ${redeemedCount} soal ditebus` : `Terbaik · ${bestStreak}× beruntun`}</div>`
-              : `<div class="c41-target-bar" aria-label="Skor ${scorePct}% dari target ${passScore}%">
-                  <div class="c41-target-meta"><span>Skor ${scorePct}%</span><b>Target ${passScore}%</b></div>
-                  <div class="c41-target-track"><i style="width:${Math.min(100, scorePct)}%"></i><em style="left:${passScore}%" aria-hidden="true"></em></div>
-                </div>`;
+        const tierBadge = isExamPass
+          ? `<span class="c41-hanko${showCrown ? ' is-gold-hanko' : ''}" aria-label="Lulus resmi"><b>合格</b><small>${showCrown ? '100%' : 'LULUS'}</small></span>`
+          : scoreTier === 'perfect-100'
+            ? `<span class="c41-stamp-pill is-perfect-s">👑 Sempurna · 100%</span>`
+            : scoreTier === 'great-90'
+              ? `<span class="c41-stamp-pill is-great-a">★ Luar Biasa · ${scorePct}%</span>`
+              : scoreTier === 'good-80'
+                ? `<span class="c41-stamp-pill is-good-b">✦ Bagus · ${scorePct}%</span>`
+                : scoreTier === 'pass-70'
+                  ? `<span class="c41-stamp-pill is-pass-c">${canRedeemPass ? `✓ ${redeemedCount} soal ditebus` : `✓ Lulus · ${scorePct}%`}</span>`
+                  : `<div class="c41-target-bar" aria-label="Skor ${scorePct}% dari target ${passScore}%">
+                      <div class="c41-target-meta"><span>Skor ${scorePct}%</span><b>Target ${passScore}%</b></div>
+                      <div class="c41-target-track"><i style="width:${Math.min(100, scorePct)}%"></i><em style="left:${passScore}%" aria-hidden="true"></em></div>
+                    </div>`;
 
         stage.innerHTML = `
-          <div class="c27-cel-wrap c41-res-stage is-tier-${resTier}">
+          <div class="c27-cel-wrap c41-res-stage is-tier-${scoreTier}${isExamPass ? ' is-tier-exam-pass' : ''}">
             <div class="c41-res-hero">
               ${heroVisual}
               ${tierBadge}
@@ -2669,15 +2760,16 @@
           };
         });
 
-        if (resTier === 'retry') sfx('result_retry');
-        else if (resTier === 'exam-pass') { sfx('exam_pass'); fireStreakConfetti(true); }
-        else if (resTier === 'perfect') { sfx('victory_perfect'); fireStreakConfetti(true); }
-        else { sfx('victory_clear'); fireStreakConfetti(false); }
+        if (scoreTier === 'retry') sfx('result_retry');
+        else if (isExamPass) { sfx('exam_pass'); fireStreakConfetti(scoreTier); }
+        else if (scoreTier === 'perfect-100') { sfx('victory_perfect'); fireStreakConfetti(scoreTier); }
+        else if (scoreTier === 'great-90') { sfx('blossom'); fireStreakConfetti(scoreTier); }
+        else { sfx('victory_clear'); fireStreakConfetti(scoreTier); }
 
         const petBtn = stage.querySelector('#c43ResPet');
         if (petBtn) {
-          bounceFestival(petBtn, showCrown);
-          petBtn.onclick = () => { sfx('pet_happy'); bounceFestival(petBtn, showCrown); };
+          bounceFestival(petBtn, scoreTier);
+          petBtn.onclick = () => { sfx('pet_happy'); bounceFestival(petBtn, scoreTier); };
         }
 
         if (!isReducedMotion()) {
@@ -3127,6 +3219,83 @@
     document.body.appendChild(bd);
   }
 
+  function previewResultTier(stageId, pct, opts) {
+    const BC = global.NGBridgeContent || {};
+    const o = opts || {};
+    const scorePct = Math.max(0, Math.min(100, Math.round(Number(pct || 0))));
+    const redeemedCount = Number(o.redeemedCount || 0);
+    const isExam = !!o.isExam;
+    const passed = typeof o.passed === 'boolean' ? o.passed : (scorePct >= (isExam ? 80 : 70) || redeemedCount > 0);
+    const scoreTier = classifyResultTier(passed, scorePct, redeemedCount);
+    const isExamPass = passed && isExam;
+    const showCrown = scoreTier === 'perfect-100';
+    closePlayer();
+    const ov = document.createElement('div');
+    ov.className = 'c26-player-overlay c43-player-overlay is-result-view';
+    const items = stageId === 'kanji'
+      ? (BC.KANJI_UNITS && BC.KANJI_UNITS[0] ? BC.KANJI_UNITS[0].items : [])
+      : (BC.KOTOBA_UNITS && BC.KOTOBA_UNITS[0] ? BC.KOTOBA_UNITS[0].items : []);
+    const chips = items.slice(0, 5).map((it, ci) => `<li class="${ci < 4 || scorePct >= 90 ? 'is-full' : 'is-weak'}" style="--ci:${ci}"><b lang="ja">${safe(it.kanji || it.kana)}</b><span class="c44-chip-aud" aria-hidden="true">${ICON_SPEAKER}</span><span class="${ci < 4 || scorePct >= 90 ? 'c41-chip-ok' : 'c43-chip-warn'}">${ci < 4 || scorePct >= 90 ? '✓' : '!'}</span></li>`).join('');
+    const heroVisual = scoreTier === 'retry'
+      ? `<div class="c41-retry-scene ${isReducedMotion() ? 'still' : ''}"><div class="c41-retry-halo" aria-hidden="true"></div><button type="button" id="c43ResPet" class="f30-pet" aria-label="Semangati bersama temanmu"><span id="c43ResKoro">${renderActivePetSVG('c43retry')}</span></button></div>`
+      : festivalSceneHtml(showCrown ? 10 : 5, true, showCrown, scoreTier);
+    const tierBadge = isExamPass
+      ? `<span class="c41-hanko${showCrown ? ' is-gold-hanko' : ''}" aria-label="Lulus resmi"><b>合格</b><small>${showCrown ? '100%' : 'LULUS'}</small></span>`
+      : scoreTier === 'perfect-100'
+        ? `<span class="c41-stamp-pill is-perfect-s">👑 Sempurna · 100%</span>`
+        : scoreTier === 'great-90'
+          ? `<span class="c41-stamp-pill is-great-a">★ Luar Biasa · ${scorePct}%</span>`
+          : scoreTier === 'good-80'
+            ? `<span class="c41-stamp-pill is-good-b">✦ Bagus · ${scorePct}%</span>`
+            : scoreTier === 'pass-70'
+              ? `<span class="c41-stamp-pill is-pass-c">${redeemedCount > 0 ? `✓ ${redeemedCount} soal ditebus` : `✓ Lulus · ${scorePct}%`}</span>`
+              : `<div class="c41-target-bar"><div class="c41-target-meta"><span>Skor ${scorePct}%</span><b>Target ${isExam ? 80 : 70}%</b></div><div class="c41-target-track"><i style="width:${scorePct}%"></i><em style="left:${isExam ? 80 : 70}%"></em></div></div>`;
+    const tierTitle = scoreTier === 'retry'
+      ? 'Sedikit lagi berhasil!'
+      : isExamPass && showCrown
+        ? 'Ujian Sempurna 100%!'
+        : isExamPass
+          ? 'Ujian Unit Lulus!'
+          : scoreTier === 'perfect-100'
+            ? 'Sempurna 100%!'
+            : scoreTier === 'great-90'
+              ? (redeemedCount > 0 ? 'Hampir Sempurna! Ditebus!' : 'Luar Biasa Mahir!')
+              : scoreTier === 'good-80'
+                ? 'Bagus Sekali!'
+                : (redeemedCount > 0 ? 'Tebusan Tuntas! Lanjut!' : 'Lulus! Terus Maju!');
+    const tierSub = redeemedCount > 0
+      ? `Akurasi awal ${scorePct}% · ${redeemedCount} soal ditebus & pos berikutnya terbuka!`
+      : `おつかれさま！ Akurasi ${scorePct}% · 1:24`;
+    ov.innerHTML = `
+      <div class="c26-player-top c43-player-top">
+        <button type="button" class="c26-player-x" aria-label="Tutup">×</button>
+        <div class="c26-player-prog"><i style="width:100%"></i></div>
+        <span class="c26-player-label">${passed ? 'Selesai' : 'Hasil'}</span>
+      </div>
+      <div class="c26-player-body c43-player-body"><div class="c26-player-inner c43-player-inner" id="c26PStage">
+        <div class="c27-cel-wrap c41-res-stage is-tier-${scoreTier}${isExamPass ? ' is-tier-exam-pass' : ''}">
+          <div class="c41-res-hero">${heroVisual}${tierBadge}<h1 class="c27-cel-title">${safe(tierTitle)}</h1><p class="c27-cel-sub">${safe(tierSub)}</p></div>
+          <div class="c41-res-panel">
+            <div class="c27-stat-trio">
+              <div class="c27-stat-box is-acc"><small>Akurasi</small><strong>${scorePct}%</strong></div>
+              <div class="c27-stat-box is-exp"><small>EXP</small><strong>+${scoreTier === 'perfect-100' ? 45 : scoreTier === 'great-90' ? 35 : 25}</strong></div>
+              <div class="c27-stat-box is-koban"><small>${passed ? 'Koban' : 'Streak'}</small><strong>${passed ? '+12 🪙' : '3×'}</strong></div>
+            </div>
+            ${chips ? `<section class="ng35-evidence c41-evidence-compact c43-word-chips"><div class="c41-ev-head"><strong>${stageId === 'kanji' ? 'Kanji di sesi ini' : 'Kata di sesi ini'}</strong><span>Ketuk untuk dengar · ✓ Tepat</span></div><ul>${chips}</ul></section>` : ''}
+            <div class="c27-cel-actions"><button type="button" class="c27-cel-cta" id="c43DoneBtn">KEMBALI KE PETA</button></div>
+          </div>
+        </div>
+      </div></div>
+    `;
+    document.body.appendChild(ov);
+    overlayEl = ov;
+    ov.querySelector('.c26-player-x').onclick = closePlayer;
+    ov.querySelector('#c43DoneBtn').onclick = closePlayer;
+    const petBtn = ov.querySelector('#c43ResPet');
+    if (petBtn && scoreTier !== 'retry') bounceFestival(petBtn, scoreTier);
+    return scoreTier;
+  }
+
   global.NGBridgePlayer = {
     startBridgeUnit,
     startKotobaReview,
@@ -3144,6 +3313,8 @@
     closePlayer,
     speakJP,
     playKotobaAudio,
+    _classifyResultTier: classifyResultTier,
+    _previewResultTier: previewResultTier,
     _builders: {
       buildKotobaSteps,
       buildKotobaReviewSteps,

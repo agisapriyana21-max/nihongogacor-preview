@@ -3231,19 +3231,37 @@
     requestAnimationFrame(() => { advanceLock = false; });
   }
 
+  function classifyResultTier(passed, scorePct, redeemedCount = 0) {
+    if (!passed) return 'retry';
+    const pct = Number(scorePct || 0);
+    if (pct === 100 && !(Number(redeemedCount || 0) > 0)) return 'perfect-100';
+    if (pct >= 90) return 'great-90';
+    if (pct >= 80) return 'good-80';
+    return 'pass-70';
+  }
+
   // The scenery belongs to the current stage, so navigation also clears the effects.
-  function festivalScene(count, result = false, showCrown = false) {
-    const night = count >= 10;
+  function festivalScene(count, result = false, showCrown = false, tierOverride = '') {
+    const tier = tierOverride || (count >= 10 ? 'perfect-100' : 'good-80');
+    const isS = tier === 'perfect-100';
+    const isA = tier === 'great-90';
+    const isB = tier === 'good-80';
+    const isC = tier === 'pass-70';
+    const night = isS;
     const still = isReducedMotion();
     const hidden = global.NGLearningEngineV103.getPrefs().hideKoro;
-    const particleCount = night ? 18 : 10;
+    const particleCount = isS ? 18 : isA ? 12 : isB ? 8 : 4;
     const sparks = Array.from({ length: particleCount }, (_, i) => {
-      const ring = night && i % 3 === 0 ? 1.24 : (night ? 0.96 : 1);
+      const ring = isS && i % 3 === 0 ? 1.24 : (isS ? 0.96 : isA ? 1.04 : 0.94);
       const angle = i / particleCount * 2 * Math.PI;
       const x = Math.cos(angle) * ring, y = Math.sin(angle) * ring;
-      const cls = night
+      const cls = isS
         ? (i % 3 === 0 ? 'f40-ribbon' : 'f40-spark')
-        : (i % 2 === 0 ? 'f40-petal' : 'f40-spark');
+        : isA
+          ? (i % 2 === 0 ? 'f40-petal' : 'f40-spark')
+          : isB
+            ? 'f40-petal'
+            : 'f40-spark';
       return `<i aria-hidden="true" class="${cls}" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--rot:${(i * 47) % 360}deg;--delay:${160 + i * 24}ms"></i>`;
     }).join('');
     const lanternSvg = (side) => `
@@ -3262,23 +3280,40 @@
       <circle cx="15" cy="23" r="2.2" fill="#FEF3C7"/>
       <circle cx="41" cy="23" r="2.2" fill="#FEF3C7"/>
     </svg>`;
-    return `<div class="f30-scene ${night?'night is-tier-10':'day is-tier-5'} ${still?'still':''} ${result?'result':''}">
-      ${night ? '<div class="f40-rays" aria-hidden="true"></div>' : ''}
+    const crestSvg = `<svg class="f50-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+      <path d="M20 9l3.2 6.8 7.5.9-5.5 5.2 1.4 7.4L20 25.6l-6.6 3.7 1.4-7.4-5.5-5.2 7.5-.9L20 9z" fill="#F59E0B" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>`;
+    const sceneTierCls = isS
+      ? 'night is-tier-10 is-tier-s'
+      : isA
+        ? 'day is-tier-5 is-tier-a'
+        : isB
+          ? 'day is-tier-5 is-tier-b'
+          : isC
+            ? 'day is-tier-c'
+            : 'day is-tier-5';
+    return `<div class="f30-scene ${sceneTierCls} ${still?'still':''} ${result?'result':''}">
+      ${isS ? '<div class="f40-rays" aria-hidden="true"></div>' : ''}
       <div class="f341-halo" aria-hidden="true"></div>
-      <div class="f40-pulse-ring" aria-hidden="true"></div>
-      ${night ? lanternSvg('left') + lanternSvg('right') : ''}
+      ${(isS || isA || isB) ? '<div class="f40-pulse-ring" aria-hidden="true"></div>' : ''}
+      ${isS ? lanternSvg('left') + lanternSvg('right') : ''}
       ${!result ? `<span class="f40-speech" id="f40Speech">${night ? 'Gacor 10×!! 🔥' : 'Mantap! Ketuk aku ✨'}</span>` : ''}
       ${sparks}
       ${hidden ? '<span class="f30-star">★</span>' : `<button type="button" id="${result?'c27PetStage':'f30Pet'}" class="f30-pet" aria-label="Rayakan bersama temanmu">
-        ${night && (!result || showCrown) ? crownSvg : ''}
+        ${isS && (!result || showCrown) ? crownSvg : (isA && result ? crestSvg : '')}
         <span id="${result?'ngrSumKoro':'ngrMsKoro'}"></span></button>`}
     </div>`;
   }
 
-  function bounceFestival(el, big) {
+  function bounceFestival(el, level) {
     if (!el || isReducedMotion() || !el.animate) return;
+    const mode = level === true ? 'perfect-100' : level === false ? 'good-80' : String(level || 'good-80');
+    const isS = mode === 'perfect-100';
+    const isA = mode === 'great-90';
+    const isC = mode === 'pass-70';
     const scene = el.closest('.f30-scene');
-    const duration = big ? 980 : 700;
+    const duration = isS ? 980 : isA ? 760 : isC ? 500 : 620;
     const move = (node, poses, timing = {}) => {
       if (!node?.animate) return;
       node.getAnimations().filter(animation => animation.id === 'festival341').forEach(animation => animation.cancel());
@@ -3287,28 +3322,33 @@
       });
       animation.id = 'festival341';
     };
-    move(el, big
+    const poses = isS
       ? ['none','scale(1.1,.85)','translateY(-30%) rotate(-14deg) scale(1.08)','scale(1.08,.9) translateY(-8%)','translateY(-22%) rotate(12deg) scale(1.05)','scale(1.04,.95)','none']
-      : ['none','scale(1.09,.89)','translateY(-20%) rotate(-7deg) scale(1.04)','scale(1.05,.94) translateY(-4%)','translateY(-10%) rotate(5deg)','none']);
+      : isA
+        ? ['none','scale(1.09,.89)','translateY(-22%) rotate(-8deg) scale(1.05)','scale(1.05,.94) translateY(-4%)','translateY(-11%) rotate(6deg)','none']
+        : isC
+          ? ['none','translateY(-8%) scale(1.03)','none']
+          : ['none','scale(1.06,.92)','translateY(-14%) rotate(-5deg)','none'];
+    move(el, poses);
     const petSpan = el.querySelector('#ngrMsKoro, #ngrSumKoro') || el.firstElementChild;
-    if (scene) global.KoroMotion?.trigger(petSpan, big ? 'victory' : 'happy_jump', big ? 1.15 : 1.0);
+    if (scene) global.KoroMotion?.trigger(petSpan, isS ? 'victory' : isC ? 'curious' : 'happy_jump', isS ? 1.15 : isA ? 1.05 : 0.9);
     scene?.classList.remove('is-playing');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => scene?.isConnected && scene.classList.add('is-playing'));
     });
   }
 
-  function fireStreakConfetti(big) {
+  function fireStreakConfetti(level) {
     if (isReducedMotion() || typeof global.confetti !== 'function') return;
+    const mode = level === true ? 'perfect-100' : level === false ? 'good-80' : String(level || 'good-80');
+    if (mode === 'pass-70' || mode === 'retry') return;
     try {
-      if (!big) {
-        global.confetti({
-          particleCount: 28,
-          spread: 72,
-          startVelocity: 32,
-          origin: { x: 0.5, y: 0.56 },
-          colors: ['#2563EB', '#60A5FA', '#F472B6', '#F59E0B']
-        });
+      if (mode === 'good-80') {
+        global.confetti({ particleCount: 10, spread: 58, startVelocity: 24, origin: { x: 0.5, y: 0.56 }, colors: ['#F9A8D4', '#FDE68A', '#60A5FA'] });
+        return;
+      }
+      if (mode === 'great-90') {
+        global.confetti({ particleCount: 28, spread: 72, startVelocity: 32, origin: { x: 0.5, y: 0.54 }, colors: ['#2563EB', '#60A5FA', '#F472B6', '#F59E0B'] });
         return;
       }
       const colors = ['#F59E0B', '#FBBF24', '#EF4444', '#2563EB', '#F472B6'];
@@ -5274,15 +5314,22 @@
     const mm = Math.floor(summary.elapsedSec / 60);
     const ss = String(summary.elapsedSec % 60).padStart(2, '0');
     const kobanNum = reward.kobanAdded > 0 ? `+${reward.kobanAdded}` : '0';
+    const scoreTier = classifyResultTier(summary.passed, summary.accuracy, 0);
+    const isExamPass = summary.passed && isGrad;
+    const showCrownRes = scoreTier === 'perfect-100';
     const tierTitle = !summary.passed
       ? 'Sedikit lagi berhasil!'
-      : isGrad
-        ? 'Selamat Wisuda!'
-        : summary.accuracy === 100
-          ? 'Sempurna 100%!'
-          : summary.accuracy >= 95
-            ? 'Luar Biasa Mahir!'
-            : 'Hebat! Kamu Lulus!';
+      : isExamPass && showCrownRes
+        ? 'Wisuda Sempurna 100%!'
+        : isExamPass
+          ? 'Selamat Wisuda!'
+          : scoreTier === 'perfect-100'
+            ? 'Sempurna 100%!'
+            : scoreTier === 'great-90'
+              ? 'Luar Biasa Mahir!'
+              : scoreTier === 'good-80'
+                ? 'Bagus Sekali!'
+                : 'Lulus! Terus Maju!';
     const guidedRow = activeSession.mode === 'row' && !isGrad;
     const needsReview = guidedRow && summary.passed && !E.isRowReviewPassed(activeSession.script,activeSession.rowId);
     const tierSub = guidedRow && !summary.passed
@@ -5291,34 +5338,17 @@
       ? (summary.unlockReason || 'Ulangi sekali lagi untuk mencapai ≥ 80% dan membuka pos berikutnya.')
       : `おつかれさま！ ${summary.firstAttemptCorrect}/${summary.firstAttemptTotal} tepat pertama · ${mm}:${ss}`;
 
-    const resTier = !summary.passed ? 'retry' : isGrad ? 'exam-pass' : summary.accuracy >= 95 ? 'perfect' : 'clear';
-    const showCrownRes = resTier === 'perfect' || resTier === 'exam-pass';
-
     function fireVictoryBurst() {
-      if (resTier === 'retry') {
+      if (scoreTier === 'retry') {
         playSfx('result_retry');
         return;
       }
       if (!celebrate) return;
-      playSfx(resTier === 'exam-pass' ? 'exam_pass' : resTier === 'perfect' ? 'victory_perfect' : 'victory_clear');
-      if (isReducedMotion() || !global.confetti) return;
-      try {
-        const colors = resTier === 'exam-pass'
-          ? ['#dc2626', '#f59e0b', '#fef3c7', '#2563eb']
-          : ['#2563eb', '#ffc24a', '#f78da5', '#45bb99'];
-        const count = showCrownRes ? 36 : 20;
-        for (const x of [0.16, 0.84]) global.confetti({
-          particleCount: count, spread: 64, angle: x < .5 ? 63 : 117,
-          origin: { x, y: .46 }, ticks: 95, colors
-        });
-        if (showCrownRes) {
-          setTimeout(() => {
-            try {
-              global.confetti({ particleCount: 28, spread: 80, origin: { x: 0.5, y: 0.36 }, ticks: 90, colors });
-            } catch (_) {}
-          }, 240);
-        }
-      } catch (_) {}
+      if (isExamPass) playSfx('exam_pass');
+      else if (scoreTier === 'perfect-100') playSfx('victory_perfect');
+      else if (scoreTier === 'great-90') playSfx('blossom');
+      else playSfx('victory_clear');
+      fireStreakConfetti(scoreTier);
     }
 
     function renderCelScreen(screenIdx) {
@@ -5327,25 +5357,29 @@
         if (screenIdx === 0) hideActionDock();
 
         if (screenIdx === 0) {
-          const heroVisual = resTier === 'retry'
+          const heroVisual = scoreTier === 'retry'
             ? `<div class="c41-retry-scene ${isReducedMotion() ? 'still' : ''}">
                 <div class="c41-retry-halo" aria-hidden="true"></div>
                 <button type="button" id="c27PetStage" class="f30-pet" aria-label="Semangati bersama Koro">
                   <span id="ngrSumKoro"></span>
                 </button>
               </div>`
-            : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes);
+            : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes, scoreTier);
 
-          const tierBadge = resTier === 'exam-pass'
-            ? `<span class="c41-hanko" aria-label="Lulus resmi"><b>合格</b><small>LULUS</small></span>`
-            : resTier === 'perfect'
-              ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${summary.accuracy}%</span>`
-              : resTier === 'clear'
-                ? `<div class="f30-record">${finale ? '★ ' + finale + '× di garis akhir' : 'Terbaik · ' + best + '× beruntun'}</div>`
-                : `<div class="c41-target-bar" aria-label="Skor ${summary.accuracy}% dari target 80%">
-                    <div class="c41-target-meta"><span>Skor ${summary.accuracy}%</span><b>Target 80%</b></div>
-                    <div class="c41-target-track"><i style="width:${Math.min(100, summary.accuracy)}%"></i><em style="left:80%" aria-hidden="true"></em></div>
-                  </div>`;
+          const tierBadge = isExamPass
+            ? `<span class="c41-hanko${showCrownRes ? ' is-gold-hanko' : ''}" aria-label="Lulus resmi"><b>合格</b><small>${showCrownRes ? '100%' : 'LULUS'}</small></span>`
+            : scoreTier === 'perfect-100'
+              ? `<span class="c41-stamp-pill is-perfect-s">👑 Sempurna · 100%</span>`
+              : scoreTier === 'great-90'
+                ? `<span class="c41-stamp-pill is-great-a">★ Luar Biasa · ${summary.accuracy}%</span>`
+                : scoreTier === 'good-80'
+                  ? `<span class="c41-stamp-pill is-good-b">✦ Bagus · ${summary.accuracy}%</span>`
+                  : scoreTier === 'pass-70'
+                    ? `<span class="c41-stamp-pill is-pass-c">✓ Lulus · ${summary.accuracy}%</span>`
+                    : `<div class="c41-target-bar" aria-label="Skor ${summary.accuracy}% dari target 80%">
+                        <div class="c41-target-meta"><span>Skor ${summary.accuracy}%</span><b>Target 80%</b></div>
+                        <div class="c41-target-track"><i style="width:${Math.min(100, summary.accuracy)}%"></i><em style="left:80%" aria-hidden="true"></em></div>
+                      </div>`;
 
           const evidenceItems = activeSession.adaptive35 ? activeSession.items.map((item, idx) => {
             const ev = activeSession.perKanaEvidence[item.ch] || {};
@@ -5357,7 +5391,7 @@
           }).join('') : '';
 
           stage.innerHTML = `
-            <div class="c27-cel-wrap c41-res-stage is-tier-${resTier}">
+            <div class="c27-cel-wrap c41-res-stage is-tier-${scoreTier}${isExamPass ? ' is-tier-exam-pass' : ''}">
               <div class="c41-res-hero">
                 ${heroVisual}
                 ${tierBadge}
@@ -5408,11 +5442,11 @@
           const stageBox = stage.querySelector('#c27PetStage');
           mountKoro(kEl, summary.passed ? 'victory' : 'pet');
 
-          if (celebrate && resTier !== 'retry') bounceFestival(stageBox, showCrownRes);
+          if (celebrate && scoreTier !== 'retry') bounceFestival(stageBox, scoreTier);
           const triggerPetAction = () => {
             playSfx('pet_happy');
-            bounceFestival(stageBox, showCrownRes);
-            if (!isReducedMotion()) global.KoroMotion?.trigger(kEl, 'happy_jump', 1.15);
+            bounceFestival(stageBox, scoreTier);
+            if (!isReducedMotion()) global.KoroMotion?.trigger(kEl, scoreTier === 'perfect-100' ? 'victory' : 'happy_jump', 1.12);
           };
           if (stageBox) stageBox.onclick = triggerPetAction;
 
@@ -5605,10 +5639,10 @@
         return;
       }
       const isRetry = v === 'retry';
-      const isPerf = v === 'perfect';
-      const acc = isPerf ? 100 : isRetry ? 68 : 87;
-      const resTier = isRetry ? 'retry' : isPerf ? 'perfect' : 'clear';
-      const showCrownRes = isPerf;
+      const isPerf = v === 'perfect' || v === '100';
+      const acc = v === 'great' ? 93 : v === 'pass' ? 75 : isPerf ? 100 : isRetry ? 68 : 87;
+      const scoreTier = classifyResultTier(!isRetry, acc, 0);
+      const showCrownRes = scoreTier === 'perfect-100';
       const evMap = {
         'か': { readCorrect: true, listenFormCorrect: true, writeIndependent: true },
         'き': { readCorrect: true, listenFormCorrect: true, writeIndependent: !isRetry },
@@ -5617,7 +5651,15 @@
         'こ': { readCorrect: true, listenFormCorrect: isPerf || !isRetry, writeIndependent: isPerf }
       };
       activeSession = { script: 'hiragana', rowId: 'k', mode: 'row', adaptive35: true, items, perKanaEvidence: evMap, weak: isPerf ? [] : ['け', 'こ', 'き'], steps: [], currentIndex: 0 };
-      const title = isRetry ? 'Sedikit lagi berhasil!' : isPerf ? 'Sempurna 100%!' : 'Hebat! Kamu Lulus!';
+      const title = scoreTier === 'retry'
+        ? 'Sedikit lagi berhasil!'
+        : scoreTier === 'perfect-100'
+          ? 'Sempurna 100%!'
+          : scoreTier === 'great-90'
+            ? 'Luar Biasa Mahir!'
+            : scoreTier === 'good-80'
+              ? 'Bagus Sekali!'
+              : 'Lulus! Terus Maju!';
       const sub = isRetry
         ? '17/25 tepat pertama. Target 80% tanpa melewati soal. Latih lagi け こ き.'
         : isPerf
@@ -5626,14 +5668,18 @@
       transitionStage(stage => {
         refreshTopBar(isRetry ? 'Hasil' : 'Selesai', 100);
         hideActionDock();
-        const heroVisual = resTier === 'retry'
+        const heroVisual = scoreTier === 'retry'
           ? `<div class="c41-retry-scene"><div class="c41-retry-halo" aria-hidden="true"></div><button type="button" id="c27PetStage" class="f30-pet" aria-label="Semangati bersama Koro"><span id="ngrSumKoro"></span></button></div>`
-          : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes);
-        const tierBadge = resTier === 'perfect'
-          ? `<span class="c41-stamp-pill is-gold">★ Sempurna · ${acc}%</span>`
-          : resTier === 'clear'
-            ? `<div class="f30-record">Terbaik · 14× beruntun</div>`
-            : `<div class="c41-target-bar"><div class="c41-target-meta"><span>Skor ${acc}%</span><b>Target 80%</b></div><div class="c41-target-track"><i style="width:${acc}%"></i><em style="left:80%" aria-hidden="true"></em></div></div>`;
+          : festivalScene(showCrownRes ? 10 : 5, true, showCrownRes, scoreTier);
+        const tierBadge = scoreTier === 'perfect-100'
+          ? `<span class="c41-stamp-pill is-perfect-s">👑 Sempurna · 100%</span>`
+          : scoreTier === 'great-90'
+            ? `<span class="c41-stamp-pill is-great-a">★ Luar Biasa · ${acc}%</span>`
+            : scoreTier === 'good-80'
+              ? `<span class="c41-stamp-pill is-good-b">✦ Bagus · ${acc}%</span>`
+              : scoreTier === 'pass-70'
+                ? `<span class="c41-stamp-pill is-pass-c">✓ Lulus · ${acc}%</span>`
+                : `<div class="c41-target-bar"><div class="c41-target-meta"><span>Skor ${acc}%</span><b>Target 80%</b></div><div class="c41-target-track"><i style="width:${acc}%"></i><em style="left:80%" aria-hidden="true"></em></div></div>`;
         const evidenceItems = items.map((item, idx) => {
           const ev = evMap[item.ch];
           const rOk = !!ev.readCorrect, lOk = !!ev.listenFormCorrect, wOk = !!ev.writeIndependent;
@@ -5642,7 +5688,7 @@
           const dots = `<span class="c41-chip-tags"><em class="${rOk?'is-ok':''}">B</em><em class="${lOk?'is-ok':''}">D</em><em class="${wOk?'is-ok':''}">T</em></span>`;
           return `<li class="${full ? 'is-full' : weakItem ? 'is-weak' : ''}" style="--ci:${idx}"><b lang="ja">${esc(item.ch)}</b>${full ? '<span class="c41-chip-ok">✓</span>' : dots}</li>`;
         }).join('');
-        stage.innerHTML = `<div class="c27-cel-wrap c41-res-stage is-tier-${resTier}">
+        stage.innerHTML = `<div class="c27-cel-wrap c41-res-stage is-tier-${scoreTier}">
           <div class="c41-res-hero">${heroVisual}${tierBadge}<h1 class="c27-cel-title">${esc(title)}</h1><p class="c27-cel-sub">${esc(sub)}</p>${!isRetry ? '<small class="g31-reward">Lulus ulang juga dapat Koban · 10/15 Koban hari ini</small>' : ''}</div>
           <div class="c41-res-panel">
             <div class="c27-stat-trio">
@@ -5662,7 +5708,7 @@
         </div>`;
         mountKoro(stage.querySelector('#ngrSumKoro'), isRetry ? 'pet' : 'victory');
         const sb = stage.querySelector('#c27PetStage');
-        if (sb) sb.onclick = () => { playSfx('pet_happy'); bounceFestival(sb, showCrownRes); };
+        if (sb) sb.onclick = () => { playSfx('pet_happy'); bounceFestival(sb, scoreTier); };
         const closeBtn = stage.querySelector('#c27NextCelBtn, #v103DoneDashBtn, #v105RetryRowBtn');
         if (closeBtn) closeBtn.onclick = () => closeOverlay(false);
       });
